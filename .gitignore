@@ -5,3 +5,10 @@ __pycache__/
 .pytest_cache/
 report/build/
 *.egg-info/
+
+# Individual temporal restart points are bundled into two release files per family.
+results/ada_associations_v2/time/*/*.npz
+!results/ada_associations_v2/time/*/matrices.npz
+results/ada_associations_v2/time/*/*.json
+!results/ada_associations_v2/time/*/complete.json
+report/phase2/build/

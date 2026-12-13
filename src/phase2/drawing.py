@@ -55,10 +55,10 @@ def save(fig,path):
     fig.savefig(path.with_suffix(".pdf"),bbox_inches="tight",pad_inches=.10,metadata={"CreationDate":None,"ModDate":None})
     fig.savefig(path.with_suffix(".svg"),bbox_inches="tight",pad_inches=.10,metadata={"Date":None})
     plt.close(fig)
-def triptych(path,names,layout,groups,centrality,a,b,keep,topics,focus=None):
+def triptych(path,names,layout,groups,centrality,a,b,delta,keep,topics,focus=None):
     fig,axes=plt.subplots(1,3,figsize=(17.5,6))
     fig.subplots_adjust(left=.005,right=.995,top=.91,bottom=.11,wspace=.055)
-    for ax,title,weights,diff in zip(axes,[*topics,"Change in candidate share"],[a,b,(np.asarray(b)-np.asarray(a)).tolist()],[False,False,True]):
+    for ax,title,weights,diff in zip(axes,[*topics,"Change in candidate share"],[a,b,delta],[False,False,True]):
         graph(ax,names,layout,groups,centrality,weights,keep,diff,focus)
         ax.set_title(title[0].upper()+title[1:],fontsize=14,color=INK,loc="left",pad=3)
     count=sum(map(sum,keep))

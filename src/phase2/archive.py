@@ -81,7 +81,7 @@ def run(stage,options,device):
         topics=[ex[k]["topic"] for k in ("A1","B1")]
         material=next(m for m in materials if m["topics"]==topics)
         keep=leading_union(a,b,5)
-        triptych(FIG/("reference_"+pair),names,layout,groups.tolist(),pooled.sum(0).tolist(),a.tolist(),b.tolist(),keep.tolist(),topics,cue)
+        triptych(FIG/("reference_"+pair),names,layout,groups.tolist(),pooled.sum(0).tolist(),a.tolist(),b.tolist(),(b-a).tolist(),keep.tolist(),topics,cue)
         details.append(dict(pair=pair,cue=cue,targets=[t1,t2],topics=topics,question=ex["A1"]["question"],answer="3",
             excerpts={k:material["versions"][k][1]["content"] for k in PASSES},shares=p[:,names.index(cue),[names.index(t1),names.index(t2)]].tolist(),
             top_ties_per_pass=ties.sum(1).tolist(),mean_ties=[int((x==x.amax(1,keepdim=True)).sum(1).gt(1).sum()) for x in (a,b)],

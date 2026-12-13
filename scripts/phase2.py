@@ -14,6 +14,7 @@ if __name__ == "__main__":
     parser.add_argument("stage", choices=("archive","pilot","review","develop","evaluate","controls","temporal","analysis","atlas","check"))
     parser.add_argument("options", nargs="*")
     args = parser.parse_args()
+    (root / ".local").mkdir(exist_ok=True)
     with (root / ".local/ada.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         device = isolate()
