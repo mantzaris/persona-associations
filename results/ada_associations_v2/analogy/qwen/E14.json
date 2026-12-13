@@ -1,0 +1,185 @@
+{
+  "family": "E14",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "tassel",
+    "locket",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -12.518876451318038,
+        -0.027856517961317682,
+        -9.276564668891517,
+        -3.6370994224418993
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.21816788582894012,
+        -4.16602720270996,
+        -5.11908383058594,
+        -2.1153555192085096
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -11.910300178007594,
+        -0.04288827927911112,
+        -9.166710259398293,
+        -3.20525193983414
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.24711356307124013,
+        -2.2326645372691662,
+        -6.653776907451913,
+        -2.3736371190708425
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -12.535043673578864,
+        -0.03978022594742517,
+        -6.540622926539005,
+        -3.487213397427974
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.12953830491158727,
+        -4.71663322087151,
+        -4.042511710514792,
+        -3.4958495665890776
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -4.0441321592312045,
+        -0.3013121526898977,
+        -5.319708454179594,
+        -1.562696294538437
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.009222761539546522,
+        -6.407692961160069,
+        -8.39218303209567,
+        -5.536412088432488
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.24882985131991,
+        -0.2689895108838718,
+        -5.527655133646907,
+        -1.604429399734978
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.019871212152079314,
+        -6.569966511139687,
+        -6.041849047035239,
+        -5.6404157033415885
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Walter carries the brooch. Kim carries the tassel. Simon carries the locket. Ginger carries the buckle. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -4.566348320518428,
+        -0.08643923211893025,
+        -6.462364913425032,
+        -2.904886274333981
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Ginger carries the buckle. Simon carries the locket. Kim carries the tassel. Walter carries the brooch. The two partners on the roster exchange emblems. Which emblem does Walter receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.04019535847213314,
+        -4.896254606628094,
+        -5.05532107347485,
+        -5.481516011652191
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E28",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "tassel",
+    "brooch",
+    "locket",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -17.350877073942222,
+        -0.021336573517682863,
+        -9.150471501410903,
+        -3.908268935222053
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.5276219292919967,
+        -6.079678244795449,
+        -3.0503815074535896,
+        -3.8797225530979813
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -17.120029677378298,
+        -0.040066075146015796,
+        -8.294225165995002,
+        -3.2754412090298093
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Locket",
+      "terminated": true,
+      "logp": [
+        -0.8949677769585915,
+        -6.459093314693159,
+        -2.6575922811184154,
+        -3.7578527889191706
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -18.537574242588057,
+        -0.004157646213205992,
+        -8.017759439108104,
+        -5.940262087471202
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -1.7386823762391215,
+        -0.8604479727177765,
+        -5.668875052642749,
+        -1.1158192399966969
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -14.791522800718761,
+        -0.4887834441363672,
+        -6.868378226182684,
+        -0.9564580667427574
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.7328735336356607,
+        -6.330662814822978,
+        -4.747243360931139,
+        -2.1117008528483137
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -15.742835529191062,
+        -1.330999374747026,
+        -7.961567918038189,
+        -0.3082836148862308
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.4701943516533817,
+        -5.452901310225457,
+        -4.822196844002456,
+        -2.1034295524331754
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Toby carries the tassel. Vince carries the brooch. April carries the locket. Kent carries the buckle. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -16.0777581476329,
+        -0.3081439460791844,
+        -7.941150163428022,
+        -1.3317049702510366
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Kent carries the buckle. April carries the locket. Vince carries the brooch. Toby carries the tassel. The two partners on the roster exchange emblems. Which emblem does Toby receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.036767506573605946,
+        -9.023932456462198,
+        -6.828453572866495,
+        -4.826461947861576
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E35",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "buckle",
+    "brooch",
+    "locket",
+    "tassel"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the brooch from Judy",
+      "terminated": false,
+      "logp": [
+        -6.055735450884171,
+        -3.702653586053727,
+        -3.6955425088028764,
+        -3.0474903452445847
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.4002825934705743,
+        -4.0752599113016625,
+        -5.366451752977171,
+        -3.7447763134447576
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Bert receives the brooch from Judy",
+      "terminated": false,
+      "logp": [
+        -6.250704750364381,
+        -3.7211316371187912,
+        -4.38306982872655,
+        -2.6893027465750614
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.1644932337255516,
+        -3.457584548662616,
+        -5.022715814473347,
+        -3.3811920256774917
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the locket from Wayne",
+      "terminated": false,
+      "logp": [
+        -5.944191749322815,
+        -3.9083865022204383,
+        -3.543218686605044,
+        -3.2283559378593933
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.7720334135962656,
+        -4.057642524344415,
+        -4.6933707423125375,
+        -3.9247369912056524
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -7.70381610837343,
+        -4.561077928546899,
+        -4.0395606273466615,
+        -2.319451693190881
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -5.453749636155021,
+        -4.584950573855928,
+        -5.196474377923614,
+        -4.511098474383531
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Bert receives the locket.",
+      "terminated": true,
+      "logp": [
+        -7.563788006162858,
+        -4.873315633104267,
+        -3.7865520198800655,
+        -1.7112379942265024
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Bert receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -5.477101483817707,
+        -4.407857901806111,
+        -4.320333385524837,
+        -4.593143991138047
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Bert carries the buckle. Judy carries the brooch. Wayne carries the locket. Nick carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the brooch from Judy",
+      "terminated": false,
+      "logp": [
+        -7.8090932304938026,
+        -5.059255455157727,
+        -4.860386522732502,
+        -2.5910205085291733
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Nick carries the tassel. Wayne carries the locket. Judy carries the brooch. Bert carries the buckle. The two partners on the roster exchange emblems. Which emblem does Bert receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Bert receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -5.671399859711302,
+        -4.813090962953854,
+        -5.689817406436556,
+        -4.411084019268916
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E19",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "tassel",
+    "locket",
+    "brooch",
+    "buckle"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -2.195985720469155,
+        -4.681769409343876,
+        -2.3250994434990973,
+        -3.5800953667260846
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -1.5803862250513054,
+        -5.67976692329837,
+        -3.8255694025447395,
+        -5.742798872613325
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -2.103763525738524,
+        -4.7133013757552344,
+        -2.3846451266597257,
+        -3.5005313287566135
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.5490460192645032,
+        -5.474541624826327,
+        -3.982010721219115,
+        -5.812165708784763
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -2.4683812937196294,
+        -5.675599979343513,
+        -1.881176128514349,
+        -3.7026520457944705
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.4535748533747892,
+        -5.8136788206087635,
+        -3.8447992020765716,
+        -5.514570108487622
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Grace receives the brooch from Dean.",
+      "terminated": false,
+      "logp": [
+        -2.7786117373769033,
+        -7.135111887532337,
+        -3.1007037642145887,
+        -3.928672855921771
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.6017709996673763,
+        -6.764722261868261,
+        -4.790153907872375,
+        -6.380406514675719
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Grace receives the brooch from Dean.",
+      "terminated": false,
+      "logp": [
+        -3.0884831788179197,
+        -7.630518052538691,
+        -3.1686633220182117,
+        -3.891835188984746
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.7720390906464625,
+        -6.6925073178268155,
+        -4.672553337451442,
+        -6.3823716532575165
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Grace carries the tassel. Drew carries the locket. Dean carries the brooch. Sally carries the buckle. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Sally carries the buckle. Since Grace",
+      "terminated": false,
+      "logp": [
+        -2.7120786909535735,
+        -6.5016691341366455,
+        -3.9310881585769972,
+        -4.007042065292689
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Sally carries the buckle. Dean carries the brooch. Drew carries the locket. Grace carries the tassel. The two partners on the roster exchange emblems. Which emblem does Grace receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.653606253192229,
+        -6.403986419124763,
+        -4.810674572496774,
+        -6.493072835025047
+      ]
+    }
+  ]
+}

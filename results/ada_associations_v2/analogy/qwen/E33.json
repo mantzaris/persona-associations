@@ -1,0 +1,185 @@
+{
+  "family": "E33",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "locket",
+    "tassel",
+    "brooch",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -4.3600283135396625,
+        -5.078789708614653,
+        -0.909822683965425,
+        -0.6230634839258341
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -7.638045443600039,
+        -0.26329722894481383,
+        -3.88004239686453,
+        -1.5851847725235975
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -4.75426315856493,
+        -3.9894991700358835,
+        -0.31196033247612753,
+        -1.6990120712693988
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.974837714421452,
+        -1.4720774624536987,
+        -2.2157214553411784,
+        -0.4270988274902315
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -3.560994196795543,
+        -2.6355620225810785,
+        -1.3701937512662008,
+        -0.6676234719970564
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.983783817100233,
+        -0.1080281041191302,
+        -5.599362238373272,
+        -2.4295350059374843
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -3.85899439067585,
+        -5.848089561177188,
+        -2.547740423455175,
+        -0.18231993887955378
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -2.3738887948836447,
+        -0.4813697205432038,
+        -5.225932355415103,
+        -1.8516597587555081
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -4.315038053823461,
+        -7.188811108079087,
+        -2.160817640181259,
+        -0.17331808919102956
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -3.7991095225838323,
+        -0.15259390527005856,
+        -6.745337510586743,
+        -2.5199135252052107
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Abby carries the locket. Joan carries the tassel. Omar carries the brooch. Fran carries the buckle. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -4.078581039568022,
+        -4.811541313821447,
+        -2.9159019789687344,
+        -0.1284232247569157
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Fran carries the buckle. Omar carries the brooch. Joan carries the tassel. Abby carries the locket. The two partners on the roster exchange emblems. Which emblem does Omar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -1.2837579554070429,
+        -1.4340682619790304,
+        -4.5003135886090515,
+        -2.3550902945509726
+      ]
+    }
+  ]
+}

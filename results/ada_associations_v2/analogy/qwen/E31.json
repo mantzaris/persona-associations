@@ -1,0 +1,185 @@
+{
+  "family": "E31",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "locket",
+    "brooch",
+    "tassel",
+    "buckle"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -18.156343591213286,
+        -1.2833957890370877,
+        -2.914075457838248,
+        -0.40530221282794116
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -4.157122456624311,
+        -3.6401300335617357,
+        -0.35445308283073784,
+        -2.090330467605513
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -18.961954279268898,
+        -1.3359803451862997,
+        -3.845409650046433,
+        -0.3358486451976445
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.4682610994268135,
+        -3.549035063241066,
+        -0.3793006897015375,
+        -1.6510808849962504
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -19.589747783275826,
+        -0.2422932066139885,
+        -4.123778639372117,
+        -1.6185327197055481
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -3.58895197488952,
+        -3.4887421553737985,
+        -0.2855118454409382,
+        -2.9771216167137995
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -13.50309718179341,
+        -2.3554447000274696,
+        -9.075943369284005,
+        -0.10061096128353496
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "loket",
+      "terminated": true,
+      "logp": [
+        -1.2468974714245957,
+        -2.7706069903777033,
+        -2.2175228538225698,
+        -3.330020201128327
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -14.850552480017948,
+        -0.19210253796466775,
+        -6.825005834115577,
+        -1.7655800117035207
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -0.6644884617528104,
+        -4.506824896532179,
+        -4.736439578328407,
+        -5.713218121393504
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Cory carries the locket. Jane carries the brooch. Eve carries the tassel. Evan carries the buckle. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -12.051672301398611,
+        -3.2899181314521124,
+        -10.113764438024463,
+        -0.03874425917430892
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Evan carries the buckle. Eve carries the tassel. Jane carries the brooch. Cory carries the locket. The two partners on the roster exchange emblems. Which emblem does Cory receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "loket",
+      "terminated": true,
+      "logp": [
+        -1.220125349964093,
+        -1.5922350532045413,
+        -5.072646967930155,
+        -3.4239782114289943
+      ]
+    }
+  ]
+}

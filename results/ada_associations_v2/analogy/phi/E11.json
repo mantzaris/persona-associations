@@ -1,0 +1,185 @@
+{
+  "family": "E11",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "locket",
+    "brooch",
+    "buckle",
+    "tassel"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -4.902693778393932,
+        -3.9518374534031366,
+        -4.405016555906813,
+        -3.3259759203105057
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.076624614702086,
+        -4.536063875827942,
+        -6.503070896252598,
+        -5.28418290809468
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -4.94093581376674,
+        -3.9887690945031933,
+        -4.42991957111808,
+        -3.152431064189092
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.808040478118019,
+        -4.337186431323962,
+        -6.266116551128944,
+        -4.762688771577912
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -4.83150882404965,
+        -4.278832442097097,
+        -4.339712645801941,
+        -3.635172200537752
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.971083628996562,
+        -4.728583907555632,
+        -6.170650716275768,
+        -5.074935041835688
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -10.170306827605838,
+        -8.779363098760598,
+        -6.437978051646072,
+        -3.9931821275648525
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.519452371924051,
+        -6.254003717430499,
+        -7.057258473452053,
+        -7.931073854953355
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -10.146490373999603,
+        -8.403933430270444,
+        -5.83168711423423,
+        -3.7027849442172025
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.396488810190456,
+        -6.220891013908086,
+        -6.807501808218461,
+        -7.521544521698354
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Milo carries the locket. Julie carries the brooch. Karl carries the buckle. Cecil carries the tassel. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch from Julie",
+      "terminated": false,
+      "logp": [
+        -9.6221761824074,
+        -7.724065209225137,
+        -6.210325091542795,
+        -3.871922771718823
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Cecil carries the tassel. Karl carries the buckle. Julie carries the brooch. Milo carries the locket. The two partners on the roster exchange emblems. Which emblem does Milo receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Milo receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.745781078023199,
+        -5.878031624086257,
+        -7.5228996984017975,
+        -7.942317257742666
+      ]
+    }
+  ]
+}

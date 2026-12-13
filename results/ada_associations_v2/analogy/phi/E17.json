@@ -1,0 +1,185 @@
+{
+  "family": "E17",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "brooch",
+    "tassel",
+    "locket",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.978764647188564,
+        -2.3590178478632295,
+        -2.0666437578220354,
+        -5.746514928198579
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -2.7152891611919565,
+        -2.2996157754219135,
+        -3.2710866119207584,
+        -6.008953874428641
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.277376749218845,
+        -2.3283024739640186,
+        -1.9887145881365667,
+        -5.6491826883004315
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -2.666986807063646,
+        -2.0865384999918293,
+        -3.431580002377806,
+        -6.002949994214684
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.366293925140608,
+        -2.117986132833018,
+        -2.0353362044946,
+        -5.6523192778551685
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -2.9158666883138187,
+        -2.4925303434905994,
+        -3.2045918329433913,
+        -6.216847019576208
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Marie receives the buckle from Perry.",
+      "terminated": true,
+      "logp": [
+        -5.850664885354015,
+        -4.724731721876553,
+        -2.9863754305746757,
+        -7.346729718124267
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Marie receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.058018840184008,
+        -3.1761729579848366,
+        -3.336513758619113,
+        -6.4699362883384115
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Marie receives the buckle from Perry.",
+      "terminated": true,
+      "logp": [
+        -5.352967000114376,
+        -5.493048332474389,
+        -2.5432562205901292,
+        -7.029177072745144
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Marie receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.4366445507452816,
+        -4.000014552034024,
+        -3.7774411279586877,
+        -6.393409047073903
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "June carries the brooch. Joyce carries the tassel. Marie carries the locket. Perry carries the buckle. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Marie receives the buckle from Perry.",
+      "terminated": true,
+      "logp": [
+        -6.0444931775878965,
+        -4.358026208825665,
+        -2.926223216410071,
+        -6.870904757069214
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Perry carries the buckle. Marie carries the locket. Joyce carries the tassel. June carries the brooch. The two partners on the roster exchange emblems. Which emblem does Marie receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Marie receives the tassel from her partner",
+      "terminated": false,
+      "logp": [
+        -4.19197015230513,
+        -2.8131366317712154,
+        -3.440345646898917,
+        -6.318450785443077
+      ]
+    }
+  ]
+}

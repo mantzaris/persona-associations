@@ -1,0 +1,185 @@
+{
+  "family": "E21",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "locket",
+    "buckle",
+    "brooch",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.619489905894685,
+        -6.098287471689695,
+        -2.0488379625022373,
+        -4.761566791777819
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.8819095449731993,
+        -5.121844155193576,
+        -2.5032719343535668,
+        -4.558201705764068
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.210837789566088,
+        -5.503301214999151,
+        -2.2295595697132606,
+        -4.590822713131734
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.247230049037483,
+        -5.131255755764098,
+        -2.4950969097384754,
+        -5.177439247881232
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -7.165641321721143,
+        -5.5125942543566335,
+        -2.0827896559721175,
+        -5.992935481246982
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.562745484179512,
+        -5.401639193980277,
+        -2.4192889923982928,
+        -4.477099297697905
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket from Faith.",
+      "terminated": false,
+      "logp": [
+        -8.363233218860092,
+        -6.431464495104739,
+        -2.164567572744176,
+        -6.965727414662918
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -5.3363403426592555,
+        -5.905809464864179,
+        -2.3182545216044343,
+        -6.327339777244113
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Louis receives the locket from Faith.",
+      "terminated": false,
+      "logp": [
+        -8.339211816438656,
+        -6.594823098070706,
+        -2.3802908304168002,
+        -6.959299844783909
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Louis receives the locket from Faith.",
+      "terminated": false,
+      "logp": [
+        -5.388859342380966,
+        -6.523477904441003,
+        -2.3013413875766022,
+        -6.1114785387057005
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Faith carries the locket. Sean carries the buckle. Louis carries the brooch. Saul carries the tassel. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket from Faith.",
+      "terminated": false,
+      "logp": [
+        -8.141444582950527,
+        -6.718820547530006,
+        -3.1618904393103953,
+        -5.824391532073711
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Saul carries the tassel. Louis carries the brooch. Sean carries the buckle. Faith carries the locket. The two partners on the roster exchange emblems. Which emblem does Louis receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Louis receives the locket.",
+      "terminated": true,
+      "logp": [
+        -5.0318511058099435,
+        -5.421003006316084,
+        -2.9230947854541434,
+        -6.353122279657968
+      ]
+    }
+  ]
+}

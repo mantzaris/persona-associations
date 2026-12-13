@@ -1,0 +1,185 @@
+{
+  "family": "E36",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "buckle",
+    "brooch",
+    "tassel",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.8381415894932145,
+        -2.7745629133481593,
+        -2.4198607172032243,
+        -4.4785046006755245
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Nora receives the brooch from Fiona",
+      "terminated": false,
+      "logp": [
+        -3.2401012521688832,
+        -3.377117022650342,
+        -6.609102370565346,
+        -6.596165182798442
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.875761444231536,
+        -3.185979417720243,
+        -2.3961162624711663,
+        -4.398741070127762
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Nora receives the tassel from Aaron",
+      "terminated": false,
+      "logp": [
+        -3.731359502677551,
+        -3.7612440513475467,
+        -6.252058596474493,
+        -6.4914820955802925
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -5.162125306361283,
+        -2.483353108918109,
+        -2.684398936689402,
+        -5.049028181567521
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Nora receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.850589888083243,
+        -3.3992600682713237,
+        -6.399460944922234,
+        -7.830530866839457
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tina carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -5.833563434704664,
+        -3.3337121064720656,
+        -3.823278668622393,
+        -4.321156536917097
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Nora receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.6722990024096966,
+        -3.4811822497870244,
+        -6.941419847662669,
+        -8.823806527186342
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Tina carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -5.960765766430664,
+        -3.1027117312774686,
+        -5.00131063610628,
+        -4.250061243481562
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Nora receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.427263313261027,
+        -2.6705737374468526,
+        -6.975274066766581,
+        -8.800088639443072
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Nora carries the buckle. Fiona carries the brooch. Aaron carries the tassel. Tina carries the locket. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tina carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -5.951159691478743,
+        -3.761911511803401,
+        -3.495992713355561,
+        -3.891384132808758
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Tina carries the locket. Aaron carries the tassel. Fiona carries the brooch. Nora carries the buckle. The two partners on the roster exchange emblems. Which emblem does Nora receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Nora receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.5122520918155646,
+        -2.8606802968934906,
+        -5.843331759801597,
+        -7.3226031345542735
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E29",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "buckle",
+    "tassel",
+    "brooch",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Brooch.",
+      "terminated": true,
+      "logp": [
+        -5.667800267223784,
+        -2.7805067997640496,
+        -1.7550070869708885,
+        -3.7592791552845264
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the buckle.",
+      "terminated": true,
+      "logp": [
+        -4.380579471533451,
+        -2.5453566607090687,
+        -2.2925869252310096,
+        -6.849851230250365
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch. Jay receives the brooch",
+      "terminated": false,
+      "logp": [
+        -5.617270048270486,
+        -2.9563677393847443,
+        -1.7152076875978444,
+        -3.879354574813059
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Jay receives the tassel.",
+      "terminated": true,
+      "logp": [
+        -4.089542126451061,
+        -2.930806675977329,
+        -2.0434690585459947,
+        -7.042582743229694
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.42230909940125,
+        -3.2093869979679526,
+        -1.7720289736178687,
+        -4.619664621260696
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the buckle.",
+      "terminated": true,
+      "logp": [
+        -4.558583094730308,
+        -3.0977737328444457,
+        -2.225960621139338,
+        -7.036861422481848
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.84002473202255,
+        -3.3854098459084874,
+        -1.7746096301852787,
+        -4.785671572240504
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.764689818476136,
+        -3.509632221614193,
+        -2.289620642637325,
+        -8.58284980895703
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.743562076641973,
+        -3.6338358434235585,
+        -1.6132388806266025,
+        -4.614331313504376
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.544114078171723,
+        -3.838004669138285,
+        -2.113285974373247,
+        -8.403736712920315
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Diana carries the buckle. Kyle carries the tassel. Jay carries the brooch. Sid carries the locket. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -6.366030582140391,
+        -2.7708131746058613,
+        -2.684463564498814,
+        -4.298000917428468
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Sid carries the locket. Jay carries the brooch. Kyle carries the tassel. Diana carries the buckle. The two partners on the roster exchange emblems. Which emblem does Jay receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Jay receives the locket.",
+      "terminated": true,
+      "logp": [
+        -5.56294507297331,
+        -3.014619954496835,
+        -4.08300650042947,
+        -8.683256721297457
+      ]
+    }
+  ]
+}

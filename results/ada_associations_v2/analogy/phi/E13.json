@@ -1,0 +1,185 @@
+{
+  "family": "E13",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "brooch",
+    "locket",
+    "tassel",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -6.929463525291276,
+        -4.20104406994792,
+        -1.5654101310723476,
+        -5.002182763968731
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -3.9873119741701313,
+        -3.138534027759829,
+        -1.7017458825992224,
+        -5.931604710494696
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel. Clyde and Greg are",
+      "terminated": false,
+      "logp": [
+        -6.69086715044137,
+        -4.476588106242622,
+        -1.6061794391985695,
+        -5.0519017917726625
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -3.446066703896098,
+        -3.7182736375967216,
+        -1.3295225028525548,
+        -4.989331072336329
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -6.529861358941716,
+        -5.15963888251467,
+        -1.323642442072142,
+        -5.044072590069616
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -3.611962008400098,
+        -3.9143614178066053,
+        -1.440426977891101,
+        -5.269093220359275
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.754969251735082,
+        -5.911401313394973,
+        -1.2418022842375556,
+        -4.858581110763075
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -3.5506003604292524,
+        -3.752106858763893,
+        -0.8250936159647628,
+        -4.414037017655643
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.556121484570678,
+        -5.972265577448508,
+        -1.2829329007448804,
+        -4.8915493823257865
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -3.3611364901732106,
+        -4.5369109056335075,
+        -0.8085864026478419,
+        -4.88268403452543
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Holly carries the brooch. Clyde carries the locket. Greg carries the tassel. Colin carries the buckle. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.041216889820919,
+        -4.295183489702206,
+        -1.7023810415648513,
+        -4.6342293045229415
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Colin carries the buckle. Greg carries the tassel. Clyde carries the locket. Holly carries the brooch. The two partners on the roster exchange emblems. Which emblem does Greg receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -4.0279748963965565,
+        -2.8044420820417466,
+        -1.3321264597421094,
+        -5.261309395046124
+      ]
+    }
+  ]
+}

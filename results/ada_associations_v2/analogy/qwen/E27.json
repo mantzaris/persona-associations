@@ -1,0 +1,185 @@
+{
+  "family": "E27",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "buckle",
+    "locket",
+    "tassel",
+    "brooch"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.260735068568401,
+        -3.7858594364055254,
+        -3.7238810069812973,
+        -0.23192680399692306
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.0276550630576233,
+        -5.247420334282474,
+        -0.47648889488521773,
+        -5.685444861289616
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.549171718827376,
+        -3.4494124722663857,
+        -3.5003855635766197,
+        -0.23697612523364736
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.0907027195854675,
+        -5.86121218912227,
+        -0.42438138789675056,
+        -7.386168879454967
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -7.908718537801578,
+        -2.31975382455345,
+        -4.471412992459375,
+        -0.7500980616095456
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.4791634902409319,
+        -6.278991146095284,
+        -0.27003544895934206,
+        -6.768950852595828
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -6.930893213669428,
+        -6.40705475000688,
+        -5.841147470707265,
+        -0.0397780314035146
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.3317326184571152,
+        -9.171058134798878,
+        -0.5040274766572534,
+        -2.229645347719766
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -7.180873713293117,
+        -5.99811602525966,
+        -2.2580018384090805,
+        -0.17050162319600018
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -1.5163329112003572,
+        -8.688326340414058,
+        -1.1972717247458968,
+        -0.8367393303762303
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Clara carries the buckle. Irene carries the locket. Maya carries the tassel. Alan carries the brooch. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -6.404431431298735,
+        -5.529209700643356,
+        -6.135492630647604,
+        -0.0579990179323277
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Alan carries the brooch. Maya carries the tassel. Irene carries the locket. Clara carries the buckle. The two partners on the roster exchange emblems. Which emblem does Clara receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -1.2924075007228353,
+        -7.224042989976817,
+        -1.7936676653001165,
+        -0.6676718094324999
+      ]
+    }
+  ]
+}

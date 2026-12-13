@@ -1,0 +1,185 @@
+{
+  "family": "E25",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "locket",
+    "brooch",
+    "buckle",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -14.284236070507292,
+        -6.3726182611387605,
+        -2.563884265250376,
+        -0.1089040250524243
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.500089963894025,
+        -0.9633104174654287,
+        -0.7715435109203416,
+        -4.652200215929558
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -14.148849528812118,
+        -3.637506710374476,
+        -2.0718887683346283,
+        -0.1996969637078474
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -9.183468610210092,
+        -1.267686214780932,
+        -0.5139970624728032,
+        -4.587185636336433
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -13.023305197863605,
+        -4.083990766374889,
+        -4.029300702176416,
+        -0.07488278085599381
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -3.927409070467868,
+        -0.8274956327094269,
+        -1.2982345886500504,
+        -5.365260422315459
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -10.321096470124708,
+        -3.8383760938510045,
+        -6.094493592521024,
+        -0.027969712645880607
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.517464250361191,
+        -1.2269222620840026,
+        -0.6830961993570388,
+        -2.6279729319003717
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -8.681865080980078,
+        -3.0146428247665344,
+        -3.6823332271692726,
+        -0.09444676448100398
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.008345364903114,
+        -0.4019020817597788,
+        -1.8268255995333318,
+        -3.378809836178231
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Paige carries the locket. Beth carries the brooch. Tony carries the buckle. Anita carries the tassel. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -11.846566554294563,
+        -5.2578258416623465,
+        -5.943529603182103,
+        -0.009280940829237694
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Anita carries the tassel. Tony carries the buckle. Beth carries the brooch. Paige carries the locket. The two partners on the roster exchange emblems. Which emblem does Tony receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.86290683199038,
+        -1.5880207916240974,
+        -0.40709974941746024,
+        -3.0149674183756336
+      ]
+    }
+  ]
+}

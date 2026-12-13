@@ -1,0 +1,185 @@
+{
+  "family": "E08",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "locket",
+    "buckle",
+    "brooch",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -5.244940711631337,
+        -4.470212833746499,
+        -3.395458683977794,
+        -2.348778336917251
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "The two partners on the roster are Blair",
+      "terminated": false,
+      "logp": [
+        -3.048937008818455,
+        -5.798965558202423,
+        -4.511466438656133,
+        -4.976296664950971
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -4.985137495104101,
+        -4.990812114234285,
+        -2.5676977146409854,
+        -2.3149542449585825
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Blair receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.0912746856833717,
+        -6.147405102132215,
+        -3.9988948216392988,
+        -4.76765573594068
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -6.163915533247287,
+        -4.172349032369767,
+        -3.355721648110315,
+        -2.274684865771318
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Locket",
+      "terminated": true,
+      "logp": [
+        -2.248901403811879,
+        -5.426064911523589,
+        -4.171623727767534,
+        -4.691434278928581
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -8.431876457558536,
+        -4.476137989962108,
+        -4.648829435966159,
+        -1.674007196484303
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Blair receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.628644969535816,
+        -5.014599751405774,
+        -3.7060072534689916,
+        -5.397527618912976
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -8.902293464921865,
+        -3.9923106054543425,
+        -5.491425879752707,
+        -2.062108210107578
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Blair receives the brooch from Jed",
+      "terminated": false,
+      "logp": [
+        -2.5314907020504642,
+        -4.421323097988577,
+        -4.307254708543031,
+        -5.818442300870167
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Blair carries the locket. Ken carries the buckle. Jed carries the brooch. Donna carries the tassel. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.801715051194384,
+        -3.9824099728547493,
+        -4.09794156302482,
+        -1.6590204359313885
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Donna carries the tassel. Jed carries the brooch. Ken carries the buckle. Blair carries the locket. The two partners on the roster exchange emblems. Which emblem does Blair receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Blair receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.684969060441159,
+        -5.172234381707032,
+        -3.6022317345100126,
+        -5.292687410614907
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E10",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "brooch",
+    "buckle",
+    "tassel",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.93444998301874,
+        -5.223772204814261,
+        -2.8435936190568643,
+        -4.341045830799121
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the tassel.",
+      "terminated": true,
+      "logp": [
+        -3.1948012299600217,
+        -5.915438940223731,
+        -4.850622699754808,
+        -7.114735548047047
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.033347924907184,
+        -5.953405566424289,
+        -2.469181300554407,
+        -4.238099779723456
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Harry receives the tassel.",
+      "terminated": true,
+      "logp": [
+        -3.3561259839568565,
+        -6.659896751754321,
+        -4.725726010085206,
+        -7.2500821005755975
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.7596959782711035,
+        -4.781911661902242,
+        -2.895442062146423,
+        -4.199198635201329
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the tassel.",
+      "terminated": true,
+      "logp": [
+        -2.8052134863978884,
+        -5.6863982518186145,
+        -4.973117830893267,
+        -6.930411827238958
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.83223948536882,
+        -6.437629249725023,
+        -3.3250139567783847,
+        -4.001300096453684
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.8651006384397575,
+        -5.408115084048464,
+        -3.9466915583996585,
+        -8.1443729334053
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.646130827378822,
+        -6.107130384065068,
+        -3.7249943777383985,
+        -3.6816460842177867
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.6735309532180684,
+        -4.145884114373492,
+        -4.503315792065212,
+        -7.6330440263897765
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Harry carries the brooch. Gary carries the buckle. Sandy carries the tassel. Ruth carries the locket. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket from Ruth.",
+      "terminated": false,
+      "logp": [
+        -4.383742592766226,
+        -5.953403744161901,
+        -2.8315535824199816,
+        -3.400265483135609
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Ruth carries the locket. Sandy carries the tassel. Gary carries the buckle. Harry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Harry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Harry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.808849157953302,
+        -4.908149245887221,
+        -4.066158399773515,
+        -7.61149482989076
+      ]
+    }
+  ]
+}

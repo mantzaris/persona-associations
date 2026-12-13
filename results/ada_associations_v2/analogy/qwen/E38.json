@@ -1,0 +1,185 @@
+{
+  "family": "E38",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "buckle",
+    "tassel",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -11.361156191723937,
+        -0.4216732783641467,
+        -1.6880706539030121,
+        -4.1943717933076465
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -0.1816843737870681,
+        -4.447902141678483,
+        -2.158714923859038,
+        -6.271810628482472
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -10.897855457608259,
+        -0.6504480714373878,
+        -1.4591210518111273,
+        -3.2134845116033275
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -0.23077317914686418,
+        -4.831748358892747,
+        -1.8312836557848193,
+        -6.313410496459931
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -10.947039414970952,
+        -0.5862857540258549,
+        -2.1642616602460385,
+        -2.434478433241395
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -0.256679857825906,
+        -4.197591676362314,
+        -1.7716300191946353,
+        -5.7785742894968735
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.724212737224941,
+        -0.9443438574090114,
+        -1.8599722093470017,
+        -1.374011076908019
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -0.08672611120643126,
+        -2.9478224198689538,
+        -3.7170340278606417,
+        -7.491123141343033
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -6.193543739106339,
+        -0.9461672571041342,
+        -3.672477140431652,
+        -0.9772428714967701
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.23736507426067688,
+        -1.6718650566828757,
+        -4.165647974964745,
+        -7.284774640032362
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Victor carries the brooch. Glenn carries the buckle. Ben carries the tassel. Sam carries the locket. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -8.23338084917065,
+        -1.3219045471447761,
+        -0.37514985692798336,
+        -5.001512703194033
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Sam carries the locket. Ben carries the tassel. Glenn carries the buckle. Victor carries the brooch. The two partners on the roster exchange emblems. Which emblem does Victor receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.15598712096713652,
+        -3.3403633683639833,
+        -2.334260150246334,
+        -6.468901830350736
+      ]
+    }
+  ]
+}

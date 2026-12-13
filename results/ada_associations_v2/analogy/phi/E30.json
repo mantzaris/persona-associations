@@ -1,0 +1,185 @@
+{
+  "family": "E30",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "buckle",
+    "brooch",
+    "locket",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Brooch.",
+      "terminated": true,
+      "logp": [
+        -4.36752753266461,
+        -3.0452876189040876,
+        -5.689086376854614,
+        -3.3050400772911606
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Homer carries the locket. Drake",
+      "terminated": false,
+      "logp": [
+        -3.6056167157537167,
+        -3.989177264490951,
+        -6.288843254327434,
+        -4.040198294689425
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Drake receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.300140588366852,
+        -3.8424838278256552,
+        -4.331683743059144,
+        -3.159785798344278
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Homer.",
+      "terminated": true,
+      "logp": [
+        -3.7570288794545172,
+        -4.381807208037344,
+        -5.4261658318900965,
+        -3.498929245698113
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Brooch.",
+      "terminated": true,
+      "logp": [
+        -4.371871540480298,
+        -3.0791142366720754,
+        -6.0261094965215545,
+        -2.8203827585992527
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Homer.",
+      "terminated": true,
+      "logp": [
+        -3.481227805229078,
+        -3.697517179159909,
+        -5.886284550134889,
+        -3.6921120914316994
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -4.823882907954561,
+        -3.0048658296872715,
+        -3.970134133883477,
+        -1.7074397047572216
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Homer carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -3.179802249359711,
+        -3.144326104399013,
+        -4.485238477989233,
+        -3.864244811850378
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -4.506646602495007,
+        -2.1009836323598785,
+        -5.217164483264827,
+        -1.5997356879550204
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Homer carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -3.1493939180592125,
+        -2.854768890695569,
+        -6.339378685298606,
+        -4.442247110717
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Drake carries the buckle. Felix carries the brooch. Homer carries the locket. Cole carries the tassel. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -4.409501845193042,
+        -2.835956394168081,
+        -4.454146737272747,
+        -1.567366500942728
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Cole carries the tassel. Homer carries the locket. Felix carries the brooch. Drake carries the buckle. The two partners on the roster exchange emblems. Which emblem does Drake receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Homer carries the locket. Since",
+      "terminated": false,
+      "logp": [
+        -3.4130221418893845,
+        -3.071507235549921,
+        -4.530469351832959,
+        -3.92109275789962
+      ]
+    }
+  ]
+}

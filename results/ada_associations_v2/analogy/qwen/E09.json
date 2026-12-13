@@ -1,0 +1,185 @@
+{
+  "family": "E09",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "tassel",
+    "buckle",
+    "locket",
+    "brooch"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -7.685314607845069,
+        -5.491127433134073,
+        -2.809964539713765,
+        -0.3684599761309777
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -1.4791003853827835,
+        -1.3633375447981952,
+        -4.62424521950669,
+        -0.7149685493460773
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "loket",
+      "terminated": true,
+      "logp": [
+        -8.49823430454467,
+        -4.389114896441432,
+        -1.7827788454996423,
+        -0.80848688924348
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -3.072985321459621,
+        -0.9960341937133999,
+        -5.470627547544172,
+        -0.5615016727596532
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.771364009028355,
+        -6.067467861716095,
+        -4.106864484380257,
+        -0.22712666369826306
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -0.5473533755243669,
+        -1.7409587494100194,
+        -6.459572558400691,
+        -1.4231836646728206
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -6.970729916785536,
+        -8.40545259453415,
+        -6.0914183150064005,
+        -0.09817168770177759
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -6.3099193612014375,
+        -2.899935930942731,
+        -4.622631273213467,
+        -0.07415721492195279
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -6.643200018248332,
+        -5.772875663908686,
+        -3.0341856034990426,
+        -0.585432865581862
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -6.2544408904644815,
+        -1.4158732700532086,
+        -4.901089800592197,
+        -0.3011877596534878
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Paris carries the tassel. Finn carries the buckle. Bruce carries the locket. Keith carries the brooch. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -8.963900237397908,
+        -8.085939947040949,
+        -10.249933131263152,
+        -0.033810183503203695
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Keith carries the brooch. Bruce carries the locket. Finn carries the buckle. Paris carries the tassel. The two partners on the roster exchange emblems. Which emblem does Bruce receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -9.116047787735868,
+        -3.7426217866516,
+        -4.816463219608584,
+        -0.040402940053826775
+      ]
+    }
+  ]
+}

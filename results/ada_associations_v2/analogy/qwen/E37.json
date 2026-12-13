@@ -1,0 +1,185 @@
+{
+  "family": "E37",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "locket",
+    "tassel",
+    "brooch",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -7.6914101939894595,
+        -3.1180840431497323,
+        -3.126501729762488,
+        -0.10359821925869256
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.2244147711433415,
+        -0.09500147098368707,
+        -4.817531341732939,
+        -2.820547052532498
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.35660829352602,
+        -3.076548145278272,
+        -0.8860260015322077,
+        -0.7844545567189457
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -4.616828402453266,
+        -0.23419067980779237,
+        -3.2189878682275435,
+        -1.9575271069171145
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -8.689703092631301,
+        -4.038638437577837,
+        -2.571227668839119,
+        -0.11468839275288539
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.070584833511803,
+        -0.0661909068087077,
+        -4.9101606245175065,
+        -3.5998473947840726
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.094526931312867,
+        -2.189919370263013,
+        -0.5006140207564618,
+        -1.4005456143886956
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -2.2571954587413816,
+        -0.3448508149040683,
+        -5.08357851038763,
+        -2.1949425220707015
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -8.889314274325217,
+        -3.6967846356252205,
+        -0.31935921319451643,
+        -1.4800003322178252
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -2.1202660297588287,
+        -0.532197647802732,
+        -4.933357879351885,
+        -1.5449907388954585
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Julia carries the locket. Owen carries the tassel. Pat carries the brooch. Knox carries the buckle. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -6.564966822891366,
+        -1.9171294469851419,
+        -1.1662927575860762,
+        -0.720632988158598
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Knox carries the buckle. Pat carries the brooch. Owen carries the tassel. Julia carries the locket. The two partners on the roster exchange emblems. Which emblem does Pat receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -1.1344814542379802,
+        -2.0728535617478863,
+        -1.9831294766021494,
+        -1.4872436498948831
+      ]
+    }
+  ]
+}

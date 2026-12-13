@@ -1,0 +1,185 @@
+{
+  "family": "E12",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "buckle",
+    "locket",
+    "tassel",
+    "brooch"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -6.8899262901678915,
+        -0.7731457378732854,
+        -4.203324067493607,
+        -3.342596621873109
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -0.48964648385230636,
+        -4.6491548326313605,
+        -1.129024318467132,
+        -3.204921317945405
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -6.967751086670951,
+        -0.7785740297144118,
+        -6.401761269132883,
+        -2.8649405856525543
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -0.46652647703899264,
+        -4.3953478676975415,
+        -1.2475748224561487,
+        -2.95923828232833
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -9.210652272245591,
+        -1.1050554047540306,
+        -3.812159629075196,
+        -4.431039174999711
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -2.66138094693619,
+        -3.3415732977479853,
+        -0.5759090316421991,
+        -1.280724402022174
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -2.8115784482643944,
+        -1.8169201065391856,
+        -9.451122545360132,
+        -1.161983087203969
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.274317735401031,
+        -2.3067871953719177,
+        -1.2775181579602797,
+        -2.2096265232401144
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -2.9193714440330254,
+        -2.1959976835241215,
+        -9.557945770697458,
+        -0.6661613736055677
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.6646550274907985,
+        -3.986994520149105,
+        -1.2951328813594414,
+        -2.0597064423299014
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Lloyd carries the buckle. Dawn carries the locket. Bryce carries the tassel. Yuri carries the brooch. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -3.030141917975346,
+        -1.5711711374780544,
+        -8.780437603801056,
+        -2.027980246481483
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Yuri carries the brooch. Bryce carries the tassel. Dawn carries the locket. Lloyd carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lloyd receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -2.155886531575634,
+        -1.0643599986384153,
+        -3.303004485347922,
+        -2.987932741898461
+      ]
+    }
+  ]
+}

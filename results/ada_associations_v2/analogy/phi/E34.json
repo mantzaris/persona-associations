@@ -1,0 +1,185 @@
+{
+  "family": "E34",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "tassel",
+    "buckle",
+    "brooch",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Heath receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.740933235005893,
+        -4.390855867368204,
+        -4.158395972624706,
+        -3.7716827167761107
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -1.7206946576122768,
+        -4.283254368586553,
+        -5.789583965708871,
+        -6.67252504102752
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Heath receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.7043343676144125,
+        -4.9093759422971095,
+        -4.0423226141963,
+        -3.5710708234872897
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -1.6784632213112298,
+        -5.35499640006986,
+        -5.210242435118157,
+        -6.414744766768551
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Kenny",
+      "terminated": true,
+      "logp": [
+        -2.6928783595595744,
+        -4.517595742323138,
+        -4.331625231932401,
+        -3.4683770714272395
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel.",
+      "terminated": true,
+      "logp": [
+        -1.587649046641507,
+        -3.707249754449395,
+        -5.338136530025037,
+        -6.593254541386728
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Heath receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.5012055637949766,
+        -4.348019737080459,
+        -3.5420473910660073,
+        -3.2294111154315392
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.2243316631458112,
+        -5.139784296800422,
+        -4.8912675781275485,
+        -8.169926404772097
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Kenny carries the buckle. Cody carries",
+      "terminated": false,
+      "logp": [
+        -3.117106424605587,
+        -4.000531553499914,
+        -4.143730895775258,
+        -2.8037923241388105
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.2753447374111861,
+        -3.867320930346498,
+        -5.4411007560212825,
+        -8.385723313958144
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Heath carries the tassel. Kenny carries the buckle. Cody carries the brooch. James carries the locket. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Cody carries the brooch. Heath",
+      "terminated": false,
+      "logp": [
+        -4.211457644587843,
+        -4.6764759445385575,
+        -2.880617320420074,
+        -3.1319310527973108
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "James carries the locket. Cody carries the brooch. Kenny carries the buckle. Heath carries the tassel. The two partners on the roster exchange emblems. Which emblem does Heath receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -1.3761725268813523,
+        -4.990747435820761,
+        -4.805011659227575,
+        -7.878455626929011
+      ]
+    }
+  ]
+}

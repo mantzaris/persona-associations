@@ -110,3 +110,15 @@ Qwen completed 32 held-out families, 64 two-wording, three-condition anchor bloc
 ## 2026-12-13 · Independent-family replication
 
 Phi-4-mini completed all 384 held-out histories. It met the six-history exact-answer criterion on 54 of 64 anchor blocks and the two-anchor criterion in 22 of 32 settings. All 21 individual string failures generated “Two” when the registered response was “2”. These responses are semantically correct but change the final token sequence. The shared-natural comparison therefore uses 22 families and the supplied comparison retains all 32. The development decisions, questionnaires, scoring code and thresholds retain their pre-evaluation hashes.
+
+## 2026-12-13 · Numerical reconstruction and exploratory sensitivity
+
+An independent QR projection of every held-out matrix produced Qwen D = 0.000245 [−0.000646, 0.001295] and Phi D = −0.000223 [−0.000863, 0.000519] in the respective exact-answer populations. Both intervals cross zero and lie inside ±0.01. The four-family BF16 KV implementation gave a mean absolute change in individual complete-word log scores of 0.136 on Qwen and 0.145 on Phi relative to the packed tree. Two Qwen family increments reversed sign between implementations.
+
+After observing these diagnostics, we specified two follow-ups. The first describes single-wording energy, cross-wording recurrence, the two roster rules and leave-one-family-out mean shifts across the registered cases. The second compares BF16 with full FP32 arithmetic on the original BF16 weights using direct complete-sequence scoring in D00, the first development family, eight concepts and the first selected anchor. No new held-out discovery or change to the primary test is claimed. The control maps also show both edits against a shared original roster with identical display scales.
+
+## 2026-12-13 · Controlled outcomes and prospective forecasts
+
+The six ordinary supplied-answer pairs produced T = 0.2470 [0.1947, 0.3270]. Sorted word lists produced 0.2030 [0.1400, 0.2684]. The paired prose-minus-list excess was 0.0440 [−0.0211, 0.0942], and the prose-minus-shuffled excess was 0.0480 [0.0070, 0.0753]. All four preregistered intervention checks failed. Neither model established behavioral improvement over zero on a reliable battery.
+
+Qwen's layer-21 opposite-rewrite correspondence was −0.00027 with a simultaneous four-layer band [−0.00860, 0.00806]. Ordinary temporal endpoints transferred in 8/8 held-out families and controlled endpoints in 1/8. For ordinary full schedules, equal history reduced loss by 0.0864 [0.0606, 0.1101] versus the last exchange and 0.0410 [0.0252, 0.0552] versus a recent window. The earlier-topic difference after eight identical closing exchanges was −0.3890 [−0.5177, −0.2399]. Exponential retention lost to equal history on both horizons. The switching-versus-exponential comparison changed direction between horizons. Every scheduled factual answer matched at all 312 temporal points per type. Earlier exchanges stayed in the context window.

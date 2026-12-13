@@ -1,0 +1,185 @@
+{
+  "family": "E24",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "buckle",
+    "tassel",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -12.346078324735112,
+        -0.21100400842291134,
+        -2.0638883988683197,
+        -3.7183794434552637
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.806825108345607,
+        -2.682214362539561,
+        -6.7193371909558595,
+        -5.918531636749424
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -11.120653148959569,
+        -0.15786589628878384,
+        -3.3923055383051732,
+        -2.845931793587903
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.8752270039472991,
+        -2.915142723449936,
+        -6.007376550887025,
+        -5.404106191202963
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -12.032701389622611,
+        -0.17559479977146242,
+        -4.753820509278176,
+        -2.4486299504889675
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -1.3840076195085722,
+        -0.4666083948618082,
+        -8.187136605422479,
+        -3.2181212718128718
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -6.078380373797433,
+        -1.4100466367633926,
+        -7.911241217732737,
+        -0.6351412419731728
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.06886080498274944,
+        -4.38002034373491,
+        -9.227399442771011,
+        -6.475535945910487
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -6.66654030857442,
+        -2.3295579415396612,
+        -6.899166601914919,
+        -0.3724550788031866
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.0287726850787975,
+        -4.225593336068462,
+        -9.972821854792375,
+        -6.799222048645806
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Al carries the brooch. Kelly carries the buckle. Brooke carries the tassel. Abe carries the locket. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -5.805379250979074,
+        -0.31853514190350407,
+        -4.4305700153454195,
+        -1.8943213535129617
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Abe carries the locket. Brooke carries the tassel. Kelly carries the buckle. Al carries the brooch. The two partners on the roster exchange emblems. Which emblem does Al receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -1.143703597123171,
+        -0.5914748653504829,
+        -9.303390226338806,
+        -3.5381868869786133
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E32",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "buckle",
+    "locket",
+    "brooch",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the brooch from Lewis",
+      "terminated": false,
+      "logp": [
+        -5.204826441535559,
+        -3.9709774476460775,
+        -4.314338967044016,
+        -3.4749351562467368
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the brooch from Lewis",
+      "terminated": false,
+      "logp": [
+        -3.926409003740146,
+        -4.103576877312482,
+        -5.148849466253268,
+        -4.445899296941799
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Dale receives the brooch from Lewis",
+      "terminated": false,
+      "logp": [
+        -4.789057589163642,
+        -4.25257928983246,
+        -3.591948374507665,
+        -3.819895914716986
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Dale receives the brooch from Lewis",
+      "terminated": false,
+      "logp": [
+        -3.771365195798704,
+        -4.523897566395843,
+        -4.774177349715517,
+        -4.658315340227243
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the locket.",
+      "terminated": true,
+      "logp": [
+        -5.232350078406583,
+        -3.725490877222424,
+        -3.9956338129212003,
+        -3.9154474714263188
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.5644155081941213,
+        -3.7054017452690236,
+        -5.103283559477198,
+        -4.8111031864279035
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.116415791205241,
+        -3.529164329464497,
+        -3.463631730813554,
+        -2.1854758043806655
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.3996335193305574,
+        -3.5285257260029192,
+        -3.476613586466052,
+        -4.166899775818386
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Dale receives the locket.",
+      "terminated": true,
+      "logp": [
+        -4.242017464416647,
+        -3.4065151128914564,
+        -4.410075621049157,
+        -2.1024642597399996
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Dale receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.9041546362753787,
+        -3.2890519542796253,
+        -4.122453268615341,
+        -3.9775451688235965
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Dale carries the buckle. Penny carries the locket. Lewis carries the brooch. Nikki carries the tassel. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -4.304506622086241,
+        -3.346178575659415,
+        -3.8981599269759286,
+        -1.9596351011194708
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Nikki carries the tassel. Lewis carries the brooch. Penny carries the locket. Dale carries the buckle. The two partners on the roster exchange emblems. Which emblem does Dale receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Dale receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -2.5334372509329395,
+        -3.263620964678252,
+        -3.49302799006204,
+        -3.390270690432595
+      ]
+    }
+  ]
+}

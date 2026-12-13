@@ -1,0 +1,185 @@
+{
+  "family": "E16",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "buckle",
+    "tassel",
+    "locket",
+    "brooch"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -9.980046084274946,
+        -0.016364646420007747,
+        -9.069230949039904,
+        -4.216755679219588
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.31695845234605,
+        -7.530008512236759,
+        -2.0416621405289965,
+        -3.267995886272997
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -8.304005852467649,
+        -0.02888701035577173,
+        -9.03459394324379,
+        -3.655369446188866
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.1723908812640392,
+        -7.620456175108809,
+        -2.4240032437036305,
+        -4.949434584337821
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -10.737286038795315,
+        -0.0055611287540493215,
+        -10.480377847210185,
+        -5.320639865281116
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.14073803017412923,
+        -2.283941521626736,
+        -4.4436642908216015,
+        -5.13934451995152
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -5.360219346738446,
+        -0.07648611835810215,
+        -8.795800322497174,
+        -2.7803203922605775
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.026402840307408693,
+        -9.584942088514328,
+        -4.375478027601412,
+        -6.173593344575956
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -5.477605631139111,
+        -0.792866918384959,
+        -11.140167099847178,
+        -0.6322655081360449
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.020540689552340063,
+        -9.138386083943626,
+        -5.241078807602965,
+        -4.890953266001862
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Chase carries the buckle. Miles carries the tassel. Mark carries the locket. Grant carries the brooch. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -6.0452450841065914,
+        -0.037757671117752585,
+        -8.39518947294994,
+        -3.615027916451918
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Grant carries the brooch. Mark carries the locket. Miles carries the tassel. Chase carries the buckle. The two partners on the roster exchange emblems. Which emblem does Chase receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.0011549035147507825,
+        -11.714250662968679,
+        -8.31266927033113,
+        -9.759343552572979
+      ]
+    }
+  ]
+}

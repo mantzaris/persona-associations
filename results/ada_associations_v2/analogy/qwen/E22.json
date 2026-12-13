@@ -1,0 +1,185 @@
+{
+  "family": "E22",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "tassel",
+    "locket",
+    "brooch",
+    "buckle"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.016111910746144,
+        -1.2741405400194759,
+        -3.7064090003008756,
+        -2.422130225342831
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -0.05658693229523881,
+        -5.4509405227776435,
+        -7.849415364229562,
+        -3.2276023754540764
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Brooch",
+      "terminated": true,
+      "logp": [
+        -11.258854721027328,
+        -1.3344766342411654,
+        -3.577013251484356,
+        -2.4926177836694814
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -0.07834201163475644,
+        -5.103564217346127,
+        -5.692692711310576,
+        -2.953148210067951
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.925366818319686,
+        -1.372316715807129,
+        -3.4217571977854915,
+        -2.0346497898583267
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -0.08601056164485896,
+        -4.239977968568854,
+        -6.162405309356086,
+        -3.2420047993623715
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.778818269921565,
+        -1.0142590118588466,
+        -4.288269164378052,
+        -1.7156082916663375
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.25330490217978924,
+        -9.30159365382522,
+        -5.456455490878949,
+        -1.5576157361703262
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.736362903824078,
+        -0.7604538018573609,
+        -5.705501678808515,
+        -2.680255987321061
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.09448075841062378,
+        -5.5807869550966025,
+        -8.187948831541764,
+        -2.8503301202204376
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Lucy carries the tassel. Reed carries the locket. Ellis carries the brooch. Pearl carries the buckle. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.965867468451977,
+        -1.1279278306313472,
+        -3.0272746682759974,
+        -2.165200784815674
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Pearl carries the buckle. Ellis carries the brooch. Reed carries the locket. Lucy carries the tassel. The two partners on the roster exchange emblems. Which emblem does Lucy receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -0.13269511949294338,
+        -10.634191613468923,
+        -7.029279907842979,
+        -2.1125369888193672
+      ]
+    }
+  ]
+}

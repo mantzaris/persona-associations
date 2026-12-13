@@ -1,0 +1,185 @@
+{
+  "family": "E18",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "locket",
+    "brooch",
+    "buckle",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Ray.",
+      "terminated": true,
+      "logp": [
+        -5.38226453826584,
+        -3.6495247626861063,
+        -4.658001583598831,
+        -2.7546378561045586
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Ray",
+      "terminated": true,
+      "logp": [
+        -4.18746235537419,
+        -3.6340024604288694,
+        -6.964841131731877,
+        -4.030002589428196
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Amy receives the brooch from Ray.",
+      "terminated": false,
+      "logp": [
+        -5.13942322481746,
+        -4.405576583505665,
+        -4.232106319888217,
+        -2.6201449337345792
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Bill carries the tassel. Jean carries",
+      "terminated": false,
+      "logp": [
+        -3.9012207874131106,
+        -3.812806106563892,
+        -5.9992432538148766,
+        -3.7089591021459367
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Ray.",
+      "terminated": true,
+      "logp": [
+        -5.328805406878729,
+        -3.675048117250941,
+        -4.669912575217391,
+        -2.7596213458489833
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Ray",
+      "terminated": true,
+      "logp": [
+        -3.9191297997515733,
+        -3.719298744908775,
+        -6.703188330105279,
+        -3.96034023420769
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Amy receives the brooch from Ray.",
+      "terminated": false,
+      "logp": [
+        -8.18513385628404,
+        -5.896304951828675,
+        -5.073536882632073,
+        -2.510212327032379
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Amy receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.697262685586672,
+        -4.123488721838429,
+        -6.396433349425741,
+        -4.860901546272209
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Amy receives the brooch from Ray.",
+      "terminated": false,
+      "logp": [
+        -7.96600471424715,
+        -5.015647364111396,
+        -5.432968595992779,
+        -2.5311969839449633
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Amy receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -4.122857221355918,
+        -4.346775976146191,
+        -7.129008841281713,
+        -5.51482289030179
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Amy carries the locket. Ray carries the brooch. Jean carries the buckle. Bill carries the tassel. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.930260673900501,
+        -5.27288472942487,
+        -4.6652630206917935,
+        -1.8643122362094882
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Bill carries the tassel. Jean carries the buckle. Ray carries the brooch. Amy carries the locket. The two partners on the roster exchange emblems. Which emblem does Amy receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Amy receives the brooch.",
+      "terminated": true,
+      "logp": [
+        -3.79889877366227,
+        -3.731912245951305,
+        -5.688659733153866,
+        -4.644093772903833
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "family": "E20",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "buckle",
+    "locket",
+    "brooch",
+    "tassel"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -12.074903643024527,
+        -3.560927460728588,
+        -4.177376657318965,
+        -0.30861304860523664
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -1.0678811991156016,
+        -4.941458046829628,
+        -0.54761232687817,
+        -3.4902772625279392
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.395709634815121,
+        -2.849587700914361,
+        -4.954857530744651,
+        -0.7547114065451843
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -1.2874954325053025,
+        -5.159263130200557,
+        -0.3772728317529179,
+        -5.732031254276839
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.907535567247576,
+        -2.9693983895223393,
+        -6.244257435426682,
+        -1.5732659816835062
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -2.155463406999479,
+        -2.751736903332559,
+        -1.7292626623366647,
+        -1.2103947238671744
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -7.0686616677622345,
+        -3.5727167922867573,
+        -4.97998721062165,
+        -0.4396708486156279
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -0.8578808383578325,
+        -3.418894587698362,
+        -2.1000426719604772,
+        -1.1963629688919069
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -8.529904481775189,
+        -4.11547677367428,
+        -6.098373997054768,
+        -0.2321746533514598
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "brooch",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -1.9710419825999566,
+        -2.52741271189037,
+        -2.7081274356140566,
+        -0.7621985081706022
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Basil carries the buckle. Brian carries the locket. Ellen carries the brooch. Adam carries the tassel. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "Tassel",
+      "terminated": true,
+      "logp": [
+        -6.990369396549697,
+        -5.924474247543874,
+        -2.0766712647428625,
+        -0.49120253369650724
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Adam carries the tassel. Ellen carries the brooch. Brian carries the locket. Basil carries the buckle. The two partners on the roster exchange emblems. Which emblem does Basil receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -2.6791746343360554,
+        -2.812865257475692,
+        -2.9846218899279475,
+        -0.43847987368342645
+      ]
+    }
+  ]
+}

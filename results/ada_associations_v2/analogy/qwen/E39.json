@@ -1,0 +1,185 @@
+{
+  "family": "E39",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "buckle",
+    "locket",
+    "tassel"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -12.983109515752506,
+        -2.3524967940880566,
+        -4.745047877644895,
+        -0.11779602829816117
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.3490933179706311,
+        -3.391371808152713,
+        -3.0039625406759325,
+        -4.595559862487495
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -10.054080361832574,
+        -1.7640868719639822,
+        -1.067716204235436,
+        -1.0497179572873758
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.5001929948778917,
+        -2.6977637661341847,
+        -2.5998514832720825,
+        -2.774879800170422
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -13.68031009094671,
+        -2.940465953099523,
+        -5.317260762541297,
+        -0.06574170956263808
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "brooch",
+      "terminated": true,
+      "logp": [
+        -0.6206741789307993,
+        -3.1204939390356636,
+        -2.3207712177351323,
+        -4.517431626857101
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -10.875416329653369,
+        -4.671822924086483,
+        -2.3086252584286857,
+        -0.15758106387757992
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -7.314236370427408,
+        -7.130103264463577,
+        -0.39203401349243655,
+        -9.11893457847183
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -8.825404767099663,
+        -2.408086333798743,
+        -0.9761849125567525,
+        -0.8307616892118572
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "locket",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -7.952575202188731,
+        -7.970221767938545,
+        -0.3524865311176156,
+        -10.32935038233379
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Oscar carries the brooch. Ryan carries the buckle. Sara carries the locket. Kate carries the tassel. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "tassel",
+      "terminated": true,
+      "logp": [
+        -11.290160430903116,
+        -4.33802272411657,
+        -2.994062470597557,
+        -0.08963672680775714
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Kate carries the tassel. Sara carries the locket. Ryan carries the buckle. Oscar carries the brooch. The two partners on the roster exchange emblems. Which emblem does Oscar receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -7.246359487485124,
+        -7.263531088532008,
+        -0.39626247389243896,
+        -9.37826998006033
+      ]
+    }
+  ]
+}

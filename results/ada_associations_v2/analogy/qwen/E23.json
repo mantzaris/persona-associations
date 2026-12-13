@@ -1,0 +1,185 @@
+{
+  "family": "E23",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "locket",
+    "buckle",
+    "tassel"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.510815734499252,
+        -0.4234918098028469,
+        -4.459596308339743,
+        -2.3964017466465966
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -2.389281346162026,
+        -5.7371091853863705,
+        -0.1397234573523431,
+        -8.620296246872273
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.430411347432232,
+        -0.610227588118836,
+        -3.6923551007767244,
+        -2.2362516274503452
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -2.3812939779380304,
+        -5.206627727222245,
+        -0.1369760088276532,
+        -9.07852109626072
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.512762593922325,
+        -0.2891002899740418,
+        -5.9843197188643815,
+        -4.171382895960979
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -1.779871245508487,
+        -5.301139811460653,
+        -0.24292892333879318,
+        -8.261106583289228
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -9.398316209130954,
+        -0.2472271474477292,
+        -7.189177574691121,
+        -3.950481171452829
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -2.7933666134449293,
+        -7.266177387218823,
+        -0.0802978199487615,
+        -7.401332845713459
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.086465426959302,
+        -0.161262013358053,
+        -7.143918889258307,
+        -5.538269306182003
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -3.7962503774359684,
+        -7.702215872929153,
+        -0.027022964811307226,
+        -7.690714807637285
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Rose carries the brooch. Troy carries the locket. Alice carries the buckle. Cyrus carries the tassel. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -10.443084823535587,
+        -0.3227608900891118,
+        -7.412159733935096,
+        -3.103539810973241
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Cyrus carries the tassel. Alice carries the buckle. Troy carries the locket. Rose carries the brooch. The two partners on the roster exchange emblems. Which emblem does Rose receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -2.7076598645515313,
+        -5.219867528728341,
+        -0.10243888541443935,
+        -6.723982407693381
+      ]
+    }
+  ]
+}

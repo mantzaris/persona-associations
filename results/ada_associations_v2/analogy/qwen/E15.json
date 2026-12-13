@@ -1,0 +1,185 @@
+{
+  "family": "E15",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "qwen",
+  "emblems": [
+    "brooch",
+    "locket",
+    "buckle",
+    "tassel"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.348186689790108,
+        -0.37800979682109204,
+        -7.198276367688723,
+        -2.6768198211643854
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.5876866749103141,
+        -5.358665241628,
+        -0.8999066143971844,
+        -7.078160343439424
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -12.395970024563193,
+        -0.5260182924720451,
+        -7.467768134137436,
+        -2.2003522183944964
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.7290779462950477,
+        -4.375703912192845,
+        -0.7512098028618781,
+        -6.323300103334088
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -11.874812902039144,
+        -0.45603927850892056,
+        -7.767784580745007,
+        -2.1442960100856507
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -0.4882902573113711,
+        -5.619128922785693,
+        -1.0272235995827126,
+        -7.3168729719257914
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -8.00880432417814,
+        -0.590709746778536,
+        -4.680244715062524,
+        -2.367736113486472
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -1.753953473979878,
+        -8.03882404449256,
+        -0.2152888225267865,
+        -8.942016485592527
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -8.160931741967065,
+        -0.6661167388688873,
+        -4.111496410767629,
+        -1.6590834230813187
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "buckle",
+      "terminated": true,
+      "logp": [
+        -2.638921547250842,
+        -7.673782412194494,
+        -0.08397910931852842,
+        -7.168497534949762
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Ivy carries the brooch. Eric carries the locket. Jason carries the buckle. Vera carries the tassel. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "locket",
+      "terminated": true,
+      "logp": [
+        -8.908879703218682,
+        -0.45903021197710947,
+        -7.054550024052678,
+        -2.816863578869503
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Vera carries the tassel. Jason carries the buckle. Eric carries the locket. Ivy carries the brooch. The two partners on the roster exchange emblems. Which emblem does Ivy receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Buckle",
+      "terminated": true,
+      "logp": [
+        -1.3429045676663662,
+        -3.5690720732298953,
+        -0.4009149407698796,
+        -6.344309711771865
+      ]
+    }
+  ]
+}

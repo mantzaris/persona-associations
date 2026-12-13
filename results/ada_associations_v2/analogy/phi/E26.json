@@ -1,0 +1,185 @@
+{
+  "family": "E26",
+  "anchor": 3,
+  "split": "evaluate",
+  "model": "phi",
+  "emblems": [
+    "brooch",
+    "buckle",
+    "tassel",
+    "locket"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.5956273594988617,
+        -5.778110213232786,
+        -2.523636824794496,
+        -3.9572496784903026
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the brooch from Liz.",
+      "terminated": false,
+      "logp": [
+        -2.405448960477665,
+        -6.217192175789652,
+        -6.172345212267538,
+        -6.391570237920645
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.5478374685868195,
+        -5.916688240743068,
+        -2.4050386048716654,
+        -3.797687060592189
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Henry receives the tassel.",
+      "terminated": true,
+      "logp": [
+        -2.4674742855150678,
+        -6.358013384598398,
+        -5.226993641826664,
+        -6.2747799561688975
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -3.373381627091739,
+        -5.015912323939407,
+        -2.8725564986511816,
+        -3.8419872351778133
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Brooch. Henry receives the brooch",
+      "terminated": false,
+      "logp": [
+        -2.211954245251286,
+        -5.801177268454817,
+        -6.468890823877692,
+        -6.684085237584145
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the locket from Susan.",
+      "terminated": false,
+      "logp": [
+        -3.731357175110679,
+        -6.397970880168556,
+        -2.4854469149269875,
+        -3.3664729573410948
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.056271923475499,
+        -4.768570869522679,
+        -4.3974871098805375,
+        -6.538016913904302
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Henry receives the locket from Susan.",
+      "terminated": false,
+      "logp": [
+        -3.4726080286724996,
+        -6.112501742628324,
+        -3.1575486014275445,
+        -3.2485867450299053
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "tassel",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.2762442293038543,
+        -4.62912203076196,
+        -6.236599659164341,
+        -6.703561838687545
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Henry carries the brooch. Liz carries the buckle. Floyd carries the tassel. Susan carries the locket. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Floyd",
+      "terminated": true,
+      "logp": [
+        -4.039076297759872,
+        -6.336911799679012,
+        -2.151572521409598,
+        -3.251836745832539
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Susan carries the locket. Floyd carries the tassel. Liz carries the buckle. Henry carries the brooch. The two partners on the roster exchange emblems. Which emblem does Henry receive from their partner? Reply with one emblem word.",
+      "expected": "buckle",
+      "generated": "Henry receives the locket.",
+      "terminated": true,
+      "logp": [
+        -2.3790533821083644,
+        -5.023748363303971,
+        -4.603592561670094,
+        -6.780124548059846
+      ]
+    }
+  ]
+}
