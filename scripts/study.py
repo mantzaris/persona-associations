@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT/".local/python"))
 sys.path.insert(0,str(ROOT/"src"))
 from persona_associations.io import atomic_json,settings
 
-STAGES={"preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
+STAGES={"words":"Score complete words and end of turn", "calibrate-words":"Calibrate the complete-word instrument","reconcile":"Adjudicate blind disagreements with explicit generated verbal judgments","material":"Write, screen and reconcile fresh candidate topics", "assemble":"Register screened and position-matched topics","audit-choices":"Blind local agent audit of complete generated choices","alternates":"Replay genuinely identical registered alternate natural suffixes","review":"Run a blinded local reviewer or the dispute adjudicator", "calibrate":"Evaluate development gates and design precision","preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
         "test":"Validate hooks, replay, greedy generation and restart integrity","theory":"Evaluate constructed numerical checks",
         "pilot":"Run pilot and controls","develop":"Measure development topics and scenarios","freeze":"Lock exploratory protocol",
         "evaluate":"Run untouched automated evaluation topics","confirm":"Inspect formal confirmation eligibility",
@@ -28,6 +28,8 @@ def main():
     parser.add_argument("--out",type=Path,default=ROOT/"results"/settings()["study"])
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--limit",type=int,help="Run a prefix of the unit manifest for instrumentation.")
+    parser.add_argument("--role",choices=["qwen","phi","adjudicate"],default="qwen")
+    parser.add_argument("--action",choices=["write-qwen","write-phi","screen-qwen","screen-phi","resolve"])
     args=parser.parse_args()
     stage=args.stage
     os.chdir(ROOT)
@@ -52,6 +54,10 @@ def main():
         atomic_json(args.out/"materials.json",rows)
         print(f"Validated {len(rows)} exploratory pairs.")
         return
+    import fcntl
+    (ROOT/".local").mkdir(exist_ok=True)
+    worker_lock=(ROOT/".local/ada.lock").open("a+")
+    fcntl.flock(worker_lock,fcntl.LOCK_EX)
     from persona_associations.device import isolate
     receipt=isolate()
     print(receipt,flush=True)
@@ -60,6 +66,30 @@ def main():
     with torch.inference_mode():
         if stage=="preflight":
             atomic_json(args.out/"device.json",receipt)
+        elif stage=="alternates":
+            from persona_associations.populations import ensure_alternates
+            ensure_alternates(args.out,args.model)
+        elif stage=="reconcile":
+            from persona_associations.review import reconcile
+            reconcile(args.out)
+        elif stage=="material":
+            from persona_associations.material_review import run_material
+            run_material(args.out,args.action)
+        elif stage=="assemble":
+            from persona_associations.material_review import assemble
+            assemble(args.out)
+        elif stage=="audit-choices":
+            from persona_associations.review import audit_choices
+            audit_choices(args.out)
+        elif stage=="review":
+            from persona_associations.review import run_review
+            run_review(args.out,args.role)
+        elif stage=="words":
+            from persona_associations.wordnet import run
+            run(args.out,args.model)
+        elif stage in ("calibrate","calibrate-words"):
+            from persona_associations.analysis import calibrate
+            calibrate(args.out,stage=="calibrate-words")
         elif stage=="test":
             from persona_associations.validation import check_model
             atomic_json(args.out/f"validation_{args.model}.json",check_model(args.model))

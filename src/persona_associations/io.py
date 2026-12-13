@@ -45,7 +45,7 @@ def write_rows(path, rows):
     tmp = path.with_suffix(".tmp")
     with tmp.open("w", newline="") as f:
         fields = list(dict.fromkeys(k for row in rows for k in row))
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     os.replace(tmp, path)

@@ -13,8 +13,11 @@ from .model import Reader, association_prompt
 from .stimuli import BANK, COMMON_END, NEUTRAL, controlled_versions, ordinary, panel, roles
 
 
-def units(tok,stage,size):
+def units(tok,stage,size,out_root=None):
     pairs=ordinary(tok)
+    if stage in ("evaluate","replicate","second","controls"):
+        selected=(out_root or ROOT/"results"/settings()["study"])/"screened_materials.json"
+        pairs=json.loads(selected.read_text())
     out=[]
     def add(arm,pair,split,versions,idx=0,panel_name="primary",details=None,topics=None):
         q,ans=BANK["anchors"][split][idx]
@@ -49,6 +52,9 @@ def units(tok,stage,size):
                     add("controlled",name,sp,controlled_versions(ent))
                     if stage!="develop":
                         add("order_only",name,sp,controlled_versions(ent,True))
+    if stage=="controls":
+        from .controls import repair
+        out=[repair(tok,u) for u in out]
     return out
 
 
@@ -83,7 +89,7 @@ def save_unit(path,value,key):
 def measurement_digest():
     return digest({p.name:file_hash(p) for p in [ROOT/"configs/study.json",*(ROOT/"data/stimuli").glob("*.json"),
         ROOT/"data/stimuli/topics.txt",*(ROOT/"src/persona_associations"/n for n in
-        ("io.py","stimuli.py","model.py","experiment.py","graphs.py","device.py"))]})
+        ("io.py","stimuli.py","model.py","experiment.py","graphs.py","device.py","controls.py"))]})
 
 
 def measure_unit(reader,unit):
@@ -133,12 +139,16 @@ def run_stage(stage,size,out,device,limit=None):
         raise RuntimeError("Freeze the exploratory protocol first")
     started=time.perf_counter()
     reader=Reader(size)
-    material=units(reader.tok,stage,size)
+    material=units(reader.tok,stage,size,out)
     if limit is not None:
         material=material[:limit]
     code=measurement_digest()
     if gated:
         lock=json.loads(protocol_file.read_text())
+        import subprocess
+        released=subprocess.check_output(["git","show","HEAD:"+str(protocol_file.relative_to(ROOT))],cwd=ROOT)
+        if json.loads(released)!=lock or file_hash(out/"screened_materials.json")!=lock["files"]["screened_materials.json"]:
+            raise RuntimeError("Lock and selected material must match the committed protocol")
         if lock["measurement_digest"]!=code:
             raise RuntimeError("Measurement code or stimuli changed after the lock")
     batch_id=digest([code,cfg["models"][size],cfg,"exploratory"])

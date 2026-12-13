@@ -19,6 +19,12 @@ if __name__=="__main__":
     if a.action=="models":
         os.environ.setdefault("HF_HOME",str(ROOT/".local/hub"))
         from huggingface_hub import snapshot_download
+        for name,sha in settings()["reviewers"].items():
+            folder=ROOT/".local/models"/("qwen-review" if name.startswith("Qwen/") else "phi-review")
+            meta=json.loads((ROOT/"configs/reviewer_files.json").read_text())[name]
+            from persona_associations.io import file_hash
+            if not all((folder/f).exists() and file_hash(folder/f)==v for f,v in meta["sha256"].items()):
+                snapshot_download(name,revision=sha,local_dir=folder,allow_patterns=["*.json","*.safetensors","merges.txt","*.model"],max_workers=3)
         for size,sha in settings()["models"].items():
             snapshot_download("Qwen/Qwen2.5-"+size+"-Instruct",revision=sha,local_dir=ROOT/".local/models"/size,
                 allow_patterns=["config.json","generation_config.json","*.safetensors","model.safetensors.index.json",
@@ -37,6 +43,6 @@ if __name__=="__main__":
         random.Random(settings()["seed"]).shuffle(rows)
         dest=ROOT/"data/stimuli/blind_review.csv"
         with dest.open("w",newline="") as f:
-            w=csv.writer(f)
+            w=csv.writer(f,lineterminator="\n")
             w.writerow(["id","kind","material","instruction","rating_1_to_5","flagged_ids","rationale"])
             w.writerows([*row,"","",""] for row in rows)
