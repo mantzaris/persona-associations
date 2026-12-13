@@ -70,6 +70,12 @@ def matched(out):
         name=("A1","B1")[k];rs=filtered(p,history=name);x=np.arange(len(rs))
         ax.plot(x+(k-.5)*.045,[max(1e-12,1-float(r["p"])) for r in rs],color=c,marker=mark,label=name)
     ax.set_yscale("log");ax.set_ylabel("Probability on other tokens");ax.set_xticks(x,["Answer" if j==0 else "Turn end" if j==len(x)-1 else f"Token {j+1}" for j in x]);ax.grid(axis="y",alpha=.18);ax.legend(ncol=2)
+    all_rows=filtered(read_rows(out/"retention.csv"),stage="evaluate",arm="ordinary",model="7B")
+    counts={}
+    for row in all_rows:counts.setdefault(row["pair"],[]).append(row["reason"]=="matched")
+    number=sum(row["reason"]=="matched" for row in all_rows)
+    complete=sum(len(values)==2 and all(values) for values in counts.values())
+    fig.suptitle(f"{len(all_rows)} attempted anchor blocks  ·  {number} exact matches  ·  {complete} complete topic pairs",fontsize=9,ha="left",x=.01)
     save(fig,"01_matched_answers.pdf")
 
 
@@ -80,7 +86,7 @@ def theory(out):
         im=ax.imshow(m,cmap="RdBu_r",vmin=-v,vmax=v,aspect="auto");ax.set_xticks([]);ax.set_yticks([]);label(ax,title)
     fig.colorbar(im,ax=axs[0].tolist(),shrink=.72,label="Change in adjusted log probability")
     ax=axs[1,0];label(ax,"C   Moving a concept cloud")
-    for key,c,mark in (("cloud",BLUE,"o"),("translated",ORANGE,"+")):
+    for key,c,mark in (("cloud",BLUE,"o"),("translated",ORANGE,"+"),("deformed",PURPLE,"x")):
         x=np.array(t[key]);ax.scatter(*x.T,color=c,marker=mark,s=20,label=key.capitalize())
     ax.set_aspect("equal",adjustable="datalim");ax.set_xticks([]);ax.set_yticks([]);ax.legend(fontsize=7)
     ax=axs[1,1];label(ax,"D   Identical averages")
@@ -92,7 +98,7 @@ def theory(out):
 
 
 def network(out):
-    eid,_=examples(out)
+    eid,histories=examples(out)
     if not eid:return
     rows=filtered(gzrows(out/"network_edges.csv.gz"),pair=eid)
     nodes=read_rows(out/"nodes.csv");n=len(nodes)
@@ -103,6 +109,9 @@ def network(out):
     ids=list(sorted(xy));a,b=[mats[k] for k in ("P_A1","P_B1")];diff=mats["R_A1"]-mats["R_B1"]
     for density,name in ((2,"03_association_networks.pdf"),(1,"03b_network_density.pdf")):
         fig=plt.figure(figsize=(7.15,5.4),layout="constrained");gs=fig.add_gridspec(2,3,height_ratios=[1,1.55])
+        topics={r["history"]:r["topic"] for r in histories}
+        fig.suptitle(f"{eid}  ·  {topics['A1'].capitalize()} (A) and {topics['B1']} (B)",
+                     fontsize=10,weight="bold",x=.015,ha="left")
         edges=set()
         for i in ids:
             for p in (a,b):edges.update((i,int(j)) for j in sorted((j for j in ids if i!=j),key=lambda j:-p[i,j])[:density])
@@ -117,7 +126,7 @@ def network(out):
                 ax.add_patch(arrow)
             for i,(x,y) in xy.items():ax.text(x,y,nodes[i]["node"],ha="center",va="center",size=8,bbox=dict(facecolor="white",edgecolor=LIGHT,boxstyle="round,pad=.21"))
         ax=fig.add_subplot(gs[1,:2]);d=np.ma.masked_array(diff,mask=np.eye(n,dtype=bool));mx=max(float(np.abs(d).max()),1e-12)
-        cmap=plt.get_cmap("RdBu_r").copy();cmap.set_bad("#b9b9b9")
+        cmap=colors.LinearSegmentedColormap.from_list("association change",[ORANGE,"#f7f8f7",BLUE]);cmap.set_bad("#b9b9b9")
         im=ax.imshow(d,cmap=cmap,vmin=-mx,vmax=mx,interpolation="nearest");label(ax,"D   All 992 directed associations")
         ax.set_xlabel("Response index");ax.set_ylabel("Cue index");ax.set_xticks([0,7,15,23,31],[1,8,16,24,32]);ax.set_yticks([0,7,15,23,31],[1,8,16,24,32])
         fig.colorbar(im,ax=ax,fraction=.055,pad=.06,label="Adjusted log-probability change")
@@ -148,8 +157,13 @@ def geometry(out):
 
 def behavior(out):
     rows=filtered(read_rows(out/"forecasts.csv"),stage="evaluate",model="7B",panel="primary",population="natural")
+    eligible=filtered(read_rows(out/"retention.csv"),stage="evaluate",arm="ordinary",model="7B",screen=True,reason="matched")
+    anchors={}
+    for row in eligible:anchors.setdefault(row["pair"],set()).add(row["anchor"])
+    matched={k for k,v in anchors.items() if len(v)==2}
+    rows=[r for r in rows if r["pair"] in matched]
     if not rows:return
-    fig,axs=plt.subplots(1,2,figsize=(7.1,2.8),layout="constrained")
+    fig,axs=plt.subplots(1,3,figsize=(7.25,2.55),layout="constrained",gridspec_kw={"width_ratios":[1,1.15,.8]})
     ax=axs[0];label(ax,"A   Unseen decisions")
     rr=filtered(rows,predictor="graph");x=np.array([float(r["prediction"]) for r in rr]);y=np.array([float(r["observed"]) for r in rr])
     lim=max(max(abs(x)),max(abs(y)),.1)*1.08;ax.plot([-lim,lim],[-lim,lim],color=LIGHT);ax.axvline(0,color=LIGHT,ls=":");ax.axhline(0,color=LIGHT,ls=":")
@@ -164,6 +178,15 @@ def behavior(out):
     simple=next((float(r["estimate"]) for r in scores if r["metric"]=="mse_simple"),None)
     if simple:ax.axvline(.95*simple,color=ORANGE,ls=":",lw=1,label="5% below simple");ax.legend(fontsize=7)
     ax.set_yticks(range(5),["Zero","Answer axis","Simple","Simple + Q","Extended"]);ax.invert_yaxis();ax.set_xlabel("Mean squared forecast error")
+    ax=axs[2];label(ax,"C   Paired gain")
+    pair_rows=filtered(read_rows(out/"pair_effects.csv"),stage="evaluate",arm="ordinary",population="natural")
+    by={}
+    for r in pair_rows:
+        if r["pair"] in matched and r["B"]:by.setdefault(r["pair"],[]).append(float(r["B"]))
+    gains=sorted(np.mean(v) for v in by.values())
+    ax.axvline(0,color=DARK,lw=.8);ax.scatter(np.asarray(gains)*1000,range(1,len(gains)+1),s=8,color=BLUE)
+    if simple:ax.axvline(1000*.05*simple,ls=":",color=ORANGE,lw=1)
+    ax.set_xlabel("MSE reduction (× 10⁻³)");ax.set_ylabel("Ordered topic pairs")
     save(fig,"05_behavioral_transfer.pdf")
 
 
@@ -179,7 +202,7 @@ def dynamics(out):
         ax.plot(np.mean(curves,0),color=c,lw=2);ax.axvline(4.5,color=DARK,ls=":",lw=.8);ax.set_xticks([0,2,4,6,8]);ax.set_xlabel("Exchange");ax.set_ylabel("Complete-word Q")
     yl=(min(ax.get_ylim()[0] for ax in axs[:2]),max(ax.get_ylim()[1] for ax in axs[:2]));[ax.set_ylim(*yl) for ax in axs[:2]]
     ax=axs[2];label(ax,"C   Held-out forecasts")
-    er=sorted(er,key=lambda r:float(r["mse"]));labels={"last_nonneutral":"Last nonneutral","change_point":"One switch","token_decay":"Token decay","two_state":"Two-state","last_two":"Last two"}
+    er=sorted(er,key=lambda r:float(r["mse"]));labels={"last_nonneutral":"Last nonneutral","change_point":"One switch","token_decay":"Token decay","two_state":"Two-state","switch_hmm":"Switching","last_two":"Last two"}
     ax.barh(range(len(er)),[float(r["mse"]) for r in er],color=[ORANGE if r["model"]=="gradual" else BLUE for r in er],height=.55)
     ax.set_yticks(range(len(er)),[labels.get(r["model"],r["model"].capitalize()) for r in er],fontsize=6.5);ax.invert_yaxis();ax.set_xlabel("Whole-schedule MSE")
     save(fig,"06_history_dynamics.pdf")
@@ -228,15 +251,21 @@ def audit_plot(out):
     ax=axs[0];label(ax,'A   Development word audit');ax.hist([float(r['rank']) for r in audit],bins=np.linspace(-1,1,18),color=BLUE);ax.set_xlabel('Start vs complete-word rank correlation');ax.set_ylabel('Audited cue–history cells')
     ax=axs[1];label(ax,'B   Held-out network estimates');pts={}
     for r in pairs:pts.setdefault(r['pair'],[]).append((float(r['token_T']),float(r['T'])))
-    points=np.array([np.mean(v,0) for v in pts.values() if len(v)==2]);x,y=points.T
+    points=np.array([np.mean(v,0) for v in pts.values() if len(v)==2])
+    if not len(points):
+        ax.text(.5,.5,"No pair matched both anchors",ha="center",transform=ax.transAxes);ax.set_axis_off()
+        save(fig,'08_word_scoring.pdf');return
+    x,y=points.T
     lim=[min(x.min(),y.min(),0),max(x.max(),y.max(),.0025)];ax.plot(lim,lim,color=LIGHT);ax.scatter(x,y,color=BLUE,s=13,alpha=.75);ax.set_xlabel('Token-start T (log²)');ax.set_ylabel('Complete-word T (log²)')
     save(fig,'08_word_scoring.pdf')
 
 
 def plot(out):
     setup();matched(out);theory(out);network(out);geometry(out);concept_space(out);behavior(out);dynamics(out);audit_plot(out)
-    maps={'01_matched_answers':'anchor_examples.csv, anchor_steps.csv, retention.csv','02_theory_checks':'theory_checks.json','03_association_networks':'nodes.csv, network_edges.csv.gz, pair_effects.csv','03b_network_density':'nodes.csv, network_edges.csv.gz, pair_effects.csv','04_geometry_by_layer':'layer_bands.csv','04b_concept_geometry':'geometry_coordinates.csv, geometry_examples.csv.gz','05_behavioral_transfer':'estimates.csv, forecasts.csv','06_history_dynamics':'trajectories.csv, dynamics_errors.csv','06b_ordinary_dynamics':'ordinary_trajectories.csv','08_word_scoring':'word_audit.csv, pair_effects.csv'}
-    write_rows(out/'figure_sources.csv',[dict(figure='figures/'+k+'.pdf',data=v,renderer='src/persona_associations/render.py',source_population=('constructed' if k.startswith('02') else 'See panel labels and report caption')) for k,v in maps.items() if (FIG/(k+'.pdf')).exists()])
+    from .supplement import schedule_figures,robustness_figure,causal_figure,trajectory_detail_figures
+    schedule_figures(out);robustness_figure(out);causal_figure(out);trajectory_detail_figures(out)
+    maps={'01_matched_answers':'anchor_examples.csv, anchor_steps.csv, retention.csv','02_theory_checks':'theory_checks.json','03_association_networks':'nodes.csv, network_edges.csv.gz, pair_effects.csv','03b_network_density':'nodes.csv, network_edges.csv.gz, pair_effects.csv','04_geometry_by_layer':'layer_bands.csv','04b_concept_geometry':'geometry_coordinates.csv, geometry_examples.csv.gz','05_behavioral_transfer':'estimates.csv, forecasts.csv, pair_effects.csv, retention.csv','06_history_dynamics':'trajectories.csv, dynamics_errors.csv','06b_ordinary_dynamics':'ordinary_trajectories.csv','06c_forecast_traces':'trajectories.csv, dynamics_forecasts.csv.gz','06d_schedule_atlas':'trajectories.csv','06e_individual_transitions':'dynamics_resolution.csv','06f_ordinary_distances':'ordinary_trajectories.csv','07_causal_controls':'causal_contrasts.csv','08_word_scoring':'word_audit.csv, pair_effects.csv','09_robustness':'robustness_blocks.csv, estimates.csv'}
+    write_rows(out/'figure_sources.csv',[dict(figure='figures/'+k+'.pdf',data=v,renderer=('src/persona_associations/supplement.py' if k in ('06c_forecast_traces','06d_schedule_atlas','06e_individual_transitions','06f_ordinary_distances','09_robustness','07_causal_controls') else 'src/persona_associations/render.py'),source_population=('constructed' if k.startswith('02') else 'See panel labels and report caption')) for k,v in maps.items() if (FIG/(k+'.pdf')).exists()])
 
 
 def esc(s):
@@ -246,7 +275,8 @@ def esc(s):
 def num(x,places=4):
     if x is None or x=='':return 'unavailable'
     a=float(x)
-    if a!=0 and abs(a)<10**(-places):return f'{a:.2g}'
+    if abs(a)<1e-12:return f"{0:.{places}f}"
+    if abs(a)<10**(-places):return f'{a:.2g}'
     return f'{a:.{places}f}'
 
 
@@ -272,14 +302,29 @@ def report_values(out):
     reg=json.loads((out/'selection.json').read_text());arows=filtered(read_rows(out/'controlled_contrasts.csv'),population='natural')
     comparisons=read_rows(out/'dynamics_comparisons.csv') if (out/'dynamics_comparisons.csv').exists() else []
     d=next((r for r in comparisons if r['outcome']=='Q' and r['horizon']=='whole' and r['population']=='supplied' and r['competitor']!='two_state'),{})
+    trajectory_status="Awaiting held-out forecasts"
+    if d:
+        if float(d["high"])<0:
+            trajectory_status="Selected rival forecast better"
+        elif float(d["low"])>0:
+            trajectory_status="Gradual forecast improved on selected rival"
+        else:
+            trajectory_status="No resolved gradual forecast gain"
     sizes=[]
-    patterns=['session_*.json','review_receipt_*.json','review_verbal_receipt.json','material_*.json','alternates_*.json','word_receipt_*.json','dynamics_receipt.json','analysis_receipt.json','robustness_receipt.json','domain_receipt.json','parser_audit_receipt.json','intervention_receipt.json']
+    patterns=['session_*.json','review_receipt_*.json','review_verbal_receipt.json','material_*.json','alternates_*.json','word_receipt_*.json','dynamics_receipt.json','trajectory_diagnostics_receipt.json','analysis_receipt.json','robustness_receipt.json','source_sensitivity_receipt.json','domain_receipt.json','parser_audit_receipt.json','intervention_receipt.json']
     for pat in patterns:
         for f in sorted(out.glob(pat)):
             ob=json.loads(f.read_text());secs=sum(v['seconds'] for v in ob['sessions']) if 'sessions' in ob else ob.get('total_seconds',ob.get('seconds',0))
             sizes.append(dict(stage=f.stem,seconds=secs,peak_mib=ob.get('peak_mib','')))
     measured=read_rows(out/'resources.csv');mib=max([float(r['allocated_mib']) for r in measured]+[float(r['peak_mib']) for r in sizes if r['peak_mib']]);hours=sum(v['seconds'] for v in sizes)/3600
     write_rows(out/'resource_totals.csv',sizes)
+    base_tokens=sum(int(r["forward_tokens"]) for r in measured if not r["stage"].startswith("word_"))
+    word_sessions=[session for path in out.glob("word_receipt_*.json")
+                   for session in json.loads(path.read_text())["sessions"]]
+    word_tokens=sum(session["forward_tokens"] for session in word_sessions)
+    extra_tokens=sum(json.loads(path.read_text()).get("forward_tokens",0)
+                     for path in (out/"robustness_receipt.json",out/"dynamics_receipt.json") if path.is_file())
+
     exid,erows=examples(out);qrows=filtered(gzrows(out/'quartet_scores.csv.gz'),stage='evaluate',population='natural',pair=exid,anchor=0,quartet=0)
     qs={r['history']:float(r['q']) for r in qrows};einfo={}
     if erows:
@@ -287,10 +332,10 @@ def report_values(out):
         cue=ch[0]['cue'];one=filtered(ch,cue=cue)
         einfo=dict(pair=exid,topic_a=erows[0]['topic'],topic_b=next(r for r in erows if r['history']=='B1')['topic'],answer=erows[0]['text'],dq=qs['A1']-qs['B1'],ratio=math.exp(qs['A1']-qs['B1']),cue=cue,
              choice_a=[r['score'] for r in one if r['history']=='A1'],choice_b=[r['score'] for r in one if r['history']=='B1'])
-    values=dict(hypotheses={'H1':'supported' if pass1 else 'unsupported by the primary test','H2':'supported' if pass2 else ('no demonstrated forecast gain' if pass1 else 'descriptive after H1'), 'H1g':'supported' if passg else ('descriptive after H2' if not pass2 else 'unsupported by the geometry test'), 'H3':'gradual and mean-equivalent discrete dynamics unresolved', 'H4':gate['stage']},
-        primary={k:find(k) for k in ('T','token_T','weighted_T','rank_T','dispersion_T','retrieval','geometry_rho','B','B_zero','mse_simple','mse_graph','mse_zero','mse_answer','mse_extended','choice_valid','reversal','factual','mass','between_JS','within_JS','within','across')},
+    values=dict(hypotheses={'H1':'supported' if pass1 else 'unsupported by the primary test','H2':'supported' if pass2 else ('no demonstrated forecast gain' if pass1 else 'descriptive after H1'), 'H1g':'supported' if passg else ('descriptive after H2' if not pass2 else 'unsupported by the geometry test'), 'H3':trajectory_status, 'H4':gate['stage']},
+        primary={k:find(k) for k in ('T','token_T','weighted_T','rank_T','dispersion_T','retrieval','geometry_rho','B','B_zero','mse_simple','mse_graph','mse_zero','mse_answer','mse_extended','mse_answer_components','choice_valid','reversal','factual','mass','between_JS','within_JS','within','across')},
         supplied={k:find(k,pop='supplied') for k in ('T','B','geometry_rho')},small={k:find(k,stage='replicate') for k in ('T','B','geometry_rho')},second={k:find(k,stage='second',stratum='all') for k in ('T','B','geometry_rho')},
-        natural=retention,example=einfo,geometry_null=perm[0] if perm else {},dynamics=d,gate=gate,resources_hours=hours,peak_mib=mib,selection=reg,
+        counted_forward_tokens=base_tokens+word_tokens+extra_tokens,natural=retention,example=einfo,geometry_null=perm[0] if perm else {},dynamics=d,gate=gate,resources_hours=hours,peak_mib=mib,selection=reg,
         relative_gain=(float(h2['estimate'])/float(base['estimate']) if h2 and base and float(base['estimate'])>1e-10 else None),
         parsed_agreement=(agree/total if total else None),parser_occurrences=total)
     atomic_json(out/'claims.json',values)
@@ -311,8 +356,14 @@ def tex_tables(out):
         'DispT':norm('dispersion_T'),'GnullP':num(s['geometry_null'].get('permutation_p'),4),'ExamplePair':e.get('pair','unavailable'),'ExampleAnswer':e.get('answer','unavailable'),
         'TopicA':e.get('topic_a','unavailable'),'TopicB':e.get('topic_b','unavailable'),'ExampleDQ':num(e.get('dq')),'ExampleRatio':num(e.get('ratio'),3),'SampleCue':e.get('cue','unavailable'),
         'ScoreA':', '.join(e.get('choice_a',[])),'ScoreB':', '.join(e.get('choice_b',[])),'CompName':des.get('competitor','unavailable').replace('_',' '),'CompAdv':num(des.get('advantage')),
-        'CompLo':num(des.get('low')),'CompHi':num(des.get('high')),'Hfour':g['stage']}
-    (source/'values.tex').write_text(''.join('\\newcommand{\\'+k+'}{'+esc(v)+'}\n' for k,v in macro.items()))
+        'CompLo':num(des.get('low')),'CompHi':num(des.get('high')),'Hthree':hyp['H3'],'Hfour':g['stage']}
+    from .reporting import diagnostics,example_table,temporal_table,resource_table
+    macro.update(diagnostics(out,s,iv))
+    macro['CountedTokens']=num(s['counted_forward_tokens']/1e6,1)
+    example_table(out,source)
+    temporal_table(out,source)
+    resource_table(out,source)
+    (source/'values.tex').write_text(''.join('\\newcommand{\\'+k+'}{'+esc(v).replace(' [',r'\,[')+'}\n' for k,v in macro.items()))
     contrasts=read_rows(out/'controlled_contrasts.csv');rr=[]
     for pop in ('natural','supplied'):
         for c,label0 in [('controlled','Kind versus event'),('controlled_minus_order','Above order control')]:

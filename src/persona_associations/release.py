@@ -12,6 +12,13 @@ from .io import ROOT,atomic_json,digest,file_hash,read_rows,settings,write_rows
 PROJECT=ROOT/"src/persona_associations"
 
 
+def host_measurement_digest():
+    # Hash the same input set used in each worker, without importing PyTorch on the host.
+    scientific_files=[ROOT/"configs/study.json",*(ROOT/"data/stimuli").glob("*.json"),ROOT/"data/stimuli/topics.txt",
+        *(PROJECT/k for k in ("io.py","stimuli.py","model.py","experiment.py","graphs.py","device.py","controls.py"))]
+    return digest({p.name:file_hash(p) for p in scientific_files})
+
+
 def freeze(out):
     cfg=settings()
     if (out/"protocol.json").exists():
@@ -25,10 +32,7 @@ def freeze(out):
     from .stimuli import BANK
     items={sp:[i for i,row in enumerate(ls) if any(r["key"]==f"item/{sp}/{row[0]}" and r["yes"]=="1" for r in reviews)] for sp,ls in BANK["choices"].items()}
     quartets={name:[i for i in range(8) if any(r["key"]==f"quartet/{name}/{i}" and r["yes"]=="1" for r in reviews)] for name in BANK["panels"]}
-    # Hash the same input set used in each worker, without importing PyTorch on the host.
-    scientific_files=[ROOT/"configs/study.json",*(ROOT/"data/stimuli").glob("*.json"),ROOT/"data/stimuli/topics.txt",
-        *(PROJECT/k for k in ("io.py","stimuli.py","model.py","experiment.py","graphs.py","device.py","controls.py"))]
-    code=digest({p.name:file_hash(p) for p in scientific_files})
+    code=host_measurement_digest()
     calibration=cal["7B"]
     eligible_gates=dict(anchor=calibration["pilot_natural"]/calibration["pilot_attempts"]>=cfg["anchor_gate"],
         choice=calibration["choice_valid"]>=cfg["choice_gate"],proximal=calibration["near_logodds"]>0,
@@ -85,7 +89,7 @@ def gate(out):
 def build(out):
     from .render import tex_tables
     tex_tables(out)
-    env=dict(os.environ,SOURCE_DATE_EPOCH="1797120000",FORCE_SOURCE_DATE="1",TZ="UTC")
+    env=dict(os.environ,SOURCE_DATE_EPOCH="1797163200",FORCE_SOURCE_DATE="1",TZ="UTC")
     b=ROOT/"report/build";b.mkdir(parents=True,exist_ok=True)
     log=b/"compile.txt"
     with log.open("w") as f:
@@ -99,8 +103,12 @@ def build(out):
 
 
 def release_checks(out,seal=False):
+    if seal:
+        from .registry import release_manifest
+        release_manifest(out)
     allfiles=[*sorted((ROOT/"figures").glob("*.pdf")),ROOT/"report/Persona_Associations_Experimental_Report.pdf",
               *sorted((ROOT/"report").glob("*.tex")),ROOT/"report/references.bib",*sorted((ROOT/"report/generated").glob("*.tex"))]
+    allfiles.extend([ROOT/"results/DATA_DICTIONARY.md",ROOT/"requirements.lock",*(sorted((ROOT/"plan").glob("*.pdf")))])
     allfiles.extend(p for p in sorted(out.glob("*")) if p.is_file() and p.name!="checksums.sha256")
     for path in allfiles:
         if not path.is_file() or path.stat().st_size==0:raise ValueError(f"Missing release artifact: {path}")

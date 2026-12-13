@@ -1,0 +1,83 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.87in,top=.76in,bottom=.80in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,caption,xcolor,fancyhdr,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What changes after the same answer?},pdfauthor={Persona Associations project},pdfsubject={Internal experimental report on matched answers, concept networks and behavioral transfer},pdfkeywords={association networks, representational geometry, language models}}
+\definecolor{ink}{HTML}{23323C}
+\definecolor{ocean}{HTML}{176B86}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{Persona Associations}}\rhead{\small\textsf{Internal experimental report}}
+\rfoot{\small\textsf{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlist[itemize]{leftmargin=1.3em,topsep=2pt,itemsep=2pt}
+\newcommand{\heading}[1]{\section*{\color{ocean}#1}}
+\newcommand{\subhead}[1]{\par\medskip\textsf{\bfseries #1}\par}
+\newcommand{\panel}[3]{\begin{center}\includegraphics[width=#2\linewidth]{../figures/#1}\par\captionof{figure}{#3}\end{center}}
+\newcommand{\pathcode}[1]{\texttt{\detokenize{#1}}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+\input{generated/values.tex}
+\begin{document}
+{\color{ocean}\sffamily\small DECEMBER 2026\quad / \quad COMPUTATIONAL RESEARCH}\par
+{\fontsize{27}{31}\selectfont\bfseries What changes after\\the same answer?\par}
+\vspace{2pt}
+{\large Association networks, transformer geometry and later choices in two frozen language models}\par
+\medskip
+\input{findings.tex}
+\subhead{The primary experiment}
+Qwen2.5-7B-Instruct received two ordinary conversations, in two writing passes each, followed by the same factual question. A block qualified when all four histories placed the question and answer at the same token positions and produced the same correct token sequence through termination. The model met that condition in \MatchedBlocks{} of \AttemptBlocks{} blocks. Both anchors qualified in \CompletePairs{} of \AttemptPairs{} registered topic pairs. Every attempted block also received the canonical answer in a separate measurement.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule Test & Primary evidence & Status\\ \midrule
+H1 & Repeated network contrast \(T=\Tmain\) & \Hone\\
+H2 & Reduction in predictive loss \(B=\Bmain\) & \Htwo\\
+H1g & Cross-pass layer-21 correspondence \(\rho=\Rmain\) & \Hgeom\\
+H3 & Whole-schedule association forecasts & \Hthree\\
+H4 & Transfer by patching the shared answer & \Hfour\\
+\bottomrule
+\end{tabularx}\end{center}
+The two-sided 95\% bootstrap intervals resample equally weighted topic pairs for ordinary conversations and whole scenario families for controlled trajectories. An edge, token, probe or repeated deterministic forward pass contributes no additional independent topic. Formal claims follow the order H1, H2, H1g. H3 and H4 are secondary.
+\clearpage
+\heading{From a conversation to a measured edge}
+\ExamplePair{} was the first eligible example in the frozen display order. Its two topics were \emph{\TopicA{}} and \emph{\TopicB{}}. All four histories produced the visible answer \texttt{\ExampleAnswer{}}. Their full-vocabulary predictive distributions can still differ at each answer step.
+\panel{01_matched_answers.pdf}{1}{The example was selected by its registered ID and anchor eligibility. The vertical scale at right resolves small differences near certainty. Alignment includes the assistant turn terminator.}
+Each probe began at a fresh copy of the completed assistant turn. One branch asked for an associated word, one placed a concept at the end of a neutral carrier, and another asked for a new choice. Each branch had the same previous messages. No earlier probe or its response entered a sibling branch.
+\subhead{How to read one quartet}
+The quartet \emph{chef, nurse, hospital, kitchen} contains two occupations and two workplaces. Its other pairing links each occupation with a workplace. For an edge matrix \(W\), write \(S_{ij}=(W_{ij}+W_{ji})/2\). With quartet positions \(a,b,c,d\), the coordinate is
+\[
+q(W)=\tfrac12(S_{ab}+S_{cd}-S_{ad}-S_{bc}).
+\]
+In the displayed first pass, \(\Delta q=\ExampleDQ{}\). Exponentiating gives \(\ExampleRatio{}\), the factor by which the geometric-mean ratio of the four directed same-kind links to the four directed setting links changed across histories. Each word contributes equally on both sides. A target word becoming more accessible after every cue cancels exactly.
+On the separate choice about \emph{\SampleCue{}}, the two order scores were \((\ScoreA{})\) for A and \((\ScoreB{})\) for B. A same-kind selection scores \(+1\), a complementary selection scores \(-1\), and an unresolved complete response scores zero. The prediction test averages independent items and forecasts the other writing pass.
+\clearpage
+\heading{What the two maps measure}
+For cue \(i\) we scored \(p_{ij}\), the probability of a registered spelling of \(j\) followed immediately by the assistant turn end. Four spelling paths cover lowercase and initial capital, each with and without a leading space. We added their disjoint joint probabilities. Punctuation, explanations, other token decompositions and other words fall outside this event. The mean captured mass across non-self candidate words was \Mass{}\% in the primary population.
+For the displayed network, removing the self-edge and dividing by the row's captured mass gives \(P_{ij}\). For inference, with \(L_{ij}=\log p_{ij}\), fit \(L_{ij}=\mu+a_i+b_j+R_{ij}\) to the off-diagonal entries. The constraints \(\sum_i a_i=\sum_i b_i=0\) identify the solution. For centered off-diagonal row and column sums \(r_i,c_i\), the normal equations give
+\[
+ a_i=\frac{(m-1)r_i+c_i}{m(m-2)},\qquad
+ b_i=\frac{(m-1)c_i+r_i}{m(m-2)}.
+\]
+This adjustment removes general cue and target effects with a missing diagonal. Row-specific temperature changes can survive it. Row-dispersion and rank analyses address that alternative.
+\panel{02_theory_checks.pdf}{.91}{Constructed CUDA checks. The additive change leaves the fitted interaction at numerical zero. A single altered edge leaves a signed residual. Moving all concept vectors together preserves their pairwise distances. Gradual and abrupt individual trajectories can have the same mean.}
+\clearpage
+\heading{Association networks across histories}
+\panel{03_association_networks.pdf}{.96}{Top panels use the same quartet positions from one neutral graph. Arrow widths in A and B share a conditional-probability scale. Orange dashed edges in C mark decreases, and blue solid edges mark increases in adjusted log probability. The heatmap uses the same color direction for all 992 edges. Gray indicates the excluded diagonal. At right, each dot is an entire topic pair and the dashed line marks \(T=0.0025\).}
+Let \(\delta_r=\mathrm{vec}(R_{A_r}-R_{B_r})\) for writing pass \(r\). Then \(T=\delta_1^\top\delta_2/[m(m-1)]\) equals the crossed-topic minus same-topic mean square distance per edge across passes. Independent zero-mean measurement errors cancel in expectation. Shared wording, topic structure or systematic scoring errors can contribute positive cross-products. Negative measured values are retained. Swapping the topic labels on the second pass at whole-pair level gave a diagnostic tail probability of \SignP{}.
+The supplied-answer estimate was \(\Tsup{}\). Reweighting the edges by neutral association mass gave \(\WeightedT{}\). Row-dispersion matching gave \(\DispT{}\), and the row-rank statistic was \(\RankT{}\) in squared rank units. Mean between-topic row divergence was \(\NearJS{}\) nats, compared with \(\WithinJS{}\) across two versions of a topic. For the five strongest neighbors, mean Jaccard overlap was \WithinNeighbors{} within topics and \BetweenNeighbors{} between topics. The supplementary density figure repeats the display at one neighbor per cue.
+\clearpage
+\heading{Layer geometry and topic retrieval}
+For each concept, a neutral carrier ended at the concept's last token. We recorded its input lookup and post-block residual after blocks 7, 14, 21 and 28. The final block was read before final RMS normalization. We verified the hooks against explicit layer states, including the normalized final state. Block 21 was fixed as primary.
+For concept vectors \(h_i^\ell\), define \(D_{ij}^\ell=\lVert h_i^\ell-h_j^\ell\rVert^2\) and \(G_{ij}^\ell=-D_{ij}^\ell/\overline D^\ell\), where the mean runs over distinct unordered pairs. Translating every vector cancels before the norm. Rotating preserves the norm, and common nonzero scaling cancels in the normalization. A change in \(G\) therefore requires a change in relative distances. The tables retain the raw scale and centroid displacement.
+\panel{04_geometry_by_layer.pdf}{1}{The reference line marks the preregistered primary block. Shading gives simultaneous pair-bootstrap bands across reported depths. The input lookup has identical geometry for identical cue tokens, making its change correlation undefined.}
+At the common visible answer, the same-topic history was the closer of the two opposite-pass candidates in \Retrieve{}\% of comparisons, including half credit for ties. Immediately before the shared answer, the corresponding retrieval rate was \PreRetrieve{}\%. H1g compares the upper-triangle change in \(G^{21}\) against the symmetrized change in \(R\) measured on the other pass. Mean Spearman correspondence was \(\Rmain{}\). The frequency-stratified joint-label permutation diagnostic gave \(p=\GnullP{}\). Alignment across measurements alone leaves open how the model used the information.
+\clearpage
+\input{geometry_example.tex}
+\input{behavior_dynamics.tex}
+\input{methods_limits.tex}
+\end{document}

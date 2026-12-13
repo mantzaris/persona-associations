@@ -1,0 +1,15 @@
+\heading{How sensitive was the network result?}
+\panel{09_robustness.pdf}{.97}{At left, each interval resamples a full topic pair. Changing model size can change which pairs have two natural matches. At right, the independent full-prefix computation and cached branch score the same literal words on the same four-node subgraph. Both omit self-edges when calculating \(T\).}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrl@{}}\toprule Comparison on 7B & Pairs & Mean difference or estimate [95\% interval]\\\midrule
+Ordinary less word-list \(T\), anchor one & \ControlListN & \ControlList\\
+Ordinary less common-ending \(T\), anchor one & \ControlEndN & \ControlEnd\\
+At least one exact natural anchor & \SensitivityOneN & \SensitivityOne\\
+Both anchors below development JS cutoff & \SensitivityStrictN & \SensitivityStrict\\
+\bottomrule\end{tabularx}\end{center}
+The stricter confidence rule required both anchors to fall below the median development divergence of \(1.03\times10^{-5}\) nats. No complete pair qualified. Under the supplied suffix, the identical reset control gave \(T=\ResetT{}\) and the single administrative-history contrast gave \(T=\NeutralT{}\). These are descriptive control blocks. On supplied ordinary histories, the proximal word check gave a signed log-odds difference of \Proximal{}. Accuracy on a fresh arithmetic question was \Factual{}.
+
+Across the \RobustN{} natural audit blocks, the four-word direct and cached \(T\) values averaged \CheckDirect{} and \CheckCached{}. The largest single word-event log difference was \ReplayMax{}. The independent association prompt gave mean \(T=\CheckParaphrase{}\) on all 32 words. Singleton decoding agreed with the registered batch on \SingleAgreed{} of \SingleTrials{} held-out order scores. These diagnostics measure the sensitivity to a specific choice of wording, branch implementation and batch size.
+
+Among the 43 pairs with details supplied by two independent local writers, \(T=\WriterT{}\). The 12 original pairs gave \(T=\OriginalT{}\). These secondary groups differ in both authorship and topics. Omitting every pair containing one coarse library subject at a time gave primary \(T\) estimates from \DomainMin{} to \DomainMax{}. The same block-21 comparison using a second neutral carrier gave mean cross-pass correspondence \CheckAltRho{}. Reading the common token after each cue gave \CheckPostRho{}.
+\clearpage

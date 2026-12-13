@@ -1,0 +1,47 @@
+\heading{Can the network predict a new decision?}
+One grouping option shared a kind with a previously unseen object. The other shared a setting or activity. Both orders were generated independently. The average of their parsed scores contributed to the history-level score \(Y\). \ScreenItems{} of the 12 evaluation item families met the automated semantic criterion. The primary-model valid response rate was \ChoiceRate{}\%. The two option orders elicited opposite selections on \Reversal{}\% of item-history combinations. Across the base stages of both models, the independent local agent agreed with the exact parser on \AgentAgreement{}\% of \AuditCount{} canonical-suffix answer occurrences, weighted by their frequency. Agreement on the \AlternateAuditN{} responses generated after literal alternate suffixes was \AlternateAgree{}\%.
+\panel{05_behavioral_transfer.pdf}{1}{All forecasts were fitted on development topics. Points show differences between histories on the other writing pass. Each model is compared on the same held-out items. Error bars show topic-pair uncertainty.}
+The simple baseline used length, vocabulary and style features, anchor probabilities, an answer direction averaged from within-pass, position-matched controlled contrasts and low-rank pooled token embeddings. The extended model could also use two network components and \(Q(G^{21})\). Basis vectors, feature scales and ridge penalties were learned inside grouped development folds. The graph predictor added \(Q(R)\) to the simple baseline with a nonnegative coefficient. A negative unconstrained coefficient was refitted on its zero boundary. The standardized network coefficient on all 16 development pairs was \DevSlope{}.
+
+On the held-out 7B cohort, the zero-change forecast had mean squared error \ZeroLoss{}. The standard deviation of observed pass-level choice changes was \ObservedSD{}, and the graph model predictions had standard deviation \PredictionSD{}. The simple and graph models had errors \MeanLoss{} and \GraphLoss{}. Their paired difference was \(\Bmain{}\), a relative reduction of \RelGain{}\%. The registered practical target was a 5\% reduction. On supplied suffixes the difference was \(\Bsup{}\). Residual loss differences below \(10^{-16}\) are floating-point rounding. The extended and matched-dimension answer-component errors were \ExtendedLoss{} and \AnswerComponentsLoss{}. The fixed forecasts gave \(B=\ValidB{}\) against valid-only targets. Crossed resampling of both topics and items gave a loss-gain interval of \([\JointBLo{},\JointBHi{}]\).
+\clearpage
+\input{robustness.tex}
+\heading{Gradual change and recent turns}
+Each schedule used exchanges emphasizing shared kind (\(K\)), common event (\(E\)), or neither (\(N\)). At each checkpoint a copy received a factual anchor and new probes. The original conversation continued without them. Four families fitted the temporal models and 12 new families evaluated them. The common neutral endings test persistence after the input changes.
+\panel{06_history_dynamics.pdf}{1}{Each fine line traces one held-out scenario on the supplied-answer population. Thick lines give descriptive means. Forecast errors compare models given the schedule through the current exchange. All parameters came from development families.}
+With \(u_t\in\{-1,0,1\}\), the gradual model predicts \(z_t=\rho z_{t-1}+(1-\rho)u_t\). Its neutral half-life is \(\log(1/2)/\log\rho\) exchanges when \(0<\rho<1\). We compared it with elapsed length, last turn, last nonneutral turn, the last two turns, equal counts, token-distance decay, a causal single-switch rule and filtered two-state models. Withheld measurements were unavailable to whole-schedule forecasts. One-step forecasts could use the preceding observed response.
+For \(Q\), the best alternative selected by whole-schedule development error was \emph{\CompName{}}. Its held-out error minus gradual-model error was \(\CompAdv{}\), with a scenario-bootstrap interval of \([\CompLo{},\CompHi{}]\). The gradual and last-turn models both had error 0.11896, compared with 0.12117 for exchange count alone. The interval includes a performance advantage in either direction.
+\subhead{An identification limit}
+Let \(S_t\in\{-1,+1\}\). With probability \(\rho\), retain \(S_{t-1}\). Otherwise draw a new sign with \(\Pr(+1)=(1+u_t)/2\). Its conditional mean obeys the same recursion as \(z_t\) exactly. The two constructions can give identical whole-schedule mean forecasts. Distinguishing a continuously changing mechanism from a mixture of discrete states requires information beyond these mean readouts.
+\clearpage
+\input{temporal_checks.tex}
+\heading{Do the forecasts transfer?}
+\begin{center}\footnotesize
+\begin{tabular}{@{}llrlrr@{}}\toprule
+Suffix & Readout & Families & Rival & Whole-schedule gain & One-step gain\\\midrule
+\tablerows{generated/temporal.tex}
+\bottomrule\end{tabular}\end{center}
+Each gain is the competitor's mean squared error less the gradual model's error, with a 95\% interval across entire held-out families. Positive values favor the gradual model. For \(G\) only, the displayed loss gains and interval limits are multiplied by \(10^5\). \(Q\) uses complete-word associations, \(G\) the balanced quartet coordinate of block-21 geometry, and \(Y\) the generated choice score. The rival was selected by leaving out whole development families. If the natural cohort lacks enough development or test families for a forecast, only the available population appears.
+The signed geometry coordinate had lower whole-schedule error under the gradual forecast than under length alone. Its one-step comparison reversed direction. For generated choices, the gradual forecast outperformed the flexible switching fit on both horizons. Here the predictor receives the controlled schedule. H2 asks whether a measured network improves prediction across writing passes on ordinary topics. The mean-equivalent two-state model matched all three whole-schedule forecasts exactly. Natural and supplied point estimates coincide because every held-out family retained its correct answer at every scheduled fork.
+
+\subhead{Ordinary conversations}
+Independent first-pass profiles \(a,b\) define a reference line for each topic pair. For a mixed second-pass history with adjusted network \(r_t\), its position
+\[
+ s_t=(r_t-b)^\top(a-b)/\|a-b\|^2
+\]
+measures its component along that line. Zero denotes the B endpoint and one the A endpoint. Distances outside that range and the perpendicular residual are retained. Weak reference separation can amplify a small change in \(r_t\).
+
+\panel{06b_ordinary_dynamics.pdf}{.98}{Each line is an ordinary topic pair. Independent first-pass reference profiles define B at zero and A at one. Mixed histories use second-pass details. The projection retains excursions beyond the reference endpoints. The numeric release includes orthogonal distance and reference separation at every checkpoint.}
+
+\clearpage
+\input{temporal_detail.tex}
+\heading{Controlled relations and model replication}
+The controlled arm used the same entities on each side. It paired them by kind or by common event. An order-only arm reversed presentation while preserving the kind pairing. The table gives paired contrasts with scenario-level 95\% intervals.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllrr@{}}\toprule Suffix & Comparison & Scenarios & Change in \(Q\) & Change in \(Y\)\\\midrule
+\tablerows{generated/controlled.tex}
+\bottomrule\end{tabular}\end{center}
+\input{causal_note.tex}
+\subhead{Model size and vocabulary}
+On 1.5B, \SmallBlocks{} of 110 blocks matched. For every calendar block the model answered \texttt{Yes.} to the question of whether February precedes January within the same year. One triangle block also varied between \texttt{1} and \texttt{3}. Consequently, \SmallPairs{} pairs qualified at both anchors. The \SmallOneN{} one-anchor pairs gave \(T=\SmallOneT{}\), and imposing the correct canonical suffix on all 55 pairs gave \(T=\SmallSupT{}\). A natural matched-model comparison at both anchors is unavailable. On the first eight registered pairs the second 7B vocabulary gave \(T=\Tsecond{}\), with \(T=\SecondScreenT{}\) among \SecondScreenN{} separately distance-screened pairs.
+\clearpage

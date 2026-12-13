@@ -2,6 +2,14 @@
 
 This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. The primary model is Qwen2.5-7B-Instruct. Qwen2.5-1.5B-Instruct repeats the locked study on the same topics. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
+## Experimental findings
+
+All 55 held-out topic pairs produced the same correct natural answer across four histories, at both anchors, on 7B. The full-word association contrast repeated across two writing passes, with mean T = 0.6541 and topic-bootstrap 95% interval [0.5906, 0.7209]. The prespecified relation score received zero weight in the development-fitted choice forecast. Held-out mean squared error was 0.04782 with or without this score, compared with 0.04582 for predicting zero change. Word lists reproduced a substantial portion of the network result. The 1.5B checkpoint gave the wrong answer to every calendar anchor, leaving zero complete natural two-anchor replication pairs.
+
+Development selected zero retention for the association forecast. Across 12 held-out scenario families it tied the last-turn model. Its whole-schedule MSE advantage over exchange count was 0.00221 [−0.00472, 0.00906]. All four prerequisites for the answer-site intervention failed, so no patching effect was measured.
+
+Read the [internal experimental report](report/Persona_Associations_Experimental_Report.pdf) for hypothesis status, individual trajectories, controls and limitations. The [association maps](figures/03_association_networks.pdf), [behavioral forecasts](figures/05_behavioral_transfer.pdf), [reversal and washout curves](figures/06c_forecast_traces.pdf) and [full schedule atlas](figures/06d_schedule_atlas.pdf) are standalone vector PDFs. The [data dictionary](results/DATA_DICTIONARY.md) identifies the rows, units, inputs and uncertainty for each result. The [release manifest](results/ada_associations_v1/manifest.json) records the realized study population and device.
+
 ## Environment
 
 Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The subject models and both automated reviewers use their unquantized BF16 weights. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
@@ -46,6 +54,7 @@ python scripts/study.py intervene
 python scripts/study.py robustness
 python scripts/study.py audit-choices
 python scripts/study.py dynamics --model 7B
+python scripts/study.py trajectory-diagnostics
 python scripts/study.py source-sensitivity
 ~~~
 

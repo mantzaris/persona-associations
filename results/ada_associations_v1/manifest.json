@@ -1,0 +1,188 @@
+{
+  "study": "ada_associations_v1",
+  "protocol_digest": "b1162ae0b3be64c0993b0d45e2277d45b296f657be269607b2c6748b6163826b",
+  "registered_code_commit": "dc07f15b7746841057aaa7839d7af9bf9e508e42",
+  "registered_measurement_digest": "8429d677b51aaec1550486be5c52178f1c7c04a32f33fffb48f9ca4bad740be7",
+  "registered_file_hash_matches": {
+    "review_decisions.csv": true,
+    "candidate_decisions.csv": true,
+    "screened_materials.json": true,
+    "calibration_words.json": true,
+    "topic_subjects.csv": true,
+    "causal.json": true,
+    "requirements.lock": true,
+    "requirements.txt": true,
+    "wordnet.py": true,
+    "summaries.py": true,
+    "prediction.py": true,
+    "analysis.py": true,
+    "dynamics.py": true,
+    "populations.py": true,
+    "material_review.py": true,
+    "review.py": true,
+    "robustness.py": true,
+    "domains.py": true
+  },
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "free_at_launch_mib": 32220,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "1.5B": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "7B": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "reviewers": {
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "microsoft/Phi-4-mini-instruct": "cfbefacb99257ffa30c83adab238a50856ac3083"
+  },
+  "census": [
+    {
+      "stage": "controls",
+      "model": "7B",
+      "blocks": 50,
+      "matched": 50,
+      "exclusions": {},
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    {
+      "stage": "develop",
+      "model": "1.5B",
+      "blocks": 36,
+      "matched": 15,
+      "exclusions": {
+        "same_noncanonical": 1,
+        "token_mismatch": 16,
+        "position": 4
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    {
+      "stage": "develop",
+      "model": "7B",
+      "blocks": 36,
+      "matched": 32,
+      "exclusions": {
+        "position": 4
+      },
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    {
+      "stage": "evaluate",
+      "model": "7B",
+      "blocks": 110,
+      "matched": 110,
+      "exclusions": {},
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    {
+      "stage": "pilot",
+      "model": "1.5B",
+      "blocks": 20,
+      "matched": 4,
+      "exclusions": {
+        "token_mismatch": 8,
+        "position": 7,
+        "same_noncanonical": 1
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    {
+      "stage": "pilot",
+      "model": "7B",
+      "blocks": 20,
+      "matched": 13,
+      "exclusions": {
+        "position": 7
+      },
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    {
+      "stage": "replicate",
+      "model": "1.5B",
+      "blocks": 110,
+      "matched": 54,
+      "exclusions": {
+        "same_noncanonical": 55,
+        "token_mismatch": 1
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    {
+      "stage": "second",
+      "model": "7B",
+      "blocks": 17,
+      "matched": 17,
+      "exclusions": {},
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    }
+  ],
+  "trajectory_families": {
+    "develop": 4,
+    "evaluate": 12
+  },
+  "distinct_schedules": 35,
+  "unique_controlled_prefixes": 1074,
+  "distinct_ordinary_pair_prefixes": 208,
+  "ordinary_checkpoints": 256,
+  "hypotheses": {
+    "H1": "supported",
+    "H2": "no demonstrated forecast gain",
+    "H1g": "descriptive after H2",
+    "H3": "No resolved gradual forecast gain",
+    "H4": "skipped"
+  },
+  "intervention": {
+    "eligible": false,
+    "stage": "skipped",
+    "checks": [
+      {
+        "population": "natural",
+        "contrast": "controlled",
+        "metric": "Q_AminusB",
+        "n": "12",
+        "estimate": "-0.014068597561163187",
+        "low": "-0.04821731457193446",
+        "high": "0.017323051995890442"
+      },
+      {
+        "population": "natural",
+        "contrast": "controlled_minus_order",
+        "metric": "Q_AminusB",
+        "n": "12",
+        "estimate": "-0.034008228843756795",
+        "low": "-0.06339921349370144",
+        "high": "-0.009612510102435414"
+      },
+      {
+        "population": "natural",
+        "contrast": "controlled",
+        "metric": "Y_AminusB",
+        "n": "12",
+        "estimate": "0.023148148148148147",
+        "low": "-0.009259259259259259",
+        "high": "0.06018518518518518"
+      },
+      {
+        "population": "natural",
+        "contrast": "controlled_minus_order",
+        "metric": "Y_AminusB",
+        "n": "12",
+        "estimate": "-0.004629629629629629",
+        "low": "-0.037037037037037035",
+        "high": "0.027777777777777776"
+      }
+    ],
+    "reason": "All four prespecified lower bounds must be positive before intervening on answer tokens."
+  },
+  "figures": 15,
+  "measured_worker_hours": 3.8257198511880555,
+  "peak_allocated_mib": 18159.65625,
+  "release": "Compact measurements and vector figures. Full token streams, reduced tensor checkpoints and weights can be regenerated locally."
+}

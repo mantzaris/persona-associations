@@ -1,0 +1,18 @@
+\heading{Which concept relationships moved?}
+\panel{04b_concept_geometry.pdf}{1}{The first registered matched example at block 21. A line connects the same word across two histories. Within each history, the two leading principal coordinates come from the normalized distance matrix. An orthogonal alignment to the no-history reference uses all 32 shared word identities. The heatmap retains distances in the full residual stream. Red indicates a larger normalized distance in A1.}
+For \emph{chef} and \emph{nurse}, the normalized squared distance was \ExampleDA{} in A1 and \ExampleDB{} in B1. A value of one is the mean squared distance across distinct concept pairs in that history. The two display axes retain \FractionA{}\% of the positive eigenvalue mass in A1 and \FractionB{}\% in B1. The heatmap and layer statistics retain information from the remaining dimensions.
+\subhead{What two writing passes buy}
+Suppose the two observed edge contrasts are \(\delta_1=s+\epsilon_1\) and \(\delta_2=s+\epsilon_2\), with centered errors and \(p=m(m-1)\) edges. Then
+\[
+ \mathbb E[T]=\|s\|^2/p+\mathrm{tr}\{\mathrm{Cov}(\epsilon_1,\epsilon_2)\}/p.
+\]
+The single-pass squared distance also contains its own error variance. In our constructed zero-signal fixture its mean was 1.000 and the two-pass cross-product was 0.007. Shared signal gave a cross-product of 1.002. Reversing the second contrast gave \(-0.987\). Correlated nuisance can also make the cross-product positive. The ordinary histories, controls and alternate prompts test several concrete sources of this covariance.
+\subhead{Four examples in the registered order}
+\begin{center}\small
+\begin{tabular}{@{}lrrcc@{}}\toprule
+ & \multicolumn{2}{c}{First quartet, A less B} & \multicolumn{2}{c}{Choice about \emph{\SampleCue{}}}\\
+Pair & \(\Delta q_1\) & \(\Delta q_2\) & A1, both orders & B1, both orders\\\midrule
+\tablerows{generated/examples.tex}
+\bottomrule\end{tabular}\end{center}
+All four rows use the first factual anchor and the same held-out item. Equal choice scores across histories show exactly which measured decisions remained stable.
+\clearpage
