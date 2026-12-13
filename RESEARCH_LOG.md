@@ -94,3 +94,11 @@ The development-only decision table and the full fitted coefficients are in `pla
 | Analysis, atlas, reports and release | Pending | `analysis`, `check`, `atlas`, then the report build |
 
 No held-out model outcomes had been acquired at the protocol lock.
+
+## 2026-12-13 · Registered evaluation and ancillary diagnostics
+
+Remote main and local HEAD both returned `247fff718bbd8a2625f1bb2a4733f8bb4663e9ff` before the first held-out acquisition began. A host-side check confirmed identical word and tokenizer bags and equal positions moved in all 160 model-family-rewrite audits. The GPU-only program retained all 32 evaluation settings for each model.
+
+Two ancillary summaries were specified after the lock. Direct partner-reading accuracy is also reported with equal weight for initial and changed partnerships because four of the six histories preserve the original pair. A second graph layout draws the same historical pooled weights with Fruchterman–Reingold. Neither diagnostic changes a primary test, eligibility criterion, forecasting coefficient or causal gate.
+
+Before examining the primary held-out effects, the small development replay audit showed that BF16 execution layout could shift an individual eight-concept family estimate. For a full-panel descriptive sensitivity, choose E16, E23, E30 and E37, the first anchor and all six histories, on both subjects. Recompute all 32-by-32 complete-word matrices with the Phase 1 cached independent-branch scorer. Compare them with the registered packed estimator. Keep these estimates outside the primary decision. Additional descriptive tables give per-cue captured probability and repeat D on development-weighted links and fixed top-five/top-ten neighborhoods.
