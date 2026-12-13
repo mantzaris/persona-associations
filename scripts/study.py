@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT/".local/python"))
 sys.path.insert(0,str(ROOT/"src"))
 from persona_associations.io import atomic_json,settings
 
-STAGES={"seal":"Write checksums for completed result tables and graphics","domains":"Classify topic titles blind to both pairing and outcomes","robustness":"Repeat with independent prompts, token positions and decode batch sizes","words":"Score complete words and end of turn", "calibrate-words":"Calibrate the complete-word instrument","reconcile":"Adjudicate blind disagreements with explicit generated verbal judgments","material":"Write, screen and reconcile fresh candidate topics", "assemble":"Register screened and position-matched topics","audit-choices":"Blind local agent audit of complete generated choices","alternates":"Replay genuinely identical registered alternate natural suffixes","review":"Run a blinded local reviewer or the dispute adjudicator", "calibrate":"Evaluate development gates and design precision","preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
+STAGES={"source-sensitivity":"Compare material origins and states before and after the answer","seal":"Write checksums for completed result tables and graphics","domains":"Classify topic titles blind to both pairing and outcomes","robustness":"Repeat with independent prompts, token positions and decode batch sizes","words":"Score complete words and end of turn", "calibrate-words":"Calibrate the complete-word instrument","reconcile":"Adjudicate blind disagreements with explicit generated verbal judgments","material":"Write, screen and reconcile fresh candidate topics", "assemble":"Register screened and position-matched topics","audit-choices":"Blind local agent audit of complete generated choices","alternates":"Replay genuinely identical registered alternate natural suffixes","review":"Run a blinded local reviewer or the dispute adjudicator", "calibrate":"Evaluate development gates and design precision","preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
         "test":"Validate hooks, replay, greedy generation and restart integrity","theory":"Evaluate constructed numerical checks",
         "pilot":"Run pilot and controls","develop":"Measure development topics and scenarios","freeze":"Lock exploratory protocol",
         "evaluate":"Run untouched automated evaluation topics","confirm":"Inspect formal confirmation eligibility",
@@ -82,6 +82,9 @@ def main():
         elif stage=="domains":
             from persona_associations.domains import classify
             classify(args.out)
+        elif stage=="source-sensitivity":
+            from persona_associations.source_sensitivity import run
+            run(args.out)
         elif stage=="robustness":
             from persona_associations.robustness import run
             run(args.out)
