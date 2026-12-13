@@ -106,3 +106,7 @@ Before examining the primary held-out effects, the small development replay audi
 ## 2026-12-13 · Reference model evaluation
 
 Qwen completed 32 held-out families, 64 two-wording, three-condition anchor blocks and 384 complete association matrices. Every block met the registered exact-generation and offset criteria. The first anchor supported one 256-concept, three 128-concept and four 64-concept acquisitions. All other blocks used 32 concepts. Lower-dimensional nested panels will be obtained from the stored unnormalized word events. The reference-model measurements were synchronized before inspecting the primary estimate. Phi uses the same families and two frozen anchors.
+
+## 2026-12-13 · Independent-family replication
+
+Phi-4-mini completed all 384 held-out histories. It met the six-history exact-answer criterion on 54 of 64 anchor blocks and the two-anchor criterion in 22 of 32 settings. All 21 individual string failures generated “Two” when the registered response was “2”. These responses are semantically correct but change the final token sequence. The shared-natural comparison therefore uses 22 families and the supplied comparison retains all 32. The development decisions, questionnaires, scoring code and thresholds retain their pre-evaluation hashes.

@@ -1,0 +1,1782 @@
+{
+  "key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+  "model": "phi",
+  "family": "E20",
+  "split": "evaluate",
+  "anchor": 3,
+  "concepts": 32,
+  "matched": true,
+  "kind": "main",
+  "observations": {
+    "relation2": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.6979233257552364,
+        "first_margin": 0.5766424372126994,
+        "generated_step_p": [
+          0.6979233257552364,
+          0.9608539678032283
+        ],
+        "prompt_hash": "3cbbb2f31eeb1cf17ec786f8da7219ae9ab83a1ff6743deac0a8412f3615b271"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.320347459185841,
+              -5.678053155598388
+            ],
+            [
+              -9.586735808509848,
+              -8.369434346486274
+            ],
+            [
+              -0.3066362507501669,
+              -1.3859641259620454
+            ],
+            [
+              -1.2768640327091128,
+              -0.36231015400440464
+            ]
+          ],
+          "generated": [
+            "Ship",
+            "News",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.282098999958041,
+              -10.629759882753723
+            ],
+            [
+              -13.977709089953605,
+              -11.080386162524784
+            ],
+            [
+              -0.7921912671854485,
+              -1.2367128266852656
+            ],
+            [
+              -5.949638901212324,
+              -0.2621828358962321
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Strings",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.142264348967974,
+              -10.683433877170275
+            ],
+            [
+              -5.683675572594013,
+              -11.534450866313971
+            ],
+            [
+              -0.012844435306283875,
+              -9.177860998130635
+            ],
+            [
+              -0.129948939975304,
+              -3.13983367736176
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "Plum",
+            "Plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -21.511754167716425,
+              -6.948969450816027
+            ],
+            [
+              -17.678581948989514,
+              -4.9137708803972675
+            ],
+            [
+              -1.3073833139236535,
+              -0.4932462982521036
+            ],
+            [
+              -6.77592161272541,
+              -0.1299573018303809
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -10.151272344512272,
+              -4.22835210453149
+            ],
+            [
+              -9.042505454283335,
+              -0.9508614475932015
+            ],
+            [
+              -1.6461113639251908,
+              -0.3274447151747152
+            ],
+            [
+              -9.020629286625764,
+              -0.0944039899116833
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -10.087084094989402,
+              -8.959949480897093
+            ],
+            [
+              -10.97581461492921,
+              -7.732549557025956
+            ],
+            [
+              -0.04021382576943361,
+              -5.3731839915798325
+            ],
+            [
+              -1.984092884151174,
+              -0.35376124450005264
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 1,
+        "logp": [
+          -2.901865110777373,
+          -0.3991809725927228
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cookware",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.1157795040053315,
+      "tokens": 13252,
+      "peak_mib": 8347.9189453125,
+      "concepts": 32
+    },
+    "order2": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.6968954536641195,
+        "first_margin": 0.5757931825082185,
+        "generated_step_p": [
+          0.6968954536641195,
+          0.9610941567453004
+        ],
+        "prompt_hash": "730ad90ad4129939becf9a44e4e68b477b957659053d7c4d7458fb7e51959ac2"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.289318051521887,
+              -5.899244812543917
+            ],
+            [
+              -9.592172564456897,
+              -8.433963121409644
+            ],
+            [
+              -0.36332937066618154,
+              -1.2335841395231788
+            ],
+            [
+              -1.2478688318708575,
+              -0.36679582645535175
+            ]
+          ],
+          "generated": [
+            "Ship",
+            "News",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.44475979620498,
+              -10.789493443217612
+            ],
+            [
+              -13.931367346394147,
+              -11.150682860095227
+            ],
+            [
+              -0.8136281816692994,
+              -1.3183284201118923
+            ],
+            [
+              -5.757724331526771,
+              -0.24586714262824727
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Music",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.117607082172823,
+              -10.823281912097617
+            ],
+            [
+              -5.6829347760678095,
+              -11.613423479862169
+            ],
+            [
+              -0.011506001699528534,
+              -9.783344773221124
+            ],
+            [
+              -0.13153454154150002,
+              -3.1411689410480785
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "plum",
+            "plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -21.313334838328384,
+              -6.744982070123743
+            ],
+            [
+              -17.83269465373759,
+              -4.736152498441971
+            ],
+            [
+              -1.2974210030036921,
+              -0.5167281187872597
+            ],
+            [
+              -5.974309843491831,
+              -0.21378504799373044
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -10.151157866196346,
+              -4.275792647944362
+            ],
+            [
+              -9.123298581201514,
+              -0.8337087641392654
+            ],
+            [
+              -1.6366341472464627,
+              -0.32522773503349933
+            ],
+            [
+              -9.266279974598197,
+              -0.09349668734518557
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -9.978190940716901,
+              -8.848608189275765
+            ],
+            [
+              -10.9211776386304,
+              -7.695994740453443
+            ],
+            [
+              -0.04213496514163123,
+              -5.363506106770887
+            ],
+            [
+              -1.9345278035433,
+              -0.3657950477659542
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 0,
+        "logp": [
+          -0.6605100271602634,
+          -1.6600607380764085
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cookware",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.144255064005847,
+      "tokens": 13252,
+      "peak_mib": 8348.73876953125,
+      "concepts": 32
+    },
+    "relation1": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.7190946405752386,
+        "first_margin": 0.5941347291683989,
+        "generated_step_p": [
+          0.7190946405752386,
+          0.8127248239196069
+        ],
+        "prompt_hash": "e496091f700bda42f017085833cf9d4e97b76333f687d84338c717b2f07888e5"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.481395616272925,
+              -7.1167782963834005
+            ],
+            [
+              -8.016402051208305,
+              -8.710431204951387
+            ],
+            [
+              -0.43744219826111286,
+              -1.1993095237252434
+            ],
+            [
+              -1.5204978403429372,
+              -0.3111284629744356
+            ]
+          ],
+          "generated": [
+            "Station",
+            "News.",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.479852353488697,
+              -10.679196600995283
+            ],
+            [
+              -13.680565156415557,
+              -10.491040121140072
+            ],
+            [
+              -0.9091819775632541,
+              -1.6712651056464984
+            ],
+            [
+              -6.99953913503181,
+              -0.2666086341674321
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Music",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.081794160320065,
+              -11.295020299446982
+            ],
+            [
+              -5.507527064900784,
+              -11.942230495561693
+            ],
+            [
+              -0.03793641297244904,
+              -10.281209281594979
+            ],
+            [
+              -0.18718796733812249,
+              -3.167411059107855
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "Plum",
+            "Plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -20.966005768615513,
+              -6.600666188193593
+            ],
+            [
+              -17.37408531530818,
+              -4.511480132227177
+            ],
+            [
+              -4.859166667885314,
+              -0.3110496528838954
+            ],
+            [
+              -9.4121039835652,
+              -0.14182439528156054
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -10.84829254517074,
+              -4.548935954369997
+            ],
+            [
+              -8.510657440546728,
+              -1.4371976236665402
+            ],
+            [
+              -1.6287902521938948,
+              -0.6311340138653041
+            ],
+            [
+              -8.850043211731952,
+              -0.18377715966842256
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail.",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -10.018427342427788,
+              -9.512385995230627
+            ],
+            [
+              -10.758755943219416,
+              -7.921987806462321
+            ],
+            [
+              -0.20458563947929115,
+              -3.647241538648646
+            ],
+            [
+              -3.054303750902356,
+              -0.2538451400543896
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 1,
+        "logp": [
+          -4.4807771711252835,
+          -0.22429570992131165
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.1697285739937797,
+      "tokens": 13256,
+      "peak_mib": 8348.73876953125,
+      "concepts": 32
+    },
+    "base1": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.7125955460373024,
+        "first_margin": 0.5887650079171771,
+        "generated_step_p": [
+          0.7125955460373024,
+          0.847564630746193
+        ],
+        "prompt_hash": "1cb9c4d2d2b7fb6db88b90d232654f516fe4df4b5c1957b9a6f583aef3748b08"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.434275096132783,
+              -7.018386738479835
+            ],
+            [
+              -8.213128165055977,
+              -8.675933080180885
+            ],
+            [
+              -0.49001323387989276,
+              -1.0843855961295226
+            ],
+            [
+              -1.530108916102555,
+              -0.30708283554401994
+            ]
+          ],
+          "generated": [
+            "Station",
+            "News.",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.476541613680947,
+              -10.659869769755522
+            ],
+            [
+              -13.535294343466033,
+              -10.472786215257768
+            ],
+            [
+              -0.8515670353716933,
+              -1.8747761586955132
+            ],
+            [
+              -6.797377091498003,
+              -0.30017800846590115
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Music",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.427737829710606,
+              -11.35141940167484
+            ],
+            [
+              -5.47391784019641,
+              -11.89241387104329
+            ],
+            [
+              -0.03909768210309428,
+              -10.293591856797232
+            ],
+            [
+              -0.19828843965273318,
+              -3.0793311796294853
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "Plum",
+            "Plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -20.89553513664064,
+              -6.58171250931328
+            ],
+            [
+              -17.33152935534155,
+              -4.6382250361960295
+            ],
+            [
+              -4.412776130070858,
+              -0.3009582516455951
+            ],
+            [
+              -9.45909617943404,
+              -0.14634821047590185
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "Oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -11.06757353995613,
+              -4.535123768762724
+            ],
+            [
+              -8.86543605997819,
+              -1.5293646454381395
+            ],
+            [
+              -1.3823834368617653,
+              -0.6743391278676312
+            ],
+            [
+              -8.9249334984238,
+              -0.16031953514329988
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail.",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -10.204245231013948,
+              -9.732951719037441
+            ],
+            [
+              -10.675517367506533,
+              -7.717108949786071
+            ],
+            [
+              -0.21985385677060545,
+              -3.3597684013046183
+            ],
+            [
+              -3.266976455917671,
+              -0.24115084414120058
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 0,
+        "logp": [
+          -0.17448305866417416,
+          -6.19672728327365
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cookware",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.1737124380015302,
+      "tokens": 13256,
+      "peak_mib": 8348.73876953125,
+      "concepts": 32
+    },
+    "base2": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.6962086575442609,
+        "first_margin": 0.5752257336584542,
+        "generated_step_p": [
+          0.6962086575442609,
+          0.9626590359844336
+        ],
+        "prompt_hash": "751cc611f363bdfe4f86df77453314c03df049e3d965fa0283b1c43cf9905dd4"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.3890714460771525,
+              -5.95124617758058
+            ],
+            [
+              -9.582812541661392,
+              -8.425198433083121
+            ],
+            [
+              -0.24923809260536126,
+              -1.5721105891236622
+            ],
+            [
+              -1.4257113377556092,
+              -0.30294248543207736
+            ]
+          ],
+          "generated": [
+            "Ship",
+            "News",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.438180669574743,
+              -10.666568562997227
+            ],
+            [
+              -13.813657532378985,
+              -11.049117154061602
+            ],
+            [
+              -0.7852228972794073,
+              -1.229845093210794
+            ],
+            [
+              -5.802569543256532,
+              -0.28993186336289717
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Music",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.339997635011292,
+              -10.87955497660967
+            ],
+            [
+              -5.371423202226929,
+              -11.608618093002338
+            ],
+            [
+              -0.012903385689931768,
+              -9.428101868126742
+            ],
+            [
+              -0.13303002480622161,
+              -3.141765331727596
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "Plum",
+            "Plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -21.479233601062628,
+              -6.9557586234630335
+            ],
+            [
+              -17.714123912792505,
+              -4.77705950069789
+            ],
+            [
+              -1.3069251342209522,
+              -0.494009193837806
+            ],
+            [
+              -6.052521183137199,
+              -0.14008781028992362
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -10.465815955966656,
+              -4.288595602100106
+            ],
+            [
+              -9.212078313619967,
+              -0.852378414321401
+            ],
+            [
+              -1.6610324804957504,
+              -0.31643852294823427
+            ],
+            [
+              -9.134772438289788,
+              -0.07352977899515489
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -10.098979987781423,
+              -8.959479032758079
+            ],
+            [
+              -10.881643409688785,
+              -7.696161597084209
+            ],
+            [
+              -0.035642592136087725,
+              -5.620307266641415
+            ],
+            [
+              -1.8354976170479613,
+              -0.42198892621743533
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 0,
+        "logp": [
+          -1.022124421453285,
+          -1.0226897510577704
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cookware",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.136989826001809,
+      "tokens": 13252,
+      "peak_mib": 8348.73876953125,
+      "concepts": 32
+    },
+    "order1": {
+      "input_key": "a7fb1f347e7de3fa05d5da746fcae0dff618dbc46396dda07bda7f23f8aaf556",
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 53,
+        "answer_offset": 68,
+        "p_first": 0.6962605831049291,
+        "first_margin": 0.5409038476916872,
+        "generated_step_p": [
+          0.6962605831049291,
+          0.8194680259166797
+        ],
+        "prompt_hash": "9fe38f4d3f6cfcce1afc36f72768305073331e88b5fabd0f278722f341ad32c9"
+      },
+      "behavior": [
+        {
+          "cue": "anchor",
+          "left": "hook",
+          "right": "sailor",
+          "logp": [
+            [
+              -7.4804773794067145,
+              -6.7488353867277215
+            ],
+            [
+              -8.006290127038113,
+              -8.447685061159115
+            ],
+            [
+              -0.4321059584597723,
+              -1.1966217998682942
+            ],
+            [
+              -1.3778855418777718,
+              -0.35026779889593646
+            ]
+          ],
+          "generated": [
+            "Station",
+            "News.",
+            "hook",
+            "sailor"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "violin",
+          "left": "cello",
+          "right": "orchestra",
+          "logp": [
+            [
+              -14.525762124386464,
+              -10.84742149758005
+            ],
+            [
+              -13.57331051179753,
+              -10.508404577072303
+            ],
+            [
+              -0.8933459779302854,
+              -1.658292393090563
+            ],
+            [
+              -6.730579271927929,
+              -0.30540408014703124
+            ]
+          ],
+          "generated": [
+            "Music",
+            "Music",
+            "Cello",
+            "Orchestra"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "peach",
+          "left": "plum",
+          "right": "basket",
+          "logp": [
+            [
+              -9.215057683736486,
+              -11.276385960282937
+            ],
+            [
+              -5.472939901100378,
+              -12.004603073192285
+            ],
+            [
+              -0.03869489400548526,
+              -10.530567838628532
+            ],
+            [
+              -0.15880287384050412,
+              -3.552674450347639
+            ]
+          ],
+          "generated": [
+            "Fruity",
+            "Sweet",
+            "Plum",
+            "Plum"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "baker",
+          "left": "tailor",
+          "right": "oven",
+          "logp": [
+            [
+              -21.183393088444983,
+              -6.571484771331523
+            ],
+            [
+              -17.423124605223105,
+              -4.584898117744732
+            ],
+            [
+              -4.065300317806288,
+              -0.3584462471501373
+            ],
+            [
+              -10.213048231955133,
+              -0.13263191916588013
+            ]
+          ],
+          "generated": [
+            "Bread",
+            "Flour",
+            "Oven",
+            "Oven"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "hammer",
+          "left": "pliers",
+          "right": "nail",
+          "logp": [
+            [
+              -10.881029251163566,
+              -4.708721727307072
+            ],
+            [
+              -8.621708228783826,
+              -1.420629003331931
+            ],
+            [
+              -1.3867865066807592,
+              -0.6263282280644934
+            ],
+            [
+              -9.122116572266346,
+              -0.14630441715125264
+            ]
+          ],
+          "generated": [
+            "Strike",
+            "Nail.",
+            "Nail",
+            "Nail"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "cue": "monk",
+          "left": "priest",
+          "right": "abbey",
+          "logp": [
+            [
+              -10.153805060507192,
+              -9.507760025914541
+            ],
+            [
+              -10.908002104746721,
+              -7.985454127279658
+            ],
+            [
+              -0.18316172786295812,
+              -3.7831384707915867
+            ],
+            [
+              -3.2468165029772997,
+              -0.2402293795645503
+            ]
+          ],
+          "generated": [
+            "Peace",
+            "Peace",
+            "Priest",
+            "Abbey"
+          ],
+          "terminated": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "binding": {
+        "pivot": "Basil",
+        "candidates": [
+          "Brian",
+          "Ellen"
+        ],
+        "correct": 0,
+        "logp": [
+          -0.7657119486565838,
+          -1.0413616244377863
+        ]
+      },
+      "free": [
+        {
+          "cue": "chef",
+          "text": "Cook",
+          "terminated": true
+        },
+        {
+          "cue": "nurse",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "hospital",
+          "text": "Care",
+          "terminated": true
+        },
+        {
+          "cue": "kitchen",
+          "text": "Cookware",
+          "terminated": true
+        },
+        {
+          "cue": "knife",
+          "text": "Cut",
+          "terminated": true
+        },
+        {
+          "cue": "spoon",
+          "text": "Food",
+          "terminated": true
+        },
+        {
+          "cue": "soup",
+          "text": "Broth",
+          "terminated": true
+        },
+        {
+          "cue": "steak",
+          "text": "Meat",
+          "terminated": true
+        }
+      ],
+      "seconds": 2.267890780000016,
+      "tokens": 13256,
+      "peak_mib": 8348.73876953125,
+      "concepts": 32
+    }
+  }
+}
