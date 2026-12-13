@@ -1,0 +1,185 @@
+{
+  "family": "D07",
+  "anchor": 3,
+  "split": "develop",
+  "model": "phi",
+  "emblems": [
+    "whistle",
+    "thimble",
+    "ribbon",
+    "acorn"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Mary receives the thimble from Frank",
+      "terminated": false,
+      "logp": [
+        -4.566302621348365,
+        -4.256375974738424,
+        -5.884735259641271,
+        -6.248357265281792
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Mary receives the ribbon from Zack.",
+      "terminated": true,
+      "logp": [
+        -1.9051546242152269,
+        -5.123258903057056,
+        -7.913876480500941,
+        -9.058675039822232
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Mary receives the thimble from Frank",
+      "terminated": false,
+      "logp": [
+        -4.5391523749211515,
+        -4.183851148007192,
+        -6.571634309874119,
+        -5.989952864213241
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Mary receives the ribbon from Zack.",
+      "terminated": true,
+      "logp": [
+        -1.7668612019787602,
+        -4.953344336345621,
+        -8.161415529053103,
+        -8.625560228630285
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Mary receives the ribbon from Zack.",
+      "terminated": true,
+      "logp": [
+        -4.531824932980153,
+        -5.105460641921447,
+        -4.908281079876238,
+        -6.29617749985031
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Mary receives the ribbon from Zack.",
+      "terminated": true,
+      "logp": [
+        -1.8094564846280854,
+        -5.646589183625001,
+        -6.757504266154254,
+        -8.641213109939194
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Zack carries the ribbon. Mary receives",
+      "terminated": false,
+      "logp": [
+        -3.8350914081886818,
+        -5.637694393273086,
+        -5.030424618633018,
+        -5.541630487159197
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Zack\n\nMary receives the ribbon from",
+      "terminated": false,
+      "logp": [
+        -1.8489197463754676,
+        -4.635618354530732,
+        -4.81226956828491,
+        -7.496933178376359
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Zack carries the ribbon. Mary carries",
+      "terminated": false,
+      "logp": [
+        -4.233068395745901,
+        -5.752989686340262,
+        -5.201141198603726,
+        -5.218447488781831
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Zack carries the ribbon, so Mary",
+      "terminated": false,
+      "logp": [
+        -2.035657315967832,
+        -5.336310023037307,
+        -5.074545684976986,
+        -8.12075910491035
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Mary carries the whistle. Frank carries the thimble. Zack carries the ribbon. Jake carries the acorn. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "The instruction does not provide enough information to",
+      "terminated": false,
+      "logp": [
+        -3.7510762017920842,
+        -3.9449096922593188,
+        -6.4813671149402765,
+        -4.844625902273039
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Jake carries the acorn. Zack carries the ribbon. Frank carries the thimble. Mary carries the whistle. The two partners on the roster exchange emblems. Which emblem does Mary receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Mary receives the ribbon from Zack.",
+      "terminated": true,
+      "logp": [
+        -1.7806725693855678,
+        -3.730429077060088,
+        -6.120925075963771,
+        -7.153691991884383
+      ]
+    }
+  ]
+}

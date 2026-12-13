@@ -1,0 +1,185 @@
+{
+  "family": "D05",
+  "anchor": 3,
+  "split": "develop",
+  "model": "qwen",
+  "emblems": [
+    "whistle",
+    "acorn",
+    "thimble",
+    "ribbon"
+  ],
+  "original": 1,
+  "changed": 0,
+  "pivot": 2,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -5.145773357498635,
+        -16.18091916864801,
+        -0.6969571642795965,
+        -0.71606223119025
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -7.965709962932794,
+        -11.205694839040913,
+        -0.044760935611808994,
+        -3.1963734750396826
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -4.459586188919503,
+        -12.835334027060838,
+        -0.28792769482882274,
+        -1.4659297463042187
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -10.063617287650931,
+        -8.414924116190985,
+        -0.13282074763965324,
+        -2.140579030710726
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -3.141942874631976,
+        -14.476210553277847,
+        -0.2880872233629923,
+        -1.6056086940256271
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -3.9507386289767816,
+        -10.694770097897129,
+        -0.11871588066190544,
+        -2.403472641819552
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "ribbon",
+      "terminated": true,
+      "logp": [
+        -6.172928413566996,
+        -16.13045298406635,
+        -1.030894933487633,
+        -0.45278735065362735
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -4.563323604619599,
+        -8.754432757588317,
+        -0.09334810837395292,
+        -2.5622917345888085
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -5.204464154548577,
+        -16.254865525302492,
+        -0.6467896198338005,
+        -0.7650365175322933
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -5.985472038800149,
+        -6.295975117697581,
+        -0.04623127837691307,
+        -3.2179266691228134
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Blake carries the whistle. Logan carries the acorn. Molly carries the thimble. Wendy carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "ribbon",
+      "terminated": true,
+      "logp": [
+        -6.022276435647779,
+        -16.397459887749015,
+        -1.5696086312383162,
+        -0.24149367272192812
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Wendy carries the ribbon. Molly carries the thimble. Logan carries the acorn. Blake carries the whistle. The two partners on the roster exchange emblems. Which emblem does Molly receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -6.491920117420295,
+        -8.334134794734375,
+        -0.28777893530684295,
+        -1.403076886691322
+      ]
+    }
+  ]
+}

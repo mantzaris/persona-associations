@@ -22,6 +22,9 @@ def pilot(model):
         print(model,samples[-1],flush=True)
     atomic_json(OUT/f"pilot_{model}.json",dict(calibration=cal,replay=replay,benchmarks=samples,behavior=reader.behavioral(h)))
 def run(stage,opts,device):
+    if len(opts)>1 and opts[1]=="analogy":
+        from .analogy import run as analogy
+        return analogy("develop" if stage=="pilot" else "evaluate",opts[0])
     if stage=="pilot" and len(opts)>1:
         reader=Model(opts[0]);families=json_at(OUT/"materials.json")[:8];records=[]
         for ai,(q,a) in enumerate(ANCHORS):

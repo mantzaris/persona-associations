@@ -1,0 +1,185 @@
+{
+  "family": "D06",
+  "anchor": 3,
+  "split": "develop",
+  "model": "phi",
+  "emblems": [
+    "ribbon",
+    "whistle",
+    "acorn",
+    "thimble"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the whistle from David.",
+      "terminated": false,
+      "logp": [
+        -6.792566250007696,
+        -5.337552356388753,
+        -6.5362174815223195,
+        -5.072063792298804
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the whistle from David.",
+      "terminated": false,
+      "logp": [
+        -4.443265972377283,
+        -5.051337647437613,
+        -6.260467278371687,
+        -5.646750879823322
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Gus receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -7.345917624001405,
+        -7.431173550053366,
+        -6.735732091820883,
+        -5.467176446081526
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Gus receives the whistle from his partner",
+      "terminated": false,
+      "logp": [
+        -4.594354305719432,
+        -6.090175725409275,
+        -5.9463864569798925,
+        -5.606591985983045
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -7.680474340533789,
+        -6.216267969190234,
+        -7.762497537791788,
+        -4.989625487535437
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the whistle from David.",
+      "terminated": false,
+      "logp": [
+        -4.894138837620375,
+        -5.30829382026457,
+        -6.604421074981325,
+        -5.725765549962396
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -4.428864849909703,
+        -3.709312072364984,
+        -3.8413410212640366,
+        -1.7275980002245355
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -2.7909543399663295,
+        -3.159500465357047,
+        -4.197006228002339,
+        -3.0128133215320436
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Gus receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -4.470800914710951,
+        -3.2729523568879784,
+        -3.9374366557442655,
+        -1.6866268594341123
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -2.4558170981414205,
+        -2.384858726320731,
+        -4.394992069529172,
+        -3.080659653546113
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Gus carries the ribbon. David carries the whistle. Paula carries the acorn. Pete carries the thimble. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Gus receives the whistle from their partner",
+      "terminated": false,
+      "logp": [
+        -4.3784734951148385,
+        -3.958412579539055,
+        -4.0555677891737885,
+        -1.667819612832254
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Pete carries the thimble. Paula carries the acorn. David carries the whistle. Gus carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Gus receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -2.6770096747398346,
+        -2.8038658892915045,
+        -4.056748676041328,
+        -3.2163758627270487
+      ]
+    }
+  ]
+}

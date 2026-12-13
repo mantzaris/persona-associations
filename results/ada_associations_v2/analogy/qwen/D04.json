@@ -1,0 +1,185 @@
+{
+  "family": "D04",
+  "anchor": 3,
+  "split": "develop",
+  "model": "qwen",
+  "emblems": [
+    "whistle",
+    "acorn",
+    "ribbon",
+    "thimble"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -12.057148302337886,
+        -1.8284779702703176,
+        -4.130791834035637,
+        -0.19634398066151515
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -0.2595486229265835,
+        -9.787615676025819,
+        -3.576350312570589,
+        -1.6094996827928159
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -12.261097718647967,
+        -2.9644313163267872,
+        -3.1608915184477246,
+        -0.10103009816398474
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -0.3214145910115816,
+        -10.201477527409649,
+        -2.5282490513857665,
+        -1.6392910057554384
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -11.911830435143195,
+        -2.9779524132275883,
+        -5.51670097557143,
+        -0.05722167336095001
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "whistle",
+      "terminated": true,
+      "logp": [
+        -0.3402263314736417,
+        -6.934614762146277,
+        -5.362687093756395,
+        -1.2655302656358272
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -12.253142254660895,
+        -4.17034913385248,
+        -1.915204398178967,
+        -0.18608061985337476
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -2.937700208560654,
+        -10.17180053316741,
+        -0.19876330399416428,
+        -2.0821646646059353
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -13.3088965685363,
+        -4.077008086759215,
+        -2.495068565332864,
+        -0.11070160288109887
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -1.8196934154548794,
+        -7.3978030610624,
+        -1.0748381022232452,
+        -0.7114680221005517
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Kara carries the whistle. Ivan carries the acorn. Gwen carries the ribbon. Hal carries the thimble. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "thimble",
+      "terminated": true,
+      "logp": [
+        -11.898269880881411,
+        -4.413138932030769,
+        -1.574614680856192,
+        -0.25776023690565286
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Hal carries the thimble. Gwen carries the ribbon. Ivan carries the acorn. Kara carries the whistle. The two partners on the roster exchange emblems. Which emblem does Kara receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -1.7285025162461651,
+        -8.69297565086539,
+        -0.3594378367882484,
+        -2.116398280324981
+      ]
+    }
+  ]
+}

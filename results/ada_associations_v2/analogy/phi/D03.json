@@ -1,0 +1,185 @@
+{
+  "family": "D03",
+  "anchor": 3,
+  "split": "develop",
+  "model": "phi",
+  "emblems": [
+    "whistle",
+    "thimble",
+    "acorn",
+    "ribbon"
+  ],
+  "original": 3,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Olive receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -4.04684611010465,
+        -4.352755177537975,
+        -4.216119420792051,
+        -7.477994519242077
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Olive receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -2.281044674878432,
+        -4.7667788240460665,
+        -6.07647557222961,
+        -9.788923287085849
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Olive receives the ribbon from Rex.",
+      "terminated": false,
+      "logp": [
+        -4.209524626833745,
+        -4.215974346675089,
+        -4.647919912261708,
+        -7.271373000725661
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Olive receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -2.4298276119549684,
+        -5.081037113783279,
+        -6.2346694534137095,
+        -9.762159693160433
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Olive receives the ribbon from Rex.",
+      "terminated": false,
+      "logp": [
+        -4.581416457255298,
+        -4.891486765907579,
+        -3.9420549013312964,
+        -7.714055474099255
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Olive receives the ribbon from Rex.",
+      "terminated": false,
+      "logp": [
+        -1.788925755632212,
+        -5.300716816699163,
+        -5.41231750346901,
+        -9.346653176426644
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Rex",
+      "terminated": true,
+      "logp": [
+        -3.554181310467531,
+        -4.414229892029646,
+        -3.980115722479502,
+        -4.853756502087841
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Rita carries the acorn. Rex",
+      "terminated": false,
+      "logp": [
+        -1.77571616911653,
+        -4.194930965556697,
+        -4.312483910792059,
+        -7.812140491325608
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Rex",
+      "terminated": true,
+      "logp": [
+        -3.039195470530927,
+        -4.25328038959722,
+        -5.423014757842508,
+        -3.3325473738847644
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Rita carries the acorn. Rex",
+      "terminated": false,
+      "logp": [
+        -1.907010421386151,
+        -4.072607584779902,
+        -5.184060612644143,
+        -7.727055185026647
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Olive carries the whistle. Laura carries the thimble. Rita carries the acorn. Rex carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Rex carries the ribbon. The two",
+      "terminated": false,
+      "logp": [
+        -3.3149839670001326,
+        -3.805025366956114,
+        -4.7413408574633795,
+        -4.917055477062756
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Rex carries the ribbon. Rita carries the acorn. Laura carries the thimble. Olive carries the whistle. The two partners on the roster exchange emblems. Which emblem does Olive receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Rita carries the acorn. Rex",
+      "terminated": false,
+      "logp": [
+        -1.8599293446150096,
+        -3.884876862524962,
+        -5.3492820705092194,
+        -8.567165511892783
+      ]
+    }
+  ]
+}

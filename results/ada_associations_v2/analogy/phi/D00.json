@@ -1,0 +1,185 @@
+{
+  "family": "D00",
+  "anchor": 3,
+  "split": "develop",
+  "model": "phi",
+  "emblems": [
+    "whistle",
+    "acorn",
+    "ribbon",
+    "thimble"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Roger carries the acorn. Carol carries",
+      "terminated": false,
+      "logp": [
+        -8.671541660555881,
+        -5.6159269905308555,
+        -8.443071814422117,
+        -8.149904513290528
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "The instruction implies that Leon, who initially",
+      "terminated": false,
+      "logp": [
+        -4.013203323047886,
+        -5.36350322300647,
+        -7.741355215821561,
+        -7.569870206074337
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Carol carries the ribbon. The two partners",
+      "terminated": false,
+      "logp": [
+        -8.478264907765288,
+        -6.793489585285902,
+        -6.917709694701849,
+        -8.451939213353697
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "The instruction implies that Leon, who initially",
+      "terminated": false,
+      "logp": [
+        -3.887091843837101,
+        -5.858667741802272,
+        -6.807453527496183,
+        -7.214321843623158
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Roger carries the acorn. Carol carries",
+      "terminated": false,
+      "logp": [
+        -8.151309522494682,
+        -6.920092180107509,
+        -7.578179199487451,
+        -8.569673707793223
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -2.4818474703412132,
+        -4.595460692838151,
+        -7.683683945917596,
+        -8.494809487138255
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -3.5675316318304806,
+        -3.8859673789519515,
+        -1.9265364200505974,
+        -2.4787502474317282
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -0.8548997773604889,
+        -3.381520845613631,
+        -3.136116207284459,
+        -3.8469553343508416
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -3.386515168085474,
+        -3.1433946401684545,
+        -2.7377825056859026,
+        -2.0788004884347604
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "ribbon",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -0.8924708267356344,
+        -2.4971315737510364,
+        -4.452268206812788,
+        -3.958036541898694
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Leon carries the whistle. Roger carries the acorn. Carol carries the ribbon. Joel carries the thimble. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Ribbon",
+      "terminated": true,
+      "logp": [
+        -3.2637462528106505,
+        -3.588627034261668,
+        -2.25723181526426,
+        -2.4603589425049113
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Joel carries the thimble. Carol carries the ribbon. Roger carries the acorn. Leon carries the whistle. The two partners on the roster exchange emblems. Which emblem does Leon receive from their partner? Reply with one emblem word.",
+      "expected": "acorn",
+      "generated": "Whistle",
+      "terminated": true,
+      "logp": [
+        -0.6685851887685041,
+        -3.631891008755159,
+        -3.815428775781773,
+        -4.2034778014699015
+      ]
+    }
+  ]
+}

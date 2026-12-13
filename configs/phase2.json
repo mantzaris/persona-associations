@@ -1,0 +1,77 @@
+{
+  "seed": 713209,
+  "split": {
+    "development": "D00-D07",
+    "evaluation": "E08-E39"
+  },
+  "primary_panel": 32,
+  "primary_model": "qwen",
+  "practical_difference": 0.01,
+  "bootstrap_families": 10000,
+  "primary_anchors": "two highest minimum all-six development retention rates in different domains, shared across models",
+  "natural": "all 6 canonical answer-and-stop sequences and matched within-model positions on both anchors",
+  "behavior": {
+    "min_valid": 0.9,
+    "min_cross_rewrite_r": 0.35,
+    "max_closed_order_flip": 0.1,
+    "min_free_rewrite_agreement": 0.5,
+    "min_free_scored_mass": 0.01,
+    "baseline_selection": "grouped leave-one-family-out development MSE"
+  },
+  "graphs": {
+    "large_primary_anchor": {
+      "E08": 256,
+      "E09-E11": 128,
+      "E12-E15": 64
+    },
+    "community": "greedy weighted modularity of the symmetrized graph",
+    "display_topk": [
+      5,
+      10
+    ],
+    "layout": "ForceAtlas2"
+  },
+  "temporal": {
+    "development_per_kind": 4,
+    "evaluation_per_kind": 8,
+    "endpoint_min_fraction": 0.75,
+    "checkpoints": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ]
+  },
+  "intervention": "primary lower bound above .01, signed quartet lower bound above zero, development-reliable held-out network predictor beats zero and strongest development baseline by positive lower confidence bounds",
+  "atlas_cases": [
+    "C03 foot",
+    "C01 chicken",
+    "C04 chicken",
+    "C02 key",
+    "E08 foot",
+    "E09 chicken",
+    "E10 key",
+    "E11 chef",
+    "most stable held-out cue by mean absolute change",
+    "largest held-out change repeated in direction"
+  ],
+  "instructed_analogy": {
+    "role": "development repair, prompted relational transfer, separate from distant-semantic and causal gates",
+    "evaluation": "all held-out rosters at first anchor; six histories and two reversed mapping orders",
+    "criteria": {
+      "valid": 0.9,
+      "max_mapping_flips": 0.1,
+      "min_rewrite_r": 0.35
+    },
+    "ridge_penalty": 1,
+    "baselines": [
+      "zero",
+      "recency",
+      "hidden",
+      "explicit roster rule"
+    ]
+  }
+}

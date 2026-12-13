@@ -79,3 +79,18 @@ The starting release was `64eaee3993918f3013a8b7730bbce7708e77ea4b`. The working
 The initial three Qwen anchors matched all 144 development outputs. Phi frequently answered in another format or gave an incorrect digit. A development-only recovery bank tests questions on entire families. Every original outcome and excluded candidate remains in the record. The complete-word instrument replays finite word-prefix trees with an ancestor-only attention mask. Qwen took 1.27, 3.95 and 14.84 seconds per development history for 32, 64 and 128 concepts. This supported adding one six-history 256-concept comparison while keeping 32 independent held-out families. Native Gephi Toolkit 0.10.1 was retrieved to the ignored project cache for import and rendering.
 
 Run the isolated stages with `.venv/bin/python scripts/phase2.py STAGE [OPTIONS]`. Every completed history and temporal checkpoint can be resumed. See the frozen protocol and the Phase 2 data dictionary for the stage order.
+
+## 2026-12-13 · Phase 2 prospective lock
+
+All eight development families qualified on the two corrected anchors for both subjects. The original three questions and every recovery attempt remain in the release. Two-wording movement audits passed all 160 model-family-rewrite checks. The two automated reviewers supplied 280 independent votes each and an independent third local model adjudicated 84 disagreements. Native Gephi Toolkit imported the directed C03 display network. Its automatic canvas rescaling was corrected in the native renderer to retain legible labels at the saved coordinates.
+
+The development-only decision table and the full fitted coefficients are in `plan/Phase_2_Protocol.md` and `results/ada_associations_v2/freeze.json`. The new distant-behavior batteries failed their cross-rewrite reliability gates. An additional pre-evaluation instructed analogy also failed reliability. These failures keep behavior descriptive and the causal experiment gated. Development time endpoints were discriminable on ordinary topics, with unresolved separation on controlled partnerships.
+
+| Stage at lock | Status | Resume command after remote protocol verification |
+|---|---|---|
+| Archive, calibration, development, reviewers and numerical audits | Complete | Read `freeze.json` and `numerical_*.json` |
+| Held-out rosters and analogies | Pending | `scripts/phase2.py evaluate MODEL`, then `evaluate MODEL analogy` |
+| Diagnostic controls and time | Pending | `controls qwen`, then `temporal evaluate` |
+| Analysis, atlas, reports and release | Pending | `analysis`, `check`, `atlas`, then the report build |
+
+No held-out model outcomes had been acquired at the protocol lock.

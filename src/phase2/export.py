@@ -42,7 +42,11 @@ def export(key,names,nodes,p,info,r=None,logs=None):
             g.add_edge(row["source"],row["target"],weight=weight,**attrs,
                 **{k:v for k,v in row.items() if k not in ("source","target")})
         path=NET/(key+"_"+kind+(".gexf.gz" if len(names)>32 else ".gexf"))
-        nx.write_gexf(g,path,prettyprint=False)
+        if path.suffix==".gz":
+            with path.open("wb") as raw, gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0) as stream:
+                nx.write_gexf(g,stream,prettyprint=False)
+        else:
+            nx.write_gexf(g,path,prettyprint=False)
         h=nx.read_gexf(path)
         assert h.is_directed() and set(h)==set(g) and h.number_of_edges()==g.number_of_edges()
         assert all(math.isclose(float(h[u][v]["weight"]),v0["weight"],abs_tol=1e-15) and h[u][v]["B_minus_A"]==v0["B_minus_A"] for u,v,v0 in g.edges(data=True))

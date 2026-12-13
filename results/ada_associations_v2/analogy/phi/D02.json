@@ -1,0 +1,185 @@
+{
+  "family": "D02",
+  "anchor": 3,
+  "split": "develop",
+  "model": "phi",
+  "emblems": [
+    "acorn",
+    "thimble",
+    "whistle",
+    "ribbon"
+  ],
+  "original": 1,
+  "changed": 2,
+  "pivot": 0,
+  "rows": [
+    {
+      "variant": "base1",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the whistle from Iris.",
+      "terminated": true,
+      "logp": [
+        -8.970723398284546,
+        -6.084696678998513,
+        -9.529031344375671,
+        -11.93503705336518
+      ]
+    },
+    {
+      "variant": "base1",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the whistle from Iris.",
+      "terminated": true,
+      "logp": [
+        -5.47909431080167,
+        -5.188550801994438,
+        -10.329513323279741,
+        -11.864238828500696
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Max receives the whistle from Iris.",
+      "terminated": true,
+      "logp": [
+        -9.243766055986821,
+        -7.1656071100229015,
+        -9.049543030684084,
+        -11.709983031758664
+      ]
+    },
+    {
+      "variant": "relation1",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Max receives the whistle from Iris.",
+      "terminated": true,
+      "logp": [
+        -5.165173114774237,
+        -5.524230806854385,
+        -8.823162164351267,
+        -10.747913316964175
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the thimble from Ty",
+      "terminated": false,
+      "logp": [
+        -8.465635710623044,
+        -5.647529196760295,
+        -9.42303813087786,
+        -10.187923633045912
+      ]
+    },
+    {
+      "variant": "order1",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the whistle from Iris.",
+      "terminated": true,
+      "logp": [
+        -5.221862887948335,
+        -4.409899976518596,
+        -9.11735342653347,
+        -10.516861557220194
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Hugo receives the thimble from",
+      "terminated": false,
+      "logp": [
+        -7.602878419847194,
+        -4.166236772721767,
+        -3.684843556074191,
+        -5.123653024779826
+      ]
+    },
+    {
+      "variant": "base2",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the whistle.",
+      "terminated": true,
+      "logp": [
+        -3.718004400663537,
+        -2.618521288934548,
+        -3.471189104016463,
+        -5.006634459723462
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Hugo carries the ribbon. Since Hugo",
+      "terminated": false,
+      "logp": [
+        -7.727105267340624,
+        -3.828756689770964,
+        -4.603066319360533,
+        -5.223827844414116
+      ]
+    },
+    {
+      "variant": "relation2",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "whistle",
+      "generated": "Max receives the whistle from their partner.",
+      "terminated": false,
+      "logp": [
+        -3.6084586834555394,
+        -1.8575737796710197,
+        -5.103124974140283,
+        -5.54818764595737
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 0,
+      "prompt": "Max carries the acorn. Ty carries the thimble. Iris carries the whistle. Hugo carries the ribbon. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Hugo carries the ribbon. Max carries",
+      "terminated": false,
+      "logp": [
+        -7.340371861586357,
+        -4.9760391949353755,
+        -3.1253037696953063,
+        -4.571842204065154
+      ]
+    },
+    {
+      "variant": "order2",
+      "mapping_order": 1,
+      "prompt": "Hugo carries the ribbon. Iris carries the whistle. Ty carries the thimble. Max carries the acorn. The two partners on the roster exchange emblems. Which emblem does Max receive from their partner? Reply with one emblem word.",
+      "expected": "thimble",
+      "generated": "Max receives the whistle.",
+      "terminated": true,
+      "logp": [
+        -3.556037341028008,
+        -2.6554822138080847,
+        -3.804448608445858,
+        -4.1620596328834525
+      ]
+    }
+  ]
+}
