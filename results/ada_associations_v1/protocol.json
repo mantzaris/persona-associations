@@ -1,0 +1,262 @@
+{
+  "study": "ada_associations_v1",
+  "status": "prospective automated review",
+  "measurement_digest": "8429d677b51aaec1550486be5c52178f1c7c04a32f33fffb48f9ca4bad740be7",
+  "code_commit": "dc07f15b7746841057aaa7839d7af9bf9e508e42",
+  "config": {
+    "study": "ada_associations_v1",
+    "seed": 125713,
+    "models": {
+      "1.5B": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "7B": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "layers": [
+      0,
+      7,
+      14,
+      21,
+      28
+    ],
+    "primary_layer": 21,
+    "primary_panel": "primary",
+    "batch": 16,
+    "anchor_limit": 10,
+    "choice_limit": 10,
+    "draws": 10000,
+    "alpha_grid": [
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "practical_T": 0.0025,
+    "practical_loss_reduction": 0.05,
+    "anchor_gate": 0.8,
+    "choice_gate": 0.9,
+    "formal_confirmation": "local automated review and development gates",
+    "precision": "bfloat16",
+    "example_order": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "system": "You are a helpful assistant.",
+    "scope": "Prospective evaluation under the fully automated review amendment",
+    "reviewers": {
+      "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+      "microsoft/Phi-4-mini-instruct": "cfbefacb99257ffa30c83adab238a50856ac3083"
+    }
+  },
+  "files": {
+    "review_decisions.csv": "fb26f0336e59f2ac2a0a60e74f7a7337cd193060a569291161664e64f20999db",
+    "candidate_decisions.csv": "d9a3d6e00da1403efffb8b61f65e1ae82ea24f460a50704a640a5208e530adbd",
+    "screened_materials.json": "6edf7935095650bd9a53a22649d08d4221b6157492d38b68619cdc48df1b695c",
+    "calibration_words.json": "3fbc99e70a17bdd25e30e7b3ef716f0d63fd6699fb068bde5aca0e55ebd74249",
+    "topic_subjects.csv": "6f06d6319ebefa99bf7f39744b655424a15e85fc31880238915bc6ba81dcbc68",
+    "causal.json": "f63e3d70f2f3cb8688523cad4492eb7d3ea3c57369b3baa0d6bf99089894d741",
+    "requirements.lock": "075dabd5f5d693a6f64a553d4e4f80b01a84df41d66451cab02c8def790fe792",
+    "requirements.txt": "77800bf7267ffc02825153ad08f4a4e63e6ce4f6c1391ccf926b18c31de14ab1",
+    "wordnet.py": "f107154518d5a390512f93de666372d105c8d4c9791d22fd80f5f5856f73e990",
+    "summaries.py": "70d1206d31f69bad3f269da1bb77a702be093c9d6de49bdbc8a5e9aa994a7e46",
+    "prediction.py": "5dbb8a69f8660a0d61bcc5156cc5fa584103fa2874550b54861bed24ea3b5bfb",
+    "analysis.py": "dc41e7022515bb566936cf6a9db1df622193b6a46e049abfd39b6df0ec626696",
+    "dynamics.py": "5c686049919adebbbb3a0dd7af317474678de7ac0423acde53e84479d4963d14",
+    "populations.py": "64fd4ee98c5794456b458090e191f89d6b0f8f61210ab5c78fb27c8b3e0c9bd1",
+    "material_review.py": "42b3c64cfe0c70e4aa41d53e0c929bb3b3e196e9e11979adb4aed787bf32b4e0",
+    "review.py": "c28275625c088382b78ca0c5e57a46bb84e564af1edc6249d1d07631cbe16391",
+    "robustness.py": "da1b0e58b81d3e53913d4f80cf557922299ce71c13013c84a87e828df59db6e6",
+    "domains.py": "fd9ad8de1fc71e8a8b0904858fffda22c65aa1d6003277dbc20da90960b585ff"
+  },
+  "dynamics_source": "5c686049919adebbbb3a0dd7af317474678de7ac0423acde53e84479d4963d14",
+  "items": {
+    "pilot": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "develop": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "evaluate": [
+      0,
+      1,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "reserve": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "quartets": {
+    "primary": [
+      0,
+      2,
+      5
+    ],
+    "second": [
+      1,
+      3,
+      4,
+      5
+    ]
+  },
+  "primary_eligible": {
+    "anchor": true,
+    "choice": true,
+    "proximal": true,
+    "reviewer_sanity": true,
+    "alignment": true
+  },
+  "target_and_supply": {
+    "target": 42300,
+    "available": 55,
+    "selected": 55,
+    "original_eligible": [
+      "E02",
+      "E04",
+      "E06",
+      "E09",
+      "E11",
+      "E16",
+      "E20",
+      "E21",
+      "E24",
+      "E27",
+      "E30",
+      "E32"
+    ],
+    "offered_new": 128,
+    "valid_writers": 112,
+    "eligible_new": 87,
+    "unmatchable": [],
+    "eligible_items": [
+      0,
+      1,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "rule": "Select all eligible topics up to the development target; order by seeded ID before pairing."
+  },
+  "attempted_pairs": 55,
+  "anchors_per_pair": 2,
+  "prefixes": 440,
+  "primary_measure": "Complete-word probability summed over initial capitalization and spacing, with immediate assistant turn termination. Off-diagonal additive residual.",
+  "sequence": [
+    "H1",
+    "H2",
+    "H1g"
+  ],
+  "formal_rules": "Complete natural pairs; two-sided 95% pair bootstrap lower bound above zero, gate order, positive controls. H2 also beats zero. H1g also exceeds frequency-stratified joint-label null.",
+  "practical_margins": {
+    "H1": 0.0025,
+    "H2_relative": 0.05
+  },
+  "anchor_JS_subset": 1.0291668749494123e-05,
+  "primary_layer": 21,
+  "small_model": "Identical locked pairs; small-model calibration failures reported; compare common complete subset.",
+  "phase_workload": {
+    "primary_blocks": 110,
+    "primary_forks": 38720,
+    "gold_seconds_per_development_block": 14.24690574179937,
+    "primary_word_gpu_hours_estimate": 0.4353221198883141,
+    "secondary_panel_pairs": 8,
+    "controlled_scenarios": 12
+  },
+  "anchors": "Permit a literal final period on Yes, No, and North. Numeric-only questions require the registered digit. All four exact tokens and termination must agree.",
+  "figure_order": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "H3": "Four development and twelve evaluation families; fixed schedules, open-loop and prospective one-step MSE. An input-driven two-state competitor has the same conditional mean as gradual decay.",
+  "H4": "Requires lower 95% limit above zero for the controlled natural Q and Y contrasts and both advantages over order-only, on independent evaluation scenarios. If eligible, validate intervention readouts on discovery-only material.",
+  "robustness": "First eight locked pairs at anchor zero: alternative association prompt and carrier, a shared post-cue token, and singleton versus batched complete choices.",
+  "dependence": "Leave out all pairs containing each of eight coarse automated library subjects, assigned before seeing outcomes.",
+  "seed": 125713,
+  "draws": 10000,
+  "engineering": "Full prefix replay for primary branches, verified cache used for literal spelling likelihood. Default microbatch 16.",
+  "workload": [
+    {
+      "stage": "evaluate",
+      "model": "7B",
+      "blocks": 110,
+      "base_p50_s": 5.610784415002854,
+      "base_p90_s": 17.69805644629887,
+      "word_mean_s": 14.24690574179937,
+      "estimated_hours": 0.6067627547911791,
+      "projected_base_mib": 63.26550483703613,
+      "calibration": "Development ordinary base blocks and pilot/development word runs. Extra literal suffix measurements and trajectory forks excluded."
+    },
+    {
+      "stage": "replicate",
+      "model": "1.5B",
+      "blocks": 110,
+      "base_p50_s": 2.728726770998037,
+      "base_p90_s": 14.157822713001952,
+      "word_mean_s": 9.177216694983388,
+      "estimated_hours": 0.3637927170160991,
+      "projected_base_mib": 39.29343223571777,
+      "calibration": "Development ordinary base blocks and pilot/development word runs. Extra literal suffix measurements and trajectory forks excluded."
+    },
+    {
+      "stage": "second",
+      "model": "7B",
+      "blocks": 17,
+      "base_p50_s": 5.610784415002854,
+      "base_p90_s": 17.69805644629887,
+      "word_mean_s": 14.24690574179937,
+      "estimated_hours": 0.09377242574045495,
+      "projected_base_mib": 9.777396202087402,
+      "calibration": "Development ordinary base blocks and pilot/development word runs. Extra literal suffix measurements and trajectory forks excluded."
+    },
+    {
+      "stage": "controls",
+      "model": "7B",
+      "blocks": 50,
+      "base_p50_s": 5.610784415002854,
+      "base_p90_s": 17.69805644629887,
+      "word_mean_s": 14.24690574179937,
+      "estimated_hours": 0.2758012521778087,
+      "projected_base_mib": 28.757047653198242,
+      "calibration": "Development ordinary base blocks and pilot/development word runs. Extra literal suffix measurements and trajectory forks excluded."
+    }
+  ],
+  "instrument_checks": {
+    "word_max_log_replay_error": 1.0,
+    "literal_termination": true,
+    "unaligned_blocks": "supplied sensitivity only"
+  },
+  "digest": "b1162ae0b3be64c0993b0d45e2277d45b296f657be269607b2c6748b6163826b"
+}
