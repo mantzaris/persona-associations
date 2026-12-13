@@ -46,6 +46,7 @@ python scripts/study.py intervene
 python scripts/study.py robustness
 python scripts/study.py audit-choices
 python scripts/study.py dynamics --model 7B
+python scripts/study.py source-sensitivity
 ~~~
 
 The four gated base stages require the local registration to match the one committed in Git. Calibration estimates are recomputed from pilot and development units. Prospective coefficient tuning uses development topics. All held-out items, histories and layer choices come from the registration. The first eight locked pairs also receive a second vocabulary and prompt-format checks. The restricted causal study depends on the four registered controlled contrasts. Timing fields, allocator usage and small floating-point discrepancies can vary with hardware and library kernels.
