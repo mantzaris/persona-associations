@@ -31,7 +31,40 @@ def coordinates(names,p,groups):
     x-=.5*(x.max(0)+x.min(0))
     x/=max(np.abs(x).max(),1.e-10)
     return x.tolist()
-def graph(ax,names,xy,groups,sizes,weights,keep,difference=False,focus=None,labels=None):
+def spaced_labels(ax, names, xy, fontsize):
+    """Place text around the measured positions in display space."""
+    from matplotlib.transforms import Bbox
+    ax.figure.canvas.draw()
+    renderer = ax.figure.canvas.get_renderer()
+    extent = ax.get_window_extent(renderer)
+    points = ax.transData.transform(xy)
+    occupied = [Bbox.from_bounds(x-2.5,y-2.5,5,5) for x,y in points]
+    candidates = [(0,5,"center","bottom"),(4,1,"left","bottom"),(-4,1,"right","bottom"),
+                  (0,-4,"center","top"),(5,-2,"left","top"),(-5,-2,"right","top"),
+                  (0,10,"center","bottom"),(0,-10,"center","top")]
+    for name, pos in zip(names, xy):
+        label = ax.annotate(name,pos,textcoords="offset points",xytext=(0,5),
+                            fontsize=fontsize,color=INK,zorder=5,
+                            path_effects=[pe.withStroke(linewidth=1.7,foreground="white",alpha=.95)])
+        best = None
+        for rank,(dx,dy,ha,va) in enumerate(candidates):
+            label.set(position=(dx,dy),ha=ha,va=va)
+            box = label.get_window_extent(renderer).expanded(1.05,1.08)
+            overlaps = sum(box.overlaps(other) for other in occupied)
+            fits = extent.contains(*box.min) and extent.contains(*box.max)
+            score = (not fits, overlaps, rank)
+            if best is None or score < best[0]:
+                best = (score,dx,dy,ha,va,box)
+            if fits and overlaps == 0:
+                break
+        _,dx,dy,ha,va,box = best
+        label.set(position=(dx,dy),ha=ha,va=va)
+        occupied.append(box)
+        if abs(dy) >= 10:
+            ax.annotate("",pos,xytext=(dx,dy),textcoords="offset points",zorder=4,
+                        arrowprops=dict(arrowstyle="-",lw=.4,color="#6e8290",shrinkA=0,shrinkB=2))
+
+def graph(ax,names,xy,groups,sizes,weights,keep,difference=False,focus=None,labels=None,spaced_size=None):
     ax.set_aspect("equal")
     ax.set_xlim(-1.23,1.23);ax.set_ylim(-1.17,1.17);ax.axis("off")
     pos=np.asarray(xy);n=len(names)
@@ -45,6 +78,11 @@ def graph(ax,names,xy,groups,sizes,weights,keep,difference=False,focus=None,labe
             linewidth=.16+1.6*intensity,mutation_scale=3+5.2*intensity,color=color,
             alpha=.055+.83*intensity,shrinkA=2.8,shrinkB=3,zorder=1))
     ax.scatter(pos[:,0],pos[:,1],s=area,c=[COLORS[g%len(COLORS)] for g in groups],edgecolors="white",linewidths=.8,zorder=2)
+    if spaced_size is not None:
+        ax.set_xlim(-1.12,1.12)
+        ax.set_ylim(-1.10,1.10)
+        spaced_labels(ax,names,pos,spaced_size)
+        return
     for i,name in enumerate(names):
         if labels is not None and name not in labels:continue
         ax.annotate(name,pos[i],xytext=(0,4),textcoords="offset points",ha="center",va="bottom",

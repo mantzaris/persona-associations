@@ -33,6 +33,19 @@ def main():
             out.append(dict(model=m,family=f["id"],**vals,balanced=float(tensor([vals["base"],vals["relation"]]).mean())))
         evid[m]={k:interval([r[k] for r in out if r["model"]==m]) for k in ("base","relation","order","balanced")}
     write_rows(OUT/"binding_by_arm.csv",out);atomic_json(OUT/"binding_balance.json",evid)
+    choices = [{row["key"]: int(row["yes"]) for row in read_rows(OUT/f"review_{model}.csv")}
+               for model in ("qwen","phi")]
+    adjudicator = {r["key"]: int(r["yes"]) for r in json_at(OUT/"review_conflicts.json")["verdicts"]}
+    choices.append({key: (a if a == choices[1][key] else adjudicator[key]) for key,a in choices[0].items()})
+    review = {}
+    for label,votes in zip(("qwen","phi","adjudicated"),choices):
+        settings = [f for f in json_at(OUT/"materials.json") if f["split"]=="evaluate"]
+        unambiguous = tensor([[votes[f["id"]+"/"+v] for v in f["versions"]] for f in settings]).bool()
+        distant = ~tensor([votes[f["id"]+"/distance"] for f in settings]).bool()
+        review[label] = dict(families=len(settings), scripts=len(settings)*6,
+                             unambiguous_scripts=int(unambiguous.sum()), all_six_unambiguous=int(unambiguous.all(1).sum()),
+                             distant_settings=int(distant.sum()), joint=int((distant & unambiguous.all(1)).sum()))
+    atomic_json(OUT/"review_sensitivity.json",review)
     sensitivity=[];massrows=[];coverage=[];settings=json_at(OUT/"materials.json");words=json_at(OUT/"panel.json")
     for model in ("qwen","phi"):
         dev=[f for f in settings if f["split"]=="develop"]
@@ -57,10 +70,95 @@ def main():
             sensitivity.append(dict(model=model,family=f["id"],natural=natural,**{k:float(torch.stack(v).mean()) for k,v in terms.items()}))
     write_rows(OUT/"weight_sensitivity.csv",sensitivity);dump_gz(OUT/"panel_mass_by_cue.csv.gz",massrows);write_rows(OUT/"anchor_by_condition.csv",coverage)
     atomic_json(OUT/"weight_intervals.json",{m:{k:interval([r[k] for r in sensitivity if r["model"]==m and r["natural"]]) for k in ("all","development_share","top5","top10")} for m in ("qwen","phi")})
+    # Descriptive follow-up: distinguish movement within one wording from recurrence across wordings.
+    energy_rows = read_rows(OUT/"anchor_effects.csv")
+    family_rows = read_rows(OUT/"family_estimates.csv")
+    movement = {}
+    for model in ("qwen","phi"):
+        eligible = [r for r in family_rows if r["model"] == model and r["natural"] == "True"]
+        ids = [r["family"] for r in eligible]
+        subject = {}
+        for arm in ("relation","order"):
+            rms, agreement = [], []
+            for fid in ids:
+                selected = [r for r in energy_rows if r["model"] == model and r["family"] == fid and r["m"] == "32"]
+                assert len(selected) == 2
+                mean_energy = tensor([float(r[arm+"_energy"]) for r in selected]).mean()
+                product = tensor([float(r[arm]) for r in selected]).mean()
+                rms.append(mean_energy.sqrt())
+                agreement.append(product / mean_energy if mean_energy > 0 else mean_energy.new_tensor(float("nan")))
+            subject[arm] = dict(single_rewrite_rms=interval(torch.stack(rms)),
+                                cross_rewrite_fraction=interval(torch.stack(agreement)))
+        d = tensor([float(r["D"]) for r in eligible])
+        removed = (d.sum()-d)/(len(d)-1)
+        rules = {label: interval([float(r["D"]) for r in eligible if int(r["family"][1:])%2 == parity])
+                 for parity,label in ((0,"adjacent"),(1,"outer_inner"))}
+        movement[model] = dict(arms=subject, by_rule=rules,
+                               leave_one_out_min=float(removed.min()), leave_one_out_max=float(removed.max()))
+    atomic_json(OUT/"rewrite_movement.json",movement)
+    forecasts=read_rows(OUT/"behavior_forecasts.csv")
+    losses={}
+    for model in ("qwen","phi"):
+        losses[model]={}
+        for outcome in ("open","closed"):
+            subset=[r for r in forecasts if r["model"]==model and r["outcome"]==outcome and r["natural"]=="True"]
+            losses[model][outcome]={name:interval([float(r["loss"]) for r in subset if r["forecast"]==name]) for name in ("zero","lexical","recency","signed","hidden","network","combined")}
+    atomic_json(OUT/"behavior_losses.json",losses)
+    # Toy vectors isolate the mathematical conditions on the cross-rewrite estimator.
+    gen=torch.Generator(device=GPU).manual_seed(SEED+192)
+    sample=lambda:torch.randn(4096,128,device=GPU,generator=gen,dtype=torch.double)
+    signal=.2*sample();extra=.3*sample();e1,e2,o1,o2=[sample() for _ in range(4)]
+    order=((signal+o1)*(signal+o2)).mean(1)
+    sims={}
+    for label,first,second in (("matched_order_only",signal,signal),("added_relation",signal+extra,signal+extra),
+            ("added_shared_positional_nuisance",signal+extra,signal+extra),("reversed_extra",signal+extra,signal-extra)):
+        effects=((first+e1)*(second+e2)).mean(1)-order
+        sims[label]=dict(mean=float(effects.mean()),monte_carlo_se=float(effects.std()/len(effects)**.5))
+    atomic_json(OUT/"theory_phase2.json",dict(simulated_families=4096,coordinates=128,noise_sd=1.0,extra_sd=.3,scenarios=sims))
     means={}
     for case in json_at(OUT/"atlas_cases.json"):
         means[case["id"]]=[dict(target=e["target"],A=float(tensor([e["A1"],e["A2"]]).mean()),B=float(tensor([e["B1"],e["B2"]]).mean()),repeat=bool(torch.prod(tensor([e["B1"],e["B2"]])-tensor([e["A1"],e["A2"]]))>0)) for e in case["edges"]]
     atomic_json(OUT/"case_readouts.json",means)
+    # A common change scale shows what the role-preserving order edit does in the same case.
+    first_anchor = lock["anchors"][0]
+    from phase2.atlas import getlogs
+    from phase2.export import export
+    from phase2.materials import ANCHORS
+    nodes64 = [dict(id=row["id"], label=row["label"], community=int(row["community"]),
+                    **{k:float(row[k]) for k in ("x","y","incoming","pagerank","entropy_nats")})
+               for row in read_rows(NET/"panel64_nodes.csv")]
+    raw64 = getlogs("E08", first_anchor, 64)
+    residual64, share64, _ = association(raw64)
+    export("E08_64", words[:64], nodes64, share64,
+           dict(model="Qwen2.5-7B-Instruct", anchor=ANCHORS[first_anchor][0], answer=ANCHORS[first_anchor][1],
+                topic_A="original partnerships", topic_B="changed partnerships",
+                source="E08 first registered anchor. All six measured histories archived in measurements/qwen."),
+           residual64, raw64)
+    panel = words[:32]
+    layouts = read_rows(NET / "panel32_nodes.csv")
+    coords = [[float(x["x"]), float(x["y"])] for x in layouts]
+    groups = [int(x["community"]) for x in layouts]
+    strength = [float(x["incoming"]) for x in layouts]
+    mean_arms = {}
+    for arm in ("base", "relation", "order"):
+        history_logs = torch.stack([load_arrays(unit_path("qwen", "E08", first_anchor, arm + str(v)))["logp"][:32, :32] for v in (1, 2)])
+        mean_arms[arm] = association(history_logs)[1].mean(0)
+    changes = [mean_arms[arm] - mean_arms["base"] for arm in ("relation", "order")]
+    display = leading_union(changes[0].abs(), changes[1].abs(), 2)
+    scale = max(float(x.abs().max()) for x in changes)
+    if scale == 0:
+        scale = 1.0
+    dump_gz(NET/"E08_edit_changes.csv.gz", [
+        dict(cue=panel[i], target=panel[j], partner_minus_base=float(changes[0][i,j]),
+             order_minus_base=float(changes[1][i,j]), displayed=bool(display[i,j]))
+        for i,j in torch.nonzero(offdiag(32)).tolist()])
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6.6))
+    fig.subplots_adjust(left=.01, right=.99, top=.91, bottom=.11, wspace=.04)
+    for ax,delta,title in zip(axes, changes, ("Changing partners", "Changing order while keeping partners")):
+        graph(ax, panel, coords, groups, strength, (delta/scale).tolist(), display.tolist(), difference=True)
+        ax.set_title(title, loc="left", fontsize=15, color=INK)
+    fig.text(.025,.036,f"Teal gain  •  rust loss     |     {int(display.sum())} of 992 links     |     Largest absolute change on the shared scale: {100*scale:.2f} percentage points.",color=INK,fontsize=11)
+    save(fig,FIG/"paired_edit_changes")
     names,blocks=archive_data();pooled=torch.stack(list(blocks.values())).mean((0,1))
     keep=leading_union(pooled,pooled,5);strength=pooled.sum(0).tolist()
     nodes=read_rows(NET/"legacy32_layout.csv");groups=[int(x["community"]) for x in nodes]

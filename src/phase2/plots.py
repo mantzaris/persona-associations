@@ -4,7 +4,7 @@ from .common import *
 from .drawing import save,INK,PLUS,MINUS
 def build():
     f=json_at(OUT/"findings.json");fr=read_rows(OUT/"family_estimates.csv")
-    fig,axes=plt.subplots(1,2,figsize=(12,4.2));fig.subplots_adjust(left=.12,right=.98,bottom=.19,top=.88,wspace=.30)
+    fig,axes=plt.subplots(1,2,figsize=(12,4.2),sharey=True);fig.subplots_adjust(left=.12,right=.98,bottom=.19,top=.88,wspace=.30)
     for ax,m in zip(axes,("qwen","phi")):
         sub=[r for r in fr if r["model"]==m and r["natural"]=="True"]
         if sub:
@@ -33,7 +33,7 @@ def build():
     save(fig,FIG/"transfer_layers")
     import gzip,csv
     with gzip.open(OUT/"temporal_forecasts.csv.gz","rt") as stream:time=list(csv.DictReader(stream))
-    fig,axes=plt.subplots(1,2,figsize=(12,4.3),sharex=True);fig.subplots_adjust(left=.08,right=.98,bottom=.2,top=.87,wspace=.28)
+    fig,axes=plt.subplots(1,2,figsize=(12,4.3),sharex=True,sharey=True);fig.subplots_adjust(left=.08,right=.98,bottom=.2,top=.87,wspace=.28)
     for ax,kind in zip(axes,("ordinary","controlled")):
         sub=[r for r in time if r["kind"]==kind and r["schedule"]=="reversal" and r["mode"]=="schedule"]
         for fam in sorted({r["family"] for r in sub}):

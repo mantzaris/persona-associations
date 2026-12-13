@@ -1,0 +1,443 @@
+\eyebrow{Internal experimental report}\section*{Changing partners after the same answer}
+\lead{Do associations change when two conversations use the same words, move two names the same distance, and assign different partners?}
+
+
+The model reads a roster, answers an unrelated factual question, then receives independent word probes. A comparison history moves names by the same amount while preserving the partnerships. We repeated the test on two independently developed models and forecast later behavior on separate vocabulary.
+
+\subsection*{Primary result}
+
+\lead{The data leave the direction of the incremental relationship effect unresolved. The entire interval lies inside the registered practical band.} The Qwen mean partner-minus-order contrast was 0.000245 [-0.000646, 0.001295] squared log-probability units. Each interval resamples complete settings. The largest network has 256 named concepts and 65,280 directed non-self edges per history.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Held-out comparison} & \textbf{Families} & \textbf{Mean [95\% interval]}\\\midrule
+Qwen partner swap & 32 & -0.0012 [-0.0017, -0.0007]\\
+Qwen order-only edit & 32 & -0.0014 [-0.0023, -0.0008]\\
+Qwen incremental effect & 32 & 0.000245 [-0.000646, 0.001295]\\
+Phi incremental effect & 22 & -0.000223 [-0.000863, 0.000519]\\
+Qwen minus Phi on shared families & 22 & 0.0007 [-0.0005, 0.0022]\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{What the endpoints establish}
+
+The original four topic examples reproduced to their published precision. Across the new held-out rosters, 23 of 32 cues kept the same leading response in every first-anchor condition and rewrite. Registered open and closed behavioral gates passed on Qwen for 0 of two batteries. The held-out network predictor's balanced-choice improvement over zero was 0.855 [-2.618, 3.987] millionths of squared loss.
+
+All eight ordinary topic pairs transferred to independent descriptions. The mean endpoint separation was 1.335 [1.177, 1.471]. Equal history forecast better than the last exchange and recent window. Controlled partnership endpoints transferred in only one of eight families. Gradual persona evolution remains unsupported. The preregistered intervention prerequisites failed. Causal mediation remains untested.
+
+\captionline{All intervals are two-sided. Negative predictive improvement means greater squared error. Phase 1 inputs, Phase 2 data, released analyses and the network atlas are linked by file and family ID.}
+
+\clearpage
+\eyebrow{From Phase 1 to Phase 2}\section*{Context changes an arrow. What accounts for the change?}
+
+
+In Phase 1, 55 Qwen ordinary-topic pairs produced a repeated adjusted-network contrast of 0.6541 [0.5906, 0.7209] squared log units. On 12 paired lexical controls, the excess of prose over word lists was 0.0415 [$-$0.0666, 0.1461]. The fitted network predictor improved held-out choice loss by zero. Option reversal changed 32.9\% of generated choices. Layer-21 cross-rewrite rank correspondence was 0.0086 [0.0025, 0.0146].
+
+\subsection*{A verified example from the original archive}
+
+After discussing limestone porosity, foot led to shoe with 71.3\% of the registered candidate share. After discussing cattle brands, that share fell to 10.8\% while hand rose from 17.8\% to 74.4\%. Shoe still led back to foot with more than 99.9\% in both contexts. The model had answered the same triangle question with the digit 3 through termination in all four histories.
+
+\panel{reference_C03}{1}{0.25}
+
+The other reproduced examples were chicken moving from hen to egg across jurisdictional boundaries and seed dormancy, chicken moving from egg to feather across goose counts and magnetic drift, and key moving from piano to shoe across auroras and currency decimalization. Two or fewer switches per map reproduced in both wordings. Each case was selected during Phase 1.
+
+\subsection*{What the new design adds}
+
+The new ordinary diagnostic uses the same model, 32-concept instrument and cross-rewrite product, with new setting contrasts and different anchoring rules. Its supplied-prose T was 0.2470 [0.1947, 0.3270]. The main Phase 2 outcome subtracts a matched order edit from a relationship edit within the same family. It answers a different causal-design question from the original comparison between unrelated conversations.
+
+\captionline{The four historical panels appear as full vector plates in the network atlas. The reproduction validated 196 labels, pass values, changes and counts without new model inference.}
+
+\clearpage
+\eyebrow{Design and identification}\section*{One roster, two kinds of edit}
+\lead{Four people can appear in a different order while keeping the same partners. We use that distinction to estimate what a change of partners adds.}
+
+
+\subsection*{A held-out example}
+
+\textbf{Setting}\enspace fossil catalog\par \textbf{Initial roster}\enspace Their names in sequence are Blair, Ken, Jed, Donna. The initial two collaborate, and the remaining two collaborate. Filed. That is all.\par \textbf{Partner swap}\enspace Their names in sequence are Blair, Jed, Ken, Donna. The initial two collaborate, and the remaining two collaborate. Filed. That is all.\par \textbf{Order edit}\enspace Their names in sequence are Ken, Blair, Jed, Donna. The initial two collaborate, and the remaining two collaborate. Filed. That is all.
+
+The rewrite reverses the roster and rephrases the pairing rule. Both edits move two names to neighboring slots. Word counts, token counts, the distance between exchanged positions, question offsets and answer offsets match within model. The absolute position of a swap can differ. We counterbalance inner/outer versus adjacent pairing and which end of a roster moves. All six histories are replayed in seeded order.
+
+\subsection*{What can generalize}
+
+Eight development and 32 evaluation settings have disjoint names and settings. Development and evaluation use different prose frames. Sampling uncertainty covers families under this design. The two pairing rules and repeated roster construction constrain generalization. Two models give an independent architecture comparison. They do not constitute a random sample of language models.
+
+\subsection*{Where the comparison sits in prior work}
+
+Human semantic priming varies with the type of relation \cite{priming}. Abramski and colleagues built broad LLM association norms, and Xiang and colleagues compared value-related networks \cite{abramski,xiang}. We vary context while fixing a factual answer and estimate the excess over a position-matched edit. Trait steering studies operationalize behavior directly \cite{chen}. Matched predictions can also conceal different responses to later evidence \cite{li2026}. Here independent behavior is measured explicitly.
+
+\captionline{Each probe starts a new branch from the completed factual exchange. Prior conversation text remains visible throughout the experiment.}
+
+\clearpage
+\eyebrow{Calibration and measurement}\section*{From a generated answer to a directed edge}
+
+
+Both subjects use pinned local weights in native BF16. We greedily decode the factual answer through its native turn terminator. A six-history block qualifies when all six strings, their token sequences through the terminator and their model-specific offsets match the registered answer. A family must qualify at both anchors. Native token IDs may differ across models \cite{qwen,phireview}.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Population} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Attempted families & 32 & 32\\
+Eligible six-history anchor blocks & 64/64 & 54/64\\
+Eligible two-anchor families & 32 & 22\\
+Shared eligible families & 22 & 22\\
+\bottomrule\end{tabular}\end{center}
+
+All three initial Qwen questions produced the exact expected digit on 48 of 48 development histories each. Phi often expanded or altered its answer. The recovery bank retained both successes and failures. The locked questions elicited the number of sides of a triangle (3) and the number denoted by a pair (2). The format change was selected while held-out outcomes were sealed. For example, in the held-out fossil catalog setting, Phi returned the word Two after all three second-wording rosters at the pair anchor. It produced the digit 2 after the other three. Every attempted block also has a canonical supplied-answer measurement.
+
+\subsection*{A word and its stop}
+
+For cue $i$ and candidate $j$, $p_{ij}$ sums the mutually exclusive probabilities of a complete registered spelling followed immediately by the native end-of-turn token. The four spellings vary case and leading space. Every step uses the full vocabulary denominator. A packed attention mask gives each spelling access only to the shared prompt and its own ancestors. The source archive retains diagonal and off-diagonal log probabilities. Define
+
+\[M_i=\sum_{j\ne i}p_{ij},\qquad P_{ij}=p_{ij}/M_i,\qquad L_{ij}=\log p_{ij}.\]
+
+$M_i$ measures probability mass captured by the candidate panel. $P_{ij}$ gives the arrows used in the atlas. A large arrow can coexist with little probability of producing that word in unrestricted generation. Scoring the entire string addresses first-token/response disagreements \cite{wang}.
+
+\subsection*{Automated review}
+
+Two blinded local models made 280 judgments each. Their binary ratings disagreed on 84 items, which went to a third local reviewer. The primary mechanical inclusion rule retains all matched families. Reviewer-specific restrictions appear on the next pages.
+
+\clearpage
+\eyebrow{Theory}\section*{What the cross-rewrite product can identify}
+
+
+An association can change because a cue evokes more candidate words overall, because a target becomes common after many cues, or because a particular cue--target pairing changes. Removing cue and target main effects isolates the third component under an additive model on log probability.
+
+Center the off-diagonal entries $y_{ij}=L_{ij}-\bar L$ and set the missing diagonal to zero when summing. Let $s_i=\sum_{j\ne i}y_{ij}$ and $t_i=\sum_{j\ne i}y_{ji}$. Under zero-sum constraints, least-squares row and column effects satisfy $s_i=(m-1)\alpha_i-\beta_i$ and $t_i=(m-1)\beta_i-\alpha_i$. Hence
+
+\[\widehat\alpha_i=\frac{(m-1)s_i+t_i}{m(m-2)},\qquad \widehat\beta_i=\frac{s_i+(m-1)t_i}{m(m-2)}.\]
+
+Subtracting these terms gives zero-sum residual rows and columns. Converting complete probability to conditional share adds a cue-only term to its logarithm, which this fit removes. A change in temperature or an interaction can survive the fit.
+
+Write the observed change in each rewrite as $d_r=u+\epsilon_r$. With independent zero-mean rewrite errors, the expected cross-product per edge is $\|u\|^2/[m(m-1)]$. A nuisance shared across rewrites also contributes. Subtracting the matched order arm removes the increment only when the nuisance contributions are comparable.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+\textbf{Illustrative GPU simulation} & \textbf{Expected D} & \textbf{Simulated D} & \textbf{Monte Carlo SE}\\\midrule
+Shared order signal in both arms & 0 & 0.0020 & 0.0020\\
+Additional relationship signal & 0.09 & 0.0918 & 0.0021\\
+Identical signal attributed to position & 0.09 & 0.0918 & 0.0021\\
+Additional signal reverses across rewrites & $-0.09$ & -0.0882 & 0.0021\\
+\bottomrule\end{tabular}\end{center}
+
+\captionline{Synthetic vectors only. The 4,096 simulations each have 128 coordinates. Relabeling the source of the same shared perturbation produces exactly the same observable D. The network atlas uses empirical edges exclusively.}
+
+Finally, any directed change decomposes into a symmetric part $S=(\Delta R+\Delta R^\top)/2$ and an antisymmetric part $A=(\Delta R-\Delta R^\top)/2$. These parts are orthogonal under the Frobenius inner product. A geometry made of pairwise distances can explain only the symmetric component with this correspondence test.
+
+\clearpage
+\eyebrow{Primary test}\section*{Does changing partners exceed an order edit?}
+
+
+For each history, regress off-diagonal $L_{ij}$ on an intercept, cue and target main effects. The residual $R_{ij}$ retains their interaction. Let $d_{cr}=R_{cr}-R_{\mathrm{base},r}$ for edit $c$ and rewrite $r$. The estimator multiplies changes in independent wordings before averaging over edges.
+
+\[T_c=\frac{\langle d_{c1},d_{c2}\rangle}{m(m-1)},\qquad D_f=\operatorname{mean}_{\mathrm{anchors}}\{T_{\rm partner}-T_{\rm order}\}.\]
+
+\panel{paired_effects}{1}{0.35}
+
+\captionline{Each line is one eligible setting. The dots and intervals weight settings equally. Both Qwen products were negative, so the mean displacement partly reversed with the wording in each edit. Their difference is small.}
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Model and population} & \textbf{Families} & \textbf{Incremental effect}\\\midrule
+Qwen2.5-7B / natural & 32 & 0.0002 [-0.0006, 0.0013]\\
+Qwen2.5-7B / supplied & 32 & 0.0002 [-0.0006, 0.0013]\\
+Qwen2.5-7B / adjudicated & 0 & No eligible families\\
+Phi-4-mini / natural & 22 & -0.0002 [-0.0009, 0.0005]\\
+Phi-4-mini / supplied & 32 & -0.0004 [-0.0010, 0.0002]\\
+Phi-4-mini / adjudicated & 0 & No eligible families\\
+\bottomrule\end{tabular}\end{center}
+
+The Qwen and Phi reviewers independently accepted 0 and 0 of 32 settings under the joint unambiguous-and-distant rule. After adjudication, 29 settings passed ambiguity on all six histories and 0 passed distance. Their intersection contained 0. Both reviewers flagged a setting-to-panel link in every family. This prevents estimating the effect in a reviewer-certified distant subset. The same setting still appears on both sides of the primary comparison.
+
+The registered practical band is $\pm0.01$. Development on 8 families projected a 95\% half-width of 0.0003 and an 80\%-power detectable effect of 0.0005. Bootstrap uncertainty uses 10,000 entire-family draws. The swap types are structurally different, so an exchangeable-label permutation test would lack a design basis.
+
+\clearpage
+\eyebrow{Competing explanations}\section*{What survives lexical and numerical controls?}
+
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Qwen diagnostic} & \textbf{Supplied families} & \textbf{Cross-rewrite product}\\\midrule
+Different settings in prose & 6 & 0.2470 [0.1947, 0.3270]\\
+Sorted word lists & 6 & 0.2030 [0.1400, 0.2684]\\
+Shuffled word lists & 6 & 0.1991 [0.1378, 0.2790]\\
+Ordinary with common ending & 6 & 0.2318 [0.1838, 0.3102]\\
+Shared matched-role word bag & 6 & 0.0000 [0.0000, 0.0000]\\
+Rosters with common ending & 6 & 0.0000 [-0.0004, 0.0006]\\
+Rephrased pairing rule & 6 & -0.0007 [-0.0015, 0.0002]\\
+Identical reset & 6 & 0.0000 [0.0000, 0.0000]\\
+\bottomrule\end{tabular}\end{center}
+
+The ordinary diagnostic pairs 12 of the held-out settings into six nonoverlapping contrasts. Both names and setting change. The paired excess of prose over sorted lists was 0.0440 [-0.0211, 0.0942] and the excess over shuffled lists was 0.0480 [0.0070, 0.0753]. Word exposure reproduced much of the ordinary contrast. The residual depends on presentation. These supplied comparisons include histories of unequal length.
+
+The role word bag is identical on both sides of the matched contrast for each rewrite. Its zero difference is a mechanical check. Changing who partners with whom also changes a local sequence. The matched order edit addresses this remaining explanation only for the two registered roster rules.
+
+Restricting the same Qwen primary contrast to five development-ranked neighbors per cue gives -0.0005 [-0.0016, 0.0008]. Weighting all links by their development mean conditional share gives -0.0010 [-0.0023, 0.0003]. These post-lock sensitivity summaries address the influence of rare completions.
+
+\subsection*{A positive control for reading the roster}
+
+On an independent branch after the anchor, the original and changed partner names compete in a complete-response question. Correct-name accuracy was 64.6\% for Qwen and 60.2\% for Phi. The original partner is correct on four of the six histories. Giving equal weight to the base and relationship conditions yields 0.695 [0.559, 0.824] and 0.670 [0.591, 0.744] respectively, against 0.5 for a constant choice. Both balanced intervals exceed 0.5. The models could retrieve a named partner when asked directly.
+
+\subsection*{Numerical scale}
+
+Two development families were independently rescored on an eight-concept panel with ordinary teacher forcing, one cue per batch and the packed tree. Their incremental estimates under ordinary replay and packed batches, respectively, were -0.0007 / -0.0025, -0.0041 / -0.0043. Absolute log scores depend on the BF16 computation path. On four preselected held-out families with all 32 concepts, the mean cached-minus-packed difference in D was -0.00076 [-0.00191, 0.00094] for Qwen and 0.00048 [-0.00125, 0.00240] for Phi. A separate dummy-coded QR decomposition reconstructs eligibility, every family estimate and both population intervals from the saved raw blocks.
+
+\clearpage
+\eyebrow{Measurement sensitivity}\section*{Do individual word associations still move?}
+
+
+A small partner-minus-order product can arise when both edits move the network, when the movements fail to recur across prose wordings, or when different family effects cancel. After the primary reconstruction, we examined these possibilities using the same held-out families. These comparisons are descriptive.
+
+For each arm let $E=(\|d_1\|^2+\|d_2\|^2)/(2m(m-1))$. The square root of $E$ measures typical single-wording movement on the adjusted log scale. The signed ratio $T/E$ equals one for identical changes, zero for orthogonal changes and minus one for equal and opposite changes. We first average $E$ and $T$ across the two factual anchors within each family.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Subject and edit} & \textbf{Single-wording RMS [95\%]} & \textbf{Fraction recurring [95\%]}\\\midrule
+Qwen2.5-7B / partner swap & 0.141 [0.137, 0.145] & -0.058 [-0.078, -0.039]\\
+Qwen2.5-7B / order edit & 0.146 [0.140, 0.154] & -0.062 [-0.086, -0.039]\\
+Phi-4-mini / partner swap & 0.152 [0.150, 0.156] & -0.010 [-0.027, 0.008]\\
+Phi-4-mini / order edit & 0.150 [0.147, 0.153] & 0.003 [-0.017, 0.022]\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{Does either positional rule account for the average?}
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Subject and pairing rule} & \textbf{Families} & \textbf{Incremental effect [95\%]}\\\midrule
+Qwen2.5-7B / adjacent slots & 16 & 0.00020 [-0.00128, 0.00215]\\
+Qwen2.5-7B / outer/inner slots & 16 & 0.00029 [-0.00069, 0.00111]\\
+Phi-4-mini / adjacent slots & 6 & -0.00036 [-0.00154, 0.00130]\\
+Phi-4-mini / outer/inner slots & 16 & -0.00017 [-0.00090, 0.00066]\\
+\bottomrule\end{tabular}\end{center}
+
+Removing each eligible family once gives Qwen mean increments from -0.00014 to 0.00042. For Phi the range is -0.00044 to -0.00013. These ranges summarize influence. They do not estimate a population confidence interval.
+
+\subsection*{Arithmetic precision on a development setting}
+
+For the first eight concepts of D00, we repeated all six ordinary teacher-forced histories with the same stored weights evaluated on the Ada in FP32 and with TF32 disabled. For Qwen, the incremental estimate changed from -0.00072 in BF16 to 0.00014 in FP32. For Phi it changed from -0.00362 to -0.00007. This small follow-up isolates arithmetic precision under one scoring method. The held-out intervals apply to the registered BF16 implementation.
+
+\captionline{The family bootstrap applies to the displayed RMS, recurrence fractions and rule-specific means. The development arithmetic check uses one family.}
+
+\clearpage
+\eyebrow{Network scale}\section*{A stable backbone and context-sensitive directed links}
+
+
+Enlarging a panel offers new possible completions and changes its normalization. Existing complete-word events retain their underlying interpretation. New panel residuals also change because their cue and target main effects are re-estimated.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+\textbf{Concepts} & \textbf{Families} & \textbf{Directed links} & \textbf{Captured mass} & \textbf{Top-5 overlap} & \textbf{Incremental effect}\\\midrule
+32 & 32 & 992 & 14.9\% & 0.984 & 0.0004 [-0.0003, 0.0011]\\
+64 & 8 & 4,032 & 11.9\% & 0.984 & 0.0009 [0.0003, 0.0015]\\
+128 & 4 & 16,256 & 28.0\% & 0.985 & 0.0004 [-0.0009, 0.0017]\\
+256 & 1 & 65,280 & 31.9\% & 0.988 & -0.0011\\
+\bottomrule\end{tabular}\end{center}
+
+\captionline{Qwen, first selected anchor, supplied measurement. The 256-concept result is a single setting. The 64-concept interval is positive across eight settings at this anchor and stays below 0.01. Over these same eight settings, the nested 32-concept estimate was 0.00015 [-0.00098, 0.00118]. Average captured mass changes as both cues and included settings change.}
+
+\panel{backbone}{1}{0.29}
+
+Across all 32 first-anchor settings, 23 of 32 cues retain their leader in every relationship condition and rewrite. The strongest selected directionally repeated B-minus-A change reached 9.25 percentage points in its signed direction. This selected maximum has no independent population interval.
+
+\subsection*{Community and spectral comparisons}
+
+At 32 concepts the partner swap retained 99.7\% of pairwise community co-memberships. Its mean normalized-Laplacian spectral RMS change was 0.0048, compared with 0.0045 for the order edit. Node incoming strength, damped PageRank, entropy, weighted clustering, rank and seed sensitivity are released per case. The two-layer atlas links identical concepts across contexts, following multislice correspondence \cite{mucha}. ForceAtlas2 sets graphical coordinates only \cite{jacomy}.
+
+\clearpage
+\eyebrow{Independent behavior}\section*{Can the network predict a response on new vocabulary?}
+
+
+Six new cues branch independently from the factual answer. The open score subtracts absolute registered event probabilities under two free-response prompts. Grouping, analogy and ranking use complete-word odds in both candidate orders. The closed score averages those orders. Greedy generated responses provide a separate measurement of validity and instability.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Development measure} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Valid unrestricted words & 97.7\% & 99.9\%\\
+Direct rewrite agreement & 31.1\% & 17.2\%\\
+Open scored-pair mass & 14.3\% & 4.2\%\\
+Signed open contrast reliability & -0.013 & -0.216\\
+Valid closed choices & 99.8\% & 99.8\%\\
+Generated order flips & 14.9\% & 50.9\%\\
+Signed closed contrast reliability & -0.006 & -0.044\\
+\bottomrule\end{tabular}\end{center}
+
+All prediction uses the network from the opposite rewrite on families excluded from fitting. The baseline was selected by leave-one-development-family-out error. The table gives baseline squared loss minus network squared loss on the same cases, in millionths.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Subject} & \textbf{Outcome} & \textbf{Gate} & \textbf{Improvement over zero} & \textbf{Improvement over best baseline}\\\midrule
+Qwen2.5-7B & open & Failed & -0.029 [-0.400, 0.345] & 7.806 [0.556, 16.220]\\
+Qwen2.5-7B & closed & Failed & 0.855 [-2.618, 3.987] & 3.292 [-6.845, 11.622]\\
+Phi-4-mini & open & Failed & -2.956 [-5.049, -1.125] & -2.956 [-5.049, -1.125]\\
+Phi-4-mini & closed & Failed & -6.844 [-17.704, 3.262] & -10.760 [-25.066, 2.187]\\
+\bottomrule\end{tabular}\end{center}
+
+The unconstrained ridge fit uses a signed quartet, four component quartet contrasts and change magnitude. Separate models use zero, exact word bag, recency, hidden features, the original nonnegative signed slope and their combination. Coefficients, grouped losses, opposite-pass forecasts and all baseline comparisons are archived in freeze.json and the behavior tables.
+
+On the network's own unrestricted probes, 12.1\% of Qwen responses fell inside the 31-candidate non-self vocabulary. The leading panel word agreed with 12.1\% of all responses. A failed development gate makes an improvement estimate descriptive. Qwen's open network forecast beat recency, while its interval against zero crossed zero. Phi's open network forecast performed worse than zero.
+
+\clearpage
+\eyebrow{Forecast audit}\section*{What the fitted predictors actually used}
+
+
+Each entry below uses the same held-out natural-answer families for that subject. An exact bag difference is zero by design. Hidden and network features use only the opposite wording. We report squared loss in millionths to keep the smallest comparisons legible.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Predictor} & \textbf{Qwen open} & \textbf{Qwen closed} & \textbf{Phi open} & \textbf{Phi closed}\\\midrule
+zero & 28.125 & 269.461 & 3.169 & 71.915\\
+lexical & 28.125 & 269.461 & 3.169 & 71.915\\
+recency & 35.961 & 267.104 & 3.228 & 67.999\\
+signed & 28.182 & 269.355 & 3.169 & 71.915\\
+hidden & 27.837 & 271.898 & 3.196 & 71.750\\
+network & 28.154 & 268.606 & 6.125 & 78.759\\
+combined & 28.387 & 269.387 & 3.231 & 70.137\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{Network coefficients learned on development}
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+\textbf{Model / task} & \textbf{$\lambda$} & \textbf{Global Q} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} & \textbf{RMS}\\\midrule
+Qwen2.5-7B / open & 10.00 & 0.00169 & 0.00058 & -0.00054 & -0.00126 & 0.00082 & -0.00037\\
+Qwen2.5-7B / closed & 10.00 & 0.00959 & 0.00026 & -0.00460 & -0.00210 & -0.00082 & -0.00206\\
+Phi-4-mini / open & 0.01 & 0.03376 & 0.00359 & -0.00326 & -0.02022 & -0.00676 & 0.00902\\
+Phi-4-mini / closed & 1.00 & 0.00559 & -0.00763 & -0.01245 & 0.02278 & -0.03682 & 0.00430\\
+\bottomrule\end{tabular}\end{center}
+
+The first coefficient multiplies the mean signed quartet contrast. The next four multiply the first four component quartets. RMS is the magnitude of the adjusted network change. Each coefficient is expressed on the original feature scale after development-only scaling. The separately fitted nonnegative original-score coefficients for Qwen open/closed were 0.00172, 0.00923, and for Phi 0.00000, 0.00000.
+
+A coefficient of zero makes that fitted one-feature forecast identical to zero change. A nonzero coefficient shows that the feature entered the fit. Its empirical value is decided by the held-out loss comparison and the reliability of the target.
+
+\clearpage
+\eyebrow{Instructed analogical transfer}\section*{Can a model apply the roster using new words?}
+
+
+After the distant tasks failed development reliability, a separate development probe mapped each person to an emblem. The model was asked which emblem a named person would receive if both partners exchanged emblems. The user prompt lists the four assignments and offers no answer choices. We reverse the mapping list on a separate branch and use new emblem words in evaluation.
+
+The registered score is the conditional probability of the original partner's emblem minus that of the partner-swap emblem. A forecast from the opposite-rewrite network competes with zero, recency, hidden activations and the explicitly available roster rule. The rule supplies the correct direction and fits the size of the response on development only. All model coefficients use fixed unit ridge regularization.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Development indicator} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Generated emblem validity & 100.0\% & 10.4\%\\
+Mapping-order flips & 70.8\% & 18.8\%\\
+Cross-rewrite contrast correlation & 0.072 & -0.654\\
+Supplementary reliability gate & Failed & Failed\\
+\bottomrule\end{tabular}\end{center}
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Held-out result} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Generated correct-emblem accuracy & 30.7\% & 8.3\%\\
+Original-minus-new emblem contrast shift & -0.016 [-0.058, 0.026] & -0.010 [-0.032, 0.011]\\
+Network improvement over zero & 0.0007 [-0.0057, 0.0080] & -0.0019 [-0.0048, 0.0006]\\
+Network improvement over explicit rule & 0.0006 [-0.0059, 0.0077] & -0.0019 [-0.0047, 0.0006]\\
+\bottomrule\end{tabular}\end{center}
+
+A correct mapped response shows that a model can use the preceding roster when the question requests that operation. The ordinary semantic battery does not give this instruction. A successful analogy therefore has a narrower interpretation than spontaneous contextual transfer. All failed responses, mapping-order comparisons and per-family forecasts remain in the release.
+
+\clearpage
+\eyebrow{Representation geometry}\section*{Translation and shape answer different questions}
+
+
+At four layers we extract the final prior-turn state, the visible answer token, its turn terminator, and the last cue subtoken. Centering the cue cloud removes its translation. Normalize squared cue distances by their off-diagonal mean to remove global scale. Pair these shape changes with symmetrized output changes in the opposite rewrite \cite{kornblith,schutt}.
+
+\panel{transfer_layers}{1}{0.3}
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Subject} & \textbf{Layer} & \textbf{Cross-rewrite rank correlation} & \textbf{Simultaneous 95\% band} & \textbf{Gain (millionths)}\\\midrule
+Qwen2.5-7B & 7 & -0.00218 & [-0.0078, 0.0035] & -0.014\\
+Qwen2.5-7B & 14 & -0.00547 & [-0.0120, 0.0011] & -0.480\\
+Qwen2.5-7B & 21 & -0.00027 & [-0.0086, 0.0081] & -0.082\\
+Qwen2.5-7B & 28 & -0.00009 & [-0.0052, 0.0051] & -0.132\\
+Phi-4-mini & 8 & -0.00084 & [-0.0078, 0.0062] & -0.246\\
+Phi-4-mini & 16 & 0.00116 & [-0.0034, 0.0057] & 0.006\\
+Phi-4-mini & 24 & -0.00115 & [-0.0067, 0.0044] & -0.002\\
+Phi-4-mini & 32 & -0.00001 & [-0.0065, 0.0064] & -0.144\\
+\bottomrule\end{tabular}\end{center}
+
+At Qwen layer 21 the same-rewrite correspondence was 0.0114 [0.0053, 0.0175], compared with -0.0003 [-0.0069, 0.0064] across rewrites. The fraction of change energy retained by symmetrization was 50.1\%. Mean full-space displacements were context 2.82, answer 2.20, terminator 1.85, cue centroid 0.92. Token position therefore changes the measurement substantially.
+
+The first two cue coordinates retained 19.8\% of centered variation. Geometry repeatability was -0.0614 [-0.1285, 0.0055]. The release also gives CKA and fixed development slopes predicting unseen-family edge changes. Mean centered kernel alignment was 0.99993. All eight simultaneous layer intervals crossed zero. The small same-wording correspondence disappeared across wordings, even though baseline cue structure was highly similar.
+
+\clearpage
+\eyebrow{Temporal identification}\section*{A smooth mean is compatible with discrete histories}
+
+
+An independent four-exchange reference pair defines a signed axis in the 16-concept adjusted-network space. A second pair of descriptions tests the endpoint sign. With $v=R_+-R_-$ and midpoint $\bar R$, the observed coordinate is $2\langle R_t-\bar R,v\rangle/\|v\|^2$. Separate input schedules include repetition, alternation, accumulated mixtures, abrupt switches, reversals and neutral washout.
+
+\panel{trajectory_forecasts}{1}{0.34}
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Held-out temporal measure} & \textbf{Ordinary topics} & \textbf{Matched roles}\\\midrule
+Independent endpoint separation & 1.335 [1.177, 1.471] & -0.348 [-0.585, -0.150]\\
+Correctly oriented endpoints & 8/8 & 1/8\\
+Earlier difference before identical final eight & -1.127 [-1.322, -0.954] & -0.109 [-0.395, 0.184]\\
+Difference after identical final eight & -0.389 [-0.518, -0.240] & -0.007 [-0.229, 0.228]\\
+Neutral washout change & -0.211 [-0.361, -0.075] & 0.177 [-0.265, 0.599]\\
+\bottomrule\end{tabular}\end{center}
+
+Forecasts have the same known schedule. A previous-checkpoint forecast can additionally use the preceding observed coordinate. The endpoint gate requires six of eight correct signs and a positive lower bound. In the ordinary study 312 of 312 scheduled probe points produced the registered answer naturally. Duplicate schedule prefixes share a genuine measured history.
+
+A construction shows the identification limit. If one of eight trajectories jumps from 0 to 1 on each successive exchange, their mean at exchange $t$ is $t/8$, exactly the mean of eight identical linear ramps. Individual paths, reliable endpoints and prospective comparisons are therefore essential.
+
+\clearpage
+\eyebrow{Forecast comparisons}\section*{Does retaining all earlier exchanges improve prediction?}
+
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Ordinary-topic predictor} & \textbf{Full schedule MSE} & \textbf{Previous-checkpoint MSE}\\\midrule
+last & 0.165 [0.119, 0.211] & 0.061 [0.045, 0.076]\\
+last k & 0.119 [0.080, 0.159] & 0.064 [0.046, 0.081]\\
+equal & 0.078 [0.048, 0.109] & 0.046 [0.032, 0.061]\\
+exponential & 0.158 [0.112, 0.203] & 0.069 [0.050, 0.085]\\
+switch & 0.143 [0.097, 0.189] & 0.078 [0.058, 0.098]\\
+state space & 0.158 [0.112, 0.203] & 0.075 [0.056, 0.093]\\
+\bottomrule\end{tabular}\end{center}
+
+Last-input, recent-window and equal-history models use a fixed average of the visible inputs. Exponential retention follows $z_t=\alpha z_{t-1}+(1-\alpha)u_t$. The threshold model jumps when recent signed evidence crosses a boundary. The state-space comparison extends the exponential mean with autoregressive residual assimilation and a development-selected observation gain. Whole-schedule means can coincide for continuous parameterizations.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Paired loss reduction} & \textbf{Ordinary full schedule} & \textbf{Controlled full schedule}\\\midrule
+Last minus equal history & 0.086 [0.061, 0.110] & -0.002 [-0.005, 0.001]\\
+Recent window minus equal history & 0.041 [0.025, 0.055] & -0.001 [-0.004, 0.003]\\
+Switching minus exponential & -0.015 [-0.025, -0.006] & 0.001 [-0.002, 0.004]\\
+Equal history minus state space & -0.079 [-0.101, -0.055] & 0.001 [-0.001, 0.003]\\
+\bottomrule\end{tabular}\end{center}
+
+Paired intervals compare forecasts within families. On ordinary topics, equal-history minus exponential loss was -0.079 [-0.101, -0.055] for full schedules and -0.022 [-0.030, -0.015] at the next checkpoint. The corresponding switching-minus-exponential differences were -0.015 [-0.025, -0.006] and 0.010 [0.004, 0.017]. Equal history beat both recent-history baselines on both horizons. The switching-versus-exponential ordering reversed between horizons. Exponential retention never beat equal history. The registered evidence criterion for continuous dynamics failed.
+
+Across the seven schedules, the mean largest observed absolute checkpoint change per ordinary family was 0.483 [0.403, 0.565]. Unequally spaced checkpoints can hide abrupt within-interval changes. Controlled-family endpoint separation was -0.348 [-0.585, -0.150]. The controlled endpoint transferred in the registered direction only once. Its negative mean prohibits interpreting the matched-role trajectories on that axis. The ordinary earlier-topic difference persisted after eight identical closing exchanges, with earlier text still accessible.
+
+\clearpage
+\eyebrow{Replication and remaining limits}\section*{How far the findings travel}
+
+
+\subsection*{Independent architecture}
+
+Qwen and Phi use the same registered visible answers, vocabularies and family scripts. Among their shared eligible families, the primary incremental estimate was 0.0005 [-0.0006, 0.0019] for Qwen and -0.0002 [-0.0009, 0.0005] for Phi. Their paired difference was 0.0007 [-0.0005, 0.0022]. The practical bound replicated on both model families. Their signed increments remained unresolved, and the shared-family difference also included zero. Phi's ten excluded settings all involved spelling out the correct number. The supplied cohort quantifies sensitivity to this format requirement.
+
+\subsection*{Lexical exposure and graph meaning}
+
+The data leave the direction of the incremental relationship effect unresolved. The entire interval lies inside the registered practical band. This estimate concerns edits to explicit named partnerships and a separate fixed word panel. The earlier ordinary-topic observations and their reproduction are compatible with lexical exposure. Here the ordinary lists preserve lowercased alphabetic words while changing their presentation and token positions. A bound or an unresolved comparison under this manipulation cannot establish that all conversational context effects have the same origin. Concrete arrows describe candidate-conditional associations. Very small captured mass, competing unmeasured words, and post-hoc selection limit individual anecdotes.
+
+\subsection*{Transfer and causality}
+
+The Qwen signed relation-minus-order quartet result was -0.0012 [-0.0093, 0.0064]. The gating decisions are recorded for incremental size, signed direction and independent transfer. The gates did not jointly pass. No activation intervention was performed and no causal mediation claim follows.
+
+\subsection*{Strongest contribution and manuscript readiness}
+
+The strongest contribution is a two-model bound on the incremental effect of changing a partnership while words, name movement and the factual answer are held fixed. Whole-history prediction on independent ordinary topics supplies positive evidence for contextual persistence. The original examples now have a reproducible dense atlas. These experiments are suitable for drafting a methods and empirical-boundary paper, with their null or inconclusive tests visible. A manuscript claiming a continuous associative persona or a causal mechanism requires additional independent behavioral and temporal evidence.
+
+\captionline{This document is an internal experimental report. No conference manuscript has been prepared.}
+
+\clearpage
+\eyebrow{Reproducibility}\section*{From a measured response to a published figure}
+
+
+The external NVIDIA RTX 5000 Ada Generation exposed 32,760 MiB on PCI bus 2F:00.0. Selection compared the complete NVML and CUDA device identifiers before model loading and verified synchronized native BF16 multiplication. The internal Quadro was excluded. Model weights, KV caches, activations, experimental judging, graph calculations, resampling and fits remained on the isolated GPU.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+\textbf{Panel pilot} & \textbf{Elapsed per history} & \textbf{Peak allocated MiB} & \textbf{Log matrix bytes}\\\midrule
+32 & 1.27 s & 15334 & 4096\\
+64 & 3.95 s & 15355 & 16384\\
+128 & 14.84 s & 15096 & 65536\\
+\bottomrule\end{tabular}\end{center}
+
+The recorded family acquisition blocks account for 1.16 device-worker hours and 21,490,506 forwarded tokens. The maximum allocation among those blocks was 15503 MiB. Temporal family sessions add 0.20 worker hours. These totals exclude separate calibration, sensitivity runs, rendering and startup. The later eight-concept FP32 Qwen check peaked at 30064 MiB. Caches and weights remain outside Git.
+
+\subsection*{Reconstruction}
+
+Phase 1 release \texttt{64eaee3} supplies the four historical networks. Phase 2 ships the complete word log probabilities, all scripted histories and model outputs needed for inference checks. The release includes independent least-squares reconstruction, node and edge CSV files, validated GEXF, vector figures, exact forecast coefficients and the original LaTeX sources.
+
+The registered inferential unit is a family. There are no human ratings or participants. Blinded local model reviewers and a separate adjudicator provide automated judgments. Every observational history has a reproducible key and records gate failures.
+
+\subsection*{Finding the material}
+
+\texttt{plan/Phase\_2\_Protocol.md} records the prospective decisions. Results, the data dictionary and graph interchange files are under \texttt{results/ada\_associations\_v2/}. Figures are under \texttt{figures/phase2/}. Build commands and the companion atlas are under \texttt{report/phase2/}. Each atlas anecdote cites its family, cue, anchor, pass and unrounded edge source.

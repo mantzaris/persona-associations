@@ -9,17 +9,47 @@ from .blocks import load_arrays,unit_path,metadata_path
 from .materials import ANCHORS
 from .network import community,leading_union
 from .export import layout,export
-from .drawing import graph,triptych,save,INK,PLUS,MINUS,COLORS
+from .drawing import graph,triptych,save,spaced_labels,INK,PLUS,MINUS,COLORS
 
 def panel_axes(nodes):
     return [[r["x"],r["y"]] for r in nodes],[r["community"] for r in nodes],[r["incoming"] for r in nodes]
 def overview(path,names,nodes,weights,keep,title,caption,labels=None):
-    fig,ax=plt.subplots(figsize=(17,12) if len(names)<=128 else (23,17))
+    if len(names)>32:
+        large_overview(path,names,nodes,weights,keep,caption)
+        return
+    fig,ax=plt.subplots(figsize=(17,12))
     fig.subplots_adjust(left=.01,right=.99,bottom=.065,top=.945)
     graph(ax,names,*panel_axes(nodes),weights.tolist(),keep.tolist(),labels=labels)
     ax.set_title(title,loc="left",color=INK,fontsize=22,pad=7)
     fig.text(.035,.025,caption,fontsize=12,color=INK)
     save(fig,FIG/path)
+def large_overview(path,names,nodes,weights,keep,caption):
+    fig=plt.figure(figsize=(14.8,7.4))
+    grid=fig.add_gridspec(3,2,width_ratios=[2.05,1],left=.02,right=.97,bottom=.16,
+                          top=.91,wspace=.18,hspace=.65)
+    atlas=fig.add_subplot(grid[:,0])
+    graph(atlas,names,*panel_axes(nodes),weights.tolist(),keep.tolist(),
+          spaced_size={64:8.2,128:6.5,256:5.2}[len(names)])
+    atlas.set_title("Pooled association network",loc="left",fontsize=15,color=INK)
+    for row,cue in enumerate(("foot","chicken","key")):
+        ax=fig.add_subplot(grid[row,1])
+        ranked=weights[names.index(cue)].topk(3)
+        values=(ranked.values*100).tolist()
+        ax.barh(range(3),values,color="#477795",height=.38)
+        ax.set_yticks(range(3),[names[j] for j in ranked.indices.tolist()],fontsize=10)
+        ax.invert_yaxis()
+        ax.set_xlim(0,118)
+        ax.set_xticks([0,25,50,75,100],["0","25","50","75","100%"])
+        ax.tick_params(axis="both",length=0,labelsize=9)
+        ax.grid(axis="x",alpha=.16)
+        ax.set_axisbelow(True)
+        ax.spines[:].set_visible(False)
+        ax.set_title("Strongest responses to “"+cue+"”",loc="left",fontsize=12,color=INK)
+        for i,value in enumerate(values):
+            ax.text(value+1.5,i,f"{value:.2f}%",va="center",fontsize=9,color=INK)
+    fig.text(.04,.045,caption.split("   All labels")[0],fontsize=10,color=INK)
+    save(fig,FIG/path)
+
 def getlogs(fid,ai,m):
     return torch.stack([load_arrays(unit_path("qwen",fid,ai,k))["logp"][:m,:m] for k in ("base1","base2","relation1","relation2")])
 def trace(case,names,p,ci,targets):
@@ -95,7 +125,7 @@ def geometry_figure(fid,ai,names):
     frac=float(eig[-2:].sum()/eig.clamp_min(0).sum());cx,cy=xy.T.tolist()
     fig,axes=plt.subplots(1,2,figsize=(13,5));fig.subplots_adjust(left=.08,right=.98,bottom=.16,top=.86,wspace=.32)
     axes[0].scatter(cx,cy,c="#336899",s=22)
-    for j,n in enumerate(names):axes[0].annotate(n,(cx[j],cy[j]),xytext=(3,2),textcoords="offset points",fontsize=7)
+    spaced_labels(axes[0],names,list(zip(cx,cy)),7.5)
     axes[0].set_title(f"Layer 21 cue positions  •  {100*frac:.1f}% of centered variance",loc="left")
     axes[0].set_xlabel("Second principal coordinate");axes[0].set_ylabel("First principal coordinate")
     axes[1].scatter(x.tolist(),y.tolist(),s=11,c=PLUS,alpha=.43);axes[1].axhline(0,c="#b7c3cb",lw=.8);axes[1].axvline(0,c="#b7c3cb",lw=.8)

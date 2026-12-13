@@ -1,0 +1,32 @@
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[scale=.95]{sourcesanspro}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,fancyhdr,xcolor,microtype,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193446}
+\definecolor{sea}{HTML}{087978}
+\definecolor{rust}{HTML}{A64F38}
+\definecolor{quiet}{HTML}{49616E}
+\color{ink}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.52em}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\arraystretch}{1.18}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{.3em}
+\titlespacing*{\subsection}{0pt}{.46em}{.1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Persona Associations}
+\fancyhead[R]{\sffamily\small\DocName}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Phase 2\enspace\textbullet\enspace Local model experiments}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\eyebrow}[1]{{\sffamily\small\bfseries\color{sea}\MakeUppercase{#1}}\par\vspace{.12em}}
+\newcommand{\lead}[1]{{\large #1}\par}
+\newcommand{\captionline}[1]{{\sffamily\footnotesize\color{quiet}#1}\par}
+\newcommand{\panel}[3]{\begin{center}\includegraphics[width=#2\linewidth,height=#3\textheight,keepaspectratio]{../../figures/phase2/#1.pdf}\end{center}}
+\newcommand{\keyterm}[1]{\textsf{\textbf{#1}}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=.12em,topsep=.18em}
+\pdftrailerid{}

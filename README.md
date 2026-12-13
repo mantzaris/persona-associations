@@ -88,3 +88,13 @@ python scripts/study.py plot
 python scripts/study.py report
 python scripts/study.py verify-release
 ~~~
+
+## Phase 2 study
+
+Phase 2 tests whether changing the partners in a conversation leaves a repeatable association change beyond an equally large order-only edit. The two models receive identical visible factual answers before independent association and behavioral probes. The largest selected graph has 256 named concepts and 65,280 directed non-self links.
+
+For the registered 32-concept panel, the mean repeatable change attributable to swapping partners beyond the order control was 0.000245 [−0.000646, 0.001295] in Qwen and −0.000223 [−0.000863, 0.000519] in Phi, in squared log-probability units. Both family-bootstrap intervals lie within the prespecified ±0.01 band. Both models could identify partners when asked directly. The separate behavioral and representation tests did not establish predictive transfer. Across eight fresh ordinary topic pairs, equal weighting of the visible history forecast later network states better than either the last exchange or a short recent window.
+
+- The [prospective protocol](plan/Phase_2_Protocol.md) records the development decisions and the [frozen coefficients](results/ada_associations_v2/freeze.json). The registration commit is [247fff7](https://github.com/mantzaris/persona-associations/commit/247fff718bbd8a2625f1bb2a4733f8bb4663e9ff).
+- The [experimental report](report/phase2/Phase_2_Experimental_Report.pdf) covers the primary contrast, behavioral reliability, internal geometry, time and independent replication. The [network atlas](report/phase2/Phase_2_Network_Atlas.pdf) gives matched maps, numerical anecdotes, communities and fixed-coordinate trajectories.
+- The [data dictionary](results/ada_associations_v2/DATA_DICTIONARY.md), [network exports](results/ada_associations_v2/networks/), [vector figures](figures/phase2/) and [rebuild guide](report/phase2/BUILD.md) connect the release to its measurements.

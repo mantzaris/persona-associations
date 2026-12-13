@@ -19,6 +19,19 @@ Run IDs D00–D07 identify development rosters and E08–E39 identify untouched 
 | `temporal_*.csv*` | Projected endpoints, individual path diagnostics, schedule and previous-checkpoint forecasts, and equal-schedule-weighted errors per family. |
 | `findings.json`, `supplement.json`, `resources.csv`, `independent_checks.json` | Family-level intervals, gated claims, panel comparisons, movement and cost summaries, and a separate dummy-coded least-squares reconstruction. Families with one observation have descriptive point estimates only. |
 | `networks/`, `atlas_cases.json` | Fixed coordinates, real concept IDs, community IDs, complete directed edge tables and GEXF, round-trip checks, and traceable case selection, excerpts and edge values. |
+| `analogy/`, `analogy_forecasts_*.csv` | Full forward/reverse mapping prompts, registered emblem probabilities, generated responses, and per-family comparisons on the instructed analogy. Development and evaluation use disjoint emblems. |
+| `material_checks.csv`, `anchor_by_condition.csv` | Both tokenizers’ movement audits at each panel size, exact response/stop indicator, position and first-token confidence per tested variant. |
+| `panel_mass_by_cue.csv.gz`, `weight_sensitivity.csv`, `binding_by_arm.csv` | Per-cue unconditioned mass, descriptive density and development-weighted contrasts, and accuracy balanced across initial and changed partnerships. |
+| `cached_replay/`, `cached_replay.csv` | Independent full 32-concept, six-history KV-branch scores for E16, E23, E30 and E37 and their descriptive comparison with the packed scorer. |
+| `environment.json`, `lock_receipt.json`, `rebuild_receipt.json` | Physical PCI chain through Thunderbolt, dependency pins, the pre-evaluation source digests, and the isolated numerical/report rebuild. |
+| `precision_*.npz`, `precision_*.json` | Six direct, full-FP32 eight-concept log matrices from development family D00 per model, kernel settings, peak memory, elapsed time and comparison with BF16 on the same stored weights. |
+| `primary_reconstruction.json` | Independent dummy-coded QR on every subject, family and anchor. Reconstructs eligibility from observed token sequences and offsets, then compares every family and both population intervals to the primary analysis. |
+| `review_sensitivity.json` | Automated votes for ambiguity and setting-to-panel distance, separately and jointly, on the 32 evaluated settings. |
+| `rewrite_movement.json` | Descriptive comparison of single-rewrite RMS movement with repeated change, paired effects by the two roster rules, and leave-one-family-out means. |
+| `theory_phase2.json` | Synthetic cross-rewrite estimator examples with known signal and nuisance. The atlas uses experimental edges. |
+| `behavior_losses.json`, `binding_balance.json`, `weight_intervals.json`, `cached_replay_summary.json` | Family-resampled losses, balanced reading accuracy, edge-weight sensitivity and paired scorer differences. |
+| `case_readouts.json` | Average shares and the change-direction agreement of the two wordings for each atlas anecdote. |
+| `pdf_inspection.json` | Final PDF hashes, per-page dimensions and text-bound checks, visual inspection coverage and any unresolved layout issues. |
 | `checksums.sha256` | SHA-256 of the released Phase 2 analytical inputs and products, including the compiled reports and figures. Run from the repository root. |
 
 ## Reading a network

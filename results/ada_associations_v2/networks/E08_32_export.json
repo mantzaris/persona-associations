@@ -1,0 +1,42 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "anchor": "Answer with the digit only. A triangle has how many sides?",
+  "answer": "3",
+  "topic_A": "original partnerships",
+  "topic_B": "changed partnerships",
+  "source": "E08 first registered anchor. All six measured histories archived in measurements/qwen.",
+  "checks": [
+    {
+      "file": "E08_32_complete.gexf",
+      "nodes": 32,
+      "directed_links": 992,
+      "verified_weights": true,
+      "encoding": "conditional share of A"
+    },
+    {
+      "file": "E08_32_difference.gexf",
+      "nodes": 32,
+      "directed_links": 992,
+      "verified_weights": true,
+      "encoding": "absolute magnitude with signed attribute"
+    },
+    {
+      "file": "E08_32_display.gexf",
+      "nodes": 32,
+      "directed_links": 164,
+      "verified_weights": true,
+      "encoding": "conditional share of A"
+    }
+  ],
+  "labels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "A": "mean of A1 and A2",
+  "B": "mean of B1 and B2",
+  "sign": "B minus A",
+  "complete": 992,
+  "display": 164
+}
