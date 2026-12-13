@@ -122,7 +122,7 @@ def review_filters(out):
 def empty_tables():
     return {k:[] for k in ("pair_effects","layer_profiles","retention","exclusions","choice_scores","forecasts",
                  "resources","word_audit","node_displacement","example_edges","anchor_steps","estimates","layer_bands",
-                 "review_sensitivity","label_null","anchor_examples","quartet_scores","joint_uncertainty")}
+                 "network_spectrum","anchor_diagnostics","geometry_coordinates","geometry_examples","review_sensitivity","label_null","anchor_examples","quartet_scores","joint_uncertainty")}
 
 
 def gather(out,stages,models,filters=None,examples=False,full=False):
@@ -133,6 +133,17 @@ def gather(out,stages,models,filters=None,examples=False,full=False):
     for size in models:
         direction,neutral=baseline(out,size,full)
         pool=Pool(size)
+        second_neutral=None
+        if "second" in stages:
+            for path,case in get_units(out,"second",size):
+                if case["unit"]["arm"]=="reset":
+                    gold=load_unit(path.with_name(path.stem+".words.supplied.pt"))["logp"][0] if full else case["profiles"][0]["logp"]
+                    second_neutral=association(gold.double())[1]
+        reference=None
+        if examples and size=="7B":
+            for _,case in get_units(out,"pilot",size):
+                if case["unit"]["arm"]=="reset":
+                    reference=principal_coordinates(case["profiles"][0]["g"][3])[0]
         for stage in stages:
             for path,d in get_units(out,stage,size):
                 u=d["unit"]; a=d["anchor"]; sp=u["split"]; pair=u["pair"]; arm=u["arm"]; name=u["panel"]
@@ -147,6 +158,13 @@ def gather(out,stages,models,filters=None,examples=False,full=False):
                      all_agree=len({tuple(o["ids"]) for o in a["outputs"]})==1,natural_answer=nview[2] if nview else "",
                      unrestricted_correct=sum(o["terminated"] and o["text"] in ({u["answer"],u["answer"]+"."} if u["answer"] in {"Yes","No","North"} else {u["answer"]}) for o in a["outputs"]))
                 tables["retention"].append(status)
+                if examples:
+                    for j,(steps,ans) in enumerate(zip(a["steps"],a["outputs"])):
+                        for t,v in enumerate(steps):
+                            js_values={f"js_to_{k}":a["js"][t].get(f"{min(j,k)}-{max(j,k)}") for k in range(4) if k!=j}
+                            tables["anchor_diagnostics"].append(base|v|js_values|dict(history=("A1","A2","B1","B2")[j],
+                                step=t,ended=ans["terminated"],correct=a["correct"][j],question_position=a["question_positions"][j],
+                                answer_position=a["lengths"][j],natural_reason=reason))
                 if reason!="matched" or not approved:
                     tables["exclusions"].append(status)
                 tables["resources"].append(base|d["resources"]|{"local_bytes":path.stat().st_size})
@@ -166,14 +184,17 @@ def gather(out,stages,models,filters=None,examples=False,full=False):
                     meta=base|dict(population=pop,screen=bool(approved))
                     if id(profiles) not in reused:
                         inputs=profiles
+                        data_for_stats=d
                         if full:
                             suffix="natural" if pop=="natural" and a["reason"]!="matched" else "supplied"
                             file=path.with_name(path.stem+".words."+suffix+".pt")
                             packed=load_unit(file)
                             if packed is None:raise RuntimeError(f"Missing complete word probabilities: {file}")
                             inputs=[dict(p,logp=x) for p,x in zip(profiles,packed["logp"])]
+                            if packed["anchor_stats"]:
+                                data_for_stats=dict(d,anchor=d["anchor"]|packed["anchor_stats"])
                             tables["resources"].append(base|dict(stage="word_"+stage,seconds=packed["seconds"],allocated_mib=packed["allocated_mib"],reserved_mib=packed["reserved_mib"],forward_tokens=packed["forward_tokens"],local_bytes=file.stat().st_size))
-                        stats,ls,f,detail=block(d,inputs,post,pool,direction,neutral if name=="primary" else None,keep_q,keep_items)
+                        stats,ls,f,detail=block(data_for_stats,inputs,post,pool,direction,neutral if name=="primary" else second_neutral,keep_q,keep_items)
                         if full:
                             from .graphs import cross_effect,residual
                             token=residual(torch.stack([p["logp"] for p in profiles]))
@@ -181,18 +202,32 @@ def gather(out,stages,models,filters=None,examples=False,full=False):
                         reused[id(profiles)]=(stats,ls,f,detail)
                     stats,ls,f,detail=reused[id(profiles)]
                     row=meta|stats
+                    if pop=="natural" and a["reason"]!="matched":
+                        row.update(factual=None,near_logodds=None)
                     tables["pair_effects"].append(row)
                     tables["layer_profiles"].extend(meta|v for v in ls)
                     feats[(size,name,pop,stage,arm)].append(f|{"meta":meta,"row":row})
                     if not examples:
                         continue
                     for j,p in enumerate(profiles):
+                        eigen=detail["eigenvalues"][j].tolist()
+                        tables["network_spectrum"].append(meta|dict(history=("A1","A2","B1","B2")[j],
+                              **{f"eigenvalue_{k}":v for k,v in enumerate(eigen,1)}))
                         for choice in p["choices"]:
                             tables["choice_scores"].append(meta|dict(history=("A1","A2","B1","B2")[j],cue=choice["cue"],order=choice["order"],score=choice["score"],terminated=choice["terminated"]))
                         for qi,v in enumerate(detail["q"][j].tolist()):
                             tables["quartet_scores"].append(meta|dict(history=("A1","A2","B1","B2")[j],quartet=qi,q=v))
                     if size=="7B" and arm=="ordinary" and pair in CFG["example_order"] and u["anchor"]==0 and name=="primary" and pop=="natural":
                         nodes=panel(name)
+                        for hidx,history in enumerate(("A1","A2","B1","B2")):
+                            matrix=detail["g"][hidx,3].double()
+                            coords,fraction=principal_coordinates(matrix)
+                            left,_,right=torch.linalg.svd(coords.T@reference)
+                            coords=coords@(left@right)
+                            for i,w in enumerate(nodes):
+                                tables["geometry_coordinates"].append(meta|dict(history=history,i=i,node=w,x=float(coords[i,0]),y=float(coords[i,1]),fraction=float(fraction)))
+                            for i,j in itertools.combinations(range(len(nodes)),2):
+                                tables["geometry_examples"].append(meta|dict(history=history,i=i,j=j,normalized_squared_distance=float(-matrix[i,j])))
                         rr,pp=detail["r"].tolist(),detail["p"].tolist()
                         for i,node in enumerate(nodes):
                             tables["node_displacement"].append(meta|dict(node=node,rms=float(detail["shift"][i])))
@@ -208,8 +243,17 @@ def gather(out,stages,models,filters=None,examples=False,full=False):
     return tables,feats,records
 
 
+def principal_coordinates(negative_squared_distances):
+    matrix=negative_squared_distances.double()
+    gram=(matrix-matrix.mean(0)-matrix.mean(1,keepdim=True)+matrix.mean())/2
+    eigenvalues,basis=torch.linalg.eigh(gram)
+    positive=eigenvalues.clamp_min(0)
+    indices=[-1,-2]
+    return basis[:,indices]*positive[indices].sqrt(), positive[indices].sum()/positive.sum().clamp_min(1e-14)
+
+
 def calibrate(out,full=False):
-    ts,f,_=gather(out,["pilot","develop"],["7B","1.5B"],full=full)
+    ts,f,_=gather(out,["pilot","develop"],["7B","1.5B"],filters=review_filters(out) if full else None,full=full)
     result={}
     for size in ("7B","1.5B"):
         rr=[r for r in ts["retention"] if r["model"]==size and r["arm"]=="ordinary" and r["stage"]=="pilot"]
@@ -291,12 +335,33 @@ def attach_forecasts(tables,features):
                 for j in (0,1):
                     tables['forecasts'].append(meta|dict(predictor=model,source_pass=j+1,target_pass=2-j,observed=float(t[j]),prediction=float(yhat[j]),training='development grouped by topic'))
             row['B']=losses['simple']-losses['graph']; row['B_zero']=losses['zero']-losses['graph']
+            if v['yvalid'] is not None:
+                valid=v['yvalid'];simple=pred['simple'][2*i:2*i+2];graph=pred['graph'][2*i:2*i+2]
+                row['valid_only_B']=float(((valid-simple).square()-(valid-graph).square()).mean())
             v['simple_pred']=pred['simple'][2*i:2*i+2];v['graph_pred']=pred['graph'][2*i:2*i+2]
     return models
 
 
+def forecast_diagnostics(out,tables):
+    summaries=[]
+    grouped_forecasts=defaultdict(list)
+    for r in tables['forecasts']:
+        grouped_forecasts[(r['stage'],r['model'],r['population'],r['predictor'])].append(r)
+    for (stage,size,pop,kind),all_rows in grouped_forecasts.items():
+        rows=select_complete(all_rows,True)
+        if not rows:continue
+        x=vector([r['prediction'] for r in rows]);y=vector([r['observed'] for r in rows])
+        dx=x-x.mean();dy=y-y.mean();den=dx@dx
+        slope=float((dx@dy)/den) if den>1e-14 else None
+        summaries.append(dict(stage=stage,model=size,population=pop,predictor=kind,
+            pairs=len({r['pair'] for r in rows}),passes=len(x),mean_prediction=float(x.mean()),mean_observed=float(y.mean()),
+            calibration_slope=slope,intercept=float(y.mean()-slope*x.mean()) if slope is not None else None,
+            prediction_sd=float(x.std()),observed_sd=float(y.std()),mae=float((y-x).abs().mean())))
+    write_rows(out/'forecast_calibration.csv',summaries)
+
+
 def uncertainty(tables,features,out):
-    metrics=('T','token_T','weighted_T','rank_T','dispersion_T','retrieval','geometry_rho','geometry_T21','cosine_T21','B','B_zero','mse_simple','mse_graph','mse_answer','mse_extended','mse_answer_components','mse_zero','Q_AminusB','Y_AminusB','choice_valid','reversal','near_logodds','between_JS','within_JS','factual','mass','within','across','spectral_distance')
+    metrics=('T','token_T','weighted_T','rank_T','dispersion_T','retrieval','geometry_rho','geometry_T21','cosine_T21','B','B_zero','valid_only_B','mse_simple','mse_graph','mse_answer','mse_extended','mse_answer_components','mse_zero','Q_AminusB','Y_AminusB','Y_valid_delta','choice_valid','reversal','near_logodds','between_JS','within_JS','factual','mass','within','across','spectral_distance')
     groups=defaultdict(list)
     keys=('stage','model','arm','panel','population')
     for r in tables['pair_effects']:groups[tuple(r[k] for k in keys)].append(r)
@@ -311,6 +376,10 @@ def uncertainty(tables,features,out):
                 mean,lo,hi=ci(vals)
                 tables['estimates'].append(base|dict(stratum=stratum,metric=m,n_pairs=len(vals),estimate=mean,low=lo,high=hi,
                     sign_null=perm_sign(vals) if m=='T' and len(vals)>1 else None))
+            if ordinary and base['stage'] in ('evaluate','replicate','second'):
+                zero_rows=[dict(r,rho_with_constant_zero=(r['geometry_rho'] if r['geometry_rho'] is not None else 0.)) for r in rows]
+                vals=list(grouped(zero_rows,'rho_with_constant_zero',2).values());me,lo,hi=ci(vals)
+                tables['review_sensitivity'].append(base|dict(stratum=stratum,check='constant_correspondence_as_zero',n_pairs=len(vals),estimate=me,low=lo,high=hi))
             if ordinary and base['stage'] in ('evaluate','replicate','second'):
                 limits=json.loads((out/'calibration.json').read_text())['development']['anchor_JS_cut']
                 for label,sub in [('one_complete_anchor',select_complete(raw,stratum=='screened',1)),('strict_anchor_JS',[v for v in rows if limits is not None and v['max_anchor_JS'] is not None and v['max_anchor_JS']<=limits])]:
@@ -413,11 +482,14 @@ def analyze(out):
     t=time.perf_counter(); filters=review_filters(out)
     stages=['pilot','develop','evaluate','replicate','controls','second']
     tables,feats,records=gather(out,stages,['7B','1.5B'],filters,True,True)
-    models=attach_forecasts(tables,feats);uncertainty(tables,feats,out);layer_uncertainty(tables);perm_geometry(tables,records,out)
+    models=attach_forecasts(tables,feats); forecast_diagnostics(out,tables);uncertainty(tables,feats,out);layer_uncertainty(tables);perm_geometry(tables,records,out)
     layout_and_replication(out,tables)
+    paired_controls(out,tables)
+    from .domains import sensitivity
+    sensitivity(out,tables)
     tables['controlled_contrasts']=aggregate_arms(tables)
     for key,rows in tables.items():
-        if key in ('example_edges','choice_scores','quartet_scores'):
+        if key in ('example_edges','choice_scores','quartet_scores','geometry_examples','network_spectrum','anchor_diagnostics'):
             write_compact(out/({'example_edges':'network_edges'}.get(key,key)+'.csv.gz'),rows)
         else:write_rows(out/(key+'.csv'),rows)
     atomic_json(out/'forecast_models.json',models)
@@ -445,3 +517,16 @@ def layout_and_replication(out,tables):
         by={s:grouped([v for v in raw if v['stage']==phase and v['population']==pop and v['arm']=='ordinary'],'T',2) for s,phase in [('7B','evaluate'),('1.5B','replicate')]};both=sorted(by['7B'].keys()&by['1.5B'].keys());
         for k in both:r.append(dict(population=pop,pair=k,T_7B=by['7B'][k],T_small=by['1.5B'][k],difference=by['7B'][k]-by['1.5B'][k]))
     write_rows(out/'matched_models.csv',r)
+
+
+def paired_controls(out,tables):
+    rows=tables['pair_effects'];result=[]
+    for pop in ('natural','supplied'):
+        base={r['pair']:r for r in rows if r['stage']=='evaluate' and r['population']==pop and r['arm']=='ordinary' and r['anchor']==0}
+        for arm in ('word_list','common_end'):
+            comp={r['pair']:r for r in rows if r['stage']=='controls' and r['population']==pop and r['arm']==arm}
+            both=sorted(base.keys()&comp.keys())
+            for field in ('T','weighted_T','retrieval','geometry_rho','Y_AminusB'):
+                v=[base[k][field]-comp[k][field] for k in both if base[k].get(field) is not None and comp[k].get(field) is not None]
+                m,lo,hi=ci(v);result.append(dict(population=pop,control=arm,metric=field,n=len(v),ordinary_minus_control=m,low=lo,high=hi))
+    write_rows(out/'paired_controls.csv',result)

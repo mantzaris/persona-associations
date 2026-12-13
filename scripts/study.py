@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT/".local/python"))
 sys.path.insert(0,str(ROOT/"src"))
 from persona_associations.io import atomic_json,settings
 
-STAGES={"words":"Score complete words and end of turn", "calibrate-words":"Calibrate the complete-word instrument","reconcile":"Adjudicate blind disagreements with explicit generated verbal judgments","material":"Write, screen and reconcile fresh candidate topics", "assemble":"Register screened and position-matched topics","audit-choices":"Blind local agent audit of complete generated choices","alternates":"Replay genuinely identical registered alternate natural suffixes","review":"Run a blinded local reviewer or the dispute adjudicator", "calibrate":"Evaluate development gates and design precision","preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
+STAGES={"seal":"Write checksums for completed result tables and graphics","domains":"Classify topic titles blind to both pairing and outcomes","robustness":"Repeat with independent prompts, token positions and decode batch sizes","words":"Score complete words and end of turn", "calibrate-words":"Calibrate the complete-word instrument","reconcile":"Adjudicate blind disagreements with explicit generated verbal judgments","material":"Write, screen and reconcile fresh candidate topics", "assemble":"Register screened and position-matched topics","audit-choices":"Blind local agent audit of complete generated choices","alternates":"Replay genuinely identical registered alternate natural suffixes","review":"Run a blinded local reviewer or the dispute adjudicator", "calibrate":"Evaluate development gates and design precision","preflight":"Verify UUID masking and a known CUDA result","validate-inputs":"Check split and token integrity",
         "test":"Validate hooks, replay, greedy generation and restart integrity","theory":"Evaluate constructed numerical checks",
         "pilot":"Run pilot and controls","develop":"Measure development topics and scenarios","freeze":"Lock exploratory protocol",
         "evaluate":"Run untouched automated evaluation topics","confirm":"Inspect formal confirmation eligibility",
@@ -26,6 +26,7 @@ def main():
     parser.add_argument("stage",choices=STAGES)
     parser.add_argument("--model",choices=["1.5B","7B"],default="7B")
     parser.add_argument("--out",type=Path,default=ROOT/"results"/settings()["study"])
+    parser.add_argument("--training-only",action="store_true",help="Replay only pilot and development indices in the words and alternates stages.")
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--limit",type=int,help="Run a prefix of the unit manifest for instrumentation.")
     parser.add_argument("--role",choices=["qwen","phi","adjudicate"],default="qwen")
@@ -39,10 +40,16 @@ def main():
             from persona_associations.experiment import units
             from transformers import AutoTokenizer
             t=AutoTokenizer.from_pretrained(ROOT/".local/models"/args.model,local_files_only=True)
-            print("\n".join(u["id"] for u in units(t,stage,args.model)))
+            print("\n".join(u["id"] for u in units(t,stage,args.model,args.out)))
         return
     args.out.mkdir(parents=True,exist_ok=True)
-    if stage in ("plot","report","verify-release","freeze","confirm","intervene"):
+    if stage=="confirm":
+        print(json.loads((args.out/"protocol.json").read_text())["primary_eligible"],flush=True)
+        stage="evaluate"
+    if stage=="intervene":
+        from persona_associations.release import gate
+        if not gate(args.out):return
+    if stage in ("plot","report","seal","verify-release","freeze"):
         from persona_associations.release import host_stage
         host_stage(stage,args.out)
         return
@@ -64,11 +71,20 @@ def main():
     import torch
     torch.manual_seed(settings()["seed"])
     with torch.inference_mode():
-        if stage=="preflight":
+        if stage=="intervene":
+            from persona_associations.intervention import run
+            run(args.out,receipt)
+        elif stage=="preflight":
             atomic_json(args.out/"device.json",receipt)
         elif stage=="alternates":
             from persona_associations.populations import ensure_alternates
-            ensure_alternates(args.out,args.model)
+            ensure_alternates(args.out,args.model,args.training_only)
+        elif stage=="domains":
+            from persona_associations.domains import classify
+            classify(args.out)
+        elif stage=="robustness":
+            from persona_associations.robustness import run
+            run(args.out)
         elif stage=="reconcile":
             from persona_associations.review import reconcile
             reconcile(args.out)
@@ -86,7 +102,7 @@ def main():
             run_review(args.out,args.role)
         elif stage=="words":
             from persona_associations.wordnet import run
-            run(args.out,args.model)
+            run(args.out,args.model,args.training_only)
         elif stage in ("calibrate","calibrate-words"):
             from persona_associations.analysis import calibrate
             calibrate(args.out,stage=="calibrate-words")

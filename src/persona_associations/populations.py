@@ -25,13 +25,14 @@ def alternate(d):
     return answer
 
 
-def ensure_alternates(out,size):
+def ensure_alternates(out,size,training=False):
     then=time.perf_counter()
     reader=None
     completed=0
     indices=sorted(out.glob(f"index_*_{size}.json"))
     for f in indices:
         idx=json.loads(f.read_text())
+        if training and idx["stage"] not in ("pilot","develop"):continue
         folder=ROOT/idx["folder"]
         for uid in idx["units"]:
             path=folder/(uid+".pt")

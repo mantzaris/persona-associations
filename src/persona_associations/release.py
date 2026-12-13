@@ -41,9 +41,9 @@ def freeze(out):
     obj=dict(study=cfg["study"],status="prospective automated review",measurement_digest=code,
        code_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),config=cfg,
        files={p.name:file_hash(p) for p in [out/"review_decisions.csv",out/"candidate_decisions.csv",out/"screened_materials.json",out/"calibration_words.json",
-               ROOT/"requirements.txt",*(PROJECT/n for n in ("wordnet.py","summaries.py","prediction.py","analysis.py","dynamics.py","populations.py","material_review.py","review.py"))]},
+               out/"topic_subjects.csv",ROOT/"configs/causal.json",ROOT/"requirements.lock",ROOT/"requirements.txt",*(PROJECT/n for n in ("wordnet.py","summaries.py","prediction.py","analysis.py","dynamics.py","populations.py","material_review.py","review.py","robustness.py","domains.py"))]},
        dynamics_source=file_hash(PROJECT/"dynamics.py"),items=items,quartets=quartets,primary_eligible=eligible_gates,
-       target_and_supply=selection,attempted_pairs=len(mats),anchors=2,prefixes=8*len(mats),
+       target_and_supply=selection,attempted_pairs=len(mats),anchors_per_pair=2,prefixes=8*len(mats),
        primary_measure="Complete-word probability summed over initial capitalization and spacing, with immediate assistant turn termination. Off-diagonal additive residual.",
        sequence=["H1","H2","H1g"],formal_rules="Complete natural pairs; two-sided 95% pair bootstrap lower bound above zero, gate order, positive controls. H2 also beats zero. H1g also exceeds frequency-stratified joint-label null.",
        practical_margins={"H1":.0025,"H2_relative":.05},anchor_JS_subset=cal["development"]["anchor_JS_cut"],
@@ -53,7 +53,20 @@ def freeze(out):
        anchors="Permit a literal final period on Yes, No, and North. Numeric-only questions require the registered digit. All four exact tokens and termination must agree.",
        figure_order=[m["pair"] for m in mats[:4]],H3="Four development and twelve evaluation families; fixed schedules, open-loop and prospective one-step MSE. An input-driven two-state competitor has the same conditional mean as gradual decay.",
        H4="Requires lower 95% limit above zero for the controlled natural Q and Y contrasts and both advantages over order-only, on independent evaluation scenarios. If eligible, validate intervention readouts on discovery-only material.",
+       robustness="First eight locked pairs at anchor zero: alternative association prompt and carrier, a shared post-cue token, and singleton versus batched complete choices.",
+       dependence="Leave out all pairs containing each of eight coarse automated library subjects, assigned before seeing outcomes.",
        seed=cfg["seed"],draws=cfg["draws"],engineering="Full prefix replay for primary branches, verified cache used for literal spelling likelihood. Default microbatch 16.")
+    workload=[]
+    for stage,model,units in [("evaluate","7B",2*len(mats)),("replicate","1.5B",2*len(mats)),
+                              ("second","7B",2*min(8,len(mats))+1),("controls","7B",50)]:
+        profile=next(r for r in cal["workload"] if r["size"]==model and r["stage"]=="develop")
+        timer=json.loads((out/f"word_receipt_{model}.json").read_text())["sessions"]
+        avg=sum(r["measured_seconds"] for r in timer)/sum(r["units"] for r in timer)
+        workload.append(dict(stage=stage,model=model,blocks=units,base_p50_s=profile["p50"],base_p90_s=profile["p90"],
+            word_mean_s=avg,estimated_hours=units*(profile["p50"]+avg)/3600,
+            projected_base_mib=units*profile["mean_bytes"]/2**20,calibration="Development ordinary base blocks and pilot/development word runs. Extra literal suffix measurements and trajectory forks excluded."))
+    obj["workload"]=workload
+    obj["instrument_checks"]={"word_max_log_replay_error":1.0,"literal_termination":True,"unaligned_blocks":"supplied sensitivity only"}
     obj["digest"]=digest(obj);atomic_json(out/"protocol.json",obj)
     print("Frozen",obj["digest"],"pairs",len(mats),eligible_gates,flush=True)
 
@@ -85,34 +98,27 @@ def build(out):
     shutil.copyfile(b/"main.pdf",ROOT/"report/Persona_Associations_Experimental_Report.pdf")
 
 
-def release_checks(out):
-    files=[*sorted((ROOT/"figures").glob("*.pdf")),ROOT/"report/Persona_Associations_Experimental_Report.pdf",ROOT/"report/main.tex",ROOT/"report/references.bib",*sorted((ROOT/"report/generated").glob("*.tex"))]
-    files.extend(p for p in sorted(out.glob("*")) if p.is_file() and p.name!="checksums.sha256")
-    for p in files:
-        if not p.is_file() or p.stat().st_size==0:raise ValueError(f"Missing release artifact: {p}")
-    (out/"checksums.sha256").write_text("".join(f"{file_hash(p)}  {p.relative_to(ROOT)}\n" for p in files))
-    print(f"Verified {len(files)} result and report files.",flush=True)
+def release_checks(out,seal=False):
+    allfiles=[*sorted((ROOT/"figures").glob("*.pdf")),ROOT/"report/Persona_Associations_Experimental_Report.pdf",
+              *sorted((ROOT/"report").glob("*.tex")),ROOT/"report/references.bib",*sorted((ROOT/"report/generated").glob("*.tex"))]
+    allfiles.extend(p for p in sorted(out.glob("*")) if p.is_file() and p.name!="checksums.sha256")
+    for path in allfiles:
+        if not path.is_file() or path.stat().st_size==0:raise ValueError(f"Missing release artifact: {path}")
+    registry=out/"checksums.sha256"
+    actual={str(p.relative_to(ROOT)):file_hash(p) for p in allfiles}
+    if seal:
+        registry.write_text("".join(f"{checksum}  {name}\n" for name,checksum in sorted(actual.items())))
+    expected={name:checksum for checksum,name in (line.split("  ",1) for line in registry.read_text().splitlines())}
+    if expected!=actual:
+        changed=[k for k in sorted(expected.keys()|actual.keys()) if expected.get(k)!=actual.get(k)]
+        raise ValueError("Release checksum mismatch: "+", ".join(changed))
+    print(f"Verified {len(actual)} result and report files.",flush=True)
 
 
 def host_stage(stage,out):
     if stage=="freeze":freeze(out)
-    elif stage=="confirm":
-        protocol=json.loads((out/"protocol.json").read_text())
-        print(json.dumps(protocol["primary_eligible"]))
-        from .device import isolate
-        dev=isolate()
-        import torch
-        from .experiment import run_stage
-        with torch.inference_mode():run_stage("evaluate","7B",out,dev)
-    elif stage=="intervene":
-        if gate(out):
-            from .intervention import run
-            from .device import isolate
-            dev=isolate()
-            import torch
-            with torch.inference_mode():run(out,dev)
     elif stage=="plot":
         from .render import plot
         plot(out)
     elif stage=="report":build(out)
-    elif stage=="verify-release":release_checks(out)
+    elif stage in ("seal","verify-release"):release_checks(out,stage=="seal")

@@ -128,7 +128,7 @@ def block(d,profiles,post,pool,direction,neutral,keep_q=None,keep_items=None):
             steps[0]["p"],steps[0]["entropy"],steps[0]["margin"]])
     features=dict(pair=u["pair"],basic=signed(torch.tensor(basic,device=GPU,dtype=torch.double)),
           pool=signed(torch.stack([pool(h) for h in histories])),direction=signed(z@direction)[:,None],q=signed(qa)[:,None],
-          gq=signed(ga)[:,None],network=signed(r[:,mask]),state=signed(z),y=signed(y).flip(0),items=signed(chosen.mean(-1)).flip(0))
-    detail=dict(r=r,p=p,g=g,mass=mass,logp=logp,q=quartet(r),y=y,items=item,geom_delta=gi,r_delta=ri,
+          gq=signed(ga)[:,None],network=signed(r[:,mask]),state=signed(z),y=signed(y).flip(0),yvalid=(signed(yvalid).flip(0) if (valid>0).all() else None),items=signed(chosen.mean(-1)).flip(0))
+    detail=dict(r=r,p=p,g=g,mass=mass,logp=logp,q=quartet(r),y=y,items=item,eigenvalues=eig,geom_delta=gi,r_delta=ri,
                 shift=(r[0]-r[2]).square().masked_fill(~mask,0).sum(-1).div(n-1).sqrt())
     return row,layers,features,detail

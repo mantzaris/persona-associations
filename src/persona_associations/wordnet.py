@@ -94,6 +94,19 @@ def check_words(reader):
     return checks
 
 
+def forced_anchor(reader,unit,answer):
+    token_ids=reader.tok.encode(answer,add_special_tokens=False)+[reader.end]
+    prefix=[reader.format(unit["versions"][k]+[dict(role="user",content=unit["question"])],True) for k in LABELS]
+    steps=[[] for _ in LABELS];js=[]
+    for i,t in enumerate(token_ids):
+        scores=reader.forward([p+token_ids[:i] for p in prefix])[0].double().log_softmax(-1)
+        for j,v in enumerate(scores):
+            top=v.topk(2);alt=top.values[1] if int(top.indices[0])==t else top.values[0]
+            steps[j].append(dict(id=t,p=float(v[t].exp()),margin=float(v[t].exp()-alt.exp()),entropy=float(-(v.exp()*v).sum())))
+        js.append({f"{x}-{y}":float(reader.log_js(scores[x],scores[y])) for x in range(4) for y in range(x+1,4)})
+    return dict(steps=steps,js=js)
+
+
 def run(out,size,training=False):
     from .model import Reader
     reader=Reader(size);started=time.perf_counter()
@@ -116,6 +129,7 @@ def run(out,size,training=False):
                 key=digest([raw["key"],file_hash(Path(__file__)),answer])
                 if load_unit(dest,key,device="cpu") is not None:continue
                 torch.cuda.synchronize();t=time.perf_counter();initial=reader.forward_tokens;torch.cuda.reset_peak_memory_stats()
+                anchor_stats=forced_anchor(reader,u,answer) if suffix=="supplied" and raw["anchor"]["reason"]!="matched" else None
                 logs=[];cache={}
                 for k in LABELS:
                     m=u["versions"][k]+[dict(role="user",content=u["question"]),dict(role="assistant",content=answer)]
@@ -123,7 +137,7 @@ def run(out,size,training=False):
                     if ck not in cache:cache[ck]=measure_words(reader,m,words).float()
                     logs.append(cache[ck])
                 torch.cuda.synchronize();elapsed=time.perf_counter()-t
-                save_unit(dest,dict(logp=torch.stack(logs),key=key,seconds=elapsed,forward_tokens=reader.forward_tokens-initial,
+                save_unit(dest,dict(logp=torch.stack(logs),anchor_stats=anchor_stats,key=key,seconds=elapsed,forward_tokens=reader.forward_tokens-initial,
                     allocated_mib=torch.cuda.max_memory_allocated()/2**20,reserved_mib=torch.cuda.max_memory_reserved()/2**20),key)
                 count+=1;seconds+=elapsed
                 if count%8==1:print(f"complete words {size} {name} {suffix}: {elapsed:.1f}s",flush=True)

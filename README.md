@@ -1,36 +1,80 @@
 # Persona Associations
 
-Measure how prior conversation changes concept relationships after the same model gives exactly the same factual answer. The local unquantized models are Qwen2.5-7B-Instruct and Qwen2.5-1.5B-Instruct. See the scientific and implementation documents in `plan/` and the dated decisions in `RESEARCH_LOG.md`.
+This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. The primary model is Qwen2.5-7B-Instruct. Qwen2.5-1.5B-Instruct repeats the locked study on the same topics. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
-## Local reproduction
+## Environment
 
-Use Python 3.10 with the CUDA wheel versions in `requirements.txt`, the NVIDIA driver, a local RTX 5000 Ada with 32 GB, and TeX Live with latexmk. Set up an environment, then run from this checkout. The model preparation script downloads the frozen revisions from the official Qwen repositories to `.local/models/`. Allow about 19 GB for weights plus local reduced measurements. Its Hub metadata is used to check revision identity. The worker resolves the external GPU by UUID and rejects a missing or ambiguous device.
+Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The subject models and both automated reviewers use their unquantized BF16 weights. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
 
-```sh
+~~~sh
+python3.10 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.lock
 python scripts/prepare.py models
 python scripts/study.py preflight
-python scripts/study.py validate-inputs --model 1.5B
+python -m unittest discover -s tests -v
+python scripts/study.py validate-inputs --model 7B
 python scripts/study.py test --model 1.5B
 python scripts/study.py test --model 7B
 python scripts/study.py theory
-python scripts/study.py pilot --model 1.5B
-python scripts/study.py pilot --model 7B
-python scripts/study.py develop --model 7B
-python scripts/study.py freeze
+~~~
+
+Allow about 42 GB for the four model weight sets plus space for reduced checkpoints. Model preparation retrieves pinned revisions from the model authors and checks reviewer shard hashes. The subject reader verifies the revision of every local shard against the Hub download metadata. TeX Live with latexmk, BibTeX, lmodern and the standard LaTeX extra packages supports the offline report.
+
+## Regenerate the measurement
+
+Use a fresh filesystem copy for a numerical rerun so that locally measured times and memory do not overwrite the archived receipts. The public results directory supplies the committed protocol, registered stimuli and automated ratings. Each base block has a local SHA-256 checkpoint tied to the exact history and code. The separate literal-suffix and spelling measurements resume at block boundaries.
+
+~~~sh
+for model in 1.5B 7B; do
+  python scripts/study.py pilot --model "$model"
+  python scripts/study.py develop --model "$model"
+  python scripts/study.py alternates --model "$model" --training-only
+  python scripts/study.py words --model "$model" --training-only
+done
+python scripts/study.py calibrate-words
 python scripts/study.py evaluate --model 7B
 python scripts/study.py replicate --model 1.5B
 python scripts/study.py second --model 7B
 python scripts/study.py controls --model 7B
-python scripts/study.py dynamics --model 7B
+for model in 7B 1.5B; do
+  python scripts/study.py alternates --model "$model"
+  python scripts/study.py words --model "$model"
+done
 python scripts/study.py analyze
 python scripts/study.py intervene
+python scripts/study.py robustness
+python scripts/study.py audit-choices
+python scripts/study.py dynamics --model 7B
+~~~
+
+The four gated base stages require the local registration to match the one committed in Git. Calibration estimates are recomputed from pilot and development units. Prospective coefficient tuning uses development topics. All held-out items, histories and layer choices come from the registration. The first eight locked pairs also receive a second vocabulary and prompt-format checks. The restricted causal study depends on the four registered controlled contrasts. Timing fields, allocator usage and small floating-point discrepancies can vary with hardware and library kernels.
+
+## Regenerate the automated material review
+
+Two separate local models rate the material. A fresh local adjudication pass resolves disputes, and an independent local parser audit checks complete response texts. The model-based ratings and stimulus sets are already released. To regenerate the material audit, run the following stages in the shown order, after pilot and development measurement. Each role uses the blinded prompts in the source code. The original arbitrary-label adjudication remains archived alongside the final explicit verbal verdicts.
+
+~~~sh
+for role in qwen phi adjudicate; do
+  python scripts/study.py review --role "$role"
+done
+python scripts/study.py reconcile
+for action in write-qwen write-phi screen-qwen screen-phi resolve; do
+  python scripts/study.py material --action "$action"
+done
+python scripts/study.py calibrate-words
+python scripts/study.py assemble
+python scripts/study.py domains
+~~~
+
+At original registration, the calibrated source and screened materials were committed on main, then the freeze command wrote a prospective protocol that was committed before evaluation. The committed lock is retained on a reproduction. Caches, weights, full token responses and local reduced tensors are excluded from Git. The acquisition script and the commands above recreate them.
+
+## Rebuild the report offline
+
+The compact public tables suffice to reconstruct the figures and internal report. Use the pinned host plotting packages and TeX Live. A GPU and model weights are unnecessary for this path.
+
+~~~sh
 python scripts/study.py plot
 python scripts/study.py report
 python scripts/study.py verify-release
-```
-
-Use `--dry-run` for unit IDs and `--out` to redirect compact outputs. Reruns verify the SHA-256 of each completed local unit. They recompute only damaged or missing exact matches. Model tensors, intermediate activations and raw responses remain in the ignored local directory. Source data for the vector figures are tracked. The host-only plotting and report stages can run offline. The user protocol and all repository publication use the single `main` branch.
-
-## Automated review
-
-The project uses local model agents for ratings, adjudication and a parser audit. See the dated plan amendment. No human recruitment or rating is part of the study. The separate reserve bank remains unused by the outcome models.
+~~~

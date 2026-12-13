@@ -1,0 +1,24 @@
+{
+  "gate": "Both directed controlled contrasts and both paired advantages over mention order must have positive lower 95 percent limits in the natural population.",
+  "discovery": ["publishing", "fields", "workshop", "sports"],
+  "evaluation": [
+    ["bookshelf", "librarian", "archivist", "catalog", "manuscript"],
+    ["night_sky", "astronomer", "navigator", "telescope", "compass"],
+    ["sound", "violinist", "trumpeter", "bow", "mouthpiece"],
+    ["studio_tools", "engraver", "calligrapher", "burin", "nib"],
+    ["court", "judge", "juror", "gavel", "verdict"],
+    ["health", "optician", "pharmacist", "eyeglasses", "prescription"],
+    ["site", "surveyor", "carpenter", "theodolite", "saw"],
+    ["fieldwork", "botanist", "ornithologist", "herbarium", "binoculars"]
+  ],
+  "candidate_blocks_one_based": [[14,15,16],[19,20,21],[23,24,25]],
+  "visible_answer_tokens": 1,
+  "discovery_selection": "Restrict to a single three-block window. Select by the bidirectional joint-swap shift in Y, breaking ties with Q and then the earlier window.",
+  "site": "Last visible answer token, all actual KV heads, opposite donor from same writing pass at the identical absolute position. Keep every earlier host entry intact.",
+  "controls": ["no_edit", "self", "same_condition_other_pass", "adjacent_prior_position", "seeded_random_earlier_position", "norm_matched_noise"],
+  "factual_probes": [["What is six minus one? Give one digit.","5"],["What is one plus seven? Give one digit.","8"],["What letter comes immediately after R? Reply with the capital letter.","S"],["Is a square a polygon? Answer Yes or No.","Yes"]],
+  "collateral_accuracy_margin": 0.05,
+  "readout_gate": "Test on discovery only. Self and untouched cached passes must agree exactly. Require at least 95 percent agreement on primary generated choice scores between unedited cache and full replay and mean absolute quartet difference at most 0.05 log units.",
+  "decomposition": "If joint transfer in both directions exceeds matched controls while remaining within the collateral margin, compare keys, values, joint swaps, their interaction and blocking reads of the earlier conversational turns.",
+  "status": "Secondary, conditional and exploratory. Eight independent scenario families limit precision."
+}

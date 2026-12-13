@@ -196,6 +196,7 @@ def audit_choices(out):
     from .experiment import load_unit
     import collections
     counts=collections.Counter()
+    alternates=collections.Counter()
     for f in sorted(out.glob("index_*.json")):
         idx=json.loads(f.read_text())
         for u in idx["units"]:
@@ -203,12 +204,15 @@ def audit_choices(out):
             if raw is None: raise RuntimeError(f"Missing measurement {u}")
             sp=raw["unit"]["split"]
             items={cue:(kind,event) for cue,kind,event in BANK["choices"][sp]}
-            for profile in raw["profiles"]:
-                for choice in profile["choices"]:
-                    kind,event=items[choice["cue"]]
-                    counts[(kind,event,choice["parsed_text"],choice["terminated"],choice["score"])]+=1
+            from .populations import alternate
+            additions=load_unit(ROOT/idx["folder"]/(u+".natural.pt"),device="cpu") if alternate(raw) else None
+            for counter,observations in [(counts,raw["profiles"]),(alternates,additions["profiles"] if additions else [])]:
+                for profile in observations:
+                    for choice in profile["choices"]:
+                        kind,event=items[choice["cue"]]
+                        counter[(kind,event,choice["parsed_text"],choice["terminated"],choice["score"])]+=1
     started=time.perf_counter(); j=Judge("phi"); rows=[]
-    cases=sorted(counts)
+    cases=sorted(counts.keys()|alternates.keys())
     for beg in range(0,len(cases),12):
         prompts=[];maps=[]
         for kind,event,response,terminated,code in cases[beg:beg+12]:
@@ -221,9 +225,9 @@ def audit_choices(out):
         scores=torch.stack([logits[:,[j.tok.encode(letter,add_special_tokens=False)[0] for letter in forms]].logsumexp(-1) for forms in (("A"," A"),("B"," B"),("C"," C"))],1)
         for case,m,k in zip(cases[beg:beg+12],maps,scores.argmax(-1).tolist()):
             kind,event,r,terminated,code=case
-            rows.append(dict(kind=kind,event=event,response_hash=digest(r),terminated=terminated,parser=code,agent=m[k],occurrences=counts[case],agreement=code==m[k]))
+            rows.append(dict(kind=kind,event=event,response_hash=digest(r),terminated=terminated,parser=code,agent=m[k],occurrences=counts[case],alternate_occurrences=alternates[case],agreement=code==m[k]))
     write_rows(out/"parser_audit.csv",rows)
-    atomic_json(out/"parser_audit_receipt.json",dict(model=MODELS["phi"],unique=len(rows),seconds=time.perf_counter()-started,peak_mib=torch.cuda.max_memory_allocated()/2**20,scope="All distinct canonical-suffix raw response and option pairs; model and experimental condition withheld."))
+    atomic_json(out/"parser_audit_receipt.json",dict(model=MODELS["phi"],unique=len(rows),seconds=time.perf_counter()-started,peak_mib=torch.cuda.max_memory_allocated()/2**20,scope="All distinct canonical and literal alternate suffix response/option pairs. Model and experimental condition withheld. Occurrences are recorded by suffix."))
 
 
 def reconcile(out):

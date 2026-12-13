@@ -52,6 +52,8 @@ def units(tok,stage,size,out_root=None):
                     add("controlled",name,sp,controlled_versions(ent))
                     if stage!="develop":
                         add("order_only",name,sp,controlled_versions(ent,True))
+    if stage=="second":
+        add("reset","neutral_second","evaluate",{k:[] for k in ("A1","A2","B1","B2")},panel_name="second")
     if stage=="controls":
         from .controls import repair
         out=[repair(tok,u) for u in out]
@@ -151,7 +153,7 @@ def run_stage(stage,size,out,device,limit=None):
             raise RuntimeError("Lock and selected material must match the committed protocol")
         if lock["measurement_digest"]!=code:
             raise RuntimeError("Measurement code or stimuli changed after the lock")
-    batch_id=digest([code,cfg["models"][size],cfg,"exploratory"])
+    batch_id=digest([code,cfg["models"][size],cfg,lock["digest"] if gated else "exploratory"])
     folder=ROOT/".local/units"/size/batch_id
     folder.mkdir(parents=True,exist_ok=True)
     atomic_json(out/f"index_{stage}_{size}.json",dict(folder=str(folder.relative_to(ROOT)),units=[u["id"] for u in material],
