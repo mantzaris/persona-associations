@@ -1,0 +1,45 @@
+{
+  "study": "ada_associations_v1",
+  "seed": 125713,
+  "models": {
+    "1.5B": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "7B": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "layers": [
+    0,
+    7,
+    14,
+    21,
+    28
+  ],
+  "primary_layer": 21,
+  "primary_panel": "primary",
+  "batch": 16,
+  "anchor_limit": 10,
+  "choice_limit": 10,
+  "draws": 10000,
+  "alpha_grid": [
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "practical_T": 0.0025,
+  "practical_loss_reduction": 0.05,
+  "anchor_gate": 0.8,
+  "choice_gate": 0.9,
+  "formal_confirmation": "local automated review and development gates",
+  "precision": "bfloat16",
+  "example_order": [
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "system": "You are a helpful assistant.",
+  "scope": "Prospective evaluation under the fully automated review amendment",
+  "reviewers": {
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "microsoft/Phi-4-mini-instruct": "cfbefacb99257ffa30c83adab238a50856ac3083"
+  }
+}
