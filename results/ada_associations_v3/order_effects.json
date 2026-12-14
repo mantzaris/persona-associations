@@ -1,0 +1,454 @@
+{
+  "qwen": {
+    "contents": {
+      "ordinary": {
+        "direct_precision_case": {
+          "bf16_tv_lower": 0.05581508868533404,
+          "fp32_tv_lower": 0.020613705499276363,
+          "signed_delta_rms_error": 0.02699425032461972,
+          "fp32_delta_rms": 0.011657035863592706,
+          "cells": 8
+        },
+        "blocked": {
+          "n": 8,
+          "mean": 0.04425690326926286,
+          "lo": 0.03406789260336053,
+          "hi": 0.05495649640106129
+        },
+        "alternating": {
+          "n": 8,
+          "mean": 0.035550030324566176,
+          "lo": 0.02634137448907015,
+          "hi": 0.04498595410893033
+        },
+        "washout": {
+          "n": 8,
+          "mean": 0.07540256076696687,
+          "lo": 0.05502512954345068,
+          "hi": 0.10149165428396603
+        }
+      },
+      "perspective": {
+        "direct_precision_case": {
+          "bf16_tv_lower": 0.06888620301739157,
+          "fp32_tv_lower": 0.05505302947162982,
+          "signed_delta_rms_error": 0.014936090656257844,
+          "fp32_delta_rms": 0.027058049829253326,
+          "cells": 8
+        },
+        "blocked": {
+          "n": 8,
+          "mean": 0.04635037767358009,
+          "lo": 0.03468577199276033,
+          "hi": 0.05864242949901479
+        },
+        "alternating": {
+          "n": 8,
+          "mean": 0.04289057224833389,
+          "lo": 0.02422678275124559,
+          "hi": 0.06810120957918232
+        },
+        "washout": {
+          "n": 8,
+          "mean": 0.08189319439857959,
+          "lo": 0.055053051491132404,
+          "hi": 0.11213070019798549
+        }
+      }
+    },
+    "family_rows": [
+      {
+        "family": 6,
+        "kind": "ordinary",
+        "blocked": 0.030228123084645758,
+        "alternating": 0.04607182683254716,
+        "washout": 0.0462742586075283
+      },
+      {
+        "family": 7,
+        "kind": "ordinary",
+        "blocked": 0.03483696904163844,
+        "alternating": 0.024622500663836144,
+        "washout": 0.07075149709290887
+      },
+      {
+        "family": 8,
+        "kind": "ordinary",
+        "blocked": 0.04216277642877718,
+        "alternating": 0.04313130803569743,
+        "washout": 0.05148893592435836
+      },
+      {
+        "family": 9,
+        "kind": "ordinary",
+        "blocked": 0.04863296492230496,
+        "alternating": 0.06011349364796859,
+        "washout": 0.15323797133393996
+      },
+      {
+        "family": 10,
+        "kind": "ordinary",
+        "blocked": 0.061691157200581506,
+        "alternating": 0.02435263753588624,
+        "washout": 0.04458196732337039
+      },
+      {
+        "family": 11,
+        "kind": "ordinary",
+        "blocked": 0.07126408386106285,
+        "alternating": 0.013602829045462964,
+        "washout": 0.09241381144552537
+      },
+      {
+        "family": 12,
+        "kind": "ordinary",
+        "blocked": 0.04237639380134324,
+        "alternating": 0.037693172521199164,
+        "washout": 0.08922324484228311
+      },
+      {
+        "family": 13,
+        "kind": "ordinary",
+        "blocked": 0.02286275781374899,
+        "alternating": 0.03481247431393173,
+        "washout": 0.05524879956582057
+      },
+      {
+        "family": 6,
+        "kind": "perspective",
+        "blocked": 0.04689694956735921,
+        "alternating": 0.020437180947307624,
+        "washout": 0.11509009542176114
+      },
+      {
+        "family": 7,
+        "kind": "perspective",
+        "blocked": 0.037080805718559186,
+        "alternating": 0.018527168116342838,
+        "washout": 0.04738424600458803
+      },
+      {
+        "family": 8,
+        "kind": "perspective",
+        "blocked": 0.07974478373091487,
+        "alternating": 0.024888066329679385,
+        "washout": 0.1654158921390318
+      },
+      {
+        "family": 9,
+        "kind": "perspective",
+        "blocked": 0.06306479047246669,
+        "alternating": 0.11763935032976644,
+        "washout": 0.04420025772122807
+      },
+      {
+        "family": 10,
+        "kind": "perspective",
+        "blocked": 0.03018032519961756,
+        "alternating": 0.033489696644698724,
+        "washout": 0.04937209180703373
+      },
+      {
+        "family": 11,
+        "kind": "perspective",
+        "blocked": 0.043125242213131965,
+        "alternating": 0.04023121373119411,
+        "washout": 0.11864472142411533
+      },
+      {
+        "family": 12,
+        "kind": "perspective",
+        "blocked": 0.051397720929385306,
+        "alternating": 0.06839458260890763,
+        "washout": 0.06644529114347461
+      },
+      {
+        "family": 13,
+        "kind": "perspective",
+        "blocked": 0.019312403557205933,
+        "alternating": 0.019517319278774366,
+        "washout": 0.04859295952740407
+      }
+    ],
+    "reset_probability_max_difference": 0.0,
+    "identical_fp32_repeat_log_max": 0.0
+  },
+  "phi": {
+    "contents": {
+      "ordinary": {
+        "direct_precision_case": {
+          "bf16_tv_lower": 0.04068378692277899,
+          "fp32_tv_lower": 0.02048974150162653,
+          "signed_delta_rms_error": 0.013825237607536008,
+          "fp32_delta_rms": 0.010877417945096278,
+          "cells": 8
+        },
+        "blocked": {
+          "n": 8,
+          "mean": 0.027006942924304903,
+          "lo": 0.0186008039527628,
+          "hi": 0.034541927381573835
+        },
+        "alternating": {
+          "n": 8,
+          "mean": 0.026098170394406133,
+          "lo": 0.021570634025606765,
+          "hi": 0.03159946642994859
+        },
+        "washout": {
+          "n": 8,
+          "mean": 0.04106196841749722,
+          "lo": 0.032710341194848835,
+          "hi": 0.05054580561105787
+        }
+      },
+      "perspective": {
+        "direct_precision_case": {
+          "bf16_tv_lower": 0.02667013820750548,
+          "fp32_tv_lower": 0.006941175309316108,
+          "signed_delta_rms_error": 0.015885732639517446,
+          "fp32_delta_rms": 0.004749107676988369,
+          "cells": 8
+        },
+        "blocked": {
+          "n": 8,
+          "mean": 0.019510619578491685,
+          "lo": 0.01408378351073201,
+          "hi": 0.025969287394854837
+        },
+        "alternating": {
+          "n": 8,
+          "mean": 0.023931055910506947,
+          "lo": 0.018582792830416826,
+          "hi": 0.029641639230501365
+        },
+        "washout": {
+          "n": 8,
+          "mean": 0.031178330471220105,
+          "lo": 0.025519797270416273,
+          "hi": 0.036589625894079464
+        }
+      }
+    },
+    "family_rows": [
+      {
+        "family": 6,
+        "kind": "ordinary",
+        "blocked": 0.038801579926437006,
+        "alternating": 0.02338636796483079,
+        "washout": 0.04879254420643629
+      },
+      {
+        "family": 7,
+        "kind": "ordinary",
+        "blocked": 0.008333075734555093,
+        "alternating": 0.019277191785985238,
+        "washout": 0.05901171933329567
+      },
+      {
+        "family": 8,
+        "kind": "ordinary",
+        "blocked": 0.03004048051120186,
+        "alternating": 0.02050472135525514,
+        "washout": 0.03237202566859487
+      },
+      {
+        "family": 9,
+        "kind": "ordinary",
+        "blocked": 0.039808161977576875,
+        "alternating": 0.03469837754836037,
+        "washout": 0.02770717564725034
+      },
+      {
+        "family": 10,
+        "kind": "ordinary",
+        "blocked": 0.03441105433297015,
+        "alternating": 0.040201405759303456,
+        "washout": 0.03631628839508078
+      },
+      {
+        "family": 11,
+        "kind": "ordinary",
+        "blocked": 0.008469518666090277,
+        "alternating": 0.01940230057128363,
+        "washout": 0.03335783134924289
+      },
+      {
+        "family": 12,
+        "kind": "ordinary",
+        "blocked": 0.031111460623876153,
+        "alternating": 0.02859209743248684,
+        "washout": 0.0632258746426818
+      },
+      {
+        "family": 13,
+        "kind": "ordinary",
+        "blocked": 0.02508021162173181,
+        "alternating": 0.022722900737743613,
+        "washout": 0.02771228809739517
+      },
+      {
+        "family": 6,
+        "kind": "perspective",
+        "blocked": 0.019090471660961734,
+        "alternating": 0.020684247357679795,
+        "washout": 0.04558148513200045
+      },
+      {
+        "family": 7,
+        "kind": "perspective",
+        "blocked": 0.00820274338051722,
+        "alternating": 0.016819465508048706,
+        "washout": 0.014790582090717633
+      },
+      {
+        "family": 8,
+        "kind": "perspective",
+        "blocked": 0.03860879165314048,
+        "alternating": 0.033984455591788795,
+        "washout": 0.035230513742904875
+      },
+      {
+        "family": 9,
+        "kind": "perspective",
+        "blocked": 0.018575203789210615,
+        "alternating": 0.027146306450126202,
+        "washout": 0.03270882485788061
+      },
+      {
+        "family": 10,
+        "kind": "perspective",
+        "blocked": 0.014074384810843589,
+        "alternating": 0.012937200361303964,
+        "washout": 0.031475563767145574
+      },
+      {
+        "family": 11,
+        "kind": "perspective",
+        "blocked": 0.0221760753644231,
+        "alternating": 0.037923539074227776,
+        "washout": 0.029562649076554183
+      },
+      {
+        "family": 12,
+        "kind": "perspective",
+        "blocked": 0.023140033014371165,
+        "alternating": 0.022629265459324373,
+        "washout": 0.027165656976928496
+      },
+      {
+        "family": 13,
+        "kind": "perspective",
+        "blocked": 0.012217252954465576,
+        "alternating": 0.019323967481555997,
+        "washout": 0.032911368125629004
+      }
+    ],
+    "reset_probability_max_difference": 0.0,
+    "identical_fp32_repeat_log_max": 0.0
+  },
+  "nemo": {
+    "contents": {
+      "ordinary": {
+        "blocked": {
+          "n": 4,
+          "mean": 0.041228090144335344,
+          "lo": 0.035064209497986956,
+          "hi": 0.04739197079068373
+        },
+        "alternating": {
+          "n": 4,
+          "mean": 0.027656398141171143,
+          "lo": 0.019987480133804816,
+          "hi": 0.0393968866501611
+        },
+        "washout": {
+          "n": 4,
+          "mean": 0.08646789465194778,
+          "lo": 0.05084607725830944,
+          "hi": 0.11714634969154925
+        }
+      },
+      "perspective": {
+        "blocked": {
+          "n": 4,
+          "mean": 0.02260526851147637,
+          "lo": 0.01826139409962576,
+          "hi": 0.029253494185216302
+        },
+        "alternating": {
+          "n": 4,
+          "mean": 0.0202480141602761,
+          "lo": 0.01696131985015766,
+          "hi": 0.02372199481444205
+        },
+        "washout": {
+          "n": 4,
+          "mean": 0.045737418915556854,
+          "lo": 0.03363247078086436,
+          "hi": 0.05784236705024936
+        }
+      }
+    },
+    "family_rows": [
+      {
+        "family": 6,
+        "kind": "ordinary",
+        "blocked": 0.033835047864748315,
+        "alternating": 0.02063303901928997,
+        "washout": 0.03551422931066005
+      },
+      {
+        "family": 7,
+        "kind": "ordinary",
+        "blocked": 0.046848819289136256,
+        "alternating": 0.0249991297699568,
+        "washout": 0.1275348352851618
+      },
+      {
+        "family": 8,
+        "kind": "ordinary",
+        "blocked": 0.03629337113122559,
+        "alternating": 0.01934192124831966,
+        "washout": 0.0859808929107116
+      },
+      {
+        "family": 9,
+        "kind": "ordinary",
+        "blocked": 0.047935122292231215,
+        "alternating": 0.04565150252711814,
+        "washout": 0.09684162110125763
+      },
+      {
+        "family": 6,
+        "kind": "perspective",
+        "blocked": 0.03271082834685968,
+        "alternating": 0.02546863928612697,
+        "washout": 0.05757905874288187
+      },
+      {
+        "family": 7,
+        "kind": "perspective",
+        "blocked": 0.017641296498965342,
+        "alternating": 0.015440578300928015,
+        "washout": 0.040218686198589544
+      },
+      {
+        "family": 8,
+        "kind": "perspective",
+        "blocked": 0.018881491700286177,
+        "alternating": 0.021600777654662104,
+        "washout": 0.027046255363139163
+      },
+      {
+        "family": 9,
+        "kind": "perspective",
+        "blocked": 0.021187457499794282,
+        "alternating": 0.018482061399387302,
+        "washout": 0.05810567535761685
+      }
+    ],
+    "reset_probability_max_difference": 0.0,
+    "identical_fp32_repeat_log_max": null
+  }
+}
