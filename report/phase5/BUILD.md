@@ -13,7 +13,7 @@ python3 scripts/phase5_seal.py verify
 python3 scripts/phase5_reconstruct.py
 ```
 
-Each run creates a new ignored directory under .local/phase5/rebuilds. It exports the committed tree, removes all derived targets in that copy, recomputes them, compares their SHA-256 hashes and rasterizes every rebuilt PDF page. The receipt records the scientific source commit. Only the available-memory field at process start can differ in hardware-bearing JSON files. The seal commit records the receipt itself.
+Each run creates a new ignored directory under .local/phase5/rebuilds. It exports the committed tree, removes all derived targets in that copy, recomputes them, compares their SHA-256 hashes and rasterizes every rebuilt PDF page. Each rebuild writes its own verification receipt beside the ignored archive. The published receipt records the scientific source commit. Only the available-memory field at process start can differ in hardware-bearing JSON files. To create the initial official receipt before sealing the release, the release author used `python3 scripts/phase5_reconstruct.py --record-release`. Ordinary verification leaves the published receipt intact.
 
 ## Reproduce acquisition
 

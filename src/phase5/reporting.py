@@ -272,6 +272,7 @@ def run(args, device):
                 f"{m.title()} recovered {mr(m)['h1']['wins']} of {mr(m)['h1']['n']} naturally eligible families ({esc(pct(mr(m)['h1']['accuracy']['mean']))}). Its family-specific geometry excess was {num(mr(m)['h2']['gain']['mean'])} Pearson-correlation units."
                 for m in M
             ),
+            "Both checkpoints also gave positive correlations when different topic pairs shared a schedule. The increase for the correct pair estimates how much additional geometry survived rewriting.",
             f"Of four prospectively registered model-by-hypothesis tests, {len(decisions)} passed Holm correction and their practical criteria. "
             + (
                 "The supported decisions were "
@@ -378,7 +379,7 @@ def run(args, device):
                 htable,
             ),
             " ".join(
-                f"{m.title()} H2 had permutation p={prob(mr(m)['h2']['permutation_p'])} and positive-correlation sign p={prob(mr(m)['h2']['positive_p'])}. Its leave-one-family excess ranged from {num(mr(m)['h2']['gain']['loo'][0])} to {num(mr(m)['h2']['gain']['loo'][1])}."
+                f"{m.title()} H2 had permutation p={prob(mr(m)['h2']['permutation_p'])} and positive-correlation sign p={prob(mr(m)['h2']['positive_p'])}. Its leave-one-family excess ranged from {num(mr(m)['h2']['gain']['loo'][0])} to {num(mr(m)['h2']['gain']['loo'][1])}. Removing any one eligible family left binary recovery between {esc(pct(mr(m)['h1']['accuracy']['loo'][0]))} and {esc(pct(mr(m)['h1']['accuracy']['loo'][1]))}."
                 for m in M
             ),
         ),
@@ -448,6 +449,13 @@ def run(args, device):
         paired.append(
             f"On {delta['n']} common eligible families, {m.title()}'s 64-cue minus original-six change in joint binary accuracy was {ci(delta, True)} percentage points. The first 16 available cues absent from both wordings gave {ci(textscreen, True)} percent recovery ({textscreen['n']} families)."
         )
+    pairs = read_rows(OUT / "tables/cue_combinations.csv")
+    combination_text = []
+    for model in M:
+        gain = tensor([float(row["gain"]) for row in pairs if row["model"] == model])
+        combination_text.append(
+            f"On {model.title()}, {int((gain > 1e-12).sum())}/{len(gain)} pairs drawn from the eight development-ranked cues exceeded the better member's individual held-out accuracy."
+        )
     puttex(
         "expanded",
         para(
@@ -464,6 +472,7 @@ def run(args, device):
                 expanded,
             ),
             *paired,
+            " ".join(combination_text) + " These dependent pair comparisons describe complementarity in the paired decision. Bits need not add across probes.",
             "All rows use the development-frozen cue order. The 64-cue menus were built from the two development neutral-root rankings. The original six retain their earlier response dictionaries, so comparisons with that instrument involve both the cue identities and the named response coverage. Estimates across the nested sizes are dependent and exploratory.",
         ),
     )
@@ -580,9 +589,15 @@ def run(args, device):
             "Chance per item is 1/K. Chance for the full permutation is 1/K!, or 1/24 at four alternatives and 1/40,320 at eight. The K=2 secondary cohort requires matching factual answers for both blocked histories in both wordings. The registered H1 cohort also requires both generic histories.",
         ),
     )
+    registered_bits = {model: bit_interval(mr(model)["h1"]["accuracy"], 2) for model in M}
+    put(OUT / "tables/registered_binary_information.json", registered_bits)
     puttex(
         "bits",
-        table(
+        "For the binary assignment on the exact registered H1 population, the estimated Fano lower bound was "
+        + lower(registered_bits["qwen"]) + " bits on Qwen and "
+        + lower(registered_bits["phi"]) + " bits on Phi. The target is the orientation of two anonymous networks given a labeled pair. The intervals quantify uncertainty in the bound."
+        + "\n"
+        + table(
             [
                 "Model",
                 "K",
@@ -1096,10 +1111,13 @@ def run(args, device):
         "The sharp incomplete-alphabet interval, additive margin attribution and deletion criterion follow from inner products, Cauchy--Schwarz and the extremizing constructions. Their instrument-specific use is a defensible methodological contribution. These results carry no general mathematical priority claim."
     )
     assessment.append(
-        "The strongest publication claim is the prospectively tested ability and limits of a specified association-network instrument to distinguish reference histories under controlled visible context. Practical claims should name the architecture, number of alternatives, exact-answer population, probe battery and side information. A universal minimum number of probes, unrestricted recovery of arbitrary conversations, persistent internal memory, and psychological persona would each require a separate experiment."
+        "Six complete-response probability distributions allowed a paired observer to orient independently rewritten histories after eight identical intervening exchanges in 81.9\\% of Qwen and 89.9\\% of Phi families with exact factual answers. Four labeled orderings also retained family-specific distance geometry beyond shared schedules. The excess was modest in correlation units and positive after deleting any single family on either checkpoint. The two findings warrant separate claims because distance agreement can coexist with reversed orientation."
     )
     assessment.append(
-        "A methods manuscript can be planned from the registered outcomes, including unsuccessful tests. Broader claims need independent content-card authors, additional writer populations, independent topic collections and measured performance when access to the earlier context and its cached states is removed."
+        "The matched-geometry excess within each checkpoint did not generalize clearly across checkpoints. Both exploratory cross-evaluator excess intervals included zero, even though families' binary margins were positively correlated between models. The two transfer routes also differ in writer--evaluator pairing. A portable representation would require a different evidential standard."
+    )
+    assessment.append(
+        "A manuscript can begin with the two registered findings. Claims about new writers, open-ended transcript reconstruction or memory after context removal would require further experiments. Independent fact-card authors, broader writer and topic populations, tests based on finite word samples, and interventions that also remove contextualized caches would directly extend the present evidence."
     )
     puttex("assessment", para(*assessment))
     from .atlas_text import atlas

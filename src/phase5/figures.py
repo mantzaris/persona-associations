@@ -497,6 +497,60 @@ def run(args, device):
         title="Magnitude and geometry",
     )
     save(f, "cue_diagnostics")
+    f, ax = fig(1, 3, 3.8, 12.2)
+    bins = []
+    for model, fid, geometry_ax in zip(("qwen", "phi"), ("P016", "P017"), ax[0, 1:]):
+        rr = [r for r in families if r["model"] == model]
+        tv = tensor([float(r["TV"]) for r in rr]) * 100
+        correct = tensor([float(r["correct"]) for r in rr])
+        x, y, lo, hi = [], [], [], []
+        for quartile, take in enumerate(tv.argsort(stable=True).tensor_split(4), 1):
+            stat = summary(correct[take])
+            center = float(tv[take].mean())
+            x.append(center)
+            y.append(stat["mean"])
+            lo.append(stat["mean"] - stat["lo"])
+            hi.append(stat["hi"] - stat["mean"])
+            bins.append(
+                dict(
+                    model=model,
+                    quartile=quartile,
+                    n=stat["n"],
+                    mean_tv_pp=center,
+                    min_tv_pp=float(tv[take].min()),
+                    max_tv_pp=float(tv[take].max()),
+                    accuracy=stat["mean"],
+                    lo=stat["lo"],
+                    hi=stat["hi"],
+                )
+            )
+        ax[0, 0].errorbar(
+            x, y, yerr=[lo, hi], color=PALETTE[model], marker="o", capsize=3, label=model.title()
+        )
+        family = next(item for item in fs if item["id"] == fid)
+        dist = upper(rdm(Family(model, family).get())) * 1000
+        limit = float(dist.max()) * 1.08
+        geometry_ax.plot([0, limit], [0, limit], color=GRAY, ls=":", lw=1)
+        for idx, marker, color in (([1, 2, 3, 4], "o", GRAY), ([0], "s", TEAL), ([5], "D", RUST)):
+            geometry_ax.scatter(*dist[:, idx].tolist(), marker=marker, color=color, s=42, zorder=3)
+        geometry_ax.set(
+            xlim=(0, limit),
+            ylim=(0, limit),
+            xlabel="Wording 1 distance  ×  1,000",
+            ylabel="Wording 2 distance  ×  1,000",
+            title=model.title() + "  ·  " + fid,
+        )
+        geometry_ax.set_aspect("equal", adjustable="box")
+    ax[0, 0].axhline(0.5, color=GRAY, ls=":", lw=1)
+    ax[0, 0].set(
+        xlabel="Mean AB–BA TV (percentage points)",
+        ylabel="Binary joint accuracy",
+        ylim=(-0.02, 1.03),
+        title="Families by displacement",
+    )
+    ax[0, 0].legend(fontsize=8)
+    write_rows(OUT / "tables/displacement_quartiles.csv", bins)
+    save(f, "displacement_recovery")
     f, ax = fig(1, 2, 4, 11)
     cross = read_rows(OUT / "tables/cross.csv")
     ax[0, 0].scatter(

@@ -180,6 +180,12 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
         "Horizontal position measures correlation between signed named edge changes across the two wordings. Vertical position measures RDM correlation. Each point is one naturally eligible family. Colors show correct or reversed blocked-order matching.",
     )
     page(
+        "Magnitude and identification",
+        "Which displacements identify the earlier order?",
+        "displacement_recovery",
+        "Left, naturally eligible families are ranked into quartiles by mean AB–BA total variation within each checkpoint. Bars are pointwise family-bootstrap intervals conditional on those groups. Right, each dot compares the two wordings of one labeled pair of orders in a prospectively assigned family. Teal squares identify AB–BA, rust diamonds identify W0–W1 and gray circles show the other four pairs. The dotted diagonal marks equal squared Hellinger distances.",
+    )
+    page(
         "Cue population",
         "Recovery on the independent expanded cue battery",
         "cue_count",

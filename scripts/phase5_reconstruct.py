@@ -1,5 +1,6 @@
 """Independently regenerate tables, figures and reports from a clean committed archive."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -8,6 +9,13 @@ import shutil
 import subprocess
 import tempfile
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--record-release",
+    action="store_true",
+    help="Write the first official receipt in the release directory as well as the local rebuild receipt.",
+)
+args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 prefix = "results/ada_associations_v5/"
 
@@ -89,6 +97,12 @@ targets.update(
 )
 assert targets and all((work / p).is_file() for p in targets)
 before = {p: sha(work / p) for p in sorted(targets)}
+volatile = {
+    prefix + name
+    for name in ("theory.json", "discovery/verification.json", "independent_audit.json", "calibration/fit.json")
+}
+recorded_device_outputs = {p: json.loads((work / p).read_text()) for p in volatile}
+recorded_pdfs = {p.name: p.read_bytes() for p in (work / "report/phase5").glob("*.pdf")}
 for p in sorted(targets):
     (work / p).unlink()
 env = {
@@ -129,11 +143,6 @@ subprocess.run(["python3", "scripts/phase5_gephi.py"], cwd=work, env=env, check=
 subprocess.run(["make", "-C", "report/phase5"], cwd=work, env=env, check=True)
 after = {p: sha(work / p) if (work / p).is_file() else None for p in before}
 changed = [p for p in before if before[p] != after[p]]
-volatile = {
-    prefix + name for name in (
-        "theory.json", "discovery/verification.json", "independent_audit.json", "calibration/fit.json"
-    )
-}
 
 
 def strip_device(x):
@@ -147,16 +156,18 @@ def strip_device(x):
 for p in changed:
     assert p in volatile, (p, before[p], after[p])
     assert strip_device(json.loads((work / p).read_text())) == strip_device(
-        json.loads((root / p).read_text())
+        recorded_device_outputs[p]
     ), p
 # Direct page-pixel hashes compare the full figures and typography of the two independently built documents.
 pages = {}
 for pdf in sorted((work / "report/phase5").glob("*.pdf")):
     base = cache / (work.name + "-" + pdf.stem)
     base.mkdir()
+    original_pdf = base / "committed.pdf"
+    original_pdf.write_bytes(recorded_pdfs[pdf.name])
     pairs = []
     for role, source in (
-        ("original", root / "report/phase5" / pdf.name),
+        ("original", original_pdf),
         ("rebuilt", pdf),
     ):
         path = base / role
@@ -191,5 +202,11 @@ receipt = dict(
     network_model_access="offline, weights absent",
     target_sha256=before,
 )
-(root / prefix / "reconstruction.json").write_text(json.dumps(receipt, indent=2) + "\n")
+serialized = json.dumps(receipt, indent=2) + "\n"
+local_receipt = cache / (work.name + "-receipt.json")
+local_receipt.write_text(serialized)
+if args.record_release:
+    with (root / prefix / "reconstruction.json").open("x") as stream:
+        stream.write(serialized)
+print("receipt", local_receipt, flush=True)
 print("verified", len(before), "targets", pages, flush=True)
