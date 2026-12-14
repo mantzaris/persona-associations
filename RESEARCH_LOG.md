@@ -212,3 +212,7 @@ Using four development histories per primary architecture and the 1,614-word sta
 ## 2026-12-14 · Matching controls and arithmetic calibration
 
 The three native tokenizers verified 1,512 comparisons across both wordings and both anchors. Within each of the 42 families the frozen sentence encoder rated corresponding topics across writers closer than the two different topics within a writer. There were 460/460 exact Qwen and 452/460 exact Phi factual responses in development and validation. A separate FP32 implementation reconstructed the four primary statistics on all six Qwen development families to within 7e-18. A full intervention on access to the differing interior eliminated its effect on both primary development fixtures, including under independent uncached scoring. The complete numeric precision ceilings and power projections accompany the prospective registration. No held-out model response has been opened.
+
+### Phase 4 prospective registration
+
+Locked 114 inputs before any held-out response at 2026-12-14T18:02:53+00:00. The two primary models each had six eligible development and four eligible validation families. NeMo had four and two. Conservative calibrated allowances for a paired TV excess were qwen 0.0004595, phi 0.0003998, nemo 1.0005083. NeMo’s BF16 allowance exceeds the full TV scale. Its order measurements are descriptive. The 512 CUDA extremal-completion simulations passed. Both primary architecture access masks cleared the development validation.
