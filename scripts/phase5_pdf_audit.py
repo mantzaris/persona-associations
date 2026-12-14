@@ -1,5 +1,7 @@
 """Render both Phase 5 documents, check printed numbers and prepare full-page inspection sheets."""
 
+import csv
+import gzip
 import hashlib
 import json
 import re
@@ -13,6 +15,48 @@ root = Path(__file__).resolve().parents[1]
 doc = root / "report/phase5"
 out = root / "results/ada_associations_v5"
 primary = json.loads((out / "primary.json").read_text())
+
+
+def check_fixed_ledgers(extracted, document):
+    pages = extracted.replace("−", "-").split("\f")
+    specs = (
+        ("qwen", "F31", "river", "flow"),
+        ("phi", "F27", "memory", "recall"),
+        ("qwen", "P016", "key", None),
+        ("phi", "P017", "memory", None),
+    )
+    for model, family, cue, required in specs:
+        old = family.startswith("F")
+        source = out / ("discovery" if old else "tables") / "edges.csv.gz"
+        fields = ("p_AB1", "p_BA1", "p_AB2", "p_BA2") if old else ("AB1", "BA1", "AB2", "BA2")
+        with gzip.open(source, "rt") as stream:
+            rows = [
+                row for row in csv.DictReader(stream)
+                if (row["model"], row["family"], row["cue"]) == (model, family, cue)
+            ]
+        page = next(
+            p for p in pages if family in p and any(
+                cue + " / other" in " ".join(line.split()) for line in p.splitlines()
+            )
+            and ("exchanges behind " + family in p if document == "atlas" else True)
+            and any(f"{float(r['contribution']):.7f}" in p for r in rows if r["response"] == "<other>")
+        )
+        verified = set()
+        for row in rows:
+            name = row["response"]
+            display = cue + " / " + ("other" if name == "<other>" else name)
+            numbers = [f"{100 * float(row[k]):.1f}%" for k in fields]
+            numbers.append(f"{float(row['contribution']):.7f}")
+            if any(
+                display in " ".join(line.split()) and all(x in line for x in numbers)
+                for line in page.splitlines()
+            ):
+                verified.add(name)
+        assert "<other>" in verified and len(verified) >= 2, (document, family, verified)
+        assert required is None or required in verified, (document, family, required)
+    return len(specs)
+
+
 audit = {}
 for key, stem in (
     ("report", "Phase_5_Experimental_Report"),
@@ -81,6 +125,7 @@ for key, stem in (
         pages=pages,
         embedded_fonts=len(fonts),
     )
+    audit[key]["fixed_probability_ledgers_checked"] = check_fixed_ledgers(extracted, key)
     if key == "report":
         for m in ("qwen", "phi"):
             h = primary[m]["natural"]["h1"]

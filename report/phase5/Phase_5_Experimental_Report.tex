@@ -37,7 +37,7 @@ Write $z=\sqrt p$ on the named events and one other event per cue. For two order
  M&=d(AB_1,BA_2)+d(BA_1,AB_2)-d(AB_1,AB_2)-d(BA_1,BA_2)\\
   &=\sum_c M_c,\qquad M_c=\sum_w M_{cw},\qquad M_{cw}=\delta_{1cw}\delta_{2cw}/C .
 \end{align*}
-Expanding the four half-squared norms cancels every single-network norm. Strengthening in both rewrites and weakening in both yield positive products. Opposite signs contribute against the match. A large change in one rewrite alone contributes little. For $M>0$ the match survives deletion of any $k$ cues exactly when the sum of the $k$ largest positive cue contributions (zero padded) is smaller than $M$, with at least one cue retained. Averaging over the remaining cues preserves its sign.
+Expanding the four half-squared norms cancels every single-network norm. Strengthening in both rewrites and weakening in both yield positive products. Opposite signs contribute against the match. A large change in one rewrite alone contributes little. For $M>0$ and $0\leq k<C$, the match survives removal of up to $k$ cues exactly when the sum of the $k$ largest positive cue contributions (padded with zeros) is smaller than $M$. Averaging over the remaining cues preserves its sign.
 \par The inverse concentration $(\sum |M_c|)^2/\sum M_c^2$ ranges from one to $C$ for a nonzero vector. It measures concentration even when directions cancel. Subtracting a measured coordinate gives its influence on the existing score. Reducing the response vocabulary requires recomputing the merged residual coordinate before taking square roots.
 \subsection*{What a finite vocabulary can certify}
 Within one disjoint unseen bin let $u,v,s,t$ be the four nonnegative square-root vectors, with squared norms $a,b,c,d$. Nonnegativity and Cauchy--Schwarz give
@@ -117,7 +117,7 @@ Given the prediction and an error indicator, only $K-1$ labels remain on an erro
 \page{Model transfer}{Two checkpoints can be sensitive to different histories}
 \input{generated/architecture}
 \plate{architecture}{.26}
-\par Cross-model comparisons align named response concepts and one residual category. Native first-token bins differ across tokenizers. The anonymous decoder receives the same kinds of arrays as within a model. Secondary NeMo values use BF16 and carry model-specific arithmetic uncertainty.
+\par Cross-model comparisons align named response concepts and one residual category. Native first-token bins differ across tokenizers. The anonymous decoder receives the same kinds of arrays as within a model. References always use the first writer. On the Qwen-to-Phi route both evaluators read their own checkpoint family's wording. On the reverse route both read the other family's wording. Route differences can therefore reflect the writer--evaluator pairing. Secondary NeMo values use BF16 and carry model-specific arithmetic uncertainty.
 
 \page{Computational dependence}{How access to earlier tokens affects the readout}
 \input{generated/access}

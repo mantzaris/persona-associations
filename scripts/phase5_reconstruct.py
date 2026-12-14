@@ -69,6 +69,12 @@ for pat in (
 targets.update(
     prefix + k
     for k in (
+        "theory.json",
+        "discovery/families.csv",
+        "discovery/edges.csv.gz",
+        "discovery/verification.json",
+        "battery/menus.json",
+        "battery/selection.json",
         "primary.json",
         "secondary.json",
         "control_checks.json",
@@ -95,6 +101,10 @@ subprocess.run(
     ["python3", "scripts/phase5_provenance.py"], cwd=work, env=env, check=True
 )
 for job in (
+    "discovery",
+    "theory",
+    "battery merge",
+    "battery select",
     "calibration",
     "inference",
     "transfer_audit",
@@ -110,7 +120,7 @@ for job in (
 ):
     print("reconstructing", job, flush=True)
     subprocess.run(
-        [str(root / ".venv/bin/python"), "scripts/phase5.py", job],
+        [str(root / ".venv/bin/python"), "scripts/phase5.py", *job.split()],
         cwd=work,
         env=env,
         check=True,
@@ -119,7 +129,11 @@ subprocess.run(["python3", "scripts/phase5_gephi.py"], cwd=work, env=env, check=
 subprocess.run(["make", "-C", "report/phase5"], cwd=work, env=env, check=True)
 after = {p: sha(work / p) if (work / p).is_file() else None for p in before}
 changed = [p for p in before if before[p] != after[p]]
-volatile = {prefix + "independent_audit.json", prefix + "calibration/fit.json"}
+volatile = {
+    prefix + name for name in (
+        "theory.json", "discovery/verification.json", "independent_audit.json", "calibration/fit.json"
+    )
+}
 
 
 def strip_device(x):
