@@ -30,6 +30,14 @@ def build():
             split="evaluation",
         ):
             z = measures(p, q, b, c)
+            tolerance = 3e-12
+            for lower, refined, upper in (("tv", "prefix_tv", "upper"), ("H2", "prefix_H2", "H2_upper")):
+                middle = z.get(refined, z[lower])
+                assert torch.all(z[lower] <= middle + tolerance) and torch.all(
+                    middle <= z[upper] + tolerance
+                )
+                assert torch.all(z[lower] >= -tolerance) and torch.all(z[upper] <= 1 + tolerance)
+            assert torch.all(z["R"] <= z["tv"] + tolerance)
             values = {k: v.tolist() for k, v in z.items()}
             rp = (1 - p.sum(-1)).tolist()
             rq = (1 - q.sum(-1)).tolist()

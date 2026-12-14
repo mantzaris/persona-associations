@@ -232,3 +232,7 @@ The prespecified interventions were acquired on both primary models. All eight i
 ### Additional Qwen vocabulary and unrestricted measurements
 
 All 1,536 held-out temperature-one draws, 16 twelve-cue example arrays and four adaptive plus exhaustive dictionary acquisitions are recorded for Qwen. For the first Recife wording in AB order, 11 named kitchen responses captured 15.57% and 16 captured 92.34%. The same procedure reached only 0.64% for memory even after scoring 128 terms. The full 1,614-term reference is retained separately for key and chef. Per-cue bounds use the common named events whenever the adaptive menus differ between orders.
+
+### Full second FP32 network and independent generation checks
+
+Both primary models completed the four 64-by-64 eight-turn squares, the twelve-cue galleries and 1,536 unrestricted draws apiece. The original shared panel and adaptive extension captured 66.29% and 77.85% of mean absolute mass on the twelve-cue Qwen audit and 76.73% and 80.17% on Phi. In the two-cue 1,614-term reference they captured 88.99% and 87.50% respectively across the two orders and two topics. Qwen’s unrestricted hit rate was 84.05%, compared with 84.22% predicted on the same contexts.

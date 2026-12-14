@@ -101,6 +101,7 @@ Cal = read("calibration.json")
 C = Cal["models"]
 G = read("networks/graph_summary.json")
 Q = read("independent_verification.json")
+paired_architectures = read("architecture_pairs.json")["qwen_phi"]
 cases = read("cases.json")
 cards = read("figure_catalog.json")
 M = ("qwen", "phi", "nemo")
@@ -419,7 +420,11 @@ write(
     "forecasts",
     table(["Target", "Schedule", "Checkpoint", "2D", "4D", "8D", "Own", "Transfer"], frows)
     + info(
-        "Numbers are mean full-vector MSE times 10,000. The final columns compare the selected own and transferred checkpoint method. The selected damping rule transfers identically between the primary models. Moving from two to eight fitted state coordinates worsened held-out MSE on both. The two-coordinate transfer losses were 3.745 for Qwen and 1.251 for Phi."
+        "Numbers are mean full-vector MSE times 10,000. The final columns compare the selected own and transferred checkpoint method. The selected damping rule transfers identically between the primary models. Moving from two to eight fitted state coordinates worsened held-out MSE on both. The two-coordinate transfer losses were "
+        + val(F["qwen"]["forecasts"]["phi"]["losses"]["checkpoint_state2"], 10000, 3)
+        + " for Qwen and "
+        + val(F["phi"]["forecasts"]["qwen"]["losses"]["checkpoint_state2"], 10000, 3)
+        + " for Phi."
     ),
 )
 write(
@@ -567,7 +572,8 @@ conclusion = [
     + small_message("H2")
     + ". For the conjunction of persistence and forecasting, "
     + small_message("H3")
-    + ". Both FP32 models showed a measurable response to earlier order after the common ending. Generic within-topic rearrangement produced effects of comparable size. Neither model established a practically reliable block-specific excess. The leading named answer usually stayed the same even when its numerical probability moved.",
+    + ". Both FP32 models showed a measurable response to earlier order after the common ending. Generic within-topic rearrangement produced effects of comparable size. Neither model established a practically reliable block-specific excess. The leading named answer usually stayed the same even when its numerical probability moved. "
+    + f"Across the {paired_architectures['n']} common eligible topics, the signs of the two models’ matching margins agreed in {pct(paired_architectures['metrics']['matching_margin']['sign_agreement'])} and the margins had Pearson correlation {fmt(paired_architectures['metrics']['matching_margin']['pearson'], 2)}.",
     r"\textbf{Mechanism and publication scope.} The complete intervention matrix separates direct access to early keys from access through contextualized suffix representations. Its causal scope is the measured checkpoint, cues and manipulated token routes. There is no independent-memory or human-persona endpoint. A methods and visible-context paper can be drafted from the released experiments. For a stronger order-recovery claim, freeze that single endpoint on new topics with an independent third writer and an additional FP32 checkpoint. Distinguishing a persistent internal state from visible-context access would also require testing what survives removal of the original context and its cache.",
 ]
 write("conclusion", "\n\n".join(conclusion))
