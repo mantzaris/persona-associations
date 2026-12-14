@@ -250,3 +250,17 @@ The release includes 12,168 paired per-cue uncertainty records, 31 SVG/PDF plate
 ### Independent release reconstruction
 
 A fresh archive of main ffae48db46d07608442fef5950da647833edcff4 began with all 175 derived targets omitted, no model weights, and model-network access disabled. The external Ada reconstructed calibration, fitted models, all hypothesis statistics, uncertainty bounds, secondary diagnostics, edge tables and charts. The native Gephi and LaTeX pipelines rebuilt the graphs and both documents. All 175 files matched the committed bytes, and all 55 independently rendered page images matched the hashes of the visually reviewed pages. The verifier also checked the 114 frozen inputs, the prospective remote-main opening recorded before any held-out inference, all seven existing tests and all three earlier-phase checksum manifests. The Phase 4 release manifest covers 682 scientific inputs, compact observations, source files and publication artifacts.
+
+## Phase 5 — recovery across independent rewrites
+
+### Discovery and prospective design
+
+The verified Phase 4 main commit was 07848489a85fb234f39bcad644b6cb89dead8dba. All four previous release manifests passed at entry. An independent CUDA calculation recovered 72 model-by-family records from the earlier compact observations. The signed square-root products explain how a small subset of cues can determine success or reversal. F31 and F27 were retained as discovery examples. Analytical residual bounds were checked with attained endpoints and random completions. The implementation, mathematical development, initial schedules and new material were first published at 4a00ee7.
+
+The three local writers supplied fictional dialogues from common Qwen-authored content cards. Five multilingual card outputs required English rendering. A same-author editorial pass recovered malformed or non-English dialogue before evaluation. The raw output, editorial records, and exact test stimuli are retained separately. A short public-domain Carroll exchange enters only the common-ending control. The two independent local reviewers and their third-pass adjudicator see material without outcomes.
+
+### Calibration and hardware feasibility
+
+Eight development and eight validation families preceded the fixed cohort of 160 evaluation families. CUDA power calculations at that allocation require 95 non-tied successes for the conservative first Holm threshold and 96 for the practical 60% target. All eight validation families had exact factual endings on both primary models. Six-cue development times per history were 0.93 s for Qwen and 0.51 s for Phi. Identical-input repeats were exact. Direct teacher forcing and alternate cache layouts are recorded in the precision directory. The expanded instrument draws its 64 cue identities from 128 development candidates.
+
+Qwen3-8B could occupy the board in FP32 using file-backed slices transferred to final GPU parameters. The complete assay exhausted working memory, even on an initially idle board. Its chat template also required an append-only procedure to preserve the empty thinking marker at the factual boundary. The release retains the failed feasibility records. All four primary tests concern the previously validated Qwen2.5-7B and Phi-4-mini FP32 assays. NeMo provides a smaller BF16 comparison.

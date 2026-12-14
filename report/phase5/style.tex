@@ -1,0 +1,33 @@
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[scale=.95]{sourcesanspro}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,fancyhdr,xcolor,microtype,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173643}
+\definecolor{sea}{HTML}{176D66}
+\definecolor{rust}{HTML}{A44B37}
+\definecolor{quiet}{HTML}{4C6069}
+\color{ink}
+\setlength{\headheight}{16pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{.4em}
+\titlespacing*{\subsection}{0pt}{.4em}{.05em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Persona Associations}
+\fancyhead[R]{\sffamily\small\Doc}
+\fancyfoot[L]{\sffamily\small\color{quiet}Phase 5\enspace\textbullet\enspace Internal research series}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{sea}\MakeUppercase{#1}}\par}
+\newcommand{\deck}[1]{{\large #1}\par}
+\newcommand{\captext}[1]{{\sffamily\small\color{quiet}#1}\par}
+\newcommand{\plate}[2]{\begin{center}\includegraphics[width=.98\linewidth,height=#2\textheight,keepaspectratio]{../../figures/phase5/#1.pdf}\end{center}}
+\newcommand{\page}[2]{\clearpage\tagline{#1}\section*{#2}}
+\setlist[itemize]{leftmargin=1.3em,itemsep=.13em,topsep=.14em}
+\newsavebox{\measuretable}
+\pdftrailerid{}

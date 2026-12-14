@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.79in,right=.79in,top=.78in,bottom=.76in]{geometry}
+\newcommand{\Doc}{Internal experimental report}
+\input{style}
+\begin{document}
+\tagline{Experimental report \enspace / \enspace December 2026}\vspace{.28in}
+{\sffamily\bfseries\fontsize{31}{34}\selectfont Recovering conversational history from semantic association networks}\par
+\deck{Independent rewrites, matched factual outcomes and a prospective test of family-specific geometry}
+\input{generated/executive}
+\plate{primary}{.24}
+\captext{Each topic family carries equal weight. The dotted line in the first panel marks chance and the dashed line marks the registered 60\% target. Bars show 95\% family bootstrap intervals.}
+\vfill\captext{Internal scientific report \quad$\cdot$\quad Qwen2.5-7B-Instruct and Phi-4-mini-instruct in FP32 \quad$\cdot$\quad Qualified NeMo comparison}
+
+\page{Design}{What can an observer recover?}
+Two writers describe the same six observations about a pair of topics. In one history the interior turns about topic A precede those about B. In another the same turns occur in the opposite block order. Both histories have the same first and last topical exchanges, eight identical intervening exchanges, the same factual question and its canonical digit. The model sees each association question in its own branch. The observer receives only the measured association probabilities.
+\[
+  W(H)=W_0+\Delta W(H),\qquad W_{cw}(H)=\Pr(\text{a registered complete form of }w\mid H,\text{ cue }c).
+\]
+Here $W_0$ is a reference network. Comparing two orders cancels a common baseline. A probe measures a distribution over terminated responses. Recoverability with six probes refers to six such distributions. Estimating them from six individual word samples would constitute a different experiment.
+\subsection*{Independent material and common endings}
+\input{generated/design}
+\subsection*{Examples of the controlled task}
+\input{generated/excerpt}
+\captext{The study uses fictional English scene descriptions. The archive credits the local writer of each exchange and identifies the short public-domain literary control.}
+
+\page{Scientific context}{What earlier work establishes}
+Large human and LLM association norms reveal stable, directed semantic neighborhoods \cite{swow,abramski}. Human semantic priming and temporal-context models motivate attention to recent content and to lag \cite{meyer,howard}. Explicitly prompting different personas did little to separate association lists in one human--model comparison \cite{bakaev}. Analyses of matched-size human and LLM networks also find differences in connectivity \cite{siew}. These findings make baseline structure an alternative explanation for apparent contextual organization.
+\par Representational similarity analysis compares distances even when measurement coordinates differ \cite{rsa,schutt}. Schiekiera et al.\ compared behavioral and hidden semantic geometry across eight models and obtained closer alignment in forced-choice tasks than in free association \cite{schiekiera}. Our conditions are histories. We ask whether the geometry for one pair of topics survives rewriting beyond the match available from the shared schedule.
+\par Demonstration order and position can alter model predictions \cite{lu,lost}. Activation interventions can transfer information about an in-context task \cite{hendel}. Li et al.\ found that matching an initial answer could leave later evidence weighting sensitive to how earlier evidence was presented \cite{same}. These findings motivate the common bookends, displacement-matched generic reorder, crossed factual anchors, text-only explanatory forecasts and access restrictions.
+\par Graph matching and temporal network analysis offer established objectives for comparing structured data \cite{vogelstein,mucha}. Decoding bounds and partial observation have established mathematical foundations \cite{feder,barber,sason}. Research on reconstructing text from its own embeddings uses a representation of the source sentence \cite{morris}. The present observable is a subsequent behavioral probability network.
+\subsection*{Relation to the earlier phases}
+Phase 1 isolated differences between topics after a common answer. Phase 2 found little incremental effect of reassigned relationships beyond matched name movement. Phase 3 quantified changes induced by response menus and low precision. Phase 4 recovered order in 22/32 Qwen and 20/28 Phi families. Neither passed its six-test correction. Its four-condition distance correlations suggested the independent H2 test here. A targeted review through 14 December 2026 located no external study combining the same historical manipulation, finite behavioral observation and independent-write correspondence test. A priority claim would require a wider review.
+
+\page{Measurement theory}{Why a signed edge can identify an order}
+Write $z=\sqrt p$ on the named events and one other event per cue. For two orders define $\delta_{rcw}=z_{AB,r,c,w}-z_{BA,r,c,w}$. With $C$ equally weighted cues and $d$ the mean cue-wise squared Hellinger distance,
+\begin{align*}
+ M&=d(AB_1,BA_2)+d(BA_1,AB_2)-d(AB_1,AB_2)-d(BA_1,BA_2)\\
+  &=\sum_c M_c,\qquad M_c=\sum_w M_{cw},\qquad M_{cw}=\delta_{1cw}\delta_{2cw}/C .
+\end{align*}
+Expanding the four half-squared norms cancels every single-network norm. Strengthening in both rewrites and weakening in both yield positive products. Opposite signs contribute against the match. A large change in one rewrite alone contributes little. For $M>0$ the match survives deletion of any $k$ cues exactly when the sum of the $k$ largest positive cue contributions (zero padded) is smaller than $M$, with at least one cue retained. Averaging over the remaining cues preserves its sign.
+\par The inverse concentration $(\sum |M_c|)^2/\sum M_c^2$ ranges from one to $C$ for a nonzero vector. It measures concentration even when directions cancel. Subtracting a measured coordinate gives its influence on the existing score. Reducing the response vocabulary requires recomputing the merged residual coordinate before taking square roots.
+\subsection*{What a finite vocabulary can certify}
+Within one disjoint unseen bin let $u,v,s,t$ be the four nonnegative square-root vectors, with squared norms $a,b,c,d$. Nonnegativity and Cauchy--Schwarz give
+\[
+ -\sqrt{ad}-\sqrt{bc}\ \leq\ (u-v)\cdot(s-t)\ \leq\ \sqrt{ac}+\sqrt{bd}.
+\]
+Two jointly accessible unseen events attain both extrema. For the maximum align $u,s$ and $v,t$ on disjoint supports. Swap the two supports of $s,t$ for the minimum. Continuous rotation gives all intermediate values. Add endpoints across bins and cues and add the named contribution once. A singleton bin has the known grouped product. The bounds are sharp for unrestricted completions of the measured laws. Neural-model constraints may narrow the interval. A sign certificate requires that zero fall outside it.
+\input{generated/theory}
+
+\page{Prospective inference}{Two hypotheses on each primary architecture}
+\textbf{H1.} Score whole-family blocked-order matching. A positive margin identifies the correct pairing. The exact one-sided binomial test omits ties. Descriptive accuracy awards half a match to a tie. The practical criterion is 60\% observed recovery. Both wordings and all four conditions must generate the canonical digit through native termination to qualify for the natural cohort.
+\par\textbf{H2.} For each wording measure all six distances among AB, BA and the two generic histories. Compare correctly paired Pearson correlations with all other eligible families in the same stratum. The stratum fixes the sixteen-way suffix schedule, bookends, anchor, probe wording and same- versus different-domain status. Singleton strata cannot identify a family-specific excess. Randomize entire writer-2 matrices within strata 19,999 times. The intersection test uses the larger of the permutation probability and the one-sided sign-test probability for positive correlations. The six distances in a matrix jointly contribute one family observation.
+\par Four raw probabilities enter one Holm family at 0.05. At least 112 eligible units are required for each decision. The analysis retains supplied-answer estimates and whole-family uncertainty. A leave-one-family deletion recomputes the relevant comparison.
+\subsection*{Prospective power on the local device}
+\input{generated/power}
+\par The power calculation assumes independent binary successes among comparable families and a conservative first Holm step. The fixed writers and checkpoints supply no estimate of between-writer or between-checkpoint sampling uncertainty.
+\input{generated/registration}
+
+\page{Primary results}{Order identification and family-specific geometry}
+\input{generated/primary}
+\plate{edge_geometry}{.24}
+\captext{Each point is one eligible family. Green indicates a correct blocked-order match and rust an incorrect match. Distances can retain their relative arrangement even when named edge changes disagree.}
+
+\page{Probe contributions}{Where the matching information resides}
+\input{generated/concepts}
+\plate{cue_count}{.23}\plate{cumulative}{.22}
+\captext{Cue selection uses development data. In the lower panels cues within a held-out family are ordered after measurement to describe concentration.}
+
+\page{Anonymous reconstruction}{One query, a joint assignment or distances alone}
+D1 uses labeled references from one writer to classify each anonymous network from another. D2 minimizes total assignment cost with one occurrence of each label. D3 receives only the internal distance matrices and minimizes their squared Frobenius discrepancy over all permutations. Labels and file order are absent from decoder inputs. Tied solutions split credit uniformly.
+\input{generated/multiway}
+\plate{multiway}{.24}
+\par A two-point distance matrix has an exact swap symmetry. More generally the automorphism group gives all equally valid noiseless alignments. If the distance between inequivalent noiseless permutations exceeds twice the Frobenius perturbation, the triangle inequality guarantees a unique nearest alignment. A positive correctly labeled Pearson correlation alone gives no such guarantee.
+
+\page{Information bounds}{What the probabilities reveal in bits}
+For a uniform historical label $H$ and a labeled reference set $S$, conditional entropy is $\log_2 K$ before seeing an anonymous query $X$. A decoder with error $e$ gives
+\[
+ I(H;X\mid S)\ \geq\ \log_2 K-h_2(e)-e\log_2(K-1).
+\]
+Given the prediction and an error indicator, only $K-1$ labels remain on an error. This bounds conditional entropy and proves the inequality. A whole anonymous permutation has $K!$ possible labels. Both the observations and the meaning of error change in the joint task. A probabilistic decoder $q$ fitted independently yields $\log_2 K+E\log_2 q(H\mid X,S)$ by nonnegativity of conditional KL divergence. A finite-sample estimate can be negative. Zero is always a valid population lower bound.
+\input{generated/bits}
+\plate{information_cues}{.23}
+\captext{Bands invert the bounded-family KL concentration inequality at 95\% and transform the full interval through Fano's formula. An interval containing chance includes zero bits \cite{hoeffding}. These bounds concern a controlled ordering given references.}
+
+\page{Temporal structure}{Recovery after intervening exchanges}
+\input{generated/temporal}
+\plate{temporal}{.36}
+\captext{Horizontal spacing follows registered lag categories. The within-topic control moves the same four interior turns by the same number of slots. Direction, relational geometry and total displacement can have different time courses.}
+
+\page{Alternative explanations}{Recency, schedule, wording and missing mass}
+\input{generated/controls}
+\plate{controls}{.26}
+\captext{The adjudicated distant-cue estimate uses each family's surviving cues. The named-only estimate subtracts the residual product from the registered score. The text-model residual uses development-fitted coefficients with validation-selected regularization.}
+
+\page{Model transfer}{Two checkpoints can be sensitive to different histories}
+\input{generated/architecture}
+\plate{architecture}{.26}
+\par Cross-model comparisons align named response concepts and one residual category. Native first-token bins differ across tokenizers. The anonymous decoder receives the same kinds of arrays as within a model. Secondary NeMo values use BF16 and carry model-specific arithmetic uncertainty.
+
+\page{Computational dependence}{How access to earlier tokens affects the readout}
+\input{generated/access}
+\plate{access}{.26}
+\captext{The equal-sized comparison blocks early changed keys or an equally long set of shared keys during probes. A suffix restriction allows probe-time access to the earlier keys. A probe restriction leaves already contextualized suffix positions available.}
+
+\page{Four conversations}{Examples behind the aggregate results}
+\input{generated/cases}
+\captext{Change is AB minus BA. The contribution divides the product of square-root differences by six. Full probabilities, residual masses and cue deletion scores accompany the edge tables.}
+
+\page{Reliability and scope}{Numerical scale, exclusions and reconstruction}
+\input{generated/checks}
+\subsection*{Limits of interpretation}
+The experiment identifies a known ordering among labeled alternatives. Paraphrases can share residual lexical or semantic structure. Eight natural-answer checks condition the primary population. Model-based reviewers can jointly miss material errors. The common Qwen card author may favor particular conventions. A finite dictionary coarsens the model law. One schedule null and one text predictor leave other explanations open. Associations and projected hidden states answer different questions. The earlier text remains visible in the ordinary forward pass.
+
+\page{Scientific assessment}{What could enter a conference paper}
+\input{generated/assessment}
+\par Candidate figures include the registered recovery and family-mismatch estimates, the four-condition anonymous reconstruction diagram, independent cue-count curves, and a signed network paired with its prospectively assigned probability ledger.
+\clearpage\tagline{Sources and methods}\bibliographystyle{plain}\bibliography{references}
+\end{document}

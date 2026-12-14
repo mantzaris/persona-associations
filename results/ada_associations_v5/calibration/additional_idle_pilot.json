@@ -1,0 +1,24 @@
+{
+  "model": "Qwen3-8B",
+  "revision": "Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+  "development": "P000",
+  "generator_matches_supplied_prefix": true,
+  "prompt_suffix": " with just the digit.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "provided_suffix": " digit.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n3<|im_end|>\n",
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "free_at_launch_mib": 16568,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "free_before_load_mib": 31820,
+  "fp32_forward": false,
+  "allocation_message": "CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 31.48 GiB of which 1.62 GiB is free. Including non-PyTorch memory, this process has 29.84 GiB memory in use. Of the allocated memory 29.38 GiB is allocated by PyTorch, and 71.82 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "failure": "CUDA allocation during full-residency load or native forward",
+  "peak_mib": 30090.17578125
+}

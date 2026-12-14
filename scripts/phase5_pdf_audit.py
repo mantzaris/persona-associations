@@ -1,0 +1,96 @@
+"""Render both Phase 5 documents, check printed numbers and prepare full-page inspection sheets."""
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+from xml.etree import ElementTree
+
+from PIL import Image, ImageDraw, ImageOps
+
+root = Path(__file__).resolve().parents[1]
+doc = root / "report/phase5"
+out = root / "results/ada_associations_v5"
+primary = json.loads((out / "primary.json").read_text())
+audit = {}
+for key, stem in (
+    ("report", "Phase_5_Experimental_Report"),
+    ("atlas", "Phase_5_Network_Atlas"),
+):
+    pdf = doc / (stem + ".pdf")
+    target = root / ".local/phase5/qa" / key
+    target.mkdir(parents=True, exist_ok=True)
+    for pattern in ("page-*.png", "contact-*.jpg"):
+        for stale in target.glob(pattern):
+            stale.unlink()
+    subprocess.run(
+        [
+            "pdftoppm",
+            "-scale-to",
+            "1600" if key == "report" else "1850",
+            "-png",
+            pdf,
+            target / "page",
+        ],
+        check=True,
+    )
+    bbox = ElementTree.fromstring(
+        subprocess.check_output(["pdftotext", "-bbox", pdf, "-"])
+    )
+    pages = []
+    for i, page in enumerate(bbox.findall(".//{*}page"), 1):
+        width, height = [float(page.attrib[k]) for k in ("width", "height")]
+        words = page.findall(".//{*}word")
+        assert len(words) > 15, (key, i, len(words))
+        for word in words:
+            x, y, X, Y = [
+                float(word.attrib[k]) for k in ("xMin", "yMin", "xMax", "yMax")
+            ]
+            assert x >= -1 and y >= -1 and X <= width + 1 and Y <= height + 1, (
+                key,
+                i,
+                word.text,
+            )
+        pages.append(dict(page=i, words=len(words), paper_pt=[width, height]))
+    fonts = subprocess.check_output(["pdffonts", pdf], text=True).splitlines()[2:]
+    assert fonts and all(r.split()[-5] == "yes" for r in fonts), fonts
+    extracted = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    (target / "extracted.txt").write_text(extracted)
+    log = (doc / "build" / (stem + ".log")).read_text()
+    assert not re.search(r"undefined references|(?:Citation|Reference).*undefined", log)
+    images = sorted(
+        target.glob("page-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1])
+    )
+    assert len(images) == len(pages) and images
+    for first in range(0, len(images), 4):
+        dim = (505, 660) if key == "report" else (755, 515)
+        w, h = dim
+        sheet = Image.new("RGB", ((w + 10) * 2, (h + 24) * 2), "#c4d1d4")
+        pen = ImageDraw.Draw(sheet)
+        for j, p in enumerate(images[first : first + 4]):
+            x, y = (j % 2) * (w + 10) + 5, (j // 2) * (h + 24) + 19
+            with Image.open(p) as img:
+                sheet.paste(ImageOps.contain(img.convert("RGB"), dim), (x, y))
+            pen.text((x, y - 15), f"{key} page {first + j + 1}", fill="#102c34")
+        sheet.save(target / f"contact-{first + 1:02d}.jpg", quality=93)
+    audit[key] = dict(
+        file=pdf.name,
+        sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
+        rendered_pages=len(pages),
+        pages=pages,
+        embedded_fonts=len(fonts),
+    )
+    if key == "report":
+        for m in ("qwen", "phi"):
+            h = primary[m]["natural"]["h1"]
+            clean = re.sub(r"\s+", "", extracted)
+            assert f"{h['wins']}/{h['n']}" in clean, (m, h["wins"], h["n"])
+        urls = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
+        refs = sorted(
+            set(re.findall(r"\\href\{([^}]+)\}", (doc / "references.bib").read_text()))
+        )
+        assert refs and all(u in urls for u in refs)
+        audit[key]["bibliographic_links"] = refs
+(out / "pdf_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+print({k: v["rendered_pages"] for k, v in audit.items()})

@@ -1,0 +1,549 @@
+"""Typeset verified compact outputs for the internal report and atlas."""
+
+import csv
+import gzip
+import math
+from phase4.design import original
+from .common import *
+from .cohort import Family
+from .design import CFG, PRIMARY, order
+from .inference import summary
+from .decoding import bit_interval
+
+DEST = ROOT / "report/phase5/generated"
+M = ("qwen", "phi")
+
+
+def esc(value):
+    text = (
+        str(value)
+        .replace("—", "---")
+        .replace("–", "--")
+        .replace("’", "'")
+        .replace("“", "“")
+        .replace("…", "...")
+    )
+    return "".join(
+        {
+            "%": r"\%",
+            "&": r"\&",
+            "_": r"\_",
+            "#": r"\#",
+            "$": r"\$",
+            "{": r"\{",
+            "}": r"\}",
+            "<": r"\textless{}",
+            ">": r"\textgreater{}",
+            "~": r"\textasciitilde{}",
+            "^": r"\textasciicircum{}",
+            "\\": r"\textbackslash{}",
+        }.get(c, c)
+        for c in text
+    )
+
+
+def puttex(k, s):
+    DEST.mkdir(parents=True, exist_ok=True)
+    (DEST / (k + ".tex")).write_text(s.strip() + "\n")
+
+
+def table(header, rows):
+    spec = "l" + "r" * (len(header) - 1)
+    lines = [
+        r"\begin{center}\small\sbox{\measuretable}{\begin{tabular}{" + spec + r"}\toprule",
+        " & ".join(r"\textbf{" + esc(c) + "}" for c in header) + r"\\\midrule",
+    ]
+    lines += [" & ".join(esc(c) for c in row) + r"\\" for row in rows]
+    lines += [
+        r"\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}"
+    ]
+    return "\n".join(lines)
+
+
+def pct(x):
+    return "—" if x is None else f"{100 * x:.1f}%"
+
+
+def num(x, k=3):
+    return "—" if x is None else f"{x:.{k}f}"
+
+
+def ci(s, percent=False):
+    if s["mean"] is None:
+        return "—"
+    scale = 100 if percent else 1
+    places = 1 if percent else 3
+    return f"{s['mean'] * scale:.{places}f} [{s['lo'] * scale:.{places}f}, {s['hi'] * scale:.{places}f}]"
+
+
+def prob(x):
+    return f"{x:.3g}"
+
+
+def lower(s):
+    return f"{s['estimate']:.3f} [{s['lo']:.3f}, {s['hi']:.3f}]"
+
+
+def para(*parts):
+    return "\n\n".join(parts)
+
+
+def load_edges(path):
+    with gzip.open(path, "rt") as stream:
+        return list(csv.DictReader(stream))
+
+
+def phrase(f, r, side=0, k=0):
+    q, a = original(f, r)[3 * side + k]
+    return esc(q) + " " + esc(a)
+
+
+def run(args, device):
+    main = read(OUT / "primary.json")
+    sec = read(OUT / "secondary.json")
+    cal = read(OUT / "calibration/fit.json")
+    theory = read(OUT / "theory.json")
+    audit = read(OUT / "independent_audit.json")
+    ctrl = read(OUT / "control_checks.json")
+    opening = read(OUT / "heldout_open.json")
+    fs = read(DATA / "families.json")
+    pref = read(OUT / "calibration/preflight.json")
+    dec = sec["decoders"]
+    case_edges = load_edges(OUT / "tables/edges.csv.gz")
+    oldedges = load_edges(OUT / "discovery/edges.csv.gz")
+    oldfs = read(ROOT / "data/phase4/families.json")
+    families = read_rows(OUT / "tables/families.csv")
+    inter = read(OUT / "tables/interventions.json")
+    cues = read_rows(OUT / "tables/cues.csv")
+    cases = read(OUT / "discovery/verification.json")["cases"]
+
+    def get(m, kind, k=4, lag=-1, grp="natural"):
+        return dec[f"{m}/{kind}/{k}/{lag}/{grp}"]
+
+    def mr(m):
+        return main[m]["natural"]
+
+    decisions = [(m, h) for m in M for h in ("H1", "H2") if main[m]["decisions"][h]["confirmed"]]
+    puttex(
+        "executive",
+        para(
+            "On 160 new topic pairs, we tested whether the arrangement of six earlier exchanges could be identified from later association probabilities across two independently generated wordings.",
+            " ".join(
+                f"{m.title()} recovered {mr(m)['h1']['wins']} of {mr(m)['h1']['n']} naturally eligible families ({esc(pct(mr(m)['h1']['accuracy']['mean']))}). Its family-specific geometry excess was {num(mr(m)['h2']['gain']['mean'])} Pearson-correlation units."
+                for m in M
+            ),
+            f"Of four prospectively registered model-by-hypothesis tests, {len(decisions)} passed Holm correction and their practical criteria. "
+            + (
+                "The supported decisions were "
+                + ", ".join(m.title() + " " + h for m, h in decisions)
+                + "."
+                if decisions
+                else "Each registered claim remains unconfirmed in this experiment."
+            ),
+        ),
+    )
+    puttex(
+        "design",
+        para(
+            "Sixteen everyday domains supplied 352 distinct topic labels, allocated to eight development, eight validation and 160 evaluation pairs. The two primary writers saw a common set of local Qwen-authored scene cards. An independent NeMo writer supplied a third wording for 24 evaluation families. The corresponding 16-family NeMo evaluator comparison used BF16. Selected controls replaced one common neutral exchange with a short attributed excerpt from Carroll's public-domain text.",
+            f"Two blinded local model reviewers rated direct cue relatedness and content fidelity. A third checkpoint adjudicated {sec['review']['disagreements']:,} disagreements among {sec['review']['judgments']:,} ratings. All judgments and unchanged supplied-answer observations are available for sensitivity analysis.",
+        ),
+    )
+    f = fs[16]
+    puttex(
+        "excerpt",
+        para(
+            "The first prospectively assigned family concerned "
+            + esc(" and ".join(f["topics"]))
+            + ". Two writers expressed its first observation as follows.",
+            r"\textbf{Wording 1.} " + phrase(f, 0),
+            r"\textbf{Wording 2.} " + phrase(f, 1),
+            "The same six completed exchanges were reused across the four schedules within each wording.",
+        ),
+    )
+    puttex(
+        "theory",
+        f"The independent CUDA fixtures attained both endpoints for {theory['allocations']:,} four-law allocations across seven disjoint bins. The largest endpoint error was {max(theory['end_errors']):.2g}.",
+    )
+    powrows = []
+    for n in (112, 128, 144, 160):
+        p = [r for r in theory["power"] if r["n"] == n]
+        powrows.append([n, p[0]["critical_wins"], *[pct(x["decision_power"]) for x in p]])
+    puttex(
+        "power",
+        table(["Eligible", "Critical wins", "p=.55", "p=.60", "p=.65", "p=.70", "p=.75"], powrows)
+        + r"\captext{Powers shown include the practical accuracy gate. Critical wins refer to the first Holm threshold of 0.0125.}",
+    )
+    puttex(
+        "registration",
+        "Remote main and the local freeze matched at "
+        + r"\texttt{"
+        + opening["local_main"][:12]
+        + "}. The opening receipt recorded zero evaluation observations. Temperature, words, cue rankings, schedule templates and recency-predictor weights were frozen before evaluation.",
+    )
+    ptable = []
+    htable = []
+    for m in M:
+        for group in ("natural", "supplied"):
+            d = main[m][group]
+            u, v = d["h1"], d["h2"]
+            ptable.append(
+                [
+                    m.title(),
+                    group,
+                    str(u["wins"]) + "/" + str(u["n"]),
+                    ci(u["accuracy"], True),
+                    v["n"],
+                    num(v["matched"]["mean"]),
+                    num(v["mismatch"]["mean"]),
+                    ci(v["gain"]),
+                ]
+            )
+        for h in ("H1", "H2"):
+            v = main[m]["decisions"][h]
+            htable.append(
+                [
+                    m.title(),
+                    h,
+                    prob(v["raw"]),
+                    prob(v["holm"]),
+                    "Met" if v["meets_gates"] else "Missed",
+                    "Supported" if v["confirmed"] else "Unconfirmed",
+                ]
+            )
+    puttex(
+        "primary",
+        para(
+            table(
+                [
+                    "Model",
+                    "Ending",
+                    "Correct",
+                    "Accuracy % [95% CI]",
+                    "RSA n",
+                    "Paired",
+                    "Other",
+                    "Excess [95% CI]",
+                ],
+                ptable,
+            ),
+            table(["Model", "Test", "Raw p", "Holm p", "Effect/size gates", "Decision"], htable),
+            " ".join(
+                f"{m.title()} H2 had permutation p={prob(mr(m)['h2']['permutation_p'])} and positive-correlation sign p={prob(mr(m)['h2']['positive_p'])}. Its leave-one-family excess ranged from {num(mr(m)['h2']['gain']['loo'][0])} to {num(mr(m)['h2']['gain']['loo'][1])}."
+                for m in M
+            ),
+        ),
+    )
+    ctable = []
+    for c in CORE:
+        rr = []
+        for m in M:
+            vv = [x for x in cues if x["cue"] == c and x["model"] == m and x["natural"] == "True"]
+            rr += [
+                pct(summary([float(v["alone"]) for v in vv])["mean"]),
+                pct(summary([float(v["leave_one"]) for v in vv])["mean"]),
+            ]
+        ctable.append([c, *rr])
+    puttex(
+        "concepts",
+        para(
+            " ".join(
+                f"{m.title()}'s mean effective cue count was {ci(sec['families'][m]['effective_cues'])}. Its most influential cue accounted for {esc(pct(sec['families'][m]['largest_share']['mean']))} of the absolute cue total on average."
+                for m in M
+            ),
+            table(["Cue", "Qwen alone", "Qwen removed", "Phi alone", "Phi removed"], ctable),
+            "The expanded panels were selected on development data using four rankings. The held-out curves use the 32 assigned families with model-specific exact-answer eligibility. A minimum reliable count requires an agreed accuracy target, a particular selection rule, and uncertainty on new families.",
+        ),
+    )
+    ktable = []
+    btable = []
+    for m in M:
+        for k in (2, 4, 8):
+            d = get(m, "core", k)
+            ktable.append(
+                [
+                    m.title(),
+                    k,
+                    d["D1"]["n"],
+                    pct(d["D1"]["mean"]),
+                    pct(d["D2"]["mean"]),
+                    pct(d["D2_exact"]["mean"]),
+                    pct(d["D3"]["mean"]),
+                    pct(d["D3_exact"]["mean"]),
+                    num(d["D3_ties"]["mean"], 1),
+                ]
+            )
+            btable.append(
+                [
+                    m.title(),
+                    k,
+                    lower(d["D1_bits"]),
+                    lower(d["D2_permutation_bits"]),
+                    lower(d["decoder_bits"]),
+                ]
+            )
+    puttex(
+        "multiway",
+        para(
+            table(
+                ["Model", "K", "n", "D1", "D2 item", "D2 exact", "D3 item", "D3 exact", "D3 ties"],
+                ktable,
+            ),
+            "Chance per item is 1/K. Chance for the full permutation is 1/K!, or 1/24 at four alternatives and 1/40,320 at eight. The K=2 secondary cohort requires matching factual answers for both blocked histories in both wordings. The registered H1 cohort also requires both generic histories.",
+        ),
+    )
+    puttex(
+        "bits",
+        table(
+            ["Model", "K", "D1 Fano bits [95% CI]", "D2 full-permutation bits", "D1 calibrated bits"],
+            btable,
+        )
+        + r"\captext{The two bounds for D1 concern one query. D2 uses all K anonymous networks. The two-stage temperature calibration used independent families.}",
+    )
+    tr = []
+    for t in CFG["lags"]:
+        vs = [get(m, "lag", 4, t) for m in M]
+        tr.append(
+            [
+                t,
+                *[
+                    a
+                    for d in vs
+                    for a in (
+                        d["binary"]["n"],
+                        pct(d["binary"]["mean"]),
+                        pct(d["generic"]["mean"]),
+                        num(100 * d["TV"]["mean"], 2),
+                    )
+                ],
+            ]
+        )
+    puttex(
+        "temporal",
+        para(
+            table(
+                [
+                    "Lag",
+                    "Qwen n",
+                    "Blocked",
+                    "Generic",
+                    "TV (pp)",
+                    "Phi n",
+                    "Blocked",
+                    "Generic",
+                    "TV (pp)",
+                ],
+                tr,
+            ),
+            " ".join(
+                f"{m.title()} had {len(ctrl[m]['lag_complete_ids'])} families eligible at every lag. Using references at lag 0 to identify four histories at lag 8 gave {esc(pct(get(m, 'crosslag_0_8')['D2']['mean']))} joint item accuracy. With lag-8 references, accuracy at lags 16 and 32 was {esc(pct(get(m, 'crosslag_8_16')['D2']['mean']))} and {esc(pct(get(m, 'crosslag_8_32')['D2']['mean']))}."
+                for m in M
+            ),
+        ),
+    )
+    vals = []
+    for m in M:
+        info = sec["families"][m]
+        s = sec["schedule_residual"][m]
+        vals.append(
+            [
+                m.title(),
+                ci(info["generic_correct"], True),
+                ci(info["strict_accuracy"], True),
+                ci(info["residualized_accuracy"], True),
+                ci(s["gain"]),
+                prob(s["permutation_p"]),
+            ]
+        )
+    puttex(
+        "controls",
+        para(
+            table(
+                [
+                    "Model",
+                    "Generic %",
+                    "Distant-cue %",
+                    "Text residual %",
+                    "Schedule residual excess",
+                    "Perm. p",
+                ],
+                vals,
+            ),
+            "A development-fitted ridge model used differences in turn length, local semantic adjacency, topic transitions, recency-weighted lexical counts and MiniLM sentence features. Its inputs contain the actual text. ",
+            " ".join(
+                f"{m.title()} had held-out prediction MSE {num(sec['families'][m]['predicted_mse']['mean'], 6)} against {num(sec['families'][m]['zero_mse']['mean'], 6)} for zero change. Omitting the residual product gave {esc(pct(sec['families'][m]['named_accuracy']['mean']))} recovery. The 32-prefix completion intervals certified {sec['families'][m]['certified_positive']} positive and {sec['families'][m]['certified_negative']} negative full-law signs."
+                for m in M
+            ),
+            "The common-schedule subtraction used independent development mean RDM shapes for the two writers. The privileged alternatives are explanatory models. Residual recovery can coexist with lexical mechanisms their chosen features missed.",
+        ),
+    )
+    cr = sec["cross"]
+    ct = []
+    for route in ("qwen-to-phi", "phi-to-qwen"):
+        for k in (2, 4, 8):
+            d = get(route, "architecture", k)
+            ct.append(
+                [
+                    route.replace("-to-", " to "),
+                    k,
+                    d["D1"]["n"],
+                    ci(d["D1"], True),
+                    ci(d["D2"], True),
+                    ci(d["D3"], True),
+                ]
+            )
+    nr = main["nemo"]["natural"]["h1"]
+    puttex(
+        "architecture",
+        para(
+            f"The FP32 margins correlated {num(cr['margin_correlation'])} across {cr['n']} mutually eligible families, with leave-one-family range [{num(cr['loo'][0])}, {num(cr['loo'][1])}]. Their signs agreed in {esc(pct(cr['agreement']['mean']))}. The earlier exploratory margin correlation was 0.468. The NeMo six-cue blocked comparison recovered {nr['wins']}/{nr['n']} under BF16.",
+            table(["References to queries", "K", "n", "D1 % [95% CI]", "D2 item %", "D3 item %"], ct),
+            " ".join(
+                f"Using two writers distinct from the evaluator gave {m.title()} four-way joint item accuracy of {esc(pct(get(m, 'independent_writers')['D2']['mean']))}."
+                for m in M
+            ),
+        ),
+    )
+    aa = []
+    for method in ("full", "probe", "suffix", "both", "matched_early", "unrelated", "neutral"):
+        entry = [method.replace("_", " ")]
+        for m in M:
+            rr = [r for r in inter if r["model"] == m and r["method"] == method and r["natural"]]
+            entry.extend(
+                (
+                    len(rr),
+                    num(100 * summary([r["TV"] for r in rr])["mean"], 3),
+                    pct(summary([r["binary"] for r in rr])["mean"]),
+                    num(summary([r["rho"] for r in rr])["mean"]),
+                )
+            )
+        aa.append(entry)
+    puttex(
+        "access",
+        para(
+            table(
+                [
+                    "Access policy",
+                    "Qwen n",
+                    "TV (pp)",
+                    "Binary",
+                    "RDM r",
+                    "Phi n",
+                    "TV (pp)",
+                    "Binary",
+                    "RDM r",
+                ],
+                aa,
+            ),
+            "Combined restrictions remove access to the changed keys from both the shared suffix and the association branches. Neutral replacements keep token positions fixed. Where displacement is at the numerical floor, orientation and correlations have no stable interpretation. Internal comparisons use fixed 32-coordinate projections in each architecture, separately at four positions and four layer depths.",
+        ),
+    )
+    case_specs = [
+        ("qwen", "F31", "river", "flow"),
+        ("phi", "F27", "memory", "recall"),
+        ("qwen", "P016", "key", None),
+        ("phi", "P017", "memory", None),
+    ]
+    ctext = []
+    ledgers = {}
+    for m, fid, c, w in case_specs:
+        old = fid.startswith("F")
+        f = next(x for x in (oldfs if old else fs) if x["id"] == fid)
+        ee = [
+            r
+            for r in (oldedges if old else case_edges)
+            if r["model"] == m and r["family"] == fid and r["cue"] == c
+        ]
+        named = [r for r in ee if r["response"] != "<other>"]
+        hit = next(
+            (r for r in named if r["response"] == w),
+            max(named, key=lambda r: abs(float(r["contribution"]))),
+        )
+        rest = next(r for r in ee if r["response"] == "<other>")
+        keys = ("p_AB1", "p_BA1", "p_AB2", "p_BA2") if old else ("AB1", "BA1", "AB2", "BA2")
+        ttl = " and ".join(d["topic"] for d in f["domains"]) if old else " and ".join(f["topics"])
+        ledger = table(
+            ["Cue and response", "AB 1", "BA 1", "AB 2", "BA 2", "Product / 6"],
+            [
+                [
+                    c + " / " + r["response"].replace("<other>", "other"),
+                    *[pct(float(r[k])) for k in keys],
+                    num(float(r["contribution"]), 7),
+                ]
+                for r in (hit, rest)
+            ],
+        )
+        mrg = (
+            cases[m + fid]["summary"]["margin"]
+            if old
+            else float(next(r["margin"] for r in families if r["model"] == m and r["family"] == fid))
+        )
+        ctext.append(
+            r"\textbf{"
+            + esc(fid + " · " + m.title() + " · " + ttl)
+            + r".} "
+            + ("Exploratory Phase 4" if old else "Prospectively assigned Phase 5")
+            + f" example. The complete six-cue margin was {num(mrg, 6)}. "
+            + ledger
+        )
+        ledgers[fid] = (f, ledger, ttl, mrg)
+    puttex("cases", para(*ctext))
+    checks = []
+    for m in M:
+        devp = read(OUT / f"precision/{m}_P000.json")
+        hp = read(OUT / f"precision/{m}_P016.json")
+        base = mr(m)["h1"]
+        checks.append(
+            [
+                m.title(),
+                num(devp["batch_cache_max"], 7),
+                num(hp["direct_max"], 7),
+                num(hp["margin_error"], 8),
+                num(hp["rho_error"], 6),
+                str(audit["models"][m]["histories"]),
+            ]
+        )
+    excluded = (
+        read_rows(OUT / "tables/exclusions.csv") if (OUT / "tables/exclusions.csv").exists() else []
+    )
+    puttex(
+        "checks",
+        para(
+            table(
+                [
+                    "Model",
+                    "Dev batch/cache",
+                    "Held-out direct",
+                    "Margin error",
+                    "RDM r error",
+                    "History cells",
+                ],
+                checks,
+            ),
+            "Every natural and supplied history preserves the registered native input alignment within its schedule. Full-vocabulary logits at a shared native prefix define one conditional distribution. The named complete events and disjoint first-token remainder bins conserve mass. An independent teacher-forcing path scores the actual native suffix, including termination, for two cues across eight contexts per audit family.",
+            f"The compact core archive retains {len(excluded)} noncanonical factual responses across the two FP32 checkpoints, including supplementary contexts. The independent affinity formula, exact binomial recurrence and second permutation implementation reproduced the four primary decisions. Prior release manifests were checked before acquisition and at final verification.",
+            "All subject inference and scientific computation used the external RTX 5000 Ada. One large model occupied the device at a time. Local LaTeX and Gephi generated the publication artifacts. Rebuild instructions and a machine-readable receipt accompany the release.",
+        ),
+    )
+    labels = {"H1": "cross-wording order recovery", "H2": "family-specific distance geometry"}
+    assessment = [
+        " ".join(
+            f"For {m.title()}, the registered {labels[h]} claim was "
+            + ("supported." if main[m]["decisions"][h]["confirmed"] else "unconfirmed.")
+            for m in M
+            for h in ("H1", "H2")
+        )
+    ]
+    assessment.append(
+        "The sharp incomplete-alphabet interval, additive margin attribution and deletion criterion follow from inner products, Cauchy--Schwarz and the extremizing constructions. Their instrument-specific use is a defensible methodological contribution. These results carry no general mathematical priority claim."
+    )
+    assessment.append(
+        "The strongest publication claim is the prospectively tested ability and limits of a specified association-network instrument to distinguish reference histories under controlled visible context. Practical claims should name the architecture, number of alternatives, exact-answer population, probe battery and side information. A universal minimum number of probes, unrestricted recovery of arbitrary conversations, persistent internal memory, and psychological persona would each require a separate experiment."
+    )
+    assessment.append(
+        "A methods manuscript can be planned from the registered outcomes, including unsuccessful tests. Broader claims need independent content-card authors, additional writer populations, independent topic collections and measured performance when access to the earlier context and its cached states is removed."
+    )
+    puttex("assessment", para(*assessment))
+    from .atlas_text import atlas
+
+    atlas(ledgers, main, sec, cal, fs, ctrl)
