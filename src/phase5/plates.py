@@ -43,8 +43,10 @@ def run(args, device):
             ("AB · wording 1", "BA · wording 1", "AB · wording 2", "BA · wording 2"),
         ):
             probability_graph(
-                ax, names, xy, com, inc, z, mask, label_count=13, scale=1.0
+                ax, names, xy, com, inc, z, mask, label_count=11, scale=1.0, log_reference=0.005
             )
+            for label_text in ax.texts:
+                label_text.set_fontsize(9.2)
             ax.set_title(label, fontsize=12)
         save(fs, "square_" + m)
         fs, axes = fig(1, 2, 4.9, 11.5)

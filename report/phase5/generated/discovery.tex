@@ -1,0 +1,13 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrrrr}\toprule
+\textbf{Family} & \textbf{Model} & \textbf{Margin} & \textbf{Largest cue} & \textbf{Abs. share} & \textbf{Edge r} & \textbf{RDM r} & \textbf{Residual}\\\midrule
+F31 & Qwen & 0.003679 & river & 93.9\% & 0.991 & 0.058 & 0.000328\\
+F31 & Phi & 0.002860 & memory & 80.0\% & 0.698 & -0.047 & 0.001835\\
+F27 & Qwen & -0.005141 & memory & 94.5\% & -0.731 & -0.497 & -0.000469\\
+F27 & Phi & -0.004362 & memory & 82.5\% & -0.652 & 0.913 & -0.001809\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+For bookbinding and dolphin observation (F31), reversing order increased Qwen's river-to-flow probability by 12.9 and 12.8 percentage points in the two wordings. Both writers described open water. River was the nearest cue by the independent sentence embedding and was absent as a literal cue word. Removing river left a small positive six-cue-scaled margin of 0.000164. Phi also matched this family, primarily through memory. A common success can have different contributing mechanisms.
+
+For forest sound recording and tile mosaics (F27), Phi's memory-to-recall probability rose from 0.040 to 0.191 in one wording and fell from 0.586 to 0.473 in the other. Both the named events and the residual opposed the match. Removing memory left the sign reversed. The six labeled distances nevertheless had correlation 0.913. This example separates recovery of a direction from agreement about which pairs are far apart.
+
+Of 28 families eligible on both earlier checkpoints, 10 had opposite binary decisions. The rare alternate-anchor and prompt cells are identified in the discovery table. F31 and F27 did not have their own crossed prompt and anchor measurements in Phase 4. The new within-family controls address that gap.

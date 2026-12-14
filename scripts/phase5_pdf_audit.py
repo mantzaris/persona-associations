@@ -145,9 +145,12 @@ for key, stem in (
         audit[key]["printed_decisions_checked"] = 4
         urls = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
         refs = sorted(
-            set(re.findall(r"\\href\{([^}]+)\}", (doc / "references.bib").read_text()))
+            {
+                target.replace(r"\%", "%")
+                for target in re.findall(r"\\href\{([^}]+)\}", (doc / "references.bib").read_text())
+            }
         )
-        assert refs and all(u in urls for u in refs)
+        assert refs and all(u in urls for u in refs), [u for u in refs if u not in urls]
         audit[key]["bibliographic_links"] = refs
     else:
         examples = json.loads((out / "tables/illustrative_ledgers.json").read_text())

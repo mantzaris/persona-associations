@@ -1,0 +1,11 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Model} & \textbf{Generic \%} & \textbf{Distant-cue \%} & \textbf{Text residual \%} & \textbf{Schedule residual excess} & \textbf{Perm. p}\\\midrule
+Qwen & 64.4 [56.9, 71.9] & 81.2 [75.0, 86.9] & 80.0 [73.8, 86.2] & 0.061 [0.007, 0.115] & 0.0471\\
+Phi & 63.8 [56.4, 71.1] & 89.9 [84.6, 94.6] & 89.3 [83.9, 94.0] & 0.105 [0.034, 0.172] & 0.0086\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+A development-fitted ridge model used differences in turn length, local semantic adjacency, topic transitions, recency-weighted lexical counts and MiniLM sentence features. Its inputs contain the actual text.
+
+Qwen had held-out prediction MSE 0.000419 against 0.000416 for zero change. Omitting the residual product gave 81.2\% recovery. The 32-prefix completion intervals certified 0 positive and 0 negative full-law signs. Phi had held-out prediction MSE 0.000152 against 0.000152 for zero change. Omitting the residual product gave 89.9\% recovery. The 32-prefix completion intervals certified 0 positive and 0 negative full-law signs.
+
+The common-schedule subtraction used independent development mean RDM shapes for the two writers. The privileged alternatives are explanatory models. Residual recovery can coexist with lexical mechanisms their chosen features missed.

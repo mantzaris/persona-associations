@@ -37,10 +37,13 @@ def save(f, name):
             "ModDate": None,
         },
     )
+    svg = FIG / (name + ".svg")
     f.savefig(
-        FIG / (name + ".svg"),
+        svg,
         metadata={"Creator": "Persona Associations", "Date": "2026-12-14"},
     )
+    # Matplotlib puts a space before each newline in SVG path coordinates.
+    svg.write_text("\n".join(line.rstrip(" \t") for line in svg.read_text().splitlines()) + "\n")
     plt.close(f)
 
 

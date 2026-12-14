@@ -1,0 +1,24 @@
+The first comparison gives the text decoder the original topical exchanges. Each family supplies one blocked-order result and one four-condition RDM correlation. The last exchange and bag are fixed across orders by design.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+\textbf{Text feature} & \textbf{Qwen order} & \textbf{RDM r} & \textbf{Phi order} & \textbf{RDM r}\\\midrule
+Bag of all words & 50.0\% & 0.000 & 50.0\% & 0.000\\
+Last topical exchange & 50.0\% & 0.000 & 50.0\% & 0.000\\
+Lexical recency & 100.0\% & 0.871 & 100.0\% & 0.872\\
+Semantic recency & 100.0\% & 0.979 & 100.0\% & 0.981\\
+Turn token lengths & 53.1\% & 0.276 & 53.7\% & 0.285\\
+Semantic adjacency & 99.4\% & 0.858 & 99.3\% & 0.861\\
+Topic transitions & 100.0\% & 1.000 & 100.0\% & 1.000\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+In the first 16 evaluation families the same two wordings were measured again after changing the factual question or the association prompt. The table uses the families eligible under both settings for each row.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Model} & \textbf{Changed} & \textbf{Common n} & \textbf{Original order} & \textbf{Changed order} & \textbf{Sign changed}\\\midrule
+Qwen & anchor & 16 & 75.0\% & 75.0\% & 12.5\%\\
+Qwen & prompt & 16 & 75.0\% & 87.5\% & 25.0\%\\
+Phi & anchor & 13 & 84.6\% & 84.6\% & 15.4\%\\
+Phi & prompt & 14 & 85.7\% & 78.6\% & 21.4\%\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+The token positions are controlled within an order comparison for a given wording. They may differ across wordings and between the two prompt settings. A text classifier can recover a label by reading its source even when the output perturbation carries little usable information.

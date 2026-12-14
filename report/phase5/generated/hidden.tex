@@ -1,0 +1,19 @@
+At each site a common fixed 32-coordinate projection preserves a compact readout. Across the two wordings, the inner product of blocked-order differences gives binary matching. The RDM summarizes all four arrangements. The last recorded layer is tabulated below.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Model} & \textbf{Layer} & \textbf{Site} & \textbf{n} & \textbf{Binary \% [95\% CI]} & \textbf{RDM r [95\% CI]}\\\midrule
+Qwen & 28 & last factual question token & 12 & 75.0 [50.0, 100.0] & 0.707 [0.583, 0.828]\\
+Qwen & 28 & supplied factual digit & 12 & 91.7 [75.0, 100.0] & 0.663 [0.470, 0.821]\\
+Qwen & 28 & last banana query token & 12 & 50.0 [25.0, 75.0] & 0.590 [0.416, 0.741]\\
+Qwen & 28 & response prediction & 12 & 91.7 [75.0, 100.0] & 0.581 [0.460, 0.697]\\
+Phi & 32 & last factual question token & 11 & 90.9 [72.7, 100.0] & 0.447 [0.297, 0.593]\\
+Phi & 32 & supplied factual digit & 11 & 90.9 [72.7, 100.0] & 0.583 [0.349, 0.772]\\
+Phi & 32 & last banana query token & 11 & 81.8 [54.5, 100.0] & 0.548 [0.403, 0.693]\\
+Phi & 32 & response prediction & 11 & 81.8 [54.5, 100.0] & 0.333 [0.129, 0.529]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Qwen's four-way single-query Fano estimate was 0.002 [0.000, 0.525] bits with full access and 0.000 [0.000, 0.475] under combined blocking. Among the 12 common families, piano had the largest mean attenuation of absolute cue contribution (0.0014212), a descriptive ranking.
+
+Phi's four-way single-query Fano estimate was 0.008 [0.000, 0.627] bits with full access and 0.000 [0.000, 0.515] under combined blocking. Among the 11 common families, memory had the largest mean attenuation of absolute cue contribution (0.0003250), a descriptive ranking.
+
+A decodable projection before the answer or probe establishes availability at that site. The unrestricted forward pass can still attend to the source tokens. Identifying a necessary internal mediator would require an intervention at that layer.

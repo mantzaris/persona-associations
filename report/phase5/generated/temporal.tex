@@ -1,0 +1,13 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrrrrr}\toprule
+\textbf{Lag} & \textbf{Qwen n} & \textbf{Blocked} & \textbf{Generic} & \textbf{TV (pp)} & \textbf{Phi n} & \textbf{Blocked} & \textbf{Generic} & \textbf{TV (pp)}\\\midrule
+0 & 24 & 62.5\% & 37.5\% & 3.42 & 23 & 91.3\% & 56.5\% & 3.19\\
+1 & 24 & 79.2\% & 70.8\% & 2.93 & 23 & 82.6\% & 65.2\% & 2.72\\
+2 & 24 & 79.2\% & 54.2\% & 3.02 & 23 & 87.0\% & 65.2\% & 2.75\\
+4 & 24 & 83.3\% & 54.2\% & 2.83 & 22 & 81.8\% & 59.1\% & 2.65\\
+8 & 24 & 79.2\% & 45.8\% & 2.49 & 22 & 81.8\% & 59.1\% & 2.53\\
+16 & 24 & 83.3\% & 62.5\% & 2.26 & 24 & 79.2\% & 79.2\% & 2.02\\
+32 & 24 & 83.3\% & 70.8\% & 2.39 & 24 & 79.2\% & 70.8\% & 1.69\\
+64 & 24 & 79.2\% & 75.0\% & 1.88 & 24 & 87.5\% & 66.7\% & 1.29\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Qwen had 24 families eligible at every lag. Using references at lag 0 to identify four histories at lag 8 gave 34.4\% joint item accuracy. With lag-8 references, accuracy at lags 16 and 32 was 38.5\% and 24.0\%. Phi had 20 families eligible at every lag. Using references at lag 0 to identify four histories at lag 8 gave 44.0\% joint item accuracy. With lag-8 references, accuracy at lags 16 and 32 was 57.6\% and 44.6\%.

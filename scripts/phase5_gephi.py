@@ -3,10 +3,12 @@
 import gzip
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 out = root / "results/ada_associations_v5/networks"
@@ -38,12 +40,26 @@ for row in json.loads((out / "exports.json").read_text()):
         check=True,
     )
     if row["native_preview"]:
+        # Map measured weights to printable line widths in a rendering-only copy.
+        # The native audit above and all published GEXFs use absolute probabilities.
+        doc = ET.parse(path)
+        namespace = "http://www.gexf.net/1.2draft"
+        ET.register_namespace("", namespace)
+        ET.register_namespace("viz", namespace + "/viz")
+        edges = doc.findall(".//{*}edge")
+        assert len(edges) == row["edges"]
+        for edge in edges:
+            probability = float(edge.attrib["weight"])
+            assert 0 <= probability <= 1
+            edge.set("weight", str(0.30 + 1.55 * math.sqrt(probability)))
+        display = cache / ("print_" + path.name)
+        doc.write(display, encoding="utf-8", xml_declaration=True)
         svg = fig / ("gephi_" + path.stem + ".svg")
         subprocess.run(
             [
                 *java,
                 str(root / "scripts/Phase4GephiPreview.java"),
-                str(path),
+                str(display),
                 str(svg),
                 str(row["nodes"]),
             ],

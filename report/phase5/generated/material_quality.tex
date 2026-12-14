@@ -1,0 +1,21 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Judgment across all splits} & \textbf{n} & \textbf{Qwen3 yes} & \textbf{Phi yes} & \textbf{Disagreed} & \textbf{Final yes}\\\midrule
+Direct relation to topic titles & 1056 & 0.0\% & 4.4\% & 4.4\% & 0.0\%\\
+Preserves card observation & 2352 & 99.7\% & 51.7\% & 48.3\% & 95.1\%\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+The direct-relation judgments used topic titles. A second screen removed words present in either topical dialogue. A separate embedding cutoff measured proximity to the actual utterances. Each sensitivity retains whole naturally eligible families with the indicated support.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrr}\toprule
+\textbf{Model} & \textbf{Sensitivity population or cue set} & \textbf{Families} & \textbf{Order recovery \% [95\% CI]}\\\midrule
+Qwen & All twelve exchanges faithful & 80 & 80.0 [71.2, 88.8]\\
+Qwen & All six cues pass both screens & 151 & 81.5 [75.5, 87.4]\\
+Qwen & Family-specific screened cues & 160 & 81.2 [75.0, 86.9]\\
+Qwen & Below development similarity cutoff & 154 & 76.0 [68.8, 82.5]\\
+Phi & All twelve exchanges faithful & 75 & 85.3 [77.3, 93.3]\\
+Phi & All six cues pass both screens & 140 & 89.3 [84.3, 94.3]\\
+Phi & Family-specific screened cues & 149 & 89.9 [84.6, 94.6]\\
+Phi & Below development similarity cutoff & 143 & 85.3 [79.0, 90.9]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+A family can lose measured cues under a restriction even when its factual answers are exact. All supplied-digit families remain in the released estimates. Rates for different subgroups can differ in both content and sample size.

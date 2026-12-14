@@ -1,0 +1,12 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrrrrr}\toprule
+\textbf{Access policy} & \textbf{Qwen n} & \textbf{TV (pp)} & \textbf{Binary} & \textbf{RDM r} & \textbf{Phi n} & \textbf{TV (pp)} & \textbf{Binary} & \textbf{RDM r}\\\midrule
+full & 12 & 2.810 & 75.0\% & 0.123 & 11 & 2.616 & 90.9\% & 0.208\\
+probe & 12 & 1.781 & 75.0\% & 0.428 & 11 & 1.448 & 100.0\% & 0.651\\
+suffix & 12 & 2.253 & 83.3\% & 0.106 & 11 & 1.999 & 81.8\% & 0.200\\
+both & 12 & 0.000 & 50.0\% & 0.000 & 11 & 0.000 & 50.0\% & 0.000\\
+matched early & 12 & 1.781 & 75.0\% & 0.428 & 11 & 1.448 & 100.0\% & 0.651\\
+unrelated & 12 & 3.167 & 75.0\% & 0.197 & 11 & 2.563 & 100.0\% & 0.358\\
+neutral & 12 & 0.000 & 50.0\% & 0.000 & 11 & 0.000 & 50.0\% & 0.000\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Combined restrictions remove access to the changed keys from both the shared suffix and the association branches. Neutral replacements keep token positions fixed. Where displacement is at the numerical floor, orientation and correlations have no stable interpretation. Internal comparisons use fixed 32-coordinate projections in each architecture, separately at four positions and four layer depths.

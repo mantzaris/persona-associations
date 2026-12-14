@@ -1,0 +1,11 @@
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrrrrr}\toprule
+\textbf{Model} & \textbf{K} & \textbf{n} & \textbf{D1} & \textbf{D2 item} & \textbf{D2 exact} & \textbf{D3 item} & \textbf{D3 exact} & \textbf{D3 ties}\\\midrule
+Qwen & 2 & 160 & 57.8\% & 81.9\% & 81.9\% & 50.0\% & 50.0\% & 2.0\\
+Qwen & 4 & 160 & 28.9\% & 46.2\% & 23.8\% & 38.1\% & 14.4\% & 1.0\\
+Qwen & 8 & 24 & 15.6\% & 29.2\% & 0.0\% & 16.1\% & 0.0\% & 1.0\\
+Phi & 2 & 149 & 61.1\% & 89.9\% & 89.9\% & 50.0\% & 50.0\% & 2.0\\
+Phi & 4 & 149 & 32.9\% & 57.6\% & 32.9\% & 38.1\% & 16.1\% & 1.0\\
+Phi & 8 & 22 & 13.6\% & 29.0\% & 0.0\% & 17.0\% & 0.0\% & 1.0\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Chance per item is 1/K. Chance for the full permutation is 1/K!, or 1/24 at four alternatives and 1/40,320 at eight. The K=2 secondary cohort requires matching factual answers for both blocked histories in both wordings. The registered H1 cohort also requires both generic histories.

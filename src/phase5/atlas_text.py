@@ -136,7 +136,7 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
             "Measured square network",
             m.title() + " · four complete-response networks",
             "square_" + m,
-            "The same 64 measured concepts appear in all panels. A common top-two-neighbor display mask uses the four-cell mean. The saved complete graph contains all 4,032 directed nonself pairs. Node coordinates and sizes are shared across architectures.",
+            "The same 64 measured concepts appear in all panels. A common top-two-neighbor display mask uses the four-cell mean. The saved complete graph contains all 4,032 directed nonself pairs. Node coordinates and sizes are shared across architectures. A common log display scale with a 0.005 probability reference makes low-probability links visible.",
             height=".75",
         )
         page(
@@ -150,7 +150,7 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
             "Native Gephi · P016",
             m.title() + " · measured neighborhoods and bridge concepts",
             "gephi_" + m + "_preview",
-            "The native Gephi Toolkit rendered four pooled leading outgoing named neighbors per node. All 64 nodes and 256 directed links were independently reimported. Color follows the shared spectral partition. Label collisions were suppressed for display. The complete GEXF retains every name and signed edge attribute.",
+            "The native Gephi Toolkit rendered four pooled leading outgoing named neighbors per node. All 64 nodes and 256 directed links were independently reimported. Color follows the shared spectral partition. The print weight is 0.30 plus 1.55 times the square root of pooled probability. Labels use collision suppression. The complete GEXF retains every name and signed edge attribute.",
             height=".76",
         )
         page(

@@ -402,7 +402,7 @@ def run(args, device):
         "concepts",
         para(
             " ".join(
-                f"{m.title()}'s mean effective cue count was {ci(sec['families'][m]['effective_cues'])}. Its most influential cue accounted for {esc(pct(sec['families'][m]['largest_share']['mean']))} of the absolute cue total on average."
+                f"{m.title()}'s mean effective cue count was {ci(sec['families'][m]['effective_cues'])}. Its most influential cue accounted for {esc(pct(sec['families'][m]['largest_share']['mean']))} of the absolute cue total on average. Removing it left {esc(pct(sec['families'][m]['drop_abs_largest']['mean']))} correctly oriented. The leading named response stayed the same across orders in {esc(pct(sec['families'][m]['named_leader_unchanged']['mean']))} of cue-by-wording comparisons."
                 for m in M
             ),
             table(
@@ -770,7 +770,7 @@ def run(args, device):
                 ],
                 vals,
             ),
-            "A development-fitted ridge model used differences in turn length, local semantic adjacency, topic transitions, recency-weighted lexical counts and MiniLM sentence features. Its inputs contain the actual text. ",
+            "A development-fitted ridge model used differences in turn length, local semantic adjacency, topic transitions, recency-weighted lexical counts and MiniLM sentence features. Its inputs contain the actual text.",
             " ".join(
                 f"{m.title()} had held-out prediction MSE {num(sec['families'][m]['predicted_mse']['mean'], 6)} against {num(sec['families'][m]['zero_mse']['mean'], 6)} for zero change. Omitting the residual product gave {esc(pct(sec['families'][m]['named_accuracy']['mean']))} recovery. The 32-prefix completion intervals certified {sec['families'][m]['certified_positive']} positive and {sec['families'][m]['certified_negative']} negative full-law signs."
                 for m in M
@@ -1112,6 +1112,9 @@ def run(args, device):
     )
     assessment.append(
         "Six complete-response probability distributions allowed a paired observer to orient independently rewritten histories after eight identical intervening exchanges in 81.9\\% of Qwen and 89.9\\% of Phi families with exact factual answers. Four labeled orderings also retained family-specific distance geometry beyond shared schedules. The excess was modest in correlation units and positive after deleting any single family on either checkpoint. The two findings warrant separate claims because distance agreement can coexist with reversed orientation."
+    )
+    assessment.append(
+        "With four possible orders, distance-only matching identified about 38\\% of individual histories on both models against 25\\% chance. With named distributions and one-to-one matching, the whole four-order permutation was correct in 23.8\\% of Qwen and 32.9\\% of Phi families. Neither checkpoint recovered a complete eight-order permutation in its smaller cohort. Confidence in a binary orientation therefore does not translate into full recovery of longer orderings."
     )
     assessment.append(
         "The matched-geometry excess within each checkpoint did not generalize clearly across checkpoints. Both exploratory cross-evaluator excess intervals included zero, even though families' binary margins were positively correlated between models. The two transfer routes also differ in writer--evaluator pairing. A portable representation would require a different evidential standard."

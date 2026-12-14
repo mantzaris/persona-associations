@@ -125,6 +125,7 @@ Given the prediction and an error indicator, only $K-1$ labels remain on an erro
 \captext{The equal-sized comparison blocks early changed keys or an equally long set of shared keys during probes. A suffix restriction allows probe-time access to the earlier keys. A probe restriction leaves already contextualized suffix positions available.}
 
 \page{Intermediate representations}{Where in the forward pass is order visible?}
+Induction-head experiments identified attention circuits that can copy repeated patterns, with the strongest causal evidence in small attention-only models \cite{induction}. Causal tracing and weight editing localized some factual associations to mid-layer feed-forward computations in GPT models \cite{meng}. Our intervention changes access to the earlier tokens of a single conversation. The projected states indicate where its order can be read during that execution.
 \input{generated/hidden}
 \plate{internal}{.27}
 \captext{Panels mark binary cross-wording matching accuracy among the eligible intervention families. Each statistic compares directions in one checkpoint's projected hidden space at a time.}
@@ -141,7 +142,7 @@ The experiment identifies a known ordering among labeled alternatives. Paraphras
 \page{Material sensitivity}{How dependent is the result on the conversations?}
 \input{generated/material_quality}
 \subsection*{What the reviewer labels measure}
-Two local checkpoints made independent forced-choice judgments about direct association and fidelity to the source card. A third local model adjudicated disagreement. These labels operationalize semantic distance and content fidelity for a sensitivity analysis. The historical test uses independently rewritten wording conditional on one common set of authored facts. The review expands the range of controls but cannot establish equivalence in human readers.
+Two local checkpoints made independent forced-choice judgments about direct association and fidelity to the source card. A third local model adjudicated disagreement. These labels operationalize semantic distance and content fidelity for a sensitivity analysis. The historical test uses independently rewritten wording conditional on one common set of authored facts. Across 1,056 title--cue judgments, Qwen3 marked zero direct relations and Phi marked 4.4\%. The adjudicator retained zero positives. The family-specific title and literal-word screen therefore reduced to literal-word exclusion in this dataset. Similarity to the actual dialogue embeddings supplies a separate check. These automated judgments have no independent human validation.
 
 \page{Scientific assessment}{What could enter a conference paper}
 \input{generated/assessment}

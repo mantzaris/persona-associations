@@ -1,0 +1,10 @@
+For the binary assignment on the exact registered H1 population, the estimated Fano lower bound was 0.317 [0.154, 0.504] bits on Qwen and 0.529 [0.319, 0.727] bits on Phi. The target is the orientation of two anonymous networks given a labeled pair. The intervals quantify uncertainty in the bound.
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+\textbf{Model} & \textbf{K} & \textbf{D1 Fano bits [95\% CI]} & \textbf{D2 full-permutation bits} & \textbf{D1 calibrated bits}\\\midrule
+Qwen & 2 & 0.018 [0.000, 0.096] & 0.317 [0.154, 0.504] & 0.002 [0.001, 0.002]\\
+Qwen & 4 & 0.006 [0.000, 0.070] & 0.345 [0.140, 0.660] & 0.002 [0.001, 0.002]\\
+Qwen & 8 & 0.006 [0.000, 0.373] & 0.000 [0.000, 1.589] & 0.001 [0.000, 0.002]\\
+Phi & 2 & 0.036 [0.000, 0.137] & 0.529 [0.319, 0.727] & -0.019 [-0.083, 0.025]\\
+Phi & 4 & 0.023 [0.000, 0.120] & 0.635 [0.327, 1.053] & -0.021 [-0.085, 0.024]\\
+Phi & 8 & 0.001 [0.000, 0.344] & 0.000 [0.000, 1.741] & -0.070 [-0.174, 0.001]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{The two bounds for D1 concern one query. D2 uses all K anonymous networks. The two-stage temperature calibration used independent families.}

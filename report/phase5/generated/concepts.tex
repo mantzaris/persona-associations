@@ -1,0 +1,13 @@
+Qwen's mean effective cue count was 2.411 [2.288, 2.535]. Its most influential cue accounted for 59.3\% of the absolute cue total on average. Removing it left 73.8\% correctly oriented. The leading named response stayed the same across orders in 96.8\% of cue-by-wording comparisons. Phi's mean effective cue count was 3.188 [3.038, 3.337]. Its most influential cue accounted for 48.7\% of the absolute cue total on average. Removing it left 85.9\% correctly oriented. The leading named response stayed the same across orders in 98.4\% of cue-by-wording comparisons.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+\textbf{Cue} & \textbf{Qwen alone} & \textbf{Qwen removed} & \textbf{Phi alone} & \textbf{Phi removed}\\\midrule
+banana & 71.9\% & 80.0\% & 72.5\% & 89.3\%\\
+key & 66.9\% & 79.4\% & 81.2\% & 89.3\%\\
+chef & 59.4\% & 81.2\% & 83.2\% & 89.3\%\\
+piano & 70.6\% & 79.4\% & 75.2\% & 89.3\%\\
+river & 71.9\% & 76.9\% & 80.5\% & 87.9\%\\
+memory & 63.8\% & 83.1\% & 70.5\% & 90.6\%\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+The expanded panels were selected on development data using four rankings. The held-out curves use the 32 assigned families with model-specific exact-answer eligibility. A minimum reliable count requires an agreed accuracy target, a particular selection rule, and uncertainty on new families.

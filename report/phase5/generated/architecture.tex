@@ -1,0 +1,17 @@
+The FP32 margins correlated 0.334 across 149 mutually eligible families, with leave-one-family range [0.238, 0.367]. Their signs agreed in 77.2\%. The earlier exploratory margin correlation was 0.468. The NeMo six-cue blocked comparison recovered 15/16 under BF16. Its raw four-order distance correlation averaged 0.340 and joint item accuracy was 46.9\% in 16 naturally eligible families.
+
+The whole-family 95\% interval for the cross-model margin correlation was [0.064, 0.521]. An exploratory cross-check added during acquisition compared same-family cross-model geometry against other families under the identical registered schedule and domain strata. The Qwen-to-Phi excess was -0.025 [-0.076, 0.026]. The Phi-to-Qwen excess was 0.016 [-0.033, 0.066]. These estimates are outside the four-test family.
+
+The average cross-model named-edge contrast correlation was -0.057 [-0.112, -0.001]. Agreement between the two model-specific RDMs averaged 0.378 [0.319, 0.435]. Each statistic uses the same topics on both models.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrrr}\toprule
+\textbf{References to queries} & \textbf{K} & \textbf{n} & \textbf{D1 \% [95\% CI]} & \textbf{D2 item \%} & \textbf{D3 item \%} & \textbf{D1 bound (bits)}\\\midrule
+qwen to phi & 2 & 155 & 50.3 [49.4, 51.6] & 43.9 [36.1, 51.6] & 50.0 [50.0, 50.0] & 0.000 [0.000, 0.036]\\
+qwen to phi & 4 & 155 & 24.8 [24.2, 25.5] & 25.2 [21.5, 29.2] & 31.8 [27.3, 36.3] & 0.000 [0.000, 0.035]\\
+qwen to phi & 8 & 22 & 12.5 [12.5, 12.5] & 14.2 [10.2, 18.2] & 14.2 [9.7, 18.8] & 0.000 [0.000, 0.312]\\
+phi to qwen & 2 & 151 & 49.3 [48.0, 50.7] & 45.7 [37.7, 53.6] & 50.0 [50.0, 50.0] & 0.000 [0.000, 0.039]\\
+phi to qwen & 4 & 151 & 25.0 [24.2, 25.8] & 19.2 [15.6, 22.8] & 40.2 [35.3, 45.2] & 0.000 [0.000, 0.038]\\
+phi to qwen & 8 & 23 & 12.0 [10.9, 12.5] & 14.7 [9.2, 20.7] & 17.9 [10.3, 26.6] & 0.000 [0.000, 0.282]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Using two writers distinct from the evaluator gave Qwen four-way joint item accuracy of 35.4\%. Using two writers distinct from the evaluator gave Phi four-way joint item accuracy of 59.1\%.

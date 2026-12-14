@@ -1,0 +1,25 @@
+Only families with canonical factual outcomes at all eight lags enter the paired differences. Changes in total variation and binary accuracy are in percentage points. Distance-geometry change is in correlation units.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Model} & \textbf{Lag contrast} & \textbf{n} & \textbf{TV change} & \textbf{Binary change} & \textbf{RDM r change}\\\midrule
+Qwen & 8 minus 0 & 24 & -0.9 [-1.3, -0.5] & 16.7 [-4.2, 37.5] & 0.014 [-0.221, 0.250]\\
+Qwen & 64 minus 0 & 24 & -1.5 [-2.0, -1.2] & 16.7 [-8.3, 41.7] & 0.006 [-0.164, 0.171]\\
+Phi & 8 minus 0 & 20 & -0.7 [-1.1, -0.2] & -10.0 [-30.0, 10.0] & -0.362 [-0.527, -0.207]\\
+Phi & 64 minus 0 & 20 & -1.9 [-2.2, -1.6] & -5.0 [-15.0, 0.0] & -0.123 [-0.281, 0.023]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Qwen did not meet the monotonicity and fit criteria for a displacement half-life. Phi did not meet the monotonicity and fit criteria for a displacement half-life.
+
+\begin{center}\small\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+\textbf{Model} & \textbf{Common ending at lag 8} & \textbf{n} & \textbf{Mean added tokens} & \textbf{Single query \%} & \textbf{Joint binary \%}\\\midrule
+Qwen & standard & 16 & 171.5 & 53.1 [43.8, 62.5] & 75.0 [50.0, 93.8]\\
+Qwen & long & 16 & 267.5 & 59.4 [50.0, 68.8] & 81.2 [62.5, 100.0]\\
+Qwen & related & 16 & 244.1 & 56.2 [40.6, 71.9] & 81.2 [62.5, 100.0]\\
+Qwen & literary & 16 & 174.1 & 62.5 [53.1, 75.0] & 68.8 [43.8, 87.5]\\
+Phi & standard & 14 & 123.9 & 53.6 [50.0, 60.7] & 85.7 [64.3, 100.0]\\
+Phi & long & 13 & 220.0 & 61.5 [50.0, 73.1] & 92.3 [76.9, 100.0]\\
+Phi & related & 16 & 191.6 & 56.2 [50.0, 65.6] & 93.8 [81.2, 100.0]\\
+Phi & literary & 14 & 126.3 & 57.1 [50.0, 67.9] & 85.7 [64.3, 100.0]\\
+\bottomrule\end{tabular}}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+Long endings add a common elaboration to each exchange. Related endings repeat the two common topical bookends. The literary control inserts a brief public-domain exchange into the neutral suffix. The histories on the two sides of a given order comparison retain identical endings.
