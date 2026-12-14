@@ -216,3 +216,7 @@ The three native tokenizers verified 1,512 comparisons across both wordings and 
 ### Phase 4 prospective registration
 
 Locked 114 inputs before any held-out response at 2026-12-14T18:02:53+00:00. The two primary models each had six eligible development and four eligible validation families. NeMo had four and two. Conservative calibrated allowances for a paired TV excess were qwen 0.0004595, phi 0.0003998, nemo 1.0005083. NeMo’s BF16 allowance exceeds the full TV scale. Its order measurements are descriptive. The 512 CUDA extremal-completion simulations passed. Both primary architecture access masks cleared the development validation.
+
+### First full held-out FP32 cohort
+
+GitHub and local main matched c67c5515103e0ffeb08e03b75d60e433b14a6717 before evaluation. Qwen completed all 32 families. 928 of 928 full history cells produced the exact required digit and terminator. All eight assigned neutral lags are retained in the 16 temporal families. The seven existing host material/device contracts passed.
