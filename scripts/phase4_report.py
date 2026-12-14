@@ -701,7 +701,17 @@ def atlas_document():
     ]
     for c in cards:
         name = c["file"]
-        body += [page(c["section"], c["title"]), r"\plate{" + name + "}{.72}", info(tex(c["caption"]))]
+        first_source = c["sources"][0]
+        source_link = (
+            r"\href{https://github.com/mantzaris/persona-associations/blob/main/"
+            + first_source
+            + r"}{Numerical source}"
+        )
+        body += [
+            page(c["section"], c["title"]),
+            r"\plate{" + name + "}{.70}",
+            info(tex(c["caption"]) + r"\enspace " + source_link + "."),
+        ]
         if name.startswith("case_"):
             fid = name.removeprefix("case_")
             if fid in fam:

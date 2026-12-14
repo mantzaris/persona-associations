@@ -228,3 +228,7 @@ All 72 planned architecture-by-topic cohorts were acquired. Qwen matched 928/928
 ### Selective access to reordered text
 
 The prespecified interventions were acquired on both primary models. All eight instrument families per architecture passed invariance controls. The naturally matched full-access cohort had eight Qwen and seven Phi families. Paired full versus probe-only restriction mean TV was qwen 5.362 versus 1.698 percentage points, phi 2.085 versus 1.130 percentage points. Both-stage restrictions, removal and position-matched neutral replacement eliminated the order difference within roundoff. One middle-layer factual-token replacement produced no reliable positive donorward gain. The release retains each supplied-digit and natural matched stratum, the intervened response arrays, and all Qwen temporal and eight-turn square measurements.
+
+### Additional Qwen vocabulary and unrestricted measurements
+
+All 1,536 held-out temperature-one draws, 16 twelve-cue example arrays and four adaptive plus exhaustive dictionary acquisitions are recorded for Qwen. For the first Recife wording in AB order, 11 named kitchen responses captured 15.57% and 16 captured 92.34%. The same procedure reached only 0.64% for memory even after scoring 128 terms. The full 1,614-term reference is retained separately for key and chef. Per-cue bounds use the common named events whenever the adaptive menus differ between orders.

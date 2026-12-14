@@ -106,6 +106,8 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
         "rewrite2_captured_BA",
         "edge_error",
     ]
+    if len(p) == 2:
+        keys = [k for k in keys if not k.startswith("rewrite2_")]
     attrs("edge", [(k, "double") for k in keys])
     v = ET.SubElement(graph, "nodes")
     for i, (word, coords, g, inc) in enumerate(
@@ -145,6 +147,7 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
             edge_error=error,
         )
         z = ET.SubElement(e, "edge", id=str(edge), source=f"n{i}", target=f"n{j}", weight=f"{w:.12g}")
+        vals = {k: vals[k] for k in keys}
         att(z, vals)
         rows.append(dict(source=nodes[i], target=nodes[j], weight=w, **vals))
     body = ET.tostring(root, encoding="utf-8", xml_declaration=True)
@@ -242,7 +245,7 @@ def build():
         )
     for lag in (0, 8, 32):
         ns, v = square("qwen", lag)
-        ns, v = ns[:32], v[:2, :32, :32]
+        ns, v = ns[:32], v[:, :32, :32]
         n = len(ns)
         mask = k_mask((v[0] - v[1]).abs(), 2)
         exports.append(
@@ -256,7 +259,7 @@ def build():
                 mask,
                 (v[0] - v[1]).abs(),
                 cal["qwen"]["precision"]["per_edge_max"],
-                "absolute AB minus BA in the first wording; second-wording columns repeat the same measurement",
+                "absolute AB minus BA in the first wording; extra wording attributes are included only at lag eight",
             )
         )
     put(NET / "exports.json", exports)

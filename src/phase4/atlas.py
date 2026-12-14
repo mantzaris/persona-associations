@@ -313,6 +313,11 @@ def atlas(args, device):
 
     extended_diagnostics(result, cal, diag)
     put(OUT / "network_diagnostics.json", diag)
+    from .bound_tables import build as build_cue_bounds
+    from .figure_index import index
+
+    print(build_cue_bounds(), "paired individual-cue uncertainty records", flush=True)
+    index(cards)
     put(OUT / "figure_catalog.json", cards)
     print(len(cards), "figure plates", summaries, flush=True)
 
@@ -327,11 +332,24 @@ def dynamics(cards, add, result, cal, diag):
     basis = basis * torch.where(basis.gather(1, basis.abs().argmax(1)[:, None]) >= 0, 1.0, -1.0)
     f, axes = grid(3, 4.3)
     points = {}
+    joint_rows = []
     for m in MODELS:
         y = held[m]["y"]
         coords = y @ basis.T
         points[m] = coords[0]
+        joint_rows.extend(
+            dict(
+                model=m,
+                family=f,
+                lag=lag,
+                coordinate1=float(coords[i, j, 0]),
+                coordinate2=float(coords[i, j, 1]),
+            )
+            for i, f in enumerate(held[m]["ids"])
+            for j, lag in enumerate(LAGS)
+        )
         diag[m]["joint_2d_energy"] = float(coords.square().sum() / y.square().sum())
+    write_rows(OUT / "joint_coordinates.csv", joint_rows)
     limit = 1.16 * max(float(u.abs().max()) for u in points.values()) or 1
     for ax, m in zip(axes[0], MODELS):
         q = points[m].tolist()

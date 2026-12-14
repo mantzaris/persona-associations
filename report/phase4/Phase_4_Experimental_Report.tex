@@ -39,9 +39,9 @@ BA & $B_1,\ B_2,\ A_1,\ A_2$\\
 Within-topic control 1 & $A_1,\ B_1,\ A_2,\ B_2$\\
 Within-topic control 2 & $A_2,\ B_2,\ A_1,\ B_1$\\\bottomrule
 \end{tabular}\end{center}
-Every comparison moves four turns by two slots. The within-topic comparison retains its sequence of topic labels. Native token multisets, question and answer positions, cue positions, neutral text and total length were checked in both rewrites and with both anchors on all three tokenizers. The two matched controls can still differ in semantic salience, discourse coherence or local adjacency. Those properties are plausible contributors to the effect.
+Every comparison moves four turns by two slots. The within-topic comparison retains its sequence of topic labels. Native token multisets, question and answer positions, cue positions, neutral text and total length were checked in both rewrites and with both anchors on all three tokenizers. The two matched controls can still differ in semantic salience, discourse coherence or local adjacency. Those properties are plausible contributors to the effect. A finite recency-weighted sum across earlier turns can also distinguish AB and BA despite the identical suffix.
 \subsection*{Cohorts and eligible answers}
-Six topic families were reserved for development, four for validation and 32 entirely new families for evaluation. NeMo uses the first four, two and eight respectively. Natural greedy generation had to produce the identical digit and its native message terminator. The alternate factual prompt asks which digit follows three. Models received each later cue in an independent forward branch. A supplied canonical factual continuation was also scored and is tabulated separately. An inexact answer excludes a family from its applicable natural primary comparison. All 45 Phi exceptions produced the word and punctuation ``Four.'' where the native continuation required the digit 4.
+Six topic families were reserved for development, four for validation and 32 entirely new families for evaluation. NeMo uses the first four, two and eight respectively. Natural greedy generation had to produce the identical digit and its native message terminator. The alternate factual prompt asks which digit follows three. Models received each later cue in an independent forward branch. A supplied canonical factual continuation was also scored and is tabulated separately. An inexact answer excludes a family from its applicable natural primary comparison. All 45 Phi exceptions produced the word and punctuation ``Four.'' where the native continuation required the digit 4. Their supplied-digit measurements describe the canonical continuation. The association distribution following a naturally generated ``Four.'' was unmeasured.
 \input{generated/cohort}
 
 \page{Measurement theory}{How to measure change when many answers are missing}
@@ -144,7 +144,7 @@ We prohibited attention to the four reordered exchanges at each layer during the
 \input{generated/access}
 \input{generated/access_figure}
 \input{generated/mechanism_readout}
-\captext{If the probe cannot read the original block but an effect remains, the probe can still use contextualized suffix keys and values. When the suffix is restricted but the probe can read the block directly, that is a different route. The two effects need not add linearly. Both blocks being invisible is a stringent engineering invariance test.}
+\captext{If the probe cannot read the original block but an effect remains, the probe can still use contextualized suffix keys and values. When the suffix is restricted but the probe can read the block directly, that is a different route. The two effects need not add linearly. Masking also changes attention normalization. Equal-count controls retain possible differences in key salience. Both blocks being invisible is a stringent engineering invariance test.}
 
 \page{Layers and interventions}{Local states at identical factual and probe tokens}
 \plate{layer_displacement}{.32}
