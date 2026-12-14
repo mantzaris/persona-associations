@@ -25,9 +25,33 @@ rev = git("rev-parse", "HEAD")
 cache = root / ".local/phase5/rebuilds"
 cache.mkdir(parents=True, exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix=rev[:12] + "-", dir=cache))
-with subprocess.Popen(["git", "archive", rev], cwd=root, stdout=subprocess.PIPE) as proc:
+with subprocess.Popen(
+    ["git", "archive", rev], cwd=root, stdout=subprocess.PIPE
+) as proc:
     subprocess.run(["tar", "-x", "-C", str(work)], stdin=proc.stdout, check=True)
     assert proc.wait() == 0
+freeze_file = work / prefix / "freeze.json"
+freeze = json.loads(freeze_file.read_text())
+opening = json.loads((work / prefix / "heldout_open.json").read_text())
+assert (
+    opening["local_main"] == opening["remote_main"]
+    and opening["prior_evaluation_observations"] == 0
+)
+assert sha(freeze_file) == opening["freeze_sha256"]
+subprocess.run(
+    ["git", "merge-base", "--is-ancestor", opening["remote_main"], rev],
+    cwd=root,
+    check=True,
+)
+assert set(freeze["operands"]) <= set(
+    git("ls-tree", "-r", "--name-only", opening["remote_main"]).splitlines()
+)
+for p, digest in freeze["operands"].items():
+    assert sha(work / p) == digest, p
+    blob = subprocess.check_output(
+        ["git", "show", opening["remote_main"] + ":" + p], cwd=root
+    )
+    assert hashlib.sha256(blob).hexdigest() == digest, p
 tmp = work / ".local"
 tmp.mkdir()
 (tmp / "ada.lock").symlink_to(root / ".local/ada.lock")
@@ -50,6 +74,8 @@ targets.update(
         "control_checks.json",
         "cue_properties.json",
         "independent_audit.json",
+        "coverage.json",
+        "provenance.json",
         "calibration/weights.npz",
         "calibration/fit.json",
     )
@@ -64,6 +90,9 @@ env = {
     "TRANSFORMERS_OFFLINE": "1",
     "GEPHI_TOOLKIT_JAR": str(root / ".local/phase2/gephi-toolkit-0.10.1-all.jar"),
 }
+subprocess.run(
+    ["python3", "scripts/phase5_provenance.py"], cwd=work, env=env, check=True
+)
 for job in (
     "calibration",
     "inference",
@@ -71,6 +100,7 @@ for job in (
     "diagnostics",
     "controls",
     "audit",
+    "coverage",
     "networks",
     "figures",
     "plates",
@@ -78,7 +108,10 @@ for job in (
 ):
     print("reconstructing", job, flush=True)
     subprocess.run(
-        [str(root / ".venv/bin/python"), "scripts/phase5.py", job], cwd=work, env=env, check=True
+        [str(root / ".venv/bin/python"), "scripts/phase5.py", job],
+        cwd=work,
+        env=env,
+        check=True,
     )
 subprocess.run(["python3", "scripts/phase5_gephi.py"], cwd=work, env=env, check=True)
 subprocess.run(["make", "-C", "report/phase5"], cwd=work, env=env, check=True)
@@ -106,16 +139,27 @@ for pdf in sorted((work / "report/phase5").glob("*.pdf")):
     base = cache / (work.name + "-" + pdf.stem)
     base.mkdir()
     pairs = []
-    for role, source in (("original", root / "report/phase5" / pdf.name), ("rebuilt", pdf)):
+    for role, source in (
+        ("original", root / "report/phase5" / pdf.name),
+        ("rebuilt", pdf),
+    ):
         path = base / role
         path.mkdir()
-        subprocess.run(["pdftoppm", "-r", "72", "-png", str(source), str(path / "page")], check=True)
+        subprocess.run(
+            ["pdftoppm", "-r", "72", "-png", str(source), str(path / "page")],
+            check=True,
+        )
         pairs.append([sha(p) for p in sorted(path.glob("page-*.png"))])
     assert pairs[0] == pairs[1] and pairs[0], pdf.name
     pages[pdf.name] = len(pairs[0])
 for v in range(1, 5):
     subprocess.run(
-        ["sha256sum", "--quiet", "-c", f"results/ada_associations_v{v}/checksums.sha256"],
+        [
+            "sha256sum",
+            "--quiet",
+            "-c",
+            f"results/ada_associations_v{v}/checksums.sha256",
+        ],
         cwd=work,
         check=True,
     )
@@ -126,6 +170,8 @@ receipt = dict(
     volatile_device_only=changed,
     pixel_identical_pages=pages,
     prior_manifests=4,
+    frozen_inputs_locally_and_at_registration=len(freeze["operands"]),
+    preregistration_commit=opening["remote_main"],
     network_model_access="offline, weights absent",
     target_sha256=before,
 )

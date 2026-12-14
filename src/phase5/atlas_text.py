@@ -34,7 +34,11 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
     for fid, (f, ledger, topic, margin) in ledgers.items():
         m = "qwen" if fid in ("F31", "P016") else "phi"
         old = fid.startswith("F")
-        case_type = "Phase 4 exploratory case" if old else "Prospectively assigned Phase 5 example"
+        case_type = (
+            "Phase 4 exploratory case"
+            if old
+            else "Prospectively assigned Phase 5 example"
+        )
         page(
             case_type,
             fid + " · " + topic,
@@ -64,6 +68,69 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
             + ledger,
             ".43",
         )
+    # Selection after observation illustrates success, failure and ambiguity.
+    from .figures import retrospective_cases, textrows
+
+    all_edges = textrows(OUT / "tables/edges.csv.gz")
+    catalogue = []
+    for label, row in retrospective_cases(read_rows(OUT / "tables/families.csv")):
+        model, fid = row["model"], row["family"]
+        f = next(item for item in fs if item["id"] == fid)
+        observed = [e for e in all_edges if e["model"] == model and e["family"] == fid]
+        named = [e for e in observed if e["response"] != "<other>"]
+        edge = named[
+            int(tensor([float(e["contribution"]) for e in named]).abs().argmax())
+        ]
+        other = next(
+            e
+            for e in observed
+            if e["response"] == "<other>" and e["cue"] == edge["cue"]
+        )
+        ledger = table(
+            ["Complete event", "AB 1", "BA 1", "AB 2", "BA 2", "Signed product / 6"],
+            [
+                [
+                    e["cue"] + " / " + e["response"].replace("<other>", "other"),
+                    *[num(float(e[k]), 5) for k in ("AB1", "BA1", "AB2", "BA2")],
+                    num(float(e["contribution"]), 7),
+                ]
+                for e in (edge, other)
+            ],
+        )
+        excerpt = [phrase(f, r) for r in (0, 1)]
+        page(
+            "Post hoc example · " + model.title(),
+            fid + " · " + label,
+            "contributions_" + model + "_" + fid,
+            "The example was identified after measuring the eligible cohort. The ledger gives the largest absolute named contribution and the residual for the same cue. Each cell is an absolute probability on a zero-to-one scale.",
+            r"\textbf{"
+            + esc(" and ".join(f["topics"]))
+            + r".} Six-cue margin "
+            + num(float(row["margin"]), 7)
+            + ", four-condition correlation "
+            + num(float(row["rdm_r"]))
+            + r". \textbf{Wording 1.} "
+            + excerpt[0]
+            + r" \textbf{Wording 2.} "
+            + excerpt[1]
+            + "\n"
+            + ledger,
+            ".42",
+        )
+        catalogue.append(
+            dict(
+                model=model,
+                family=fid,
+                selection=label,
+                margin=float(row["margin"]),
+                rdm_r=float(row["rdm_r"]),
+                topics=f["topics"],
+                edge=edge,
+                residual=other,
+                first_exchange=[f["versions"][r][0][0]["qa"] for r in (0, 1)],
+            )
+        )
+    put(OUT / "tables/illustrative_ledgers.json", catalogue)
     for m in ("qwen", "phi"):
         page(
             "Measured square network",
@@ -76,7 +143,7 @@ def atlas(ledgers, main, sec, cal, fs, ctrl):
             "Signed network",
             m.title() + " · strengthening, weakening and opposing changes",
             "signed_network_" + m,
-            "Arrows show the 26 largest absolute named nonself products on the P016 square. Green indicates reproducible strengthening in AB, blue reproducible weakening, rust contradictory directions and gray changes within the empirical sensitivity threshold. Node size follows absolute cue contribution. The bars include self and residual coordinates.",
+            "Arrows show the 26 largest absolute named nonself products on the P016 square. Green indicates reproducible strengthening in AB, blue reproducible weakening, rust contradictory directions and gray any edge with a change at or below twice the larger development direct or cache discrepancy in either wording. Node size follows absolute cue contribution. The bars include self and residual coordinates.",
             height=".70",
         )
         page(

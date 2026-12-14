@@ -25,11 +25,21 @@ def export(path, names, xy, com, incoming, p, mask, weights, eps):
         for k, v in vals.items():
             ET.SubElement(block, "attvalue", {"for": k, "value": str(v)})
 
-    declare("node", [("x", "double"), ("y", "double"), ("incoming", "double"), ("community", "integer")])
+    declare(
+        "node",
+        [
+            ("x", "double"),
+            ("y", "double"),
+            ("incoming", "double"),
+            ("community", "integer"),
+        ],
+    )
     fields = ["AB1", "BA1", "AB2", "BA2", "B_minus_A", "contribution"]
     declare("edge", [(k, "double") for k in fields] + [("category", "string")])
     nodes = ET.SubElement(graph, "nodes")
-    for j, (name, (x, y), c, inc) in enumerate(zip(names, xy.tolist(), com.tolist(), incoming.tolist())):
+    for j, (name, (x, y), c, inc) in enumerate(
+        zip(names, xy.tolist(), com.tolist(), incoming.tolist())
+    ):
         obj = ET.SubElement(nodes, "node", id=str(j), label=name)
         attributes(obj, dict(x=x, y=y, incoming=inc, community=c))
         rgb = COLORS[c % len(COLORS)].lstrip("#")
@@ -38,12 +48,16 @@ def export(path, names, xy, com, incoming, p, mask, weights, eps):
             "{" + viz + "}color",
             **{k: str(int(rgb[s : s + 2], 16)) for k, s in zip("rgb", (0, 2, 4))},
         )
-        ET.SubElement(obj, "{" + viz + "}position", x=str(x * 500), y=str(y * 500), z="0")
+        ET.SubElement(
+            obj, "{" + viz + "}position", x=str(x * 500), y=str(y * 500), z="0"
+        )
         ET.SubElement(obj, "{" + viz + "}size", value=str(3 + math.sqrt(inc)))
     e = decomposition(p)[..., :-1]
     d = p[:, 0] - p[:, 1]
     sig = (d.abs() > eps).all(0)
-    cats = torch.where(~sig, 0, torch.where((d > 0).all(0), 1, torch.where((d < 0).all(0), 2, 3)))
+    cats = torch.where(
+        ~sig, 0, torch.where((d > 0).all(0), 1, torch.where((d < 0).all(0), 2, 3))
+    )
     nameset = (
         "below sensitivity",
         "reproducible strengthening",
@@ -52,12 +66,16 @@ def export(path, names, xy, com, incoming, p, mask, weights, eps):
     )
     idx = mask.nonzero()
     i, j = idx.T
-    values = torch.stack([*p.flatten(0, 1), -d[0], e, weights, cats.double()])[:, i, j].T.tolist()
+    values = torch.stack([*p.flatten(0, 1), -d[0], e, weights, cats.double()])[
+        :, i, j
+    ].T.tolist()
     edges = ET.SubElement(graph, "edges")
     rows = []
     for eid, ((u, v), row) in enumerate(zip(idx.tolist(), values)):
         attr = dict(zip(fields, row[:6]), category=nameset[int(row[7])])
-        ob = ET.SubElement(edges, "edge", id=str(eid), source=str(u), target=str(v), weight=str(row[6]))
+        ob = ET.SubElement(
+            edges, "edge", id=str(eid), source=str(u), target=str(v), weight=str(row[6])
+        )
         attributes(ob, attr)
         rows.append(dict(cue=names[u], response=names[v], weight=row[6], **attr))
     body = ET.tostring(root, encoding="utf-8", xml_declaration=True)
@@ -86,12 +104,18 @@ def run(args, device):
     off = ~torch.eye(len(names), device=GPU, dtype=torch.bool)
     exports = []
     for m, p in zip(("qwen", "phi"), laws):
-        eps = 2 * read(OUT / f"precision/{m}_P000.json")["direct_max"]
+        precision = read(OUT / f"precision/{m}_P000.json")
+        eps = 2 * max(precision["direct_max"], precision["batch_cache_max"])
         value = p.mean((0, 1))
         chosen = k_mask(value, 4)
-        for kind, mask, weight in (("complete", off, value), ("preview", chosen, value)):
+        for kind, mask, weight in (
+            ("complete", off, value),
+            ("preview", chosen, value),
+        ):
             file = m + "_" + kind + (".gexf.gz" if kind == "complete" else ".gexf")
-            rows = export(OUT / "networks" / file, names, xy, com, incoming, p, mask, weight, eps)
+            rows = export(
+                OUT / "networks" / file, names, xy, com, incoming, p, mask, weight, eps
+            )
             if kind == "complete":
                 dump_gz(OUT / f"networks/{m}_edges.csv.gz", rows)
             exports.append(

@@ -50,7 +50,9 @@ def puttex(k, s):
 def table(header, rows):
     spec = "l" + "r" * (len(header) - 1)
     lines = [
-        r"\begin{center}\small\sbox{\measuretable}{\begin{tabular}{" + spec + r"}\toprule",
+        r"\begin{center}\small\sbox{\measuretable}{\begin{tabular}{"
+        + spec
+        + r"}\toprule",
         " & ".join(r"\textbf{" + esc(c) + "}" for c in header) + r"\\\midrule",
     ]
     lines += [" & ".join(esc(c) for c in row) + r"\\" for row in rows]
@@ -81,7 +83,11 @@ def prob(x):
 
 
 def lower(s):
-    return f"{s['estimate']:.3f} [{s['lo']:.3f}, {s['hi']:.3f}]"
+    return (
+        "—"
+        if s["estimate"] is None
+        else f"{s['estimate']:.3f} [{s['lo']:.3f}, {s['hi']:.3f}]"
+    )
 
 
 def para(*parts):
@@ -108,6 +114,7 @@ def run(args, device):
     opening = read(OUT / "heldout_open.json")
     fs = read(DATA / "families.json")
     pref = read(OUT / "calibration/preflight.json")
+    source = read(OUT / "provenance.json")
     dec = sec["decoders"]
     case_edges = load_edges(OUT / "tables/edges.csv.gz")
     oldedges = load_edges(OUT / "discovery/edges.csv.gz")
@@ -118,12 +125,145 @@ def run(args, device):
     cases = read(OUT / "discovery/verification.json")["cases"]
 
     def get(m, kind, k=4, lag=-1, grp="natural"):
-        return dec[f"{m}/{kind}/{k}/{lag}/{grp}"]
+        key = f"{m}/{kind}/{k}/{lag}/{grp}"
+        if key in dec:
+            return dec[key]
+        empty = dict(n=0, mean=None, lo=None, hi=None)
+        result = {
+            v: empty
+            for v in (
+                "D1",
+                "D2",
+                "D3",
+                "D2_exact",
+                "D3_exact",
+                "D2_ties",
+                "D3_ties",
+                "CE_bits",
+                "binary",
+                "TV",
+                "generic",
+                "margin",
+                "geometry_r",
+            )
+        }
+        result.update(
+            {
+                v: dict(estimate=None, lo=None, hi=None)
+                for v in ("D1_bits", "D2_permutation_bits", "decoder_bits")
+            }
+        )
+        return result
 
     def mr(m):
         return main[m]["natural"]
 
-    decisions = [(m, h) for m in M for h in ("H1", "H2") if main[m]["decisions"][h]["confirmed"]]
+    prior = read(OUT / "discovery/verification.json")
+    old_table = []
+    for fid in ("F31", "F27"):
+        for model in M:
+            d = cases[model + fid]["summary"]
+            old_table.append(
+                [
+                    fid,
+                    model.title(),
+                    num(d["margin"], 6),
+                    d["dominant_cue"],
+                    pct(d["dominant_absolute_share"]),
+                    num(d["signed_edges"]),
+                    num(d["rdm_correlation"]),
+                    num(d["residual"], 6),
+                ]
+            )
+    puttex(
+        "discovery",
+        para(
+            table(
+                [
+                    "Family",
+                    "Model",
+                    "Margin",
+                    "Largest cue",
+                    "Abs. share",
+                    "Edge r",
+                    "RDM r",
+                    "Residual",
+                ],
+                old_table,
+            ),
+            "For bookbinding and dolphin observation (F31), reversing order increased Qwen's river-to-flow probability by 12.9 and 12.8 percentage points in the two wordings. Both writers described open water. River was the nearest cue by the independent sentence embedding and was absent as a literal cue word. Removing river left a small positive six-cue-scaled margin of 0.000164. Phi also matched this family, primarily through memory. A common success can have different contributing mechanisms.",
+            "For forest sound recording and tile mosaics (F27), Phi's memory-to-recall probability rose from 0.040 to 0.191 in one wording and fell from 0.586 to 0.473 in the other. Both the named events and the residual opposed the match. Removing memory left the sign reversed. The six labeled distances nevertheless had correlation 0.913. This example separates recovery of a direction from agreement about which pairs are far apart.",
+            f"Of {prior['common']} families eligible on both earlier checkpoints, {len(prior['discordant'])} had opposite binary decisions. The rare alternate-anchor and prompt cells are identified in the discovery table. F31 and F27 did not have their own crossed prompt and anchor measurements in Phase 4. The new within-family controls address that gap.",
+        ),
+    )
+    from .secondary import votes
+
+    final_votes, _ = votes()
+    independent = [
+        {
+            v["key"]: int(v["yes"])
+            for v in read_rows(DATA / ("review_" + model + ".csv"))
+        }
+        for model in M
+    ]
+    material = []
+    for label, term in (
+        ("Direct relation to topic titles", "/cue/"),
+        ("Preserves card observation", "/fidelity/"),
+    ):
+        keys = [key for key in final_votes if term in key]
+        a, b = [tensor([r[key] for key in keys]) for r in independent]
+        keep = tensor([final_votes[key] for key in keys])
+        material.append(
+            [
+                label,
+                len(keys),
+                pct(float(a.mean())),
+                pct(float(b.mean())),
+                pct(float((a != b).double().mean())),
+                pct(float(keep.mean())),
+            ]
+        )
+    sens = []
+    for model in M:
+        for field, label in (
+            ("faithful", "All twelve exchanges faithful"),
+            ("fully_distant", "All six cues pass both screens"),
+            ("strict_accuracy", "Family-specific screened cues"),
+            ("embedding_distant_accuracy", "Below development similarity cutoff"),
+        ):
+            x = sec["families"][model][field]
+            sens.append([model.title(), label, x["n"], ci(x, True)])
+    puttex(
+        "material_quality",
+        para(
+            table(
+                [
+                    "Judgment across all splits",
+                    "n",
+                    "Qwen3 yes",
+                    "Phi yes",
+                    "Disagreed",
+                    "Final yes",
+                ],
+                material,
+            ),
+            "The direct-relation judgments used topic titles. A second screen removed words present in either topical dialogue. A separate embedding cutoff measured proximity to the actual utterances. Each sensitivity retains whole naturally eligible families with the indicated support.",
+            table(
+                [
+                    "Model",
+                    "Sensitivity population or cue set",
+                    "Families",
+                    "Order recovery % [95% CI]",
+                ],
+                sens,
+            ),
+            "A family can lose measured cues under a restriction even when its factual answers are exact. All supplied-digit families remain in the released estimates. Rates for different subgroups can differ in both content and sample size.",
+        ),
+    )
+    decisions = [
+        (m, h) for m in M for h in ("H1", "H2") if main[m]["decisions"][h]["confirmed"]
+    ]
     puttex(
         "executive",
         para(
@@ -146,6 +286,7 @@ def run(args, device):
         "design",
         para(
             "Sixteen everyday domains supplied 352 distinct topic labels, allocated to eight development, eight validation and 160 evaluation pairs. The two primary writers saw a common set of local Qwen-authored scene cards. An independent NeMo writer supplied a third wording for 24 evaluation families. The corresponding 16-family NeMo evaluator comparison used BF16. Selected controls replaced one common neutral exchange with a short attributed excerpt from Carroll's public-domain text.",
+            f"A normalized archive comparison checked {source['prior_unique_topic_or_setting_labels']} earlier labels, {source['prior_unique_pairs']} topic pairs and {source['prior_unique_exchanges']:,} earlier exchanges. It found zero exact matches for the new labels, pairs or topical dialogues across the three splits. Broad everyday themes recur across phases.",
             f"Two blinded local model reviewers rated direct cue relatedness and content fidelity. A third checkpoint adjudicated {sec['review']['disagreements']:,} disagreements among {sec['review']['judgments']:,} ratings. All judgments and unchanged supplied-answer observations are available for sensitivity analysis.",
         ),
     )
@@ -168,10 +309,15 @@ def run(args, device):
     powrows = []
     for n in (112, 128, 144, 160):
         p = [r for r in theory["power"] if r["n"] == n]
-        powrows.append([n, p[0]["critical_wins"], *[pct(x["decision_power"]) for x in p]])
+        powrows.append(
+            [n, p[0]["critical_wins"], *[pct(x["decision_power"]) for x in p]]
+        )
     puttex(
         "power",
-        table(["Eligible", "Critical wins", "p=.55", "p=.60", "p=.65", "p=.70", "p=.75"], powrows)
+        table(
+            ["Eligible", "Critical wins", "p=.55", "p=.60", "p=.65", "p=.70", "p=.75"],
+            powrows,
+        )
         + r"\captext{Powers shown include the practical accuracy gate. Critical wins refer to the first Holm threshold of 0.0125.}",
     )
     puttex(
@@ -227,7 +373,10 @@ def run(args, device):
                 ],
                 ptable,
             ),
-            table(["Model", "Test", "Raw p", "Holm p", "Effect/size gates", "Decision"], htable),
+            table(
+                ["Model", "Test", "Raw p", "Holm p", "Effect/size gates", "Decision"],
+                htable,
+            ),
             " ".join(
                 f"{m.title()} H2 had permutation p={prob(mr(m)['h2']['permutation_p'])} and positive-correlation sign p={prob(mr(m)['h2']['positive_p'])}. Its leave-one-family excess ranged from {num(mr(m)['h2']['gain']['loo'][0])} to {num(mr(m)['h2']['gain']['loo'][1])}."
                 for m in M
@@ -238,7 +387,11 @@ def run(args, device):
     for c in CORE:
         rr = []
         for m in M:
-            vv = [x for x in cues if x["cue"] == c and x["model"] == m and x["natural"] == "True"]
+            vv = [
+                x
+                for x in cues
+                if x["cue"] == c and x["model"] == m and x["natural"] == "True"
+            ]
             rr += [
                 pct(summary([float(v["alone"]) for v in vv])["mean"]),
                 pct(summary([float(v["leave_one"]) for v in vv])["mean"]),
@@ -251,8 +404,133 @@ def run(args, device):
                 f"{m.title()}'s mean effective cue count was {ci(sec['families'][m]['effective_cues'])}. Its most influential cue accounted for {esc(pct(sec['families'][m]['largest_share']['mean']))} of the absolute cue total on average."
                 for m in M
             ),
-            table(["Cue", "Qwen alone", "Qwen removed", "Phi alone", "Phi removed"], ctable),
+            table(
+                ["Cue", "Qwen alone", "Qwen removed", "Phi alone", "Phi removed"],
+                ctable,
+            ),
             "The expanded panels were selected on development data using four rankings. The held-out curves use the 32 assigned families with model-specific exact-answer eligibility. A minimum reliable count requires an agreed accuracy target, a particular selection rule, and uncertainty on new families.",
+        ),
+    )
+    expanded, packed = [], read(OUT / "tables/matches.json")
+    for ncue in (1, 2, 4, 8, 16, 32, 64):
+        v = [ncue]
+        for m in M:
+            d = get(m, "expanded_" + str(ncue), 2)
+            v += [d["D1"]["n"], ci(d["D1"], True), ci(d["D2_exact"], True)]
+        expanded.append(v)
+    paired = []
+    policies = read_rows(OUT / "tables/cue_policies.csv")
+    diagnostics = read(OUT / "cue_properties.json")
+    for m in M:
+        orig = {
+            r["family"]: float(r["correct"])
+            for r in families
+            if r["model"] == m and r["natural"] == "True"
+        }
+        more = [
+            r
+            for r in packed
+            if r["model"] == m
+            and r["kind"] == "expanded_64"
+            and r["natural"]
+            and r["family"] in orig
+        ]
+        delta = summary([r["D2_exact"] - orig[r["family"]] for r in more])
+        pairs = [
+            r
+            for r in policies
+            if r["model"] == m
+            and r["natural"] == "True"
+            and r["policy"] == "no_lexical_overlap"
+            and r["n"] == "16"
+        ]
+        textscreen = summary([float(r["correct"]) for r in pairs])
+        paired.append(
+            f"On {delta['n']} common eligible families, {m.title()}'s 64-cue minus original-six change in joint binary accuracy was {ci(delta, True)} percentage points. The first 16 available cues absent from both wordings gave {ci(textscreen, True)} percent recovery ({textscreen['n']} families)."
+        )
+    puttex(
+        "expanded",
+        para(
+            table(
+                [
+                    "Cues",
+                    "Qwen n",
+                    "Qwen D1 %",
+                    "Qwen joint %",
+                    "Phi n",
+                    "Phi D1 %",
+                    "Phi joint %",
+                ],
+                expanded,
+            ),
+            *paired,
+            "All rows use the development-frozen cue order. The 64-cue menus were built from the two development neutral-root rankings. The original six retain their earlier response dictionaries, so comparisons with that instrument involve both the cue identities and the named response coverage. Estimates across the nested sizes are dependent and exploratory.",
+        ),
+    )
+    prop_rows, choice_rows = [], []
+    for k, label in (
+        ("entropy", "Response entropy"),
+        ("plausible_named", "Named words above 1%"),
+        ("wordnet_senses", "WordNet sense count"),
+        ("degree", "Weighted degree"),
+        ("betweenness", "Betweenness"),
+        ("participation", "Across communities"),
+        ("book_frequency_million", "Four-book frequency"),
+        ("tokenization", "Native token count"),
+        ("stability", "Development probability SD"),
+        ("abstract", "Abstract or emotion category"),
+    ):
+        row = [label]
+        for m in M:
+            info = diagnostics[m][k]
+            row.extend([num(info["contribution_corr"]), num(info["accuracy_corr"])])
+        prop_rows.append(row)
+    for k, label in (
+        ("low_entropy", "Low entropy"),
+        ("middle_entropy", "Middle entropy"),
+        ("entropy", "High entropy"),
+        ("betweenness", "High betweenness"),
+        ("participation", "Across communities"),
+        ("other_model", "Other model's ranking"),
+        ("random", "Frozen random order"),
+    ):
+        row = [label]
+        for m in M:
+            s = summary(
+                [
+                    float(v["correct"])
+                    for v in policies
+                    if v["model"] == m
+                    and v["natural"] == "True"
+                    and v["n"] == "16"
+                    and v["policy"] == k
+                ]
+            )
+            row.append(ci(s, True))
+        choice_rows.append(row)
+    puttex(
+        "properties",
+        para(
+            "Across the 64 selected cues, the first table correlates a development or lexical property with a cue's signed mean held-out contribution and its single-cue joint binary accuracy. These descriptive correlations share both cues and measured families. A constant predictor has correlation zero by convention.",
+            table(
+                [
+                    "Cue property",
+                    "Qwen margin r",
+                    "Qwen accuracy r",
+                    "Phi margin r",
+                    "Phi accuracy r",
+                ],
+                prop_rows,
+            ),
+            table(
+                [
+                    "16-cue selection policy",
+                    "Qwen recovery % [95% CI]",
+                    "Phi recovery % [95% CI]",
+                ],
+                choice_rows,
+            ),
+            "Degree and bridge measures use a development graph limited to named associates within the candidate pool. Frequencies use four public-domain books. The number of WordNet senses is a lexical proxy. Neither the ranking curves nor these selected-cue correlations identify a causal effect of a word property.",
         ),
     )
     ktable = []
@@ -286,7 +564,17 @@ def run(args, device):
         "multiway",
         para(
             table(
-                ["Model", "K", "n", "D1", "D2 item", "D2 exact", "D3 item", "D3 exact", "D3 ties"],
+                [
+                    "Model",
+                    "K",
+                    "n",
+                    "D1",
+                    "D2 item",
+                    "D2 exact",
+                    "D3 item",
+                    "D3 exact",
+                    "D3 ties",
+                ],
                 ktable,
             ),
             "Chance per item is 1/K. Chance for the full permutation is 1/K!, or 1/24 at four alternatives and 1/40,320 at eight. The K=2 secondary cohort requires matching factual answers for both blocked histories in both wordings. The registered H1 cohort also requires both generic histories.",
@@ -295,7 +583,13 @@ def run(args, device):
     puttex(
         "bits",
         table(
-            ["Model", "K", "D1 Fano bits [95% CI]", "D2 full-permutation bits", "D1 calibrated bits"],
+            [
+                "Model",
+                "K",
+                "D1 Fano bits [95% CI]",
+                "D2 full-permutation bits",
+                "D1 calibrated bits",
+            ],
             btable,
         )
         + r"\captext{The two bounds for D1 concern one query. D2 uses all K anonymous networks. The two-stage temperature calibration used independent families.}",
@@ -341,6 +635,98 @@ def run(args, device):
             ),
         ),
     )
+    lagrows, endings, fits = [], [], []
+    counts = read_rows(OUT / "tables/native_lags.csv")
+    control_ids = {f["id"] for f in fs[16 : 16 + CFG["control_families"]]}
+
+    for m in M:
+        for lag in (8, 64):
+            delta = ctrl[m].get("lag_" + str(lag) + "_minus_0")
+            if delta:
+                lagrows.append(
+                    [
+                        m.title(),
+                        str(lag) + " minus 0",
+                        delta["TV"]["n"],
+                        ci(delta["TV"], True),
+                        ci(delta["binary"], True),
+                        ci(delta["geometry_r"]),
+                    ]
+                )
+        half = ctrl[m].get("decay_fit", {}).get("half_life_turns")
+        fits.append(
+            m.title()
+            + (
+                " did not meet the monotonicity and fit criteria for a displacement half-life."
+                if half is None
+                else f" had a descriptive displacement half-life of {num(half, 1)} turns on the registered log-linear approximation."
+            )
+        )
+        for key in ("standard", "long", "related", "literary"):
+            target = "core" if key == "standard" else key
+            subset = [
+                r
+                for r in packed
+                if r["model"] == m
+                and r["family"] in control_ids
+                and r["natural"]
+                and r["kind"] == target
+                and r["k"] == 2
+            ]
+            times = tensor(
+                [
+                    [
+                        int(v["writer1_added_native_tokens"]),
+                        int(v["writer2_added_native_tokens"]),
+                    ]
+                    for v in counts
+                    if v["model"] == m
+                    and v["family"] in control_ids
+                    and v["suffix"] == key
+                    and v["lag"] == "8"
+                    and v["natural"] == "True"
+                ]
+            )
+            endings.append(
+                [
+                    m.title(),
+                    key,
+                    len(subset),
+                    num(float(times.mean()), 1) if len(times) else "—",
+                    ci(summary([r["D1"] for r in subset]), True),
+                    ci(summary([r["D2_exact"] for r in subset]), True),
+                ]
+            )
+    puttex(
+        "lag_contrasts",
+        para(
+            "Only families with canonical factual outcomes at all eight lags enter the paired differences. Changes in total variation and binary accuracy are in percentage points. Distance-geometry change is in correlation units.",
+            table(
+                [
+                    "Model",
+                    "Lag contrast",
+                    "n",
+                    "TV change",
+                    "Binary change",
+                    "RDM r change",
+                ],
+                lagrows,
+            ),
+            " ".join(fits),
+            table(
+                [
+                    "Model",
+                    "Common ending at lag 8",
+                    "n",
+                    "Mean added tokens",
+                    "Single query %",
+                    "Joint binary %",
+                ],
+                endings,
+            ),
+            "Long endings add a common elaboration to each exchange. Related endings repeat the two common topical bookends. The literary control inserts a brief public-domain exchange into the neutral suffix. The histories on the two sides of a given order comparison retain identical endings.",
+        ),
+    )
     vals = []
     for m in M:
         info = sec["families"][m]
@@ -377,6 +763,80 @@ def run(args, device):
             "The common-schedule subtraction used independent development mean RDM shapes for the two writers. The privileged alternatives are explanatory models. Residual recovery can coexist with lexical mechanisms their chosen features missed.",
         ),
     )
+    base_table, crossed = [], []
+    for key, label in (
+        ("bag", "Bag of all words"),
+        ("recent", "Last topical exchange"),
+        ("lexical", "Lexical recency"),
+        ("semantic", "Semantic recency"),
+        ("position", "Turn token lengths"),
+        ("adjacency", "Semantic adjacency"),
+        ("topic_transitions", "Topic transitions"),
+    ):
+        vals = [label]
+        for m in M:
+            fr = [r for r in families if r["model"] == m and r["natural"] == "True"]
+            vals.extend(
+                [
+                    pct(summary([float(r["text_match_" + key]) for r in fr])["mean"]),
+                    num(
+                        summary([float(r["text_geometry_" + key]) for r in fr])["mean"]
+                    ),
+                ]
+            )
+        base_table.append(vals)
+    for m in M:
+        fr = {
+            r["family"]: r
+            for r in families
+            if r["model"] == m and r["natural"] == "True"
+        }
+        for name in ("other_anchor", "other_prompt"):
+            keys = [
+                r["family"]
+                for r in packed
+                if r["kind"] == name
+                and r["model"] == m
+                and r["natural"]
+                and r["family"] in fr
+            ]
+            ori = tensor([float(fr[f]["margin"]) for f in keys])
+            alt = tensor([float(fr[f][name + "_margin"]) for f in keys])
+            crossed.append(
+                [
+                    m.title(),
+                    name.replace("other_", ""),
+                    len(keys),
+                    pct(float(((ori.sign() + 1) / 2).mean())) if keys else "—",
+                    pct(float(((alt.sign() + 1) / 2).mean())) if keys else "—",
+                    pct(float((ori.sign() != alt.sign()).double().mean()))
+                    if keys
+                    else "—",
+                ]
+            )
+    puttex(
+        "crossed_controls",
+        para(
+            "The first comparison gives the text decoder the original topical exchanges. Each family supplies one blocked-order result and one four-condition RDM correlation. The last exchange and bag are fixed across orders by design.",
+            table(
+                ["Text feature", "Qwen order", "RDM r", "Phi order", "RDM r"],
+                base_table,
+            ),
+            "In the first 16 evaluation families the same two wordings were measured again after changing the factual question or the association prompt. The table uses the families eligible under both settings for each row.",
+            table(
+                [
+                    "Model",
+                    "Changed",
+                    "Common n",
+                    "Original order",
+                    "Changed order",
+                    "Sign changed",
+                ],
+                crossed,
+            ),
+            "The token positions are controlled within an order comparison for a given wording. They may differ across wordings and between the two prompt settings. A text classifier can recover a label by reading its source even when the output perturbation carries little usable information.",
+        ),
+    )
     cr = sec["cross"]
     ct = []
     for route in ("qwen-to-phi", "phi-to-qwen"):
@@ -390,6 +850,7 @@ def run(args, device):
                     ci(d["D1"], True),
                     ci(d["D2"], True),
                     ci(d["D3"], True),
+                    lower(d["D1_bits"]),
                 ]
             )
     nr = main["nemo"]["natural"]["h1"]
@@ -397,7 +858,19 @@ def run(args, device):
         "architecture",
         para(
             f"The FP32 margins correlated {num(cr['margin_correlation'])} across {cr['n']} mutually eligible families, with leave-one-family range [{num(cr['loo'][0])}, {num(cr['loo'][1])}]. Their signs agreed in {esc(pct(cr['agreement']['mean']))}. The earlier exploratory margin correlation was 0.468. The NeMo six-cue blocked comparison recovered {nr['wins']}/{nr['n']} under BF16.",
-            table(["References to queries", "K", "n", "D1 % [95% CI]", "D2 item %", "D3 item %"], ct),
+            f"The average cross-model named-edge contrast correlation was {ci(cr['edge'])}. Agreement between the two model-specific RDMs averaged {ci(cr['rdm'])}. Each statistic uses the same topics on both models.",
+            table(
+                [
+                    "References to queries",
+                    "K",
+                    "n",
+                    "D1 % [95% CI]",
+                    "D2 item %",
+                    "D3 item %",
+                    "D1 bound (bits)",
+                ],
+                ct,
+            ),
             " ".join(
                 f"Using two writers distinct from the evaluator gave {m.title()} four-way joint item accuracy of {esc(pct(get(m, 'independent_writers')['D2']['mean']))}."
                 for m in M
@@ -405,14 +878,26 @@ def run(args, device):
         ),
     )
     aa = []
-    for method in ("full", "probe", "suffix", "both", "matched_early", "unrelated", "neutral"):
+    for method in (
+        "full",
+        "probe",
+        "suffix",
+        "both",
+        "matched_early",
+        "unrelated",
+        "neutral",
+    ):
         entry = [method.replace("_", " ")]
         for m in M:
-            rr = [r for r in inter if r["model"] == m and r["method"] == method and r["natural"]]
+            rr = [
+                r
+                for r in inter
+                if r["model"] == m and r["method"] == method and r["natural"]
+            ]
             entry.extend(
                 (
                     len(rr),
-                    num(100 * summary([r["TV"] for r in rr])["mean"], 3),
+                    num(100 * summary([r["TV"] for r in rr])["mean"], 3) if rr else "—",
                     pct(summary([r["binary"] for r in rr])["mean"]),
                     num(summary([r["rho"] for r in rr])["mean"]),
                 )
@@ -438,6 +923,56 @@ def run(args, device):
             "Combined restrictions remove access to the changed keys from both the shared suffix and the association branches. Neutral replacements keep token positions fixed. Where displacement is at the numerical floor, orientation and correlations have no stable interpretation. Internal comparisons use fixed 32-coordinate projections in each architecture, separately at four positions and four layer depths.",
         ),
     )
+    hidden_table, mask_notes = [], []
+    for m in M:
+        coords = read(OUT / f"access/{m}/P016.json")
+        layer = coords["layers"][-1]
+        for pos in coords["positions"]:
+            rr = [
+                r
+                for r in inter
+                if r["model"] == m
+                and r["natural"]
+                and r["method"] == f"layer_{layer}_{pos}"
+            ]
+            s = summary([r["binary"] for r in rr])
+            h = summary([r["rho"] for r in rr])
+            hidden_table.append([m.title(), layer, pos, s["n"], ci(s, True), ci(h)])
+        full = {
+            r["family"]: r
+            for r in inter
+            if r["model"] == m and r["natural"] and r["method"] == "full"
+        }
+        both = {
+            r["family"]: r
+            for r in inter
+            if r["model"] == m and r["natural"] and r["method"] == "both"
+        }
+        eligible = sorted(set(full) & set(both))
+        if eligible:
+            loss = (
+                tensor([full[f]["cue_products"] for f in eligible]).abs()
+                - tensor([both[f]["cue_products"] for f in eligible]).abs()
+            )
+            means = loss.mean(0)
+            lead = int(means.argmax())
+            fb = get(m, "access_full")["D1_bits"]
+            bb = get(m, "access_both")["D1_bits"]
+            mask_notes.append(
+                f"{m.title()}'s four-way single-query Fano estimate was {lower(fb)} bits with full access and {lower(bb)} under combined blocking. Among the {len(eligible)} common families, {CORE[lead]} had the largest mean attenuation of absolute cue contribution ({num(float(means[lead]), 7)}), a descriptive ranking."
+            )
+    puttex(
+        "hidden",
+        para(
+            "At each site a common fixed 32-coordinate projection preserves a compact readout. Across the two wordings, the inner product of blocked-order differences gives binary matching. The RDM summarizes all four arrangements. The last recorded layer is tabulated below.",
+            table(
+                ["Model", "Layer", "Site", "n", "Binary % [95% CI]", "RDM r [95% CI]"],
+                hidden_table,
+            ),
+            *mask_notes,
+            "A decodable projection before the answer or probe establishes availability at that site. The unrestricted forward pass can still attend to the source tokens. Identifying a necessary internal mediator would require an intervention at that layer.",
+        ),
+    )
     case_specs = [
         ("qwen", "F31", "river", "flow"),
         ("phi", "F27", "memory", "recall"),
@@ -460,8 +995,16 @@ def run(args, device):
             max(named, key=lambda r: abs(float(r["contribution"]))),
         )
         rest = next(r for r in ee if r["response"] == "<other>")
-        keys = ("p_AB1", "p_BA1", "p_AB2", "p_BA2") if old else ("AB1", "BA1", "AB2", "BA2")
-        ttl = " and ".join(d["topic"] for d in f["domains"]) if old else " and ".join(f["topics"])
+        keys = (
+            ("p_AB1", "p_BA1", "p_AB2", "p_BA2")
+            if old
+            else ("AB1", "BA1", "AB2", "BA2")
+        )
+        ttl = (
+            " and ".join(d["topic"] for d in f["domains"])
+            if old
+            else " and ".join(f["topics"])
+        )
         ledger = table(
             ["Cue and response", "AB 1", "BA 1", "AB 2", "BA 2", "Product / 6"],
             [
@@ -476,7 +1019,13 @@ def run(args, device):
         mrg = (
             cases[m + fid]["summary"]["margin"]
             if old
-            else float(next(r["margin"] for r in families if r["model"] == m and r["family"] == fid))
+            else float(
+                next(
+                    r["margin"]
+                    for r in families
+                    if r["model"] == m and r["family"] == fid
+                )
+            )
         )
         ctext.append(
             r"\textbf{"
@@ -504,7 +1053,9 @@ def run(args, device):
             ]
         )
     excluded = (
-        read_rows(OUT / "tables/exclusions.csv") if (OUT / "tables/exclusions.csv").exists() else []
+        read_rows(OUT / "tables/exclusions.csv")
+        if (OUT / "tables/exclusions.csv").exists()
+        else []
     )
     puttex(
         "checks",
@@ -522,10 +1073,14 @@ def run(args, device):
             ),
             "Every natural and supplied history preserves the registered native input alignment within its schedule. Full-vocabulary logits at a shared native prefix define one conditional distribution. The named complete events and disjoint first-token remainder bins conserve mass. An independent teacher-forcing path scores the actual native suffix, including termination, for two cues across eight contexts per audit family.",
             f"The compact core archive retains {len(excluded)} noncanonical factual responses across the two FP32 checkpoints, including supplementary contexts. The independent affinity formula, exact binomial recurrence and second permutation implementation reproduced the four primary decisions. Prior release manifests were checked before acquisition and at final verification.",
+            "On the NeMo development audit, independent native teacher forcing differed by up to 3.49 percentage points and alternate cache layouts by 4.11 points on individual responses. The 16-family NeMo cohort also has one family per neutral schedule before exclusions. Its raw RDM association is descriptive. Its design supplies no matched-family null within schedule. The optional Qwen3-8B FP32 pilot loaded every parameter on the GPU and exhausted working memory during the assay.",
             "All subject inference and scientific computation used the external RTX 5000 Ada. One large model occupied the device at a time. Local LaTeX and Gephi generated the publication artifacts. Rebuild instructions and a machine-readable receipt accompany the release.",
         ),
     )
-    labels = {"H1": "cross-wording order recovery", "H2": "family-specific distance geometry"}
+    labels = {
+        "H1": "cross-wording order recovery",
+        "H2": "family-specific distance geometry",
+    }
     assessment = [
         " ".join(
             f"For {m.title()}, the registered {labels[h]} claim was "

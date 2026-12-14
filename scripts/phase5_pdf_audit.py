@@ -86,11 +86,39 @@ for key, stem in (
             h = primary[m]["natural"]["h1"]
             clean = re.sub(r"\s+", "", extracted)
             assert f"{h['wins']}/{h['n']}" in clean, (m, h["wins"], h["n"])
+            for hypothesis, decision in primary[m]["decisions"].items():
+                candidates = [
+                    line.replace("−", "-").replace("‐", "-")
+                    for line in extracted.splitlines()
+                    if re.search(r"\b" + m.title() + r"\s+" + hypothesis + r"\b", line)
+                ]
+                raw, adj = (f"{decision[k]:.3g}" for k in ("raw", "holm"))
+                label = "Supported" if decision["confirmed"] else "Unconfirmed"
+                assert any(
+                    raw in line and adj in line and label in line for line in candidates
+                ), (m, hypothesis, candidates)
+        audit[key]["printed_decisions_checked"] = 4
         urls = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
         refs = sorted(
             set(re.findall(r"\\href\{([^}]+)\}", (doc / "references.bib").read_text()))
         )
         assert refs and all(u in urls for u in refs)
         audit[key]["bibliographic_links"] = refs
+    else:
+        examples = json.loads((out / "tables/illustrative_ledgers.json").read_text())
+        for sample in examples:
+            title = sample["family"] + " · " + sample["selection"]
+            page = next(
+                p
+                for p in extracted.split("\f")
+                if title.casefold() in " ".join(p.split()).casefold()
+                and "post hoc example" in p.casefold()
+            )
+            for row in (sample["edge"], sample["residual"]):
+                nums = [
+                    f"{float(row[k]):.5f}" for k in ("AB1", "BA1", "AB2", "BA2")
+                ] + [f"{float(row['contribution']):.7f}"]
+                assert all(v in page.replace("−", "-") for v in nums), (title, nums)
+        audit[key]["retrospective_probability_ledgers_checked"] = len(examples)
 (out / "pdf_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
 print({k: v["rendered_pages"] for k, v in audit.items()})

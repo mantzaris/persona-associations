@@ -42,7 +42,9 @@ def run(args, device):
             p.flatten(0, 1),
             ("AB · wording 1", "BA · wording 1", "AB · wording 2", "BA · wording 2"),
         ):
-            probability_graph(ax, names, xy, com, inc, z, mask, label_count=13, scale=1.0)
+            probability_graph(
+                ax, names, xy, com, inc, z, mask, label_count=13, scale=1.0
+            )
             ax.set_title(label, fontsize=12)
         save(fs, "square_" + m)
         fs, axes = fig(1, 2, 4.9, 11.5)
@@ -56,7 +58,8 @@ def run(args, device):
         ix = named.abs().flatten().topk(26).indices
         draw = {}
         delta = p[:, 0] - p[:, 1]
-        floor = 2 * read(OUT / f"precision/{m}_P000.json")["direct_max"]
+        precision = read(OUT / f"precision/{m}_P000.json")
+        floor = 2 * max(precision["direct_max"], precision["batch_cache_max"])
         maxpart = float(named.abs().max())
         for i in ix.tolist():
             s, t = divmod(i, len(names))
@@ -116,7 +119,11 @@ def run(args, device):
                 bbox=dict(fc="white", ec="none", alpha=0.78, pad=0.2),
                 zorder=4,
             )
-        ax.set(xlim=(-1.17, 1.22), ylim=(-1.14, 1.18), title="Largest named edge contributions")
+        ax.set(
+            xlim=(-1.17, 1.22),
+            ylim=(-1.14, 1.18),
+            title="Largest named edge contributions",
+        )
         a = axes[0, 1]
         top = v.abs().argsort(descending=True)[:12]
         vals = (v[top] * 1e4).tolist()
@@ -124,28 +131,35 @@ def run(args, device):
         a.set_yticks(range(len(top)), [names[j] for j in top])
         a.invert_yaxis()
         a.axvline(0, color=GRAY, lw=0.7)
-        a.set(xlabel="Signed contribution  ×  10,000", title="Cues including their residual response")
+        a.set(
+            xlabel="Signed contribution  ×  10,000",
+            title="Cues including their residual response",
+        )
         save(fs, "signed_network_" + m)
     df = read_rows(OUT / "tables/cues.csv")
     fs, ax = fig(1, 2, 3.8, 11)
     for a, m in zip(ax.flat, ("qwen", "phi")):
-        ids = sorted({r["family"] for r in df if r["model"] == m and r["natural"] == "True"})
+        ids = sorted(
+            {r["family"] for r in df if r["model"] == m and r["natural"] == "True"}
+        )
         vv = tensor(
             [
                 [
                     float(
-                        next(r for r in df if r["model"] == m and r["family"] == fid and r["cue"] == c)[
-                            "contribution"
-                        ]
+                        next(
+                            r
+                            for r in df
+                            if r["model"] == m and r["family"] == fid and r["cue"] == c
+                        )["contribution"]
                     )
                     for c in CORE
                 ]
                 for fid in ids
             ]
         )
-        ab = vv.abs().sort(descending=True).values.cumsum(1) / vv.abs().sum(1, keepdim=True).clamp_min(
-            1e-30
-        )
+        ab = vv.abs().sort(descending=True).values.cumsum(1) / vv.abs().sum(
+            1, keepdim=True
+        ).clamp_min(1e-30)
         v = vv.gather(1, vv.abs().argsort(1, descending=True)).cumsum(1) / vv.abs().sum(
             1, keepdim=True
         ).clamp_min(1e-30)
@@ -211,7 +225,9 @@ def run(args, device):
             ]
         )
         im = a.imshow(mat.tolist(), vmin=0, vmax=1, cmap="RdBu_r")
-        a.set_xticks(range(4), ["Question", "Digit", "Probe", "Prediction"], rotation=22)
+        a.set_xticks(
+            range(4), ["Question", "Digit", "Probe", "Prediction"], rotation=22
+        )
         a.set_yticks(range(4), am["layers"])
         a.set(ylabel="Transformer layer", title=m.title())
         for j in range(4):
@@ -236,7 +252,17 @@ def run(args, device):
             ("D2_permutation_bits", RUST, "Anonymous pair"),
         ):
             vals = [dec[f"{m}/expanded_{n}/2/-1/natural"][key] for n in ns]
-            line(a, ns, [dict(mean=v["estimate"], lo=v["lo"], hi=v["hi"]) for v in vals], c, lab)
-        a.set(xlabel="Independent probes available", ylabel="Fano lower bound (bits)", title=m.title())
+            line(
+                a,
+                ns,
+                [dict(mean=v["estimate"], lo=v["lo"], hi=v["hi"]) for v in vals],
+                c,
+                lab,
+            )
+        a.set(
+            xlabel="Independent probes available",
+            ylabel="Fano lower bound (bits)",
+            title=m.title(),
+        )
         a.legend(fontsize=8)
     save(fs, "information_cues")
