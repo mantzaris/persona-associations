@@ -164,3 +164,9 @@ Six additional development-only 24-cue waves enlarged the original 1,614-word di
 ## 2026-12-13 · Held-out Qwen reference measurement
 
 The held-out opening receipt identified main commit 9107919ecd1a6bac60c7e7929f28247add7ec26e on both the workstation and GitHub before the first response at 01:42 UTC. Qwen subsequently completed all 16 assigned topics, 192 polarity/wording histories and 16 neutral histories. All 192 ordinary histories produced the exact native, terminated triangle answer. Every expected metadata/array pair passed a ZIP integrity and ID check. This milestone records the reference observations before model comparison or inferential interpretation.
+
+## 2026-12-13 · All three crossed evaluation cohorts
+
+Phi completed all 16 evaluation topics with 192/192 exact native, terminated factual answers in the polarity and wording cells. Mistral NeMo 12B completed its eight assigned topics with 96/96. Each expected companion NPZ passed ZIP integrity checking and every metadata ID matched its registered filename. Together with Qwen, the three architectures supplied 480/480 exact answers under the primary anchor and 40 additional neutral histories. The models share topics, with NeMo evaluated on the designated subset. These are 16 distinct evaluation subjects, not 40 independent subjects.
+
+Both local reviewers are now coding the held-out recommendations. Separate longer explanations, matched-turn schedules, alternate anchors, shuffles, resets, nested square matrices and free-generation frequencies retain their prespecified roles.
