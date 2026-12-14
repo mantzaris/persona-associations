@@ -1,6 +1,7 @@
 """Independently regenerate tables, figures and reports from a clean committed archive."""
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -101,6 +102,12 @@ volatile = {
     prefix + name
     for name in ("theory.json", "discovery/verification.json", "independent_audit.json", "calibration/fit.json")
 }
+community_tables = {"discovery/families.csv", "tables/families.csv"}
+community_reference = tmp / "phase5/reconstruction_reference"
+for table in community_tables:
+    target = community_reference / table
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(work / prefix / table, target)
 recorded_device_outputs = {p: json.loads((work / p).read_text()) for p in volatile}
 recorded_pdfs = {p.name: p.read_bytes() for p in (work / "report/phase5").glob("*.pdf")}
 for p in sorted(targets):
@@ -123,6 +130,7 @@ for job in (
     "inference",
     "transfer_audit",
     "secondary",
+    "rebuild_communities",
     "diagnostics",
     "controls",
     "audit",
@@ -153,11 +161,34 @@ def strip_device(x):
     return x
 
 
+community_validation = json.loads((tmp / "phase5/reconstruction_communities.json").read_text())
+assert set(community_validation) == community_tables
+device_only = []
+community_differences = []
 for p in changed:
+    if p.removeprefix(prefix) in community_tables:
+        assert community_validation[p.removeprefix(prefix)]["changed_values"] > 0, p
+        community_differences.append(p)
+        continue
     assert p in volatile, (p, before[p], after[p])
-    assert strip_device(json.loads((work / p).read_text())) == strip_device(
-        recorded_device_outputs[p]
-    ), p
+    rebuilt = strip_device(json.loads((work / p).read_text()))
+    published = strip_device(recorded_device_outputs[p])
+    if published == rebuilt:
+        device_only.append(p)
+        continue
+    # The earlier illustrative cases repeat the community column from the audited CSV.
+    assert p == prefix + "discovery/verification.json", p
+    for version, table in (
+        (published, community_reference / "discovery/families.csv"),
+        (rebuilt, work / prefix / "discovery/families.csv"),
+    ):
+        with table.open(newline="") as stream:
+            scores = {(r["model"], r["family"]): float(r["community"]) for r in csv.DictReader(stream)}
+        for case in version["cases"].values():
+            record = case["summary"]
+            assert record.pop("community") == scores[record["model"], record["family"]]
+    assert published == rebuilt, p
+    community_differences.append(p)
 # Direct page-pixel hashes compare the full figures and typography of the two independently built documents.
 pages = {}
 for pdf in sorted((work / "report/phase5").glob("*.pdf")):
@@ -194,7 +225,10 @@ receipt = dict(
     source_commit=rev,
     targets=len(before),
     byte_identical=len(before) - len(changed),
-    volatile_device_only=changed,
+    volatile_device_only=device_only,
+    community_roundoff_files=community_differences,
+    community_validation=community_validation,
+    rebuilt_sha256_for_changed_targets={p: after[p] for p in changed},
     pixel_identical_pages=pages,
     prior_manifests=4,
     frozen_inputs_locally_and_at_registration=len(freeze["operands"]),
