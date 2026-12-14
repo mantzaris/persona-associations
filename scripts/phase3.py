@@ -12,7 +12,7 @@ from persona_associations.device import isolate
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("stage",choices=("audit","discover","panels","review","assay","calibrate","freeze","time","precision","analyze","atlas","controls"))
+    parser.add_argument("stage",choices=("audit","discover","panels","review","assay","calibrate","freeze","time","precision","analyze","atlas","controls","contracts"))
     parser.add_argument("options",nargs="*")
     cmd=parser.parse_args()
     cache=root/".local/phase3"

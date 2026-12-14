@@ -1,0 +1,51 @@
+{
+  "seed": 890713,
+  "design": "topic by decision dimension, opposite independently worded association and behavior probes",
+  "development_topics": 8,
+  "validation_topics": 4,
+  "heldout_topics": 16,
+  "dimensions": [
+    "horizon",
+    "beneficiary",
+    "uncertainty"
+  ],
+  "anchors": "best minimum development exact-match rate, then total, with distinct answers",
+  "primary": "paired alignment of square-root complete response probabilities plus an explicit residual category",
+  "bootstrap_topic_draws": 10000,
+  "simultaneous_primary_dimensions": 3,
+  "primary_models": [
+    "qwen",
+    "phi"
+  ],
+  "third": "Mistral NeMo 12B, four development, two validation and eight held-out topics",
+  "topic_unit": "one topic with all directions, poles and rewrites",
+  "temporal": {
+    "fit": 4,
+    "validation": 2,
+    "evaluation": 8,
+    "max_exchanges": 64,
+    "core_cues": 6
+  },
+  "layers": {
+    "qwen": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "phi": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "nemo": [
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "numerical": "fresh development topic, same checkpoint, direct FP32, BF16 packed sizes 1 and 6, BF16 cached and independent teacher forcing",
+  "causal": "all four manipulation, associative, independent incremental behavior and arithmetic sensitivity prerequisites must pass"
+}

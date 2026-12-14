@@ -17,6 +17,12 @@ def semantic():
                 for r in range(2):
                     h=condition(i,d,sign,r)
                     texts.append(" ".join(x["content"] for x in h));ids.append(f"{topic_id(i)}_{d}_{sign}_{r}")
+    for i in range(12,16):
+        for d in range(3):
+            for sign in (-1,1):
+                for r in range(2):
+                    h=condition(i,d,sign,r,"shuffle")
+                    texts.append(" ".join(x["content"] for x in h));ids.append(f"{topic_id(i)}_{d}_{sign}_{r}_shuffle")
     layers=[];features=[]
     positive=set("improve benefit promising protects gain positive enduring familiar reliable steady".split())
     negative=set("uncertain cost delay risk untested uneven ambiguity defer".split())
@@ -29,12 +35,23 @@ def semantic():
         terms=re.findall(r"\w+",t.lower());bins=[int.from_bytes(hashlib.sha256(s.encode()).digest()[:2],"little")%128 for s in terms]
         ix=tensor(bins,torch.long)
         bow=torch.bincount(ix,minlength=128).double()
-        rec=torch.zeros_like(bow).scatter_add_(0,ix,torch.exp((torch.arange(len(terms),device=GPU)-len(terms)+1)/10))
+        rec=torch.zeros_like(bow).scatter_add_(0,ix,torch.exp((torch.arange(len(terms),device=GPU,dtype=bow.dtype)-len(terms)+1)/10))
         extra=tensor([len(terms),len(t),sum(w in positive for w in terms)-sum(w in negative for w in terms)])
         features.append(torch.cat((bow,rec,extra)))
     checkpoint(OUT/"history_only.npz",semantic=torch.cat(layers),lexical=torch.stack(features))
     put(OUT/"history_only.json",dict(ids=ids,revision=path.name,hash_bins=128,recency_tokens=10))
+def native_events():
+    from phase2.reader import MODELS
+    v=read(OUT/"vocabulary.json");words=list(dict.fromkeys(v["targets"]+v["nested"][:320]))
+    for name in ("qwen","phi","nemo"):
+        folder=MODELS[name][0] if name!="nemo" else "nemo"
+        subject=Subject.__new__(Subject);subject.name=name;subject.tries={}
+        subject.tok=AutoTokenizer.from_pretrained(ROOT/".local/models"/folder,local_files_only=True)
+        end=subject.tok.convert_tokens_to_ids(MODELS[name][2]) if name!="nemo" else subject.tok.eos_token_id
+        subject.set_surfaces(v)
+        put(OUT/f"events_{name}.json",dict(model=name,terminator=end,events={w:[[*s,end] for s in subject.events(w)] for w in words}))
 def run(opts,device):
+    if opts[0]=="events":return native_events()
     if opts[0]=="semantic":return semantic()
     name=opts[0];subject=Subject(name);results=[]
     # Use the two anchors validated in Phase 2 as candidates as well.

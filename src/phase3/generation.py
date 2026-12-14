@@ -69,6 +69,11 @@ class Subject(Model):
     def set_surfaces(self,v):
         self.tries.clear()
         self.surfaces={k:v["surfaces"].get(k,[]) for k in v["nested"]}
+        assigned={}
+        for word in v["nested"]:
+            for seq in self.events(word):
+                other=assigned.setdefault(seq,word)
+                if other!=word:raise ValueError(("overlap across target chunks",word,other,seq))
     def _batch(self,rows):
         width=max(map(len,rows))
         if width>6000:raise ValueError("Context exceeds Phase 3's measured envelope")
