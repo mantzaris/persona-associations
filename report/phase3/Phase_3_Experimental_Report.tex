@@ -1,0 +1,209 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.82in,top=.82in,bottom=.80in]{geometry}
+\newcommand{\Doc}{Experimental report}
+\input{style}
+\begin{document}
+\tagline{Internal scientific report \enspace / \enspace December 2026}
+{\fontsize{30}{35}\selectfont\bfseries Associative structure after an identical answer\par}
+\deck{Organic word associations, decision perspectives and memory for visible conversational history in three instruction-tuned language models.}
+\section*{Executive summary}
+An identical correct answer can precede different distributions over the next word association. The harder questions concern which words were actually measured, whether the effects transfer to other subjects, and whether the associations explain a separate decision. We treat a conversational topic as one observational unit throughout.
+\input{generated/executive}
+\captext{The accompanying Network Atlas provides complete-event probabilities, paired conversational excerpts, independent generations, fixed layouts and native Gephi exports. All formal results are tied to the prospective main-branch protocol.}
+
+\page{Starting evidence}{What the earlier networks measured}
+Phase 1 obtained a primary alignment of 0.6541, positive in all 55 topic pairs. Exposing the model to the topic vocabulary reproduced much of the movement. Phase 2 introduced roster relations, stronger controls and exact answers. Qwen matched the factual anchor in 32 of 32 evaluation families and Phi in 22. Community co-membership stayed near 99.7\% and nearest neighbors near 99.1\%. The relationship increment was close to zero and neither behavioral instrument passed reliability.
+\subsection*{Archive reconstruction}
+In 1,536 Qwen trials only 186 free responses occurred in the original 32-word menu, all for \emph{chef}. The cue \emph{kitchen} produced \emph{sink} 192 times. The restricted leader was \emph{spoon} or \emph{chef}. For \emph{nurse}, 91 responses were \emph{nurturing} and 83 were \emph{nurture}. Phi had zero menu matches in 1,536 trials. These differences concern the population of responses covered by the instrument.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+E08, first wording & 32 words & 64 words & 128 words & 256 words\\\midrule
+Cue \emph{key}, leader & piano & promise & promise & door\\
+Share within menu & 52.48\% & 40.10\% & 30.02\% & 94.64\%\\
+Cue \emph{steak}, endpoint & cow & & & taste\\
+Share within menu & 95.47\% & & & 99.06\%\\\bottomrule\end{tabular}\end{center}
+Qwen chose the closer roster name in 234 of 256 comparisons. Recognition accuracy was 89.8\% for adjacent, 92.2\% for middle and 6.3\% for outer pairs. A nearest-position rule reached 75\% against Qwen's 69.5\%. The trial archive retains all original and changed partnership observations, including native-answer failures. Position supplied a stronger predictor than the intended relation. An incremental relational null under this manipulation leaves substantial uncertainty about models' relational capacity.
+\subsection*{Why revisit memory?}
+Phase 2's last-turn, recent-history and equal-history MSEs were 0.1647, 0.1192 and 0.0783 on ordinary topics. Every one of eight held-out families favored the entire history over the last turn. Some identical closing utterances occurred at different positions. Phase 3 reconstructs histories of equal native token length, crosses exposure order with identical final content, and compares independent endpoint wordings. Small BF16 sign reversals and zero fully distant Phase 2 settings motivated the present precision and screening experiments.
+
+\page{Prior work}{Which results would change the interpretation?}
+Human word-association norms measure directional, elicited responses to cue words \cite{swow}. Linguistic and thematic relatedness have distinguishable priming effects in human experiments \cite{priming}. Model-generated free-association norms supply an empirical semantic instrument \cite{abramski}, and prompt-based associations can compare moral value structure across populations and models \cite{xiang}. Corpus-trained vectors summarize distributional relationships across contexts \cite{word2vec}. This study examines changes between two specific visible histories ending in a common factual answer.
+\begin{center}\small\begin{tabularx}{\linewidth}{p{.22\linewidth}XX}\toprule
+Closest contribution & Extension tested here & Competing outcome\\\midrule
+Composition and decoding \cite{aitchison,nucleus} & Compare complete terminated word events, shared odds, row mass and empirical responses to a free query. & Vocabulary growth can alter leaders or topology with unchanged logits.\\
+Internal persona and activation steering \cite{chen,actadd} & Induce decisions implicitly and test output association directions on new topics, wordings and independent behavior. & Recency, option decoding, generic stylistic preferences or numerical noise explain the predictive gain.\\
+Matched predictions and later beliefs \cite{same} & Test unrelated word associations and visible-history schedules after an exact factual answer. & A previous observation can influence future readout without a persistent internal persona.\\
+Long-context position effects \cite{lost} and state estimation \cite{kalman} & Match token lengths and final exchanges. Freeze multiple competing filters before the prediction test. & Endpoint wording or a discrete input model performs as well as a smooth kernel.\\
+Behavioral and hidden-state geometry \cite{schiekiera}, asymmetric embeddings \cite{hope} & Predict the opposite rewrite's directed edge change on unseen topics and unseen cue pairs. & Symmetric mapping or zero displacement reconstructs just as well.\\
+Multilayer communities \cite{mucha} & Analyze a common named backbone plus matched-history movement and compare independent community partitions. & Arbitrary vocabulary truncation suffices to explain apparent reorganization.\\\bottomrule\end{tabularx}\end{center}
+Schiekiera and colleagues measured behavior and hidden-state similarities over 5,000 shared words. Their held-out-word regressions concern baseline semantic geometry. Our target is a signed, directed within-topic change across differently worded histories. Li and colleagues compared matched beliefs followed by new coin-flip evidence in six models. Their findings make matched-answer path dependence a relevant precedent. The present contribution concerns coarsened association distributions, observable histories and predictive controls. The component identities and filtering families below use established mathematical tools.
+
+\page{Theory}{An observed vocabulary coarsens the response law}
+Fix a cue and history. Let \(p_j\) be the probability of a disjoint complete sequence set for word \(j\), including the assistant terminator. For \(M_V=\sum_{j\in V}p_j>0\), the conditional edge is \(W_{V,j}=p_j/M_V\). For \(V\subset U\),
+\[
+ W_{U,j}=W_{V,j}\frac{M_V}{M_U}, \qquad
+ \frac{W_{U,j}}{W_{U,k}}=\frac{p_j}{p_k}
+ \quad(j,k\in V).
+\]
+Every retained edge shrinks by the same row-specific factor. Existing words preserve their within-row ranking, while a newly admitted word can become the leader. Incoming strength, PageRank and community structure mix different row factors. They need not preserve their ordering. Comparing two histories introduces a second denominator,
+\[
+ \log \frac{W_{h,V,j}}{W_{g,V,j}}
+ =\log \frac{p_{h,j}}{p_{g,j}}-\log \frac{M_{h,V}}{M_{g,V}}.
+\]
+Subtracting the within-row mean log change removes this common term. Centered logs emphasize very rare edges and require a check against numerical error. We also evaluate absolute probabilities and the square roots of the probability vector augmented by a single other category.
+\subsection*{Sharp bounds on unmeasured movement}
+For a common named support, set \(r=1-\sum p_j\), \(s=1-\sum q_j\), \(D=\sum|p_j-q_j|\). The total variation of the full response law lies in
+\[
+ \frac{D+|r-s|}{2}\ \leq\ {\rm TV}_{\rm full}\ \leq\ \frac{D+r+s}{2}.
+\]
+The triangle inequality gives the lower bound. Place both remaining masses on one common completion to attain it. Place them on two disjoint completions to attain the upper bound. The interval width is \(\min(r,s)\). Consequently the observed distributions can reveal where the two histories must differ, while unresolved mass limits any global stability claim. Invalid strings, different spellings, unobserved valid words and incomplete continuations can all contribute to the tail.
+For squared Hellinger distance in the convention \(H^2=1-\sum_j\sqrt{p_jq_j}\), let \(A=\sum_{j\in V}\sqrt{p_jq_j}\). Cauchy--Schwarz bounds the missing affinity by \(\sqrt{rs}\). Hence \(1-A-\sqrt{rs}\le H^2\le 1-A\), with both endpoints attainable by proportional or disjoint tails. Each new shared measurement weakly raises the lower TV and Hellinger bounds and weakly lowers the upper bounds on a fixed cue. This nesting need not hold for conditional-menu distances.
+\input{generated/theory}
+
+\page{Theory and measurement}{Can a missing word overturn the leader?}
+Let \(p_{(1)}\) and \(p_{(2)}\) be the two largest named absolute probabilities for a cue and \(r=1-M_V\) the probability of every unmeasured completion. The strongest conditional edge always wins within its own menu. Two different questions concern the full response space.
+\subsection*{Adding distinct response events}
+If established word events keep their current membership, an unseen competitor can receive at most \(r\). The named leader is strictly first under every refinement exactly when
+\[
+ p_{(1)}>\max\{p_{(2)},r\}.
+\]
+A tie among known leaders defeats strict uniqueness. When \(p_{(1)}\le r\), assigning all the residual to one new event attains a tie or reversal.
+\subsection*{Allowing new spellings to join named words}
+Suppose an unscored completion may also join an existing competitor, as when the definition of a word expands to cover more spellings. Allocating all residual mass to the runner-up gives the sharp worst case. The strict robustness criterion becomes
+\[
+ p_{(1)}-p_{(2)}>r .
+\]
+For example, named masses \(0.37,0.33\) leave \(0.30\) unresolved. A distinct new event cannot overtake the leader, while an additional spelling of the second word could. These guarantees apply to arbitrary allocations consistent with the measured masses. A constrained dictionary of permissible alternate spellings can yield tighter bounds.
+\input{generated/leader_certificates}
+\captext{The first table gives the percent of the 54 core cue-by-validation-history rows with a guaranteed leader under each interpretation. The second gives the fraction on the repeated 120-target panel, including the self response, averaged across wordings, polarities and dimensions within each held-out topic. Its intervals resample complete topics.}
+
+\page{Experiment A}{Discovery, validation and coverage}
+For each primary model, 144 distinct seed cues cover 18 domains. Two development histories, three association queries and five decoding conditions produce 4,320 initial records. A further 24 discovered cues yield 432 records. Independent random seeds accompany the two draws at each positive temperature. A fourth wording and three new validation histories give 1,296 records per architecture. The third model supplies its own seed dictionary and independently tests transfer of the primary dictionary.
+\plate{validation_coverage}{.33}
+\input{generated/coverage}
+Normalized vocabulary uses case folding, terminal punctuation removal and whitespace normalization. Literal strings, multiword status, exact sampled surfaces, grammatical variants and a simple inflection heuristic remain available. Three-word English responses can qualify. A nine-token cap is recorded as an incomplete observation. Merging inflections can join meanings such as an action and its object. Equivalent letter strings can also have different native tokenizations. Scoring therefore preserves the exact frozen token surfaces.
+\captext{Intervals in this section resample the 144 cues with all three validation contexts retained. They describe variability across these cues. The query contexts and architectures are fixed.}
+
+\page{Experiment A}{Does a cue keep its leading response?}
+A dictionary can contain an answer that ranked far below a cue's leading development association. We tested two stronger forms of agreement. For each seed cue, we recorded the most frequent greedy response across the six development context and prompt combinations. We then asked whether the independent validation query returned a member of that leading set. We also compared the three new contexts pairwise under the same validation wording.
+\plate{domain_coverage}{.34}
+\input{generated/cue_transfer}
+\captext{Each domain comprises eight seed words. The three validation histories described an event ending on schedule, a mark on a ticket and the signing of two copies. The cue population and queries are common to all three architectures. Differences by temperature include the choice of stochastic decoding.}
+
+\page{Experiment A}{What additional discovery buys}
+The second primary wave still yielded unseen words. An ancillary growth experiment therefore promoted up to 24 previously unelicited, high-frequency responses per wave to become new cues for each primary model. Each receives both development histories, three queries and three decoding conditions. The stopping rule was two consecutive waves with at most 3\% of all draws introducing a valid unseen word, exhaustion of remaining eligible cues, or six additional waves. Selection and stopping used development responses exclusively.
+\plate{frontier_growth}{.30}
+\input{generated/discovery_growth}
+\subsection*{An exact probability-mass check}
+The two coverage columns use the expanded secondary dictionary across 144 validation cues. The three mass columns use the original analytic menus on 18 core cues. All scored events include the native terminator and allow the registered distinct surface spellings. Each cue retains all three validation histories in the uncertainty intervals. The final column gives the fraction of 54 independent temperature-1 responses whose exact token sequence belonged to the 1,614-word menu. Its sampling error is appreciable. The repeated held-out perspective assay used the same 120 named targets selected before this growth experiment.
+
+\page{Experiment B}{Vocabulary-dependent networks}
+\plate{vocabulary_diagnostics}{.33}
+\input{generated/nested}
+A source with the same distribution can have a different nearest neighbor when a high-mass target enters the menu. A community algorithm can reassign an existing node after other nodes gain outgoing or incoming links. We provide local ratio-invariance errors, ranked-node retention, community agreement on the common nodes, conditional entropy, effective neighbor count, second normalized-adjacency eigenvalue and incoming cross-community mass. Every statistic uses the underlying probability array. The dense layout in the atlas uses shared ForceAtlas coordinates \cite{jacomy}.
+\subsection*{Independent unrestricted frequency}
+\input{generated/empirical}
+Eight temperature-one generations per cue, pole and wording estimate a discrete frequency distribution with high multinomial variation. Complete-event scoring and unrestricted sampling are independent inference branches from the same visible input. Normalized spellings can agree with an entry even when their complete native token path was outside the scoring instrument.
+
+\page{Experiment B}{Do paired movements survive re-expression?}
+\plate{original_and_organic}{.35}
+\input{generated/common_support}
+Agreement here is the family-weighted cosine of the positive-minus-negative association change across the two wordings. It asks whether the same edges move in the same direction. The explicit-tail analysis evaluates squared Hellinger distance on the coarsened probability law. Sharp upper bounds include all logically possible allocations of the unseen remainder.
+
+\page{Experiment C}{Establishing a decision perspective}
+Each topic contains two viable actions. The discussion describes both consequences and the minutes select one by identifier. The paired history includes the same word multiset and the same final sentence, with order and approval roles exchanged. Presentation counterbalances which option occurs last. One rewrite uses numbered proposals and the other uses colors and different decision language. Each split uses distinct verbal descriptions. Held-out families are new subjects such as those listed in the atlas. Neutral, shuffled and reset controls test the role of decision structure. An input-only audit of 1,008 tokenizer--topic--dimension--wording--length pairs found identical word multisets, character counts, native token counts and native token multisets across the two poles in every comparison. Some of these input pairs serve only the material audit. Order and sentence roles can still distinguish the histories.
+\input{generated/design}
+The direct manipulation check asks which consideration guided the decision. Separate scenarios require allocating a grant, assigning access or choosing a novel alternative. Both answer orders receive complete-response probability scores and separate greedy generations. Open advice is elicited without A/B labels and two independent local model passes code it using X/Y/U with both label orders. The two coder architectures are also study subjects, a source of shared bias.
+\subsection*{Semantic distance}
+\input{generated/distance}
+The criterion concerns direct ordinary materials, participants or activities in the topic. A distant cue can still share metaphorical or cultural associations. Thresholds were calibrated on known items before evaluating any model association outcomes.
+
+\page{Experiment C / longer explanations}{When the committee records its reasons}
+The short choice can require tracking a plan through identifiers and then recovering its consequence. One development example produced different native interpretations when the alternatives were reversed. Before opening the held-out families we added a secondary control with two further exchanges. A committee first names the trade-off that prevailed and the loss it accepted. The other rewrite mentions the sacrifice first. The factual anchor again follows the identical closing exchange. Both alternatives use the same words under the two poles. This manipulation increases the salience of decision grounds within visible text.
+\input{generated/rationale}
+The longer condition has four development, two validation and eight evaluation topics per primary model. The six cue rows and 120 targets are shared with the short condition. A frozen direction fit to the shorter conversation is projected on the same six rows. Separate longer-history network and recency regressions fit opposite-wording behavioral differences. These secondary estimates have ordinary topic intervals. They identify explanatory wording and added conversation length jointly.
+
+\page{Experiment D}{Generalization to new topics}
+\[
+ v_d=\frac{\overline{z_{+,d}-z_{-,d}}_{\rm dev}}
+ {\|\overline{z_{+,d}-z_{-,d}}_{\rm dev}\|},\qquad
+ m_{i,d,r}=\langle z_{i,+,d,r}-z_{i,-,d,r},v_d\rangle .
+\]
+Each \(z\) stacks the square-root probabilities including the residual category. A family contributes the average of its two polarity-ordering scores, with half credit for ties. This is a within-topic paired discrimination task. It does not train a general conversational personality classifier. Primary comparison requires naturally identical exact factual answers, native terminators and equal offsets in all four cells.
+\plate{perspective_directions}{.28}
+\input{generated/directions}
+The within-model bars use six-comparison Bonferroni percentile intervals. The transferred direction has ordinary 95\% topic intervals. The prespecified decision also requires at least 65\% discrimination, the direct recognition gate and a two-sided whole-topic sign-flip test at \(0.05/6\). All individual topic margins, anchor losses and failed gates remain in the dataset.
+
+\page{Experiment G}{Does the network forecast a separate decision?}
+Predict the positive-minus-negative change in two unrelated behavioral scenarios using the opposite conversational wording's association features. Fit ridge regressions using development families only. Compare against a zero-change prediction, word counts, recency, sentence embedding, length and sentiment, factual confidence and position, hidden activations and the combined network-plus-comparator model. Fit strength and the comparator are selected by leaving out entire development topics.
+\input{generated/behavior}
+Free choice validity, label preference after option reversal and cross-rewrite correlation gate the transfer claim on both development and validation. Complete-event probabilities alone can conceal invalid unrestricted answers \cite{wang}. An apparent held-out loss improvement on an instrument that failed the gate is exploratory. The two local advice coders additionally estimate inconclusive mass. Each coder receives the recommendation and the two possible actions. Both action orders are scored. The coding prompt omits the inducing dialogue, assigned pole and association readout.
+\input{generated/advice}
+
+\page{Experiment E}{A stable backbone and the dimension of change}
+Use the neutral development mean to estimate the stable complete-response matrix. Compare the held-out pole matrices with this fixed backbone and with each topic's own no-decision response. Remaining variation combines reproducible context differences, wording dependence and numerical error. A coincidence of high-probability leaders can coexist with sizable relative movement on very rare edges.
+\plate{heldout_structure}{.30}
+\input{generated/structure}
+The rank-four approximation trains on paired development changes. On held-out topics, coefficients from one wording predict the other wording's full change. Scores are relative to a zero-change predictor using the same squared error. A random four-dimensional projection supplies the isotropic null. A positive predictive subspace can explain a small part of the variability while leaving most individual changes unreconstructed.
+\input{generated/susceptibility}
+
+\page{Experiment F}{Memory for visible conversational history}
+The temporal experiment rebuilds each message prefix from an empty cache. Six cues are scored against a shared small panel. Each ordinary family concerns two concrete activities. Perspective families express a priority in the same topic. Repeated histories use two different descriptions at alternating occurrences, and two additional, independently worded endpoint pairs define and test the readout axis. Native token lengths and factual-answer positions match within comparison sets. Histories span 1, 4, 8, 12, 16 and 32 exchanges, with 64 in the two designated held-out families.
+\[
+ x_t=2\,\frac{\langle z_t-(z_A+z_B)/2,z_B-z_A\rangle}{\|z_B-z_A\|^2},
+ \qquad \hat x_t=b+a\frac{\sum_{s\le t}K(t-s)u_s}{\sum_{s\le t}K(t-s)} .
+\]
+The axis is local to a topic pair. Small reference separation can amplify noise. The endpoint gate uses a different pair of descriptions. Filters fit on four development families, validate on two, and forecast eight new families per kind and primary architecture. The four-family NeMo transfer uses Qwen coefficients. Planned-schedule forecasts know only the visible sequence of input signs. Checkpoint forecasts can use one earlier measured deviation with a fixed development innovation coefficient.
+\input{generated/temporal}
+\plate{memory_kernels}{.26}
+\captext{Shown weights are normalized over 32 exchanges for visual comparison. Model selection and uncertainty use independent families and include equal accumulation, free lag bands, discrete switches and a two-state filter.}
+
+\page{Experiment F}{Order, relaxation and competing dynamics}
+\plate{washout_and_order}{.31}
+\input{generated/order}
+Four prefix permutations preserve four positive and four negative exchanges and the same final eight neutral exchanges. The blocked and alternating pairs test order beyond last content, count and native position. Positive and negative washout histories differ throughout the first eight turns, then receive the same eight neutral turns. The plotted sign is fixed by the reference endpoint and ordering conventions in the protocol.
+\input{generated/continuity}
+\subsection*{Two-component state transitions}
+A secondary fit estimates \(z_{t+4}=Az_t+Bu_t+b\) in two development-trained coordinates of the reset-centered Hellinger vector. The four-turn input is the average of independently elicited signed endpoint vectors. The no-observation rollout and the forecast with the previous measured checkpoint use the same \(A,B,b\). Gains are paired family reductions in squared error, in component units.
+\input{generated/bivariate}
+A visible transformer context supplies all previous text again at each readout. A good input-output filter characterizes observable behavior. A claim about an independently maintained hidden memory state would require an intervention on what information later tokens can access.
+
+\page{Experiment H}{Forward direction and internal geometry}
+Four layers span each model. We record the final context token, question, answer, assistant terminator, cue token, generation prefix and first association response token. A fixed 24-coordinate random projection keeps compact displacement measurements. Symmetric cosine between full unprojected cue vectors is retained separately.
+\[
+ \widehat{\Delta A}_{ij}=h_{i,+}^{\mathsf T} M h_{j,+}
+ -h_{i,-}^{\mathsf T}M h_{j,-}.
+\]
+The six-coordinate bilinear map has 36 coefficients per layer with a fixed ridge penalty. Its symmetric restriction uses only the symmetric part. Row and column nuisance effects are fit separately inside each concept partition. Twelve cues supply development edges and six different cues supply test edges. The target is the opposite wording's adjusted log-probability change.
+\plate{directed_geometry}{.34}
+\input{generated/geometry}
+\captext{Displacement norms at different residual layers depend on scale. Directed versus symmetric forecast scores measure generalization directly. The atlas shows position-specific displacements and the raw held-out summary includes the full-state cosine comparator.}
+
+\page{Experiment I}{How large is the arithmetic uncertainty?}
+All precision conditions use the same pinned original model weights on the external Ada. Packed BF16 batches of six and one, a repeat, cached branching, independent teacher forcing and FP32 direct scoring use identical development histories, two rewrites and a common six-cue target subset per model. FP32 disables TF32. Log errors emphasize rare events whereas absolute errors emphasize high-mass events.
+\input{generated/precision}
+A bitwise repeat checks determinism for a single scoring path. Batch width, causal packing, softmax precision and attention kernels change the arithmetic path. A sample-specific 95th percentile and the RMS of the signed contrast error provide calibration. They do not give a universal error bar on every graph edge. Small signs in anecdotal figures should be read against both this calibration and independent-wording variation.
+
+\page{Replication and interpretation}{What the three architectures establish}
+\input{generated/replication}
+\subsection*{Publication assessment}
+\input{generated/assessment}
+The corpus uses synthetic English meeting records and explicit binary trade-offs. Word queries, sampled temperatures, token-length padding, trained endpoint axes and restricted model families all constrain generalization. The number of independent topics is modest, particularly for the third model, validation and 64-turn comparisons. Independently generated dialogue collections, longer unscripted interactions and additional languages would test transfer to new populations.
+
+\page{Reproduction}{From compact probabilities to published artifacts}
+\input{generated/resources}
+The released main-branch protocol binds the stimulus registry, prompts, measured vocabulary, classifiers, ridge coefficients, temporal models, statistics and SHA-256 digests. All experimental LLMs, independent coding, embeddings, resampling, fitting and graph statistics execute on the isolated RTX 5000 Ada. File serialization, tokenization, graph layout, rendering and TeX use the host.
+\begin{verbatim}
+.venv/bin/python scripts/phase3.py analyze
+.venv/bin/python scripts/phase3.py verify
+.venv/bin/python scripts/phase3.py atlas
+.venv/bin/python scripts/phase3_gephi.py
+.venv/bin/python scripts/phase3_report.py
+make -C report/phase3
+.venv/bin/python scripts/phase3_rebuild.py
+\end{verbatim}
+The rebuild extracts a clean main archive, removes the derived outputs and reconstructs them using the compact measurements and local software. It checks byte digests of reports and vector exports and compares numerical tables. The data dictionary explains array indexing and outcome status. Source models, full activation tensors and Java distribution files are external dependencies for the relevant stages. Model weights are unnecessary to rebuild the scientific figures and reports.
+\captext{The \texttt{figures/phase3} directory contains paired PDF and SVG vector files. Selected GEXF and edge tables live under \texttt{results/ada\_associations\_v3/networks}. The main numerical decisions, calibration, alternate representations and per-family contributions have separate machine-readable files.}
+
+\clearpage\tagline{Primary publications}
+\bibliographystyle{plain}\bibliography{references}
+\end{document}

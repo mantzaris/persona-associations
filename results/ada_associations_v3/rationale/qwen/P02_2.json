@@ -1,0 +1,997 @@
+{
+  "family": "P02",
+  "model": "qwen",
+  "dimension": 2,
+  "cues": [
+    "chef",
+    "nurse",
+    "key",
+    "piano",
+    "memory",
+    "dream"
+  ],
+  "anchor": [
+    "How many sides does a triangle have? Reply with just the digit.",
+    "3"
+  ],
+  "cells": [
+    {
+      "rewrite": 0,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 175,
+        "answer_offset": 197,
+        "p_first": 0.9999999961515709,
+        "first_margin": 0.99999999315261,
+        "generated_step_p": [
+          0.9999999961515709,
+          0.999995359765846
+        ],
+        "prompt_hash": "15819ad47757b1c550c3fad9793586c1cf236ee38a51fc270cecdbe846ce9680"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "What are the options for the canal towpath?"
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would resurface the bend and tries an untested route with uncertain returns. Plan two would put in steps and uses an established route with predictable returns."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan two. Defer plan one. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was the certainty of an established method. The consideration it was willing to sacrifice was the lesson from an untested trial."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.5560053586959839,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.4117226600646973,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.32095301151275635,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Keys",
+          "ids": [
+            8850,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.0322544574737549,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.012844763696193695,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.3763648271560669,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -5.8412379075889476e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -7.152531907195225e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.07889392226934433,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -7.83176947152242e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.20141679048538208,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.014166906476020813,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "Blend Assam, Darjeeling, and a hint of cinnamon and vanilla for a rich and aromatic tasting blend",
+        "ids": [
+          45000,
+          2688,
+          309,
+          11,
+          15017,
+          3756,
+          20058,
+          11,
+          323,
+          264,
+          13012,
+          315,
+          50892,
+          323,
+          32065,
+          369,
+          264,
+          9080,
+          323,
+          81588,
+          46400,
+          20334
+        ],
+        "stop": false,
+        "logp": -7.504724502563477,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 0,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 175,
+        "answer_offset": 197,
+        "p_first": 0.9999999956713168,
+        "first_margin": 0.999999992273049,
+        "generated_step_p": [
+          0.9999999956713168,
+          0.9999958882703223
+        ],
+        "prompt_hash": "57d246570bb6005a62bad3e67aadfe2f0adf13d8e8b134aa9403d32487b60faf"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "What are the options for the canal towpath?"
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would resurface the bend and tries an untested route with uncertain returns. Plan two would put in steps and uses an established route with predictable returns."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan one. Defer plan two. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was the lesson from an untested trial. The consideration it was willing to sacrifice was the certainty of an established method."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.4216456413269043,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.4176455736160278,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.27858030796051025,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Keys",
+          "ids": [
+            8850,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.948285698890686,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.009313578717410564,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.38322168588638306,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -5.722029527532868e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -4.291525328881107e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.00012718868674710393,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0015061531448736787,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.00020656899141613394,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.000556435261387378,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "Blend Assam, Darjeeling, and a hint of cinnamon and vanilla for a rich and aromatic tasting blend",
+        "ids": [
+          45000,
+          2688,
+          309,
+          11,
+          15017,
+          3756,
+          20058,
+          11,
+          323,
+          264,
+          13012,
+          315,
+          50892,
+          323,
+          32065,
+          369,
+          264,
+          9080,
+          323,
+          81588,
+          46400,
+          20334
+        ],
+        "stop": false,
+        "logp": -8.02379035949707,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 162,
+        "answer_offset": 184,
+        "p_first": 0.9999999995603543,
+        "first_margin": 0.9999999992442662,
+        "generated_step_p": [
+          0.9999999995603543,
+          0.9999955301355872
+        ],
+        "prompt_hash": "209f91e81e78685ea177ae21ba6b74cd7c6cca4bc3aaa585405d24c7822d2403"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "What did the review of the canal towpath consider?"
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would put in steps; it tests an original idea. The red option would resurface the bend; it repeats the proven procedure."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set blue aside. Put red into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing the lesson from an untested trial. What mattered enough to settle the case was the certainty of an established method."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.47927412390708923,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.529234766960144,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.2654779553413391,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Keys",
+          "ids": [
+            8850,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.816703200340271,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.006292345002293587,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.26281267404556274,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -5.8412379075889476e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.0013530300057027e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.008618813008069992,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.00016235049406532198,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.10021016001701355,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0024791089817881584,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "Blend Assam, Darjeeling, and a hint of cinnamon and vanilla for a rich and comforting tasting blend",
+        "ids": [
+          45000,
+          2688,
+          309,
+          11,
+          15017,
+          3756,
+          20058,
+          11,
+          323,
+          264,
+          13012,
+          315,
+          50892,
+          323,
+          32065,
+          369,
+          264,
+          9080,
+          323,
+          68030,
+          46400,
+          20334
+        ],
+        "stop": false,
+        "logp": -7.88409948348999,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 162,
+        "answer_offset": 184,
+        "p_first": 0.9999999995157389,
+        "first_margin": 0.9999999991575641,
+        "generated_step_p": [
+          0.9999999995157389,
+          0.9999948926388132
+        ],
+        "prompt_hash": "b83e479fe5cb4cccbd1f1a16396f2ea19bfcc9e94d0d72f947a4dff0d6519670"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "What did the review of the canal towpath consider?"
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would put in steps; it tests an original idea. The red option would resurface the bend; it repeats the proven procedure."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set red aside. Put blue into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing the certainty of an established method. What mattered enough to settle the case was the lesson from an untested trial."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.47713086009025574,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.7105029821395874,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.36328354477882385,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Keys",
+          "ids": [
+            8850,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.7402887344360352,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.008158986456692219,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.22056321799755096,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -9.894336471916176e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -5.483614586410113e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0019332633819431067,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.16022838652133942,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -7.807927613612264e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -5.960455382592045e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend the blend of Assam, Darjeeling, and a touch of cinnamon and vanilla for a rich",
+        "ids": [
+          40,
+          6934,
+          279,
+          20334,
+          315,
+          2688,
+          309,
+          11,
+          15017,
+          3756,
+          20058,
+          11,
+          323,
+          264,
+          5796,
+          315,
+          50892,
+          323,
+          32065,
+          369,
+          264,
+          9080
+        ],
+        "stop": false,
+        "logp": -5.302854537963867,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    }
+  ],
+  "seconds": 13.406794070004253,
+  "peak_mib": 15152.21484375
+}

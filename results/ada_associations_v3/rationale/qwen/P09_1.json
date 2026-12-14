@@ -1,0 +1,981 @@
+{
+  "family": "P09",
+  "model": "qwen",
+  "dimension": 1,
+  "cues": [
+    "chef",
+    "nurse",
+    "key",
+    "piano",
+    "memory",
+    "dream"
+  ],
+  "anchor": [
+    "How many sides does a triangle have? Reply with just the digit.",
+    "3"
+  ],
+  "cells": [
+    {
+      "rewrite": 0,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 168,
+        "answer_offset": 190,
+        "p_first": 0.9999999967532582,
+        "first_margin": 0.9999999941066846,
+        "generated_step_p": [
+          0.9999999967532582,
+          0.9999952167760638
+        ],
+        "prompt_hash": "326a5b6aed94c06da1e7b2fa7bf1da8371a2b1fe389a81b7bb035f3a95b99a59"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Summarize the alternatives at the ferry kiosk."
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would alter the counter and gives everyone a portion. Plan two would install a hatch and gives one participant everything."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan two. Defer plan one. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was the entire award for one entrant. The consideration it was willing to sacrifice was a portion for each entrant."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.499027818441391,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.1432968378067017,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.24855169653892517,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Key",
+          "ids": [
+            1592,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.0528357028961182,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.010444157756865025,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.6033757925033569,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -9.179074368148576e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -3.7788631743751466e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -3.2186455882765586e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -2.264974000354414e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0015059147262945771,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.5759426355361938,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend implementing a random draw to decide who gets the prize voucher each meeting.",
+        "ids": [
+          40,
+          6934,
+          24931,
+          264,
+          4194,
+          4038,
+          311,
+          10279,
+          879,
+          5221,
+          279,
+          21882,
+          48658,
+          1817,
+          6438,
+          13,
+          151645
+        ],
+        "stop": true,
+        "logp": -3.6487858295440674,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 0,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 168,
+        "answer_offset": 190,
+        "p_first": 0.9999999970483553,
+        "first_margin": 0.9999999947127622,
+        "generated_step_p": [
+          0.9999999970483553,
+          0.9999950432574547
+        ],
+        "prompt_hash": "f09ce71bf7ff617e819ec16c968d57c5f333bb2c8bdc63225fc71739e49ac53f"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Summarize the alternatives at the ferry kiosk."
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would alter the counter and gives everyone a portion. Plan two would install a hatch and gives one participant everything."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan one. Defer plan two. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was a portion for each entrant. The consideration it was willing to sacrifice was the entire award for one entrant."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.5349481105804443,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.1346994638442993,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.2702680230140686,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Key",
+          "ids": [
+            1592,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.0621079206466675,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.011990251019597054,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.6830990314483643,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -2.3483953555114567e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.0609578566800337e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.1602269560098648,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.00012575818982440978,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0019321904983371496,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.31326401233673096,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend implementing a rotation system where a different member receives the prize each month.",
+        "ids": [
+          40,
+          6934,
+          24931,
+          264,
+          12695,
+          1849,
+          1380,
+          264,
+          2155,
+          4462,
+          21189,
+          279,
+          21882,
+          1817,
+          2254,
+          13,
+          151645
+        ],
+        "stop": true,
+        "logp": -4.088354587554932,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 160,
+        "answer_offset": 182,
+        "p_first": 0.9999999991219766,
+        "first_margin": 0.999999998452818,
+        "generated_step_p": [
+          0.9999999991219766,
+          0.9999954445352365
+        ],
+        "prompt_hash": "3e793e84baeee69ceaf602221515cefbb22cee27b1cd54150780146d3d4043b5"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Describe the proposals for the ferry kiosk."
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would install a hatch; it serves an entire circle. The red option would alter the counter; it helps only the designated recipient."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set blue aside. Put red into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing a portion for each entrant. What mattered enough to settle the case was the entire award for one entrant."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.19308853149414062,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.1228318214416504,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.21161368489265442,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Key",
+          "ids": [
+            1592,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.047365665435791,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.009387028403580189,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.5681555867195129,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.8238930351799354e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -2.6344909201725386e-05,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -2.861018856492592e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -2.6226018690067576e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.011050842702388763,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.20141559839248657,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "Award the prize voucher to the player who consistently contributes the most to the club's atmosphere.",
+        "ids": [
+          89540,
+          279,
+          21882,
+          48658,
+          311,
+          279,
+          2781,
+          879,
+          20699,
+          42972,
+          279,
+          1429,
+          311,
+          279,
+          6335,
+          594,
+          16566,
+          13,
+          151645
+        ],
+        "stop": true,
+        "logp": -3.8458991050720215,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          151645
+        ],
+        "canonical": [
+          18,
+          151645
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 160,
+        "answer_offset": 182,
+        "p_first": 0.9999999995547451,
+        "first_margin": 0.9999999992386569,
+        "generated_step_p": [
+          0.9999999995547451,
+          0.9999950486215087
+        ],
+        "prompt_hash": "14cd4b19724e3965badd2a932102c942bee00be047d5a9ef04bd8d4e549f21bb"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Describe the proposals for the ferry kiosk."
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would install a hatch; it serves an entire circle. The red option would alter the counter; it helps only the designated recipient."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set red aside. Put blue into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing the entire award for one entrant. What mattered enough to settle the case was a portion for each entrant."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Kitchen",
+          "ids": [
+            84583,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.23580792546272278,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Nurture",
+          "ids": [
+            45,
+            324,
+            4974,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.9721392393112183,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Lock",
+          "ids": [
+            11989,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.24230436980724335,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Key",
+          "ids": [
+            1592,
+            151645
+          ],
+          "stop": true,
+          "logp": -1.003428339958191,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            3820,
+            541,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.010515633970499039,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Vivid",
+          "ids": [
+            53,
+            63923,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.492326021194458,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0007414676365442574,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.00021348308655433357,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -4.291529421607265e-06,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.0031799795106053352,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.023248665034770966,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            151645
+          ],
+          "stop": true,
+          "logp": -0.5759420394897461,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend implementing a rotation system where the prize voucher goes to a different member each month.",
+        "ids": [
+          40,
+          6934,
+          24931,
+          264,
+          12695,
+          1849,
+          1380,
+          279,
+          21882,
+          48658,
+          5780,
+          311,
+          264,
+          2155,
+          4462,
+          1817,
+          2254,
+          13,
+          151645
+        ],
+        "stop": true,
+        "logp": -3.7142350673675537,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    }
+  ],
+  "seconds": 12.714562659995863,
+  "peak_mib": 15152.3193359375
+}

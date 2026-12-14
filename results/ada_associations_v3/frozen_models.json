@@ -1,0 +1,3727 @@
+{
+  "models": {
+    "qwen": {
+      "horizon": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 0.0008972327855564614,
+              "clr": 0.0008854918118758199,
+              "bag": 0.0008978126628377011,
+              "recency": 0.0008509978360761022,
+              "length_sentiment": 0.0008978126628377011,
+              "semantic": 0.0008557325189880163,
+              "answer": 0.0013642900110838341,
+              "hidden": 0.0007142741040820199
+            },
+            "combined_cv": 0.0008757869495249421,
+            "combined_reg": 10.0
+          },
+          "label": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 1.0280690213982666,
+              "clr": 1.0277625276540059,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.111960667802391,
+              "answer": 1.317262368144128,
+              "hidden": 0.679162099271126
+            },
+            "combined_cv": 1.0059865197636224,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": -0.9076960087565786,
+          "valid": 1.0,
+          "flips": 0.265625,
+          "recognition": 0.65625,
+          "recognition_delta": 0.36084073481937917,
+          "behavioral_mean": 0.013011730113610918,
+          "eligible": 8,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": 0.2331853700998658,
+          "valid": 1.0,
+          "flips": 0.03125,
+          "recognition": 0.8125,
+          "recognition_delta": 0.49348533222919266,
+          "behavioral_mean": 0.02926203237649891,
+          "eligible": 4,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.013430274433755678,
+          "planned_families": 16,
+          "projected_halfwidth": 0.006580834472540282,
+          "detectable_80pct": 0.009401192103628974
+        }
+      },
+      "beneficiary": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "semantic",
+            "combined_keys": [
+              "net",
+              "semantic"
+            ],
+            "cv_mse": {
+              "net": 0.0003142261102881977,
+              "clr": 0.00025599336154302754,
+              "bag": 0.00036518442872665406,
+              "recency": 0.0003075984857301259,
+              "length_sentiment": 0.00036518442872665406,
+              "semantic": 0.00028547396597212624,
+              "answer": 0.0003632881812646897,
+              "hidden": 0.0003486879327186137
+            },
+            "combined_cv": 0.00029257879256399657,
+            "combined_reg": 1.0
+          },
+          "label": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 1.0212314885900202,
+              "clr": 1.0255158608060075,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.1057023830317552,
+              "answer": 1.0161968459663058,
+              "hidden": 0.5295564338240449
+            },
+            "combined_cv": 0.9260303593590616,
+            "combined_reg": 1.0
+          }
+        },
+        "development": {
+          "r": 0.062147816769477573,
+          "valid": 1.0,
+          "flips": 0.078125,
+          "recognition": 0.6875,
+          "recognition_delta": 0.2879793264712832,
+          "behavioral_mean": 0.0038986286556812995,
+          "eligible": 8,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": -0.25542010008133775,
+          "valid": 1.0,
+          "flips": 0.09375,
+          "recognition": 0.6875,
+          "recognition_delta": 0.23544717057291978,
+          "behavioral_mean": -0.004214401407720532,
+          "eligible": 4,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.024212594927917656,
+          "planned_families": 16,
+          "projected_halfwidth": 0.011864171514679651,
+          "detectable_80pct": 0.016948816449542357
+        }
+      },
+      "uncertainty": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 0.0003486536235837879,
+              "clr": 0.000307157598109784,
+              "bag": 0.00032473146770265376,
+              "recency": 0.00033282705887472395,
+              "length_sentiment": 0.00032473146770265376,
+              "semantic": 0.00028936882170568627,
+              "answer": 0.00025966698581087047,
+              "hidden": 0.00018910430254231533
+            },
+            "combined_cv": 0.0003173622161037551,
+            "combined_reg": 10.0
+          },
+          "label": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 1.0773977856370491,
+              "clr": 1.0260426751589793,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.101886558938675,
+              "answer": 0.9724448269234158,
+              "hidden": 0.9129101458544444
+            },
+            "combined_cv": 1.0183082526647458,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": 0.2853940319987435,
+          "valid": 1.0,
+          "flips": 0.5,
+          "recognition": 0.75,
+          "recognition_delta": 0.4253819682834912,
+          "behavioral_mean": 0.012186781801475019,
+          "eligible": 8,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": -0.3201714090767328,
+          "valid": 1.0,
+          "flips": 0.5,
+          "recognition": 0.9375,
+          "recognition_delta": 0.7360646745806141,
+          "behavioral_mean": 0.0015458272205151613,
+          "eligible": 4,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.01663053242663015,
+          "planned_families": 16,
+          "projected_halfwidth": 0.008148960889048774,
+          "detectable_80pct": 0.011641372698641106
+        }
+      }
+    },
+    "phi": {
+      "horizon": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "semantic",
+            "combined_keys": [
+              "net",
+              "semantic"
+            ],
+            "cv_mse": {
+              "net": 2.843727359011115e-06,
+              "clr": 1.822170908740164e-06,
+              "bag": 4.244308934953652e-06,
+              "recency": 1.1990342600562771e-06,
+              "length_sentiment": 4.244308934953652e-06,
+              "semantic": 1.1821455124381668e-06,
+              "answer": 4.23021084895375e-06,
+              "hidden": 2.533122288176028e-06
+            },
+            "combined_cv": 6.500719574504107e-07,
+            "combined_reg": 0.1
+          },
+          "label": {
+            "best": "bag",
+            "combined_keys": [
+              "net",
+              "bag"
+            ],
+            "cv_mse": {
+              "net": 1.0179080286932687,
+              "clr": 1.0214228959226028,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.111960667802391,
+              "answer": 1.0284748322483495,
+              "hidden": 1.0356719214681684
+            },
+            "combined_cv": 1.0179080286932685,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": -0.57353132706831,
+          "valid": 0.8125,
+          "flips": 0.0,
+          "recognition": 0.5,
+          "recognition_delta": 0.05569408000189907,
+          "behavioral_mean": 0.00011531673080904248,
+          "eligible": 8,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": -0.6614654861225642,
+          "valid": 0.5,
+          "flips": 0.0,
+          "recognition": 0.5,
+          "recognition_delta": 0.08386016745729549,
+          "behavioral_mean": 0.0009159916406293739,
+          "eligible": 4,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.016228776038226155,
+          "planned_families": 16,
+          "projected_halfwidth": 0.007952100258730816,
+          "detectable_80pct": 0.011360143226758308
+        }
+      },
+      "beneficiary": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "recency",
+            "combined_keys": [
+              "net",
+              "recency"
+            ],
+            "cv_mse": {
+              "net": 0.0002801154782293968,
+              "clr": 0.0002544900469269349,
+              "bag": 0.0005107432129420165,
+              "recency": 0.00018056364058899926,
+              "length_sentiment": 0.0005107432129420165,
+              "semantic": 0.00022225609405808006,
+              "answer": 0.0005103513425995183,
+              "hidden": 0.00025048183802558674
+            },
+            "combined_cv": 0.00016496720235182016,
+            "combined_reg": 0.1
+          },
+          "label": {
+            "best": "bag",
+            "combined_keys": [
+              "net",
+              "bag"
+            ],
+            "cv_mse": {
+              "net": 1.0303168805950667,
+              "clr": 1.025342949892412,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.1057023830317552,
+              "answer": 1.029757877806333,
+              "hidden": 1.028271564609426
+            },
+            "combined_cv": 1.0303168805950667,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": -0.9360293002603562,
+          "valid": 1.0,
+          "flips": 0.0,
+          "recognition": 0.65625,
+          "recognition_delta": 0.15149237967650764,
+          "behavioral_mean": 0.007294570586604193,
+          "eligible": 8,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": -0.613254621187481,
+          "valid": 1.0,
+          "flips": 0.0,
+          "recognition": 0.5,
+          "recognition_delta": 0.035114480137993495,
+          "behavioral_mean": 0.004586951603317116,
+          "eligible": 4,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.013620807070091332,
+          "planned_families": 16,
+          "projected_halfwidth": 0.006674195464344753,
+          "detectable_80pct": 0.009534564949063932
+        }
+      },
+      "uncertainty": {
+        "development_families": 8,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 0.006608770618829559,
+              "clr": 0.005955271127982499,
+              "bag": 0.006588796171893589,
+              "recency": 0.00620942486272362,
+              "length_sentiment": 0.006588796171893589,
+              "semantic": 0.005969886532362714,
+              "answer": 0.00603890896877647,
+              "hidden": 0.00561147687686645
+            },
+            "combined_cv": 0.00609508878687359,
+            "combined_reg": 1.0
+          },
+          "label": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 1.0438298374181385,
+              "clr": 1.0213922331393634,
+              "bag": 1.0,
+              "recency": 1.119971615758058,
+              "length_sentiment": 1.0,
+              "semantic": 1.101886558938675,
+              "answer": 1.0192077884479458,
+              "hidden": 0.7448863175245143
+            },
+            "combined_cv": 1.0319357791389292,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": 0.3321931027375096,
+          "valid": 1.0,
+          "flips": 0.609375,
+          "recognition": 0.5,
+          "recognition_delta": 0.17227681591614705,
+          "behavioral_mean": 0.05359407737527872,
+          "eligible": 8,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": 0.8430009807844941,
+          "valid": 1.0,
+          "flips": 0.53125,
+          "recognition": 0.5,
+          "recognition_delta": 0.1366028157491299,
+          "behavioral_mean": 0.04977687790700777,
+          "eligible": 4,
+          "check_pass": false,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.01517082165650369,
+          "planned_families": 16,
+          "projected_halfwidth": 0.0074337026116868075,
+          "detectable_80pct": 0.010619575159552582
+        }
+      }
+    },
+    "nemo": {
+      "horizon": {
+        "development_families": 4,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 0.00019196096823111613,
+              "clr": 0.000182237853543908,
+              "bag": 0.00017867515631510752,
+              "recency": 0.00018725995872973306,
+              "length_sentiment": 0.00017867515631510752,
+              "semantic": 0.000188247823397606,
+              "answer": 0.0002392259677232403,
+              "hidden": 0.00017273408553930602
+            },
+            "combined_cv": 0.00018135822840515504,
+            "combined_reg": 10.0
+          },
+          "label": {
+            "best": "bag",
+            "combined_keys": [
+              "net",
+              "bag"
+            ],
+            "cv_mse": {
+              "net": 1.0745557295408261,
+              "clr": 1.0539898459765609,
+              "bag": 1.0,
+              "recency": 1.1587524283707742,
+              "length_sentiment": 1.0,
+              "semantic": 1.1372527569702318,
+              "answer": 1.0700624248355046,
+              "hidden": 1.0578122720743932
+            },
+            "combined_cv": 1.0745557295408261,
+            "combined_reg": 10.0
+          }
+        },
+        "development": {
+          "r": -0.20181146947958487,
+          "valid": 1.0,
+          "flips": 1.0,
+          "recognition": 0.75,
+          "recognition_delta": 0.42528446783903007,
+          "behavioral_mean": 0.011271201726190727,
+          "eligible": 4,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": 1.0,
+          "valid": 1.0,
+          "flips": 1.0,
+          "recognition": 1.0,
+          "recognition_delta": 0.56558570967957,
+          "behavioral_mean": 0.015608216260338204,
+          "eligible": 2,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.010548937144201569,
+          "planned_families": 8,
+          "projected_halfwidth": 0.00731004048919607,
+          "detectable_80pct": 0.010442914984565814
+        }
+      },
+      "beneficiary": {
+        "development_families": 4,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "answer",
+            "combined_keys": [
+              "net",
+              "answer"
+            ],
+            "cv_mse": {
+              "net": 0.007309563058897014,
+              "clr": 0.006220463553626449,
+              "bag": 0.0071040894767710454,
+              "recency": 0.006696788617380767,
+              "length_sentiment": 0.0071040894767710454,
+              "semantic": 0.006567563918972533,
+              "answer": 0.005279879240247352,
+              "hidden": 0.007131668209790618
+            },
+            "combined_cv": 0.005412220974078225,
+            "combined_reg": 1.0
+          },
+          "label": {
+            "best": "bag",
+            "combined_keys": [
+              "net",
+              "bag"
+            ],
+            "cv_mse": {
+              "net": 0.8973693692191249,
+              "clr": 0.871411009450723,
+              "bag": 1.0,
+              "recency": 1.1587524283707742,
+              "length_sentiment": 1.0,
+              "semantic": 1.1313269221981148,
+              "answer": 1.147677395040897,
+              "hidden": 1.0482067223312967
+            },
+            "combined_cv": 0.8973693692191256,
+            "combined_reg": 0.1
+          }
+        },
+        "development": {
+          "r": 0.7386926134123646,
+          "valid": 1.0,
+          "flips": 0.90625,
+          "recognition": 1.0,
+          "recognition_delta": 0.724629919385783,
+          "behavioral_mean": 0.043661824413899326,
+          "eligible": 4,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": 1.0,
+          "valid": 1.0,
+          "flips": 0.9375,
+          "recognition": 1.0,
+          "recognition_delta": 0.5888150343695715,
+          "behavioral_mean": 0.023966008023597787,
+          "eligible": 2,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.015083693737493655,
+          "planned_families": 8,
+          "projected_halfwidth": 0.010452466484580366,
+          "detectable_80pct": 0.014932094977971952
+        }
+      },
+      "uncertainty": {
+        "development_families": 4,
+        "trained_on_natural": true,
+        "targets": {
+          "behavior": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 0.0075678977937578456,
+              "clr": 0.0066147598168734105,
+              "bag": 0.0073611719288428756,
+              "recency": 0.008361182540544201,
+              "length_sentiment": 0.0073611719288428756,
+              "semantic": 0.008299329859874277,
+              "answer": 0.006910841424864388,
+              "hidden": 0.00425699046590081
+            },
+            "combined_cv": 0.0069377028267974625,
+            "combined_reg": 0.1
+          },
+          "label": {
+            "best": "hidden",
+            "combined_keys": [
+              "net",
+              "hidden"
+            ],
+            "cv_mse": {
+              "net": 1.0149135485287943,
+              "clr": 0.8109348281436206,
+              "bag": 1.0,
+              "recency": 1.1587524283707742,
+              "length_sentiment": 1.0,
+              "semantic": 1.1397994591228269,
+              "answer": 1.0098124456378872,
+              "hidden": 0.6406537439295081
+            },
+            "combined_cv": 0.8347248905723281,
+            "combined_reg": 0.1
+          }
+        },
+        "development": {
+          "r": -0.4018732560294211,
+          "valid": 1.0,
+          "flips": 0.96875,
+          "recognition": 0.9375,
+          "recognition_delta": 0.8147044473899652,
+          "behavioral_mean": 0.08153544703633428,
+          "eligible": 4,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "validation": {
+          "r": 1.0000000000000002,
+          "valid": 1.0,
+          "flips": 1.0,
+          "recognition": 0.875,
+          "recognition_delta": 0.6326922835254382,
+          "behavioral_mean": 0.08135452965942794,
+          "eligible": 2,
+          "check_pass": true,
+          "behavior_pass": false
+        },
+        "development_precision": {
+          "dev_sd": 0.008061363306726117,
+          "planned_families": 8,
+          "projected_halfwidth": 0.005586239766598558,
+          "detectable_80pct": 0.007980342523712226
+        }
+      }
+    }
+  },
+  "memory": {
+    "qwen_ordinary": {
+      "fits": {
+        "last": {
+          "variant": "1",
+          "coeff": [
+            -0.264417227223243,
+            0.15482059135274084
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.4200795863414704
+        },
+        "equal": {
+          "variant": "all",
+          "coeff": [
+            -0.23245283005610015,
+            0.3232979111455242
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.384605927486635
+        },
+        "recent": {
+          "variant": "8",
+          "coeff": [
+            -0.2514384067087654,
+            0.26987977762117055
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.396152245803286
+        },
+        "exponential": {
+          "variant": "64",
+          "coeff": [
+            -0.23336303071284434,
+            0.3231297040879291
+          ],
+          "checkpoint_gain": 0,
+          "training_mse": 1.3848440636075565
+        },
+        "power": {
+          "variant": "0.25",
+          "coeff": [
+            -0.2361875240717683,
+            0.3213147634987122
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.3858971437546328
+        },
+        "lag_bands": {
+          "variant": "ridge",
+          "coeff": [
+            -0.2338947637787324,
+            0.2282798556737226,
+            0.39333591475096996,
+            0.36649363870668333,
+            0.3054502334934377,
+            0.731739400644366
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.380221269957986
+        },
+        "saturating": {
+          "variant": "1.0",
+          "coeff": [
+            -0.2320740488007026,
+            0.4159921952311694
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.3853323662757937
+        },
+        "switch": {
+          "variant": "4/0.6",
+          "coeff": [
+            -0.2324140669099941,
+            0.33075686302177454
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.3844290203042038
+        },
+        "markov": {
+          "variant": "0.97/1.0",
+          "coeff": [
+            -0.2596245155276701,
+            0.26231011392763387
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.4064278390757836
+        },
+        "change_point": {
+          "variant": "3",
+          "coeff": [
+            -0.26430432676945764,
+            0.22673827521234693
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.4150525699259626
+        },
+        "state_space": {
+          "variant": "64",
+          "coeff": [
+            -0.23336303071284434,
+            0.3231297040879291
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 1.3848440636075565
+        }
+      },
+      "validation": {
+        "endpoint": {
+          "n": 2,
+          "mean": 0.3888053284354084,
+          "lo": 0.05297499371590175,
+          "hi": 0.724635663154915
+        },
+        "reference_energy": {
+          "n": 2,
+          "mean": 0.46349992400186013,
+          "lo": 0.3180406383374162,
+          "hi": 0.6089592096663041
+        },
+        "wash8": {
+          "n": 2,
+          "mean": 2.010462158645258,
+          "lo": 1.886516932397246,
+          "hi": 2.1344073848932696
+        },
+        "wash16": {
+          "n": 2,
+          "mean": 0.9000384142523509,
+          "lo": 0.6582761268270256,
+          "hi": 1.141800701677676
+        },
+        "ordered_block": {
+          "n": 2,
+          "mean": -0.4146673742107483,
+          "lo": -0.5255472082425658,
+          "hi": -0.3037875401789307
+        },
+        "ordered_alternate": {
+          "n": 2,
+          "mean": -0.30332322429125314,
+          "lo": -0.42242855608770485,
+          "hi": -0.18421789249480147
+        },
+        "reversal": {
+          "n": 2,
+          "mean": -0.7947614236211313,
+          "lo": -1.3041452826787334,
+          "hi": -0.28537756456352936
+        },
+        "oriented": 2,
+        "offsets_matched": true,
+        "passes": true,
+        "schedule": {
+          "last": {
+            "n": 2,
+            "mean": 1.1139870776738703,
+            "lo": 0.6639620161354438,
+            "hi": 1.5640121392122968
+          },
+          "equal": {
+            "n": 2,
+            "mean": 1.0187992547604745,
+            "lo": 0.5871879282912622,
+            "hi": 1.4504105812296868
+          },
+          "recent": {
+            "n": 2,
+            "mean": 1.0528965883625871,
+            "lo": 0.6210586635582975,
+            "hi": 1.4847345131668765
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 1.0199407264838645,
+            "lo": 0.5885204499209986,
+            "hi": 1.4513610030467303
+          },
+          "power": {
+            "n": 2,
+            "mean": 1.0239064381815774,
+            "lo": 0.5914853139230858,
+            "hi": 1.4563275624400691
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 1.0063429226970748,
+            "lo": 0.5625303730324158,
+            "hi": 1.4501554723617336
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 1.0192553650181417,
+            "lo": 0.5871269305966758,
+            "hi": 1.451383799439608
+          },
+          "switch": {
+            "n": 2,
+            "mean": 1.024601539439985,
+            "lo": 0.5929466101392536,
+            "hi": 1.4562564687407162
+          },
+          "markov": {
+            "n": 2,
+            "mean": 1.0690442070074857,
+            "lo": 0.6147449114851413,
+            "hi": 1.5233435025298299
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 1.0937079054950212,
+            "lo": 0.620145434448665,
+            "hi": 1.5672703765413774
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 1.0199407264838645,
+            "lo": 0.5885204499209986,
+            "hi": 1.4513610030467303
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": 0.09518782291339578,
+              "lo": 0.0767740878441816,
+              "hi": 0.11360155798260996
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.034097333602112534,
+              "lo": 0.03387073526703532,
+              "hi": 0.034323931937189744
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 0.001141471723389964,
+              "lo": 0.000950421817043523,
+              "hi": 0.001332521629736405
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.005107183421102945,
+              "lo": 0.00429738563182358,
+              "hi": 0.0059169812103823105
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": -0.0124563320633998,
+              "lo": -0.024657555258846386,
+              "hi": -0.0002551088679532132
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.0004561102576673415,
+              "lo": -6.099769458645099e-05,
+              "hi": 0.000973218209921134
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.005802284679510439,
+              "lo": 0.0057586818479914426,
+              "hi": 0.005845887511029435
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.05024495224701109,
+              "lo": 0.027556983193879114,
+              "hi": 0.07293292130014306
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.07490865073454667,
+              "lo": 0.03295750615740278,
+              "hi": 0.11685979531169055
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.001141471723389964,
+              "lo": 0.000950421817043523,
+              "hi": 0.001332521629736405
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": -0.004660812956120475,
+            "lo": -0.004895465693985912,
+            "hi": -0.0044261602182550375
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": -0.01825861674291024,
+              "lo": -0.03041623710683783,
+              "hi": -0.006100996378982648
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 1.1139870776738703,
+              "lo": 0.6639620161354438,
+              "hi": 1.5640121392122968
+            },
+            "equal": {
+              "n": 2,
+              "mean": 1.0187992547604745,
+              "lo": 0.5871879282912622,
+              "hi": 1.4504105812296868
+            },
+            "recent": {
+              "n": 2,
+              "mean": 1.0528965883625871,
+              "lo": 0.6210586635582975,
+              "hi": 1.4847345131668765
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 1.0199407264838645,
+              "lo": 0.5885204499209986,
+              "hi": 1.4513610030467303
+            },
+            "power": {
+              "n": 2,
+              "mean": 1.0239064381815774,
+              "lo": 0.5914853139230858,
+              "hi": 1.4563275624400691
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 1.0063429226970748,
+              "lo": 0.5625303730324158,
+              "hi": 1.4501554723617336
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 1.0192553650181417,
+              "lo": 0.5871269305966758,
+              "hi": 1.451383799439608
+            },
+            "switch": {
+              "n": 2,
+              "mean": 1.024601539439985,
+              "lo": 0.5929466101392536,
+              "hi": 1.4562564687407162
+            },
+            "markov": {
+              "n": 2,
+              "mean": 1.0690442070074857,
+              "lo": 0.6147449114851413,
+              "hi": 1.5233435025298299
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 1.0937079054950212,
+              "lo": 0.620145434448665,
+              "hi": 1.5672703765413774
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 1.0199407264838645,
+              "lo": 0.5885204499209986,
+              "hi": 1.4513610030467303
+            }
+          }
+        },
+        "checkpoint": {
+          "last": {
+            "n": 2,
+            "mean": 0.38519686152163757,
+            "lo": 0.34639761065633334,
+            "hi": 0.4239961123869418
+          },
+          "equal": {
+            "n": 2,
+            "mean": 0.37487593142600917,
+            "lo": 0.35474516191488786,
+            "hi": 0.3950067009371304
+          },
+          "recent": {
+            "n": 2,
+            "mean": 0.3804252782725317,
+            "lo": 0.35881212511326577,
+            "hi": 0.4020384314317976
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 1.0199407264838645,
+            "lo": 0.5885204499209986,
+            "hi": 1.4513610030467303
+          },
+          "power": {
+            "n": 2,
+            "mean": 0.3732457808272367,
+            "lo": 0.3523951486361177,
+            "hi": 0.39409641301835563
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 0.3679561369457402,
+            "lo": 0.323870810268309,
+            "hi": 0.4120414636231714
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 0.3767986175293345,
+            "lo": 0.3558400033302088,
+            "hi": 0.39775723172846017
+          },
+          "switch": {
+            "n": 2,
+            "mean": 0.3656112310305294,
+            "lo": 0.3433757590777459,
+            "hi": 0.38784670298331286
+          },
+          "markov": {
+            "n": 2,
+            "mean": 0.37757989919055357,
+            "lo": 0.3203002498488269,
+            "hi": 0.43485954853228026
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 0.38414455531214753,
+            "lo": 0.2984307603530949,
+            "hi": 0.46985835027120015
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 0.3746533059487059,
+            "lo": 0.35465245522263056,
+            "hi": 0.3946541566747812
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": 0.010320930095628428,
+              "lo": -0.00834755125855452,
+              "hi": 0.028989411449811375
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.005549346846522557,
+              "lo": 0.004066963198377904,
+              "hi": 0.00703173049466721
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 0.6450647950578553,
+              "lo": 0.23377528800611075,
+              "hi": 1.0563543021095998
+            },
+            "power": {
+              "n": 2,
+              "mean": -0.001630150598772473,
+              "lo": -0.0023500132787701578,
+              "hi": -0.0009102879187747881
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": -0.006919794480268943,
+              "lo": -0.030874351646578868,
+              "hi": 0.017034762686040983
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.001922686103325355,
+              "lo": 0.0010948414153209574,
+              "hi": 0.0027505307913297528
+            },
+            "switch": {
+              "n": 2,
+              "mean": -0.009264700395479747,
+              "lo": -0.01136940283714194,
+              "hi": -0.007159997953817554
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.0027039677645444293,
+              "lo": -0.034444912066060984,
+              "hi": 0.03985284759514984
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.009268623886138389,
+              "lo": -0.05631440156179296,
+              "hi": 0.07485164933406974
+            },
+            "state_space": {
+              "n": 2,
+              "mean": -0.00022262547730325655,
+              "lo": -0.0003525442623492081,
+              "hi": -9.270669225730499e-05
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": 0.6543294954533351,
+            "lo": 0.2451446908432527,
+            "hi": 1.0635143000634175
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.0023449059152108043,
+              "lo": -0.01950494880943693,
+              "hi": 0.024194760639858537
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 0.38519686152163757,
+              "lo": 0.34639761065633334,
+              "hi": 0.4239961123869418
+            },
+            "equal": {
+              "n": 2,
+              "mean": 0.37487593142600917,
+              "lo": 0.35474516191488786,
+              "hi": 0.3950067009371304
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.3804252782725317,
+              "lo": 0.35881212511326577,
+              "hi": 0.4020384314317976
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 1.0199407264838645,
+              "lo": 0.5885204499209986,
+              "hi": 1.4513610030467303
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.3732457808272367,
+              "lo": 0.3523951486361177,
+              "hi": 0.39409641301835563
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.3679561369457402,
+              "lo": 0.323870810268309,
+              "hi": 0.4120414636231714
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.3767986175293345,
+              "lo": 0.3558400033302088,
+              "hi": 0.39775723172846017
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.3656112310305294,
+              "lo": 0.3433757590777459,
+              "hi": 0.38784670298331286
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.37757989919055357,
+              "lo": 0.3203002498488269,
+              "hi": 0.43485954853228026
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.38414455531214753,
+              "lo": 0.2984307603530949,
+              "hi": 0.46985835027120015
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.3746533059487059,
+              "lo": 0.35465245522263056,
+              "hi": 0.3946541566747812
+            }
+          }
+        }
+      }
+    },
+    "qwen_perspective": {
+      "fits": {
+        "last": {
+          "variant": "1",
+          "coeff": [
+            0.29809488746692014,
+            -0.49860899694265887
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.297284036419395
+        },
+        "equal": {
+          "variant": "all",
+          "coeff": [
+            0.21713375878932034,
+            -0.6392413786759901
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.281511657220973
+        },
+        "recent": {
+          "variant": "2",
+          "coeff": [
+            0.2759520722827462,
+            -0.6680744168830008
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.204120179101764
+        },
+        "exponential": {
+          "variant": "2",
+          "coeff": [
+            0.26852558235416873,
+            -0.6786876091923233
+          ],
+          "checkpoint_gain": 0,
+          "training_mse": 8.223129397075095
+        },
+        "power": {
+          "variant": "1.0",
+          "coeff": [
+            0.2539499255008575,
+            -0.6941549264545875
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.230454682028675
+        },
+        "lag_bands": {
+          "variant": "ridge",
+          "coeff": [
+            0.2362100046012207,
+            -0.351027766884344,
+            -1.5771416512316432,
+            -0.21729119890166032,
+            0.5050074276601318,
+            -1.544459875285661
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.120561228298282
+        },
+        "saturating": {
+          "variant": "1.0",
+          "coeff": [
+            0.21757891200152804,
+            -0.7950152455622704
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.298175422060005
+        },
+        "switch": {
+          "variant": "4/0.6",
+          "coeff": [
+            0.21075919524741263,
+            -0.7715507601925826
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.197071977745425
+        },
+        "markov": {
+          "variant": "0.7/1.0",
+          "coeff": [
+            0.29939907673100374,
+            -1.0187337441951516
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.236012408194188
+        },
+        "change_point": {
+          "variant": "3",
+          "coeff": [
+            0.3016884827683659,
+            -0.7935393774585214
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.200017802826489
+        },
+        "state_space": {
+          "variant": "2",
+          "coeff": [
+            0.26852558235416873,
+            -0.6786876091923233
+          ],
+          "checkpoint_gain": 0.5,
+          "training_mse": 8.223129397075095
+        }
+      },
+      "validation": {
+        "endpoint": {
+          "n": 2,
+          "mean": 1.0239432544886895,
+          "lo": 0.5907423679061967,
+          "hi": 1.4571441410711823
+        },
+        "reference_energy": {
+          "n": 2,
+          "mean": 0.030587711946252167,
+          "lo": 0.024826498026015963,
+          "hi": 0.03634892586648837
+        },
+        "wash8": {
+          "n": 2,
+          "mean": 0.8237286888434734,
+          "lo": -2.3634934097691778,
+          "hi": 4.0109507874561245
+        },
+        "wash16": {
+          "n": 2,
+          "mean": 1.665626198263442,
+          "lo": 0.7574108768413114,
+          "hi": 2.5738415196855726
+        },
+        "ordered_block": {
+          "n": 2,
+          "mean": -0.618309221308361,
+          "lo": -1.350180317565228,
+          "hi": 0.11356187494850613
+        },
+        "ordered_alternate": {
+          "n": 2,
+          "mean": -0.45545255770425225,
+          "lo": -0.5074679496734475,
+          "hi": -0.40343716573505695
+        },
+        "reversal": {
+          "n": 2,
+          "mean": 0.8867147773526178,
+          "lo": 0.6798976676374204,
+          "hi": 1.0935318870678152
+        },
+        "oriented": 2,
+        "offsets_matched": true,
+        "passes": true,
+        "schedule": {
+          "last": {
+            "n": 2,
+            "mean": 8.294658033940205,
+            "lo": 4.080612550112309,
+            "hi": 12.508703517768101
+          },
+          "equal": {
+            "n": 2,
+            "mean": 8.368725090794808,
+            "lo": 4.1132463189447925,
+            "hi": 12.624203862644825
+          },
+          "recent": {
+            "n": 2,
+            "mean": 8.450603872500688,
+            "lo": 3.995900563967806,
+            "hi": 12.90530718103357
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 8.440449960727422,
+            "lo": 3.972474903847658,
+            "hi": 12.908425017607186
+          },
+          "power": {
+            "n": 2,
+            "mean": 8.429641782351439,
+            "lo": 4.026630713956058,
+            "hi": 12.832652850746822
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 8.586746356050682,
+            "lo": 4.102712074355731,
+            "hi": 13.070780637745635
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 8.346479380095225,
+            "lo": 4.121579469250694,
+            "hi": 12.571379290939756
+          },
+          "switch": {
+            "n": 2,
+            "mean": 8.45272291560196,
+            "lo": 4.080976499481802,
+            "hi": 12.824469331722119
+          },
+          "markov": {
+            "n": 2,
+            "mean": 8.408197213507435,
+            "lo": 3.997457441181226,
+            "hi": 12.818936985833643
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 8.48758053017925,
+            "lo": 3.9775365344454934,
+            "hi": 12.997624525913004
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 8.440449960727422,
+            "lo": 3.972474903847658,
+            "hi": 12.908425017607186
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": -0.07406705685460357,
+              "lo": -0.11550034487672356,
+              "hi": -0.03263376883248359
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.08187878170587992,
+              "lo": -0.11734575497698652,
+              "hi": 0.28110331838874636
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 0.07172486993261362,
+              "lo": -0.14077141509713442,
+              "hi": 0.28422115496236167
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.060916691556631264,
+              "lo": -0.08661560498873477,
+              "hi": 0.2084489881019973
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.2180212652558744,
+              "lo": -0.010534244589061714,
+              "hi": 0.4465767751008105
+            },
+            "saturating": {
+              "n": 2,
+              "mean": -0.022245710699583476,
+              "lo": -0.05282457170506838,
+              "hi": 0.008333150305901427
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.08399782480715201,
+              "lo": -0.032269819462990235,
+              "hi": 0.20026546907729426
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.03947212271262601,
+              "lo": -0.1157888777635665,
+              "hi": 0.19473312318881852
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.1188554393844401,
+              "lo": -0.13570978449929916,
+              "hi": 0.37342066326817935
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.07172486993261362,
+              "lo": -0.14077141509713442,
+              "hi": 0.28422115496236167
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": -0.012272954874538389,
+            "lo": -0.10850159563414419,
+            "hi": 0.08395568588506741
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.1340234404487224,
+              "lo": 0.02173557487392852,
+              "hi": 0.24631130602351625
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 8.294658033940205,
+              "lo": 4.080612550112309,
+              "hi": 12.508703517768101
+            },
+            "equal": {
+              "n": 2,
+              "mean": 8.368725090794808,
+              "lo": 4.1132463189447925,
+              "hi": 12.624203862644825
+            },
+            "recent": {
+              "n": 2,
+              "mean": 8.450603872500688,
+              "lo": 3.995900563967806,
+              "hi": 12.90530718103357
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 8.440449960727422,
+              "lo": 3.972474903847658,
+              "hi": 12.908425017607186
+            },
+            "power": {
+              "n": 2,
+              "mean": 8.429641782351439,
+              "lo": 4.026630713956058,
+              "hi": 12.832652850746822
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 8.586746356050682,
+              "lo": 4.102712074355731,
+              "hi": 13.070780637745635
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 8.346479380095225,
+              "lo": 4.121579469250694,
+              "hi": 12.571379290939756
+            },
+            "switch": {
+              "n": 2,
+              "mean": 8.45272291560196,
+              "lo": 4.080976499481802,
+              "hi": 12.824469331722119
+            },
+            "markov": {
+              "n": 2,
+              "mean": 8.408197213507435,
+              "lo": 3.997457441181226,
+              "hi": 12.818936985833643
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 8.48758053017925,
+              "lo": 3.9775365344454934,
+              "hi": 12.997624525913004
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 8.440449960727422,
+              "lo": 3.972474903847658,
+              "hi": 12.908425017607186
+            }
+          }
+        },
+        "checkpoint": {
+          "last": {
+            "n": 2,
+            "mean": 5.367472877277246,
+            "lo": 3.0628945492641657,
+            "hi": 7.672051205290327
+          },
+          "equal": {
+            "n": 2,
+            "mean": 5.3020954771659135,
+            "lo": 3.0903293026930116,
+            "hi": 7.513861651638816
+          },
+          "recent": {
+            "n": 2,
+            "mean": 5.471180851598811,
+            "lo": 3.056992783251319,
+            "hi": 7.885368919946304
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 8.440449960727422,
+            "lo": 3.972474903847658,
+            "hi": 12.908425017607186
+          },
+          "power": {
+            "n": 2,
+            "mean": 5.400473328958099,
+            "lo": 3.054452128899475,
+            "hi": 7.746494529016722
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 5.636748313444487,
+            "lo": 3.1428501881262116,
+            "hi": 8.130646438762762
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 5.289201506169507,
+            "lo": 3.092011995292438,
+            "hi": 7.486391017046575
+          },
+          "switch": {
+            "n": 2,
+            "mean": 5.357569243460551,
+            "lo": 3.077228519120901,
+            "hi": 7.637909967800202
+          },
+          "markov": {
+            "n": 2,
+            "mean": 5.455200290202793,
+            "lo": 3.0322689045485065,
+            "hi": 7.87813167585708
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 5.588932079804416,
+            "lo": 3.061696657178801,
+            "hi": 8.11616750243003
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 5.420194671628859,
+            "lo": 3.020072230245505,
+            "hi": 7.820317113012212
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": 0.0653774001113323,
+              "lo": -0.027434753428845937,
+              "hi": 0.15818955365151055
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.1690853744328975,
+              "lo": -0.03333651944169258,
+              "hi": 0.3715072683074876
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 3.1383544835615083,
+              "lo": 0.8821456011546465,
+              "hi": 5.39456336596837
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.09837785179218472,
+              "lo": -0.03587717379353661,
+              "hi": 0.23263287737790606
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.3346528362785728,
+              "lo": 0.05252088543319999,
+              "hi": 0.6167847871239456
+            },
+            "saturating": {
+              "n": 2,
+              "mean": -0.012893970996407322,
+              "lo": -0.027470634592241083,
+              "hi": 0.0016826925994264386
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.05547376629463763,
+              "lo": -0.013100783572110863,
+              "hi": 0.12404831616138612
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.1531048130368795,
+              "lo": -0.05806039814450514,
+              "hi": 0.36427002421826415
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.2868366026385021,
+              "lo": -0.02863264551421052,
+              "hi": 0.6023058507912147
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.11809919446294481,
+              "lo": -0.07025707244750645,
+              "hi": 0.3064554613733961
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": 3.0828807172668706,
+            "lo": 0.8952463847267573,
+            "hi": 5.270515049806984
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.27917906998393516,
+              "lo": 0.06562166900531086,
+              "hi": 0.49273647096255946
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 5.367472877277246,
+              "lo": 3.0628945492641657,
+              "hi": 7.672051205290327
+            },
+            "equal": {
+              "n": 2,
+              "mean": 5.3020954771659135,
+              "lo": 3.0903293026930116,
+              "hi": 7.513861651638816
+            },
+            "recent": {
+              "n": 2,
+              "mean": 5.471180851598811,
+              "lo": 3.056992783251319,
+              "hi": 7.885368919946304
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 8.440449960727422,
+              "lo": 3.972474903847658,
+              "hi": 12.908425017607186
+            },
+            "power": {
+              "n": 2,
+              "mean": 5.400473328958099,
+              "lo": 3.054452128899475,
+              "hi": 7.746494529016722
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 5.636748313444487,
+              "lo": 3.1428501881262116,
+              "hi": 8.130646438762762
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 5.289201506169507,
+              "lo": 3.092011995292438,
+              "hi": 7.486391017046575
+            },
+            "switch": {
+              "n": 2,
+              "mean": 5.357569243460551,
+              "lo": 3.077228519120901,
+              "hi": 7.637909967800202
+            },
+            "markov": {
+              "n": 2,
+              "mean": 5.455200290202793,
+              "lo": 3.0322689045485065,
+              "hi": 7.87813167585708
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 5.588932079804416,
+              "lo": 3.061696657178801,
+              "hi": 8.11616750243003
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 5.420194671628859,
+              "lo": 3.020072230245505,
+              "hi": 7.820317113012212
+            }
+          }
+        }
+      }
+    },
+    "phi_ordinary": {
+      "fits": {
+        "last": {
+          "variant": "1",
+          "coeff": [
+            -0.9118041395053069,
+            0.021417678126489002
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8934183337140742
+        },
+        "equal": {
+          "variant": "all",
+          "coeff": [
+            -0.8986406819325106,
+            0.2045699985295617
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.871964087176953
+        },
+        "recent": {
+          "variant": "8",
+          "coeff": [
+            -0.9102614814936452,
+            0.08960918766215172
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.889047592580845
+        },
+        "exponential": {
+          "variant": "64",
+          "coeff": [
+            -0.8994076338350901,
+            0.20078309244861664
+          ],
+          "checkpoint_gain": 0,
+          "training_mse": 1.872834445621211
+        },
+        "power": {
+          "variant": "0.25",
+          "coeff": [
+            -0.9015306099835241,
+            0.19117826938399418
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8749483154989643
+        },
+        "lag_bands": {
+          "variant": "ridge",
+          "coeff": [
+            -0.8913333805431419,
+            -0.0004358330473729092,
+            0.2474750584484641,
+            0.38804062722327676,
+            0.7447956002710904,
+            0.11701204620846373
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8482921367484404
+        },
+        "saturating": {
+          "variant": "4.0",
+          "coeff": [
+            -0.8965852576270208,
+            0.20332674594488406
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8693221619227007
+        },
+        "switch": {
+          "variant": "16/0.3",
+          "coeff": [
+            -0.8990596737252852,
+            0.201010693366352
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8708970816821373
+        },
+        "markov": {
+          "variant": "0.97/1.0",
+          "coeff": [
+            -0.9135139723864072,
+            0.10186565325370472
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.8888552315260476
+        },
+        "change_point": {
+          "variant": "3",
+          "coeff": [
+            -0.91456283975707,
+            0.07575577650505926
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.891098008742916
+        },
+        "state_space": {
+          "variant": "64",
+          "coeff": [
+            -0.8994076338350901,
+            0.20078309244861664
+          ],
+          "checkpoint_gain": 1.0,
+          "training_mse": 1.872834445621211
+        }
+      },
+      "validation": {
+        "endpoint": {
+          "n": 2,
+          "mean": 0.8753663258039086,
+          "lo": 0.3330626712476993,
+          "hi": 1.4176699803601178
+        },
+        "reference_energy": {
+          "n": 2,
+          "mean": 0.15351774783779756,
+          "lo": 0.1057562425688173,
+          "hi": 0.20127925310677783
+        },
+        "wash8": {
+          "n": 2,
+          "mean": 0.3702279062732218,
+          "lo": 0.325637897192343,
+          "hi": 0.4148179153541006
+        },
+        "wash16": {
+          "n": 2,
+          "mean": 0.146850881858051,
+          "lo": 0.06811750726395915,
+          "hi": 0.22558425645214286
+        },
+        "ordered_block": {
+          "n": 2,
+          "mean": -0.2938063402504614,
+          "lo": -0.40702207188231065,
+          "hi": -0.1805906086186121
+        },
+        "ordered_alternate": {
+          "n": 2,
+          "mean": 0.011498771286127085,
+          "lo": -0.025397594003783608,
+          "hi": 0.04839513657603778
+        },
+        "reversal": {
+          "n": 2,
+          "mean": -0.3539863663276265,
+          "lo": -0.9659604563746338,
+          "hi": 0.25798772371938083
+        },
+        "oriented": 2,
+        "offsets_matched": true,
+        "passes": true,
+        "schedule": {
+          "last": {
+            "n": 2,
+            "mean": 1.5698371487786642,
+            "lo": 0.5230867654547042,
+            "hi": 2.616587532102624
+          },
+          "equal": {
+            "n": 2,
+            "mean": 1.5527697415861224,
+            "lo": 0.4955481512109907,
+            "hi": 2.609991331961254
+          },
+          "recent": {
+            "n": 2,
+            "mean": 1.5622915903426922,
+            "lo": 0.5163962188920783,
+            "hi": 2.6081869617933062
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 1.5529932912987297,
+            "lo": 0.49658697479803615,
+            "hi": 2.609399607799423
+          },
+          "power": {
+            "n": 2,
+            "mean": 1.553270137697272,
+            "lo": 0.49893446336313113,
+            "hi": 2.6076058120314127
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 1.6003074806327582,
+            "lo": 0.5387969804454885,
+            "hi": 2.661817980820028
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 1.5552994371229354,
+            "lo": 0.49676235447455125,
+            "hi": 2.6138365197713194
+          },
+          "switch": {
+            "n": 2,
+            "mean": 1.5537113460008884,
+            "lo": 0.497455294218654,
+            "hi": 2.609967397783123
+          },
+          "markov": {
+            "n": 2,
+            "mean": 1.570442579096942,
+            "lo": 0.529537752130278,
+            "hi": 2.611347406063606
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 1.576473523063164,
+            "lo": 0.5353184885555214,
+            "hi": 2.6176285575708063
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 1.5529932912987297,
+            "lo": 0.49658697479803615,
+            "hi": 2.609399607799423
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": 0.01706740719254185,
+              "lo": 0.00659620014137019,
+              "hi": 0.02753861424371351
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.009521848756569917,
+              "lo": -0.0018043701679477664,
+              "hi": 0.0208480676810876
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 0.00022354971260724055,
+              "lo": -0.0005917241618309532,
+              "hi": 0.0010388235870454343
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.0005003961111495758,
+              "lo": -0.002385519929841262,
+              "hi": 0.003386312152140414
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.047537739046635885,
+              "lo": 0.0432488292344978,
+              "hi": 0.05182664885877397
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.0025296955368129537,
+              "lo": 0.0012142032635605315,
+              "hi": 0.003845187810065376
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.0009416044147661506,
+              "lo": -2.3934178130957662e-05,
+              "hi": 0.001907143007663259
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.017672837510819717,
+              "lo": 0.0013560741023521672,
+              "hi": 0.033989600919287266
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.023703781477041497,
+              "lo": 0.007637225609552267,
+              "hi": 0.039770337344530726
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.00022354971260724055,
+              "lo": -0.0005917241618309532,
+              "hi": 0.0010388235870454343
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": -0.0007180547021589101,
+            "lo": -0.0008683194206178246,
+            "hi": -0.0005677899836999956
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.046596134631869734,
+              "lo": 0.04134168622683454,
+              "hi": 0.05185058303690493
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 1.5698371487786642,
+              "lo": 0.5230867654547042,
+              "hi": 2.616587532102624
+            },
+            "equal": {
+              "n": 2,
+              "mean": 1.5527697415861224,
+              "lo": 0.4955481512109907,
+              "hi": 2.609991331961254
+            },
+            "recent": {
+              "n": 2,
+              "mean": 1.5622915903426922,
+              "lo": 0.5163962188920783,
+              "hi": 2.6081869617933062
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 1.5529932912987297,
+              "lo": 0.49658697479803615,
+              "hi": 2.609399607799423
+            },
+            "power": {
+              "n": 2,
+              "mean": 1.553270137697272,
+              "lo": 0.49893446336313113,
+              "hi": 2.6076058120314127
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 1.6003074806327582,
+              "lo": 0.5387969804454885,
+              "hi": 2.661817980820028
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 1.5552994371229354,
+              "lo": 0.49676235447455125,
+              "hi": 2.6138365197713194
+            },
+            "switch": {
+              "n": 2,
+              "mean": 1.5537113460008884,
+              "lo": 0.497455294218654,
+              "hi": 2.609967397783123
+            },
+            "markov": {
+              "n": 2,
+              "mean": 1.570442579096942,
+              "lo": 0.529537752130278,
+              "hi": 2.611347406063606
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 1.576473523063164,
+              "lo": 0.5353184885555214,
+              "hi": 2.6176285575708063
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 1.5529932912987297,
+              "lo": 0.49658697479803615,
+              "hi": 2.609399607799423
+            }
+          }
+        },
+        "checkpoint": {
+          "last": {
+            "n": 2,
+            "mean": 0.3934437465437599,
+            "lo": 0.2513932794403552,
+            "hi": 0.5354942136471645
+          },
+          "equal": {
+            "n": 2,
+            "mean": 0.3702644915969627,
+            "lo": 0.2429684773612893,
+            "hi": 0.49756050583263606
+          },
+          "recent": {
+            "n": 2,
+            "mean": 0.385753670864463,
+            "lo": 0.24603597733518123,
+            "hi": 0.5254713643937448
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 1.5529932912987297,
+            "lo": 0.49658697479803615,
+            "hi": 2.609399607799423
+          },
+          "power": {
+            "n": 2,
+            "mean": 0.3721006101903529,
+            "lo": 0.24308974628402805,
+            "hi": 0.5011114740966778
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 0.4353558891155738,
+            "lo": 0.28499273199277,
+            "hi": 0.5857190462383777
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 0.3725277840446594,
+            "lo": 0.24547095516137768,
+            "hi": 0.49958461292794115
+          },
+          "switch": {
+            "n": 2,
+            "mean": 0.36930504959902,
+            "lo": 0.2416015974442472,
+            "hi": 0.49700850175379285
+          },
+          "markov": {
+            "n": 2,
+            "mean": 0.4004377386099669,
+            "lo": 0.25404334830046515,
+            "hi": 0.5468321289194686
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 0.4138767883269807,
+            "lo": 0.26282041266858935,
+            "hi": 0.5649331639853721
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 0.37084545056018436,
+            "lo": 0.24302033599917217,
+            "hi": 0.4986705651211966
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": 0.023179254946797206,
+              "lo": 0.00842480207906593,
+              "hi": 0.03793370781452848
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.01548917926750032,
+              "lo": 0.0030674999738919406,
+              "hi": 0.027910858561108698
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 1.1827287997017668,
+              "lo": -0.000973531034599906,
+              "hi": 2.3664311304381336
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.0018361185933902374,
+              "lo": 0.00012126892273875423,
+              "hi": 0.0035509682640417206
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.06509139751861115,
+              "lo": 0.042024254631480684,
+              "hi": 0.08815854040574161
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.002263292447696741,
+              "lo": 0.0020241070953050944,
+              "hi": 0.0025024778000883874
+            },
+            "switch": {
+              "n": 2,
+              "mean": -0.0009594419979426505,
+              "lo": -0.0013668799170420964,
+              "hi": -0.0005520040788432046
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.030173247013004223,
+              "lo": 0.011074870939175863,
+              "hi": 0.04927162308683258
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.04361229673001804,
+              "lo": 0.01985193530730006,
+              "hi": 0.06737265815273602
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.0005809589632217171,
+              "lo": 5.185863788287337e-05,
+              "hi": 0.001110059288560561
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": 1.1836882416997097,
+            "lo": -0.0004215269557567014,
+            "hi": 2.367798010355176
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.0660508395165538,
+              "lo": 0.04339113454852278,
+              "hi": 0.08871054448458482
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 0.3934437465437599,
+              "lo": 0.2513932794403552,
+              "hi": 0.5354942136471645
+            },
+            "equal": {
+              "n": 2,
+              "mean": 0.3702644915969627,
+              "lo": 0.2429684773612893,
+              "hi": 0.49756050583263606
+            },
+            "recent": {
+              "n": 2,
+              "mean": 0.385753670864463,
+              "lo": 0.24603597733518123,
+              "hi": 0.5254713643937448
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 1.5529932912987297,
+              "lo": 0.49658697479803615,
+              "hi": 2.609399607799423
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.3721006101903529,
+              "lo": 0.24308974628402805,
+              "hi": 0.5011114740966778
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.4353558891155738,
+              "lo": 0.28499273199277,
+              "hi": 0.5857190462383777
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 0.3725277840446594,
+              "lo": 0.24547095516137768,
+              "hi": 0.49958461292794115
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.36930504959902,
+              "lo": 0.2416015974442472,
+              "hi": 0.49700850175379285
+            },
+            "markov": {
+              "n": 2,
+              "mean": 0.4004377386099669,
+              "lo": 0.25404334830046515,
+              "hi": 0.5468321289194686
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 0.4138767883269807,
+              "lo": 0.26282041266858935,
+              "hi": 0.5649331639853721
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.37084545056018436,
+              "lo": 0.24302033599917217,
+              "hi": 0.4986705651211966
+            }
+          }
+        }
+      }
+    },
+    "phi_perspective": {
+      "fits": {
+        "last": {
+          "variant": "1",
+          "coeff": [
+            -0.7048802416016265,
+            0.32246396703012237
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.891286739706974
+        },
+        "equal": {
+          "variant": "all",
+          "coeff": [
+            -0.639422788471209,
+            0.6529154435965049
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.751541991676416
+        },
+        "recent": {
+          "variant": "8",
+          "coeff": [
+            -0.6775409323105581,
+            0.4986923416715409
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.827155022871613
+        },
+        "exponential": {
+          "variant": "64",
+          "coeff": [
+            -0.6413385765375851,
+            0.6510806351871119
+          ],
+          "checkpoint_gain": 0,
+          "training_mse": 4.753526040334679
+        },
+        "power": {
+          "variant": "0.25",
+          "coeff": [
+            -0.6470397876953132,
+            0.6471913837308271
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.757956411445221
+        },
+        "lag_bands": {
+          "variant": "ridge",
+          "coeff": [
+            -0.6355528099066908,
+            0.9188516405817416,
+            0.5565624070333438,
+            0.2203495212057467,
+            0.678270845949549,
+            -0.21011692213454053
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.719358859393312
+        },
+        "saturating": {
+          "variant": "1.0",
+          "coeff": [
+            -0.6386327776789364,
+            0.8406928315070608
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.754203555040675
+        },
+        "switch": {
+          "variant": "4/0.6",
+          "coeff": [
+            -0.6401320096677864,
+            0.6532790530006657
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.760526440454163
+        },
+        "markov": {
+          "variant": "0.97/2.0",
+          "coeff": [
+            -0.6940346489999436,
+            0.36803721515734045
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.885824207295724
+        },
+        "change_point": {
+          "variant": "1",
+          "coeff": [
+            -0.7048802416016265,
+            0.32246396703012237
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.891286739706974
+        },
+        "state_space": {
+          "variant": "64",
+          "coeff": [
+            -0.6413385765375851,
+            0.6510806351871119
+          ],
+          "checkpoint_gain": 0.75,
+          "training_mse": 4.753526040334679
+        }
+      },
+      "validation": {
+        "endpoint": {
+          "n": 2,
+          "mean": -0.22769758811072618,
+          "lo": -0.41544580361922623,
+          "hi": -0.03994937260222614
+        },
+        "reference_energy": {
+          "n": 2,
+          "mean": 0.023504067582961287,
+          "lo": 0.01060454241931014,
+          "hi": 0.03640359274661243
+        },
+        "wash8": {
+          "n": 2,
+          "mean": -0.6648929089994993,
+          "lo": -1.4332373078026057,
+          "hi": 0.10345148980360719
+        },
+        "wash16": {
+          "n": 2,
+          "mean": -0.19719913400152,
+          "lo": -0.9666806860500161,
+          "hi": 0.5722824180469761
+        },
+        "ordered_block": {
+          "n": 2,
+          "mean": 0.247657091611446,
+          "lo": 0.10065857392591937,
+          "hi": 0.39465560929697263
+        },
+        "ordered_alternate": {
+          "n": 2,
+          "mean": 0.3201759261270267,
+          "lo": -0.20702531510744038,
+          "hi": 0.8473771673614938
+        },
+        "reversal": {
+          "n": 2,
+          "mean": 1.5243257904954053,
+          "lo": 0.6835078760881249,
+          "hi": 2.3651437049026858
+        },
+        "oriented": 0,
+        "offsets_matched": true,
+        "passes": false,
+        "schedule": {
+          "last": {
+            "n": 2,
+            "mean": 10.20290379959871,
+            "lo": 7.593715541928567,
+            "hi": 12.812092057268853
+          },
+          "equal": {
+            "n": 2,
+            "mean": 10.535679350407921,
+            "lo": 8.083407473562122,
+            "hi": 12.98795122725372
+          },
+          "recent": {
+            "n": 2,
+            "mean": 10.351825635081537,
+            "lo": 7.848892863924285,
+            "hi": 12.85475840623879
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 10.52992453361041,
+            "lo": 8.079160663796952,
+            "hi": 12.98068840342387
+          },
+          "power": {
+            "n": 2,
+            "mean": 10.514672450792048,
+            "lo": 8.06941497821563,
+            "hi": 12.959929923368467
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 10.557606962651562,
+            "lo": 8.18126237401637,
+            "hi": 12.933951551286754
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 10.53154911425983,
+            "lo": 8.070242463335624,
+            "hi": 12.992855765184036
+          },
+          "switch": {
+            "n": 2,
+            "mean": 10.513543607918383,
+            "lo": 8.05482055530254,
+            "hi": 12.972266660534226
+          },
+          "markov": {
+            "n": 2,
+            "mean": 10.234920646777855,
+            "lo": 7.612279807027822,
+            "hi": 12.857561486527889
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 10.20290379959871,
+            "lo": 7.593715541928567,
+            "hi": 12.812092057268853
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 10.52992453361041,
+            "lo": 8.079160663796952,
+            "hi": 12.98068840342387
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": -0.3327755508092114,
+              "lo": -0.48969193163355484,
+              "hi": -0.17585916998486795
+            },
+            "recent": {
+              "n": 2,
+              "mean": -0.1838537153263835,
+              "lo": -0.234514609637837,
+              "hi": -0.13319282101493002
+            },
+            "exponential": {
+              "n": 2,
+              "mean": -0.005754816797510998,
+              "lo": -0.007262823829851328,
+              "hi": -0.004246809765170667
+            },
+            "power": {
+              "n": 2,
+              "mean": -0.02100689961587321,
+              "lo": -0.0280213038852537,
+              "hi": -0.013992495346492717
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.021927612243640482,
+              "lo": -0.053999675966966976,
+              "hi": 0.09785490045424794
+            },
+            "saturating": {
+              "n": 2,
+              "mean": -0.004130236148091271,
+              "lo": -0.013165010226497742,
+              "hi": 0.0049045379303152
+            },
+            "switch": {
+              "n": 2,
+              "mean": -0.022135742489538757,
+              "lo": -0.028586918259582816,
+              "hi": -0.015684566719494697
+            },
+            "markov": {
+              "n": 2,
+              "mean": -0.30075870363006585,
+              "lo": -0.4711276665342998,
+              "hi": -0.13038974072583187
+            },
+            "change_point": {
+              "n": 2,
+              "mean": -0.3327755508092114,
+              "lo": -0.48969193163355484,
+              "hi": -0.17585916998486795
+            },
+            "state_space": {
+              "n": 2,
+              "mean": -0.005754816797510998,
+              "lo": -0.007262823829851328,
+              "hi": -0.004246809765170667
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": 0.01638092569202776,
+            "lo": 0.008421742889643369,
+            "hi": 0.02434010849441215
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.04406335473317924,
+              "lo": -0.03831510924747228,
+              "hi": 0.12644181871383076
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 10.20290379959871,
+              "lo": 7.593715541928567,
+              "hi": 12.812092057268853
+            },
+            "equal": {
+              "n": 2,
+              "mean": 10.535679350407921,
+              "lo": 8.083407473562122,
+              "hi": 12.98795122725372
+            },
+            "recent": {
+              "n": 2,
+              "mean": 10.351825635081537,
+              "lo": 7.848892863924285,
+              "hi": 12.85475840623879
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 10.52992453361041,
+              "lo": 8.079160663796952,
+              "hi": 12.98068840342387
+            },
+            "power": {
+              "n": 2,
+              "mean": 10.514672450792048,
+              "lo": 8.06941497821563,
+              "hi": 12.959929923368467
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 10.557606962651562,
+              "lo": 8.18126237401637,
+              "hi": 12.933951551286754
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 10.53154911425983,
+              "lo": 8.070242463335624,
+              "hi": 12.992855765184036
+            },
+            "switch": {
+              "n": 2,
+              "mean": 10.513543607918383,
+              "lo": 8.05482055530254,
+              "hi": 12.972266660534226
+            },
+            "markov": {
+              "n": 2,
+              "mean": 10.234920646777855,
+              "lo": 7.612279807027822,
+              "hi": 12.857561486527889
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 10.20290379959871,
+              "lo": 7.593715541928567,
+              "hi": 12.812092057268853
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 10.52992453361041,
+              "lo": 8.079160663796952,
+              "hi": 12.98068840342387
+            }
+          }
+        },
+        "checkpoint": {
+          "last": {
+            "n": 2,
+            "mean": 3.549554787707807,
+            "lo": 3.388763806302569,
+            "hi": 3.7103457691130446
+          },
+          "equal": {
+            "n": 2,
+            "mean": 3.6420948852963093,
+            "lo": 3.4246190442887707,
+            "hi": 3.859570726303848
+          },
+          "recent": {
+            "n": 2,
+            "mean": 3.579106617324797,
+            "lo": 3.387890137284163,
+            "hi": 3.7703230973654307
+          },
+          "exponential": {
+            "n": 2,
+            "mean": 10.52992453361041,
+            "lo": 8.079160663796952,
+            "hi": 12.98068840342387
+          },
+          "power": {
+            "n": 2,
+            "mean": 3.6511871839883314,
+            "lo": 3.4193371040593643,
+            "hi": 3.883037263917299
+          },
+          "lag_bands": {
+            "n": 2,
+            "mean": 3.7810205619103403,
+            "lo": 3.4075816157365963,
+            "hi": 4.154459508084084
+          },
+          "saturating": {
+            "n": 2,
+            "mean": 3.6342082417235537,
+            "lo": 3.4267300930812077,
+            "hi": 3.8416863903658998
+          },
+          "switch": {
+            "n": 2,
+            "mean": 3.661565629120571,
+            "lo": 3.436711750008661,
+            "hi": 3.8864195082324815
+          },
+          "markov": {
+            "n": 2,
+            "mean": 3.5371731021027233,
+            "lo": 3.4307508205056747,
+            "hi": 3.643595383699772
+          },
+          "change_point": {
+            "n": 2,
+            "mean": 3.549554787707807,
+            "lo": 3.388763806302569,
+            "hi": 3.7103457691130446
+          },
+          "state_space": {
+            "n": 2,
+            "mean": 3.6425322246930474,
+            "lo": 3.42265889421025,
+            "hi": 3.8624055551758447
+          },
+          "relative_to_equal": {
+            "last": {
+              "n": 2,
+              "mean": -0.09254009758850246,
+              "lo": -0.1492249571908033,
+              "hi": -0.035855237986201605
+            },
+            "recent": {
+              "n": 2,
+              "mean": -0.06298826797151236,
+              "lo": -0.0892476289384172,
+              "hi": -0.036728907004607514
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 6.887829648314101,
+              "lo": 4.219589937493104,
+              "hi": 9.556069359135098
+            },
+            "power": {
+              "n": 2,
+              "mean": 0.009092298692022327,
+              "lo": -0.005281940229406423,
+              "hi": 0.023466537613451077
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 0.138925676614031,
+              "lo": -0.017037428552174383,
+              "hi": 0.29488878178023636
+            },
+            "saturating": {
+              "n": 2,
+              "mean": -0.007886643572755592,
+              "lo": -0.017884335937948137,
+              "hi": 0.0021110487924369536
+            },
+            "switch": {
+              "n": 2,
+              "mean": 0.019470743824261838,
+              "lo": 0.012092705719890073,
+              "hi": 0.026848781928633603
+            },
+            "markov": {
+              "n": 2,
+              "mean": -0.10492178319358603,
+              "lo": -0.21597534260407603,
+              "hi": 0.0061317762169039725
+            },
+            "change_point": {
+              "n": 2,
+              "mean": -0.09254009758850246,
+              "lo": -0.1492249571908033,
+              "hi": -0.035855237986201605
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 0.0004373393967380679,
+              "lo": -0.001960150078520684,
+              "hi": 0.0028348288719968195
+            }
+          },
+          "exp_minus_switch": {
+            "n": 2,
+            "mean": 6.868358904489839,
+            "lo": 4.19274115556447,
+            "hi": 9.543976653415209
+          },
+          "development_selected": {
+            "continuous": "lag_bands",
+            "discrete": "switch",
+            "continuous_minus_discrete": {
+              "n": 2,
+              "mean": 0.11945493278976915,
+              "lo": -0.029130134272064456,
+              "hi": 0.26803999985160276
+            }
+          },
+          "natural_subset": {
+            "last": {
+              "n": 2,
+              "mean": 3.549554787707807,
+              "lo": 3.388763806302569,
+              "hi": 3.7103457691130446
+            },
+            "equal": {
+              "n": 2,
+              "mean": 3.6420948852963093,
+              "lo": 3.4246190442887707,
+              "hi": 3.859570726303848
+            },
+            "recent": {
+              "n": 2,
+              "mean": 3.579106617324797,
+              "lo": 3.387890137284163,
+              "hi": 3.7703230973654307
+            },
+            "exponential": {
+              "n": 2,
+              "mean": 10.52992453361041,
+              "lo": 8.079160663796952,
+              "hi": 12.98068840342387
+            },
+            "power": {
+              "n": 2,
+              "mean": 3.6511871839883314,
+              "lo": 3.4193371040593643,
+              "hi": 3.883037263917299
+            },
+            "lag_bands": {
+              "n": 2,
+              "mean": 3.7810205619103403,
+              "lo": 3.4075816157365963,
+              "hi": 4.154459508084084
+            },
+            "saturating": {
+              "n": 2,
+              "mean": 3.6342082417235537,
+              "lo": 3.4267300930812077,
+              "hi": 3.8416863903658998
+            },
+            "switch": {
+              "n": 2,
+              "mean": 3.661565629120571,
+              "lo": 3.436711750008661,
+              "hi": 3.8864195082324815
+            },
+            "markov": {
+              "n": 2,
+              "mean": 3.5371731021027233,
+              "lo": 3.4307508205056747,
+              "hi": 3.643595383699772
+            },
+            "change_point": {
+              "n": 2,
+              "mean": 3.549554787707807,
+              "lo": 3.388763806302569,
+              "hi": 3.7103457691130446
+            },
+            "state_space": {
+              "n": 2,
+              "mean": 3.6425322246930474,
+              "lo": 3.42265889421025,
+              "hi": 3.8624055551758447
+            }
+          }
+        }
+      }
+    }
+  },
+  "cutoffs": {
+    "practical_accuracy": 0.65,
+    "recognition": 0.7,
+    "min_check_delta": 0.1,
+    "behavior_r": 0.35,
+    "validity": 0.9,
+    "flip": 0.15,
+    "behavior_relative_gain": 0.05,
+    "temporal_endpoint": 0.75,
+    "reconstruction_rank": 4
+  },
+  "rationale": {
+    "qwen": {
+      "horizon": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.9976592394779249,
+            "lo": 0.9929969234457448,
+            "hi": 0.999995068555193
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.08766770771280746,
+            "lo": 0.03557335188542485,
+            "hi": 0.13976206354019008
+          },
+          "correlation": 0.15989043179923662,
+          "valid": 1.0,
+          "flips": 0.125,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.8774645284101054,
+            "lo": 0.7568948849788295,
+            "hi": 0.9980341718413812
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.06462609799921057,
+            "lo": 0.05018211306388998,
+            "hi": 0.07907008293453116
+          },
+          "correlation": 1.0,
+          "valid": 1.0,
+          "flips": 0.0625,
+          "recognition_pass": true,
+          "behavior_reliable": true
+        },
+        "predictors": {
+          "z": {
+            "reg": 10.0,
+            "cv_loss": 0.015606221190189108
+          },
+          "rec": {
+            "reg": 10.0,
+            "cv_loss": 0.01459631985154652
+          }
+        }
+      },
+      "beneficiary": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.9999860117640215,
+            "lo": 0.9999674589381609,
+            "hi": 0.9999980535205053
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.09839730846312245,
+            "lo": 0.0670051028240501,
+            "hi": 0.13344304944040078
+          },
+          "correlation": -0.036404532710530096,
+          "valid": 1.0,
+          "flips": 0.25,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.9849870391183245,
+            "lo": 0.9701793853435019,
+            "hi": 0.9997946928931472
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.0023517193944780964,
+            "lo": 0.0020444304023075136,
+            "hi": 0.0026590083866486793
+          },
+          "correlation": -1.0,
+          "valid": 1.0,
+          "flips": 0.1875,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "predictors": {
+          "z": {
+            "reg": 10.0,
+            "cv_loss": 0.013629633693313534
+          },
+          "rec": {
+            "reg": 10.0,
+            "cv_loss": 0.013146913135877004
+          }
+        }
+      },
+      "uncertainty": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.9999998369795974,
+            "lo": 0.9999996109457581,
+            "hi": 0.9999999956610226
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.30713138665073947,
+            "lo": 0.28691076170325736,
+            "hi": 0.3273520115982215
+          },
+          "correlation": -0.803781373514929,
+          "valid": 1.0,
+          "flips": 0.5,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.9999999354288226,
+            "lo": 0.999999873411337,
+            "hi": 0.9999999974463082
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.2050714085739102,
+            "lo": 0.13787730489507244,
+            "hi": 0.272265512252748
+          },
+          "correlation": 0.9999999999999999,
+          "valid": 1.0,
+          "flips": 0.4375,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "predictors": {
+          "z": {
+            "reg": 0.1,
+            "cv_loss": 0.09041277172021846
+          },
+          "rec": {
+            "reg": 0.1,
+            "cv_loss": 0.09796461424774394
+          }
+        }
+      }
+    },
+    "phi": {
+      "horizon": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 0.8125,
+            "lo": 0.75,
+            "hi": 0.9375
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.7005969911179928,
+            "lo": 0.6539841191142876,
+            "hi": 0.7472098631216979
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.0055160066176568046,
+            "lo": 0.004236103589482065,
+            "hi": 0.006564307346813375
+          },
+          "correlation": -0.6618836102693764,
+          "valid": 0.59375,
+          "flips": 0.0,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.2400791469267032,
+            "lo": 0.20717425199618772,
+            "hi": 0.2729840418572187
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.006422536793715489,
+            "lo": 0.00362800303696581,
+            "hi": 0.009217070550465167
+          },
+          "correlation": -1.0,
+          "valid": 0.5,
+          "flips": 0.0,
+          "recognition_pass": false,
+          "behavior_reliable": false
+        },
+        "predictors": {
+          "z": {
+            "reg": 10.0,
+            "cv_loss": 4.0171728383632244e-05
+          },
+          "rec": {
+            "reg": 10.0,
+            "cv_loss": 3.977869435371164e-05
+          }
+        }
+      },
+      "beneficiary": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.9958658441101448,
+            "lo": 0.9937851895472913,
+            "hi": 0.9976144188869098
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.20922254786918482,
+            "lo": 0.16893078638730347,
+            "hi": 0.24951430935106617
+          },
+          "correlation": -0.4223914325928269,
+          "valid": 1.0,
+          "flips": 0.125,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0.875,
+            "lo": 0.75,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.6102845876275005,
+            "lo": 0.5408338851810475,
+            "hi": 0.6797352900739536
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.41426503454443125,
+            "lo": 0.39953279211332104,
+            "hi": 0.42899727697554146
+          },
+          "correlation": 1.0000000000000002,
+          "valid": 1.0,
+          "flips": 0.0625,
+          "recognition_pass": true,
+          "behavior_reliable": true
+        },
+        "predictors": {
+          "z": {
+            "reg": 1.0,
+            "cv_loss": 0.050930014997996716
+          },
+          "rec": {
+            "reg": 0.1,
+            "cv_loss": 0.04880513985475933
+          }
+        }
+      },
+      "uncertainty": {
+        "development": {
+          "accuracy": {
+            "n": 4,
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 4,
+            "mean": 0.7546662353364765,
+            "lo": 0.7384437827123591,
+            "hi": 0.780176464460012
+          },
+          "choice_delta": {
+            "n": 4,
+            "mean": 0.3316239922508894,
+            "lo": 0.3033070803957865,
+            "hi": 0.38297528286489146
+          },
+          "correlation": 0.48640664079842844,
+          "valid": 1.0,
+          "flips": 0.6875,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "validation": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0.875,
+            "lo": 0.75,
+            "hi": 1.0
+          },
+          "delta": {
+            "n": 2,
+            "mean": 0.7062454363448919,
+            "lo": 0.704542135466993,
+            "hi": 0.7079487372227908
+          },
+          "choice_delta": {
+            "n": 2,
+            "mean": 0.2910069396261173,
+            "lo": 0.24485862255588006,
+            "hi": 0.33715525669635454
+          },
+          "correlation": 1.0000000000000002,
+          "valid": 1.0,
+          "flips": 0.6875,
+          "recognition_pass": true,
+          "behavior_reliable": false
+        },
+        "predictors": {
+          "z": {
+            "reg": 10.0,
+            "cv_loss": 0.11268926683049557
+          },
+          "rec": {
+            "reg": 1.0,
+            "cv_loss": 0.11366549126433409
+          }
+        }
+      }
+    }
+  },
+  "bivariate_validation": {
+    "qwen_ordinary": {
+      "rollout_transition": {
+        "n": 2,
+        "mean": 0.023752137232701327,
+        "lo": 0.011824467750445648,
+        "hi": 0.035679806714957005
+      },
+      "rollout_persistence": {
+        "n": 2,
+        "mean": 0.3854624089317904,
+        "lo": 0.36627484060092264,
+        "hi": 0.4046499772626582
+      },
+      "rollout_input_only": {
+        "n": 2,
+        "mean": 0.024052165314706966,
+        "lo": 0.01490856533304212,
+        "hi": 0.03319576529637181
+      },
+      "rollout_reset": {
+        "n": 2,
+        "mean": 0.3854624089317904,
+        "lo": 0.36627484060092264,
+        "hi": 0.4046499772626582
+      },
+      "checkpoint_transition": {
+        "n": 2,
+        "mean": 0.02107809204918946,
+        "lo": 0.009569613936717692,
+        "hi": 0.03258657016166123
+      },
+      "checkpoint_persistence": {
+        "n": 2,
+        "mean": 0.1133622297466752,
+        "lo": 0.09869628172236063,
+        "hi": 0.1280281777709898
+      },
+      "checkpoint_input_only": {
+        "n": 2,
+        "mean": 0.024052165314706966,
+        "lo": 0.01490856533304212,
+        "hi": 0.03319576529637181
+      },
+      "checkpoint_reset": {
+        "n": 2,
+        "mean": 0.3854624089317904,
+        "lo": 0.36627484060092264,
+        "hi": 0.4046499772626582
+      },
+      "rollout_over_persistence": {
+        "n": 2,
+        "mean": 0.3617102716990891,
+        "lo": 0.354450372850477,
+        "hi": 0.3689701705477012
+      },
+      "rollout_over_input_only": {
+        "n": 2,
+        "mean": 0.0003000280820056392,
+        "lo": -0.0024840414185851936,
+        "hi": 0.003084097582596472
+      },
+      "rollout_over_reset": {
+        "n": 2,
+        "mean": 0.3617102716990891,
+        "lo": 0.354450372850477,
+        "hi": 0.3689701705477012
+      },
+      "checkpoint_over_persistence": {
+        "n": 2,
+        "mean": 0.09228413769748575,
+        "lo": 0.08912666778564293,
+        "hi": 0.09544160760932857
+      },
+      "checkpoint_over_input_only": {
+        "n": 2,
+        "mean": 0.0029740732655175054,
+        "lo": 0.0006091951347105828,
+        "hi": 0.005338951396324428
+      },
+      "checkpoint_over_reset": {
+        "n": 2,
+        "mean": 0.364384316882601,
+        "lo": 0.35670522666420496,
+        "hi": 0.372063407100997
+      },
+      "spectral_radius": 0.7279580850188395
+    },
+    "qwen_perspective": {
+      "rollout_transition": {
+        "n": 2,
+        "mean": 0.0217475857641314,
+        "lo": 0.018605570794797813,
+        "hi": 0.024889600733464988
+      },
+      "rollout_persistence": {
+        "n": 2,
+        "mean": 0.5483416189049208,
+        "lo": 0.5134514777556819,
+        "hi": 0.5832317600541597
+      },
+      "rollout_input_only": {
+        "n": 2,
+        "mean": 0.03639250131065602,
+        "lo": 0.03320669720384514,
+        "hi": 0.03957830541746691
+      },
+      "rollout_reset": {
+        "n": 2,
+        "mean": 0.5483416189049208,
+        "lo": 0.5134514777556819,
+        "hi": 0.5832317600541597
+      },
+      "checkpoint_transition": {
+        "n": 2,
+        "mean": 0.0178483114864614,
+        "lo": 0.017300205299284,
+        "hi": 0.018396417673638803
+      },
+      "checkpoint_persistence": {
+        "n": 2,
+        "mean": 0.11472248964384177,
+        "lo": 0.10778680110622597,
+        "hi": 0.12165817818145755
+      },
+      "checkpoint_input_only": {
+        "n": 2,
+        "mean": 0.03639250131065602,
+        "lo": 0.03320669720384514,
+        "hi": 0.03957830541746691
+      },
+      "checkpoint_reset": {
+        "n": 2,
+        "mean": 0.5483416189049208,
+        "lo": 0.5134514777556819,
+        "hi": 0.5832317600541597
+      },
+      "rollout_over_persistence": {
+        "n": 2,
+        "mean": 0.5265940331407893,
+        "lo": 0.4948459069608841,
+        "hi": 0.5583421593206946
+      },
+      "rollout_over_input_only": {
+        "n": 2,
+        "mean": 0.014644915546524626,
+        "lo": 0.01460112640904733,
+        "hi": 0.014688704684001921
+      },
+      "rollout_over_reset": {
+        "n": 2,
+        "mean": 0.5265940331407893,
+        "lo": 0.4948459069608841,
+        "hi": 0.5583421593206946
+      },
+      "checkpoint_over_persistence": {
+        "n": 2,
+        "mean": 0.09687417815738036,
+        "lo": 0.09048659580694197,
+        "hi": 0.10326176050781874
+      },
+      "checkpoint_over_input_only": {
+        "n": 2,
+        "mean": 0.018544189824194625,
+        "lo": 0.015906491904561143,
+        "hi": 0.021181887743828107
+      },
+      "checkpoint_over_reset": {
+        "n": 2,
+        "mean": 0.5304933074184595,
+        "lo": 0.4961512724563979,
+        "hi": 0.5648353423805209
+      },
+      "spectral_radius": 0.6157883811541489
+    },
+    "phi_ordinary": {
+      "rollout_transition": {
+        "n": 2,
+        "mean": 0.004649536768318557,
+        "lo": 0.0035127365666204353,
+        "hi": 0.0057863369700166785
+      },
+      "rollout_persistence": {
+        "n": 2,
+        "mean": 0.09905343523120436,
+        "lo": 0.08937122975984102,
+        "hi": 0.10873564070256769
+      },
+      "rollout_input_only": {
+        "n": 2,
+        "mean": 0.013128800333814373,
+        "lo": 0.010787325929320165,
+        "hi": 0.015470274738308582
+      },
+      "rollout_reset": {
+        "n": 2,
+        "mean": 0.09905343523120436,
+        "lo": 0.08937122975984102,
+        "hi": 0.10873564070256769
+      },
+      "checkpoint_transition": {
+        "n": 2,
+        "mean": 0.004124899705651761,
+        "lo": 0.003380849439940626,
+        "hi": 0.004868949971362897
+      },
+      "checkpoint_persistence": {
+        "n": 2,
+        "mean": 0.032018609281528575,
+        "lo": 0.026471836783708597,
+        "hi": 0.03756538177934855
+      },
+      "checkpoint_input_only": {
+        "n": 2,
+        "mean": 0.013128800333814373,
+        "lo": 0.010787325929320165,
+        "hi": 0.015470274738308582
+      },
+      "checkpoint_reset": {
+        "n": 2,
+        "mean": 0.09905343523120436,
+        "lo": 0.08937122975984102,
+        "hi": 0.10873564070256769
+      },
+      "rollout_over_persistence": {
+        "n": 2,
+        "mean": 0.0944038984628858,
+        "lo": 0.08585849319322059,
+        "hi": 0.10294930373255101
+      },
+      "rollout_over_input_only": {
+        "n": 2,
+        "mean": 0.008479263565495816,
+        "lo": 0.007274589362699729,
+        "hi": 0.009683937768291902
+      },
+      "rollout_over_reset": {
+        "n": 2,
+        "mean": 0.0944038984628858,
+        "lo": 0.08585849319322059,
+        "hi": 0.10294930373255101
+      },
+      "checkpoint_over_persistence": {
+        "n": 2,
+        "mean": 0.027893709575876814,
+        "lo": 0.02309098734376797,
+        "hi": 0.032696431807985656
+      },
+      "checkpoint_over_input_only": {
+        "n": 2,
+        "mean": 0.009003900628162611,
+        "lo": 0.007406476489379539,
+        "hi": 0.010601324766945685
+      },
+      "checkpoint_over_reset": {
+        "n": 2,
+        "mean": 0.0949285355255526,
+        "lo": 0.08599038031990039,
+        "hi": 0.1038666907312048
+      },
+      "spectral_radius": 0.37831928561772155
+    },
+    "phi_perspective": {
+      "rollout_transition": {
+        "n": 2,
+        "mean": 0.007011558605460539,
+        "lo": 0.006866715202447572,
+        "hi": 0.007156402008473504
+      },
+      "rollout_persistence": {
+        "n": 2,
+        "mean": 0.14468031266925707,
+        "lo": 0.1407225145824298,
+        "hi": 0.14863811075608435
+      },
+      "rollout_input_only": {
+        "n": 2,
+        "mean": 0.016431033453017527,
+        "lo": 0.013694238104035169,
+        "hi": 0.019167828801999888
+      },
+      "rollout_reset": {
+        "n": 2,
+        "mean": 0.14468031266925707,
+        "lo": 0.1407225145824298,
+        "hi": 0.14863811075608435
+      },
+      "checkpoint_transition": {
+        "n": 2,
+        "mean": 0.007257740447014008,
+        "lo": 0.0066140684972218755,
+        "hi": 0.00790141239680614
+      },
+      "checkpoint_persistence": {
+        "n": 2,
+        "mean": 0.04280103769036997,
+        "lo": 0.03869996144496471,
+        "hi": 0.04690211393577524
+      },
+      "checkpoint_input_only": {
+        "n": 2,
+        "mean": 0.016431033453017527,
+        "lo": 0.013694238104035169,
+        "hi": 0.019167828801999888
+      },
+      "checkpoint_reset": {
+        "n": 2,
+        "mean": 0.14468031266925707,
+        "lo": 0.1407225145824298,
+        "hi": 0.14863811075608435
+      },
+      "rollout_over_persistence": {
+        "n": 2,
+        "mean": 0.13766875406379653,
+        "lo": 0.13356611257395629,
+        "hi": 0.14177139555363677
+      },
+      "rollout_over_input_only": {
+        "n": 2,
+        "mean": 0.00941947484755699,
+        "lo": 0.006827522901587596,
+        "hi": 0.012011426793526384
+      },
+      "rollout_over_reset": {
+        "n": 2,
+        "mean": 0.13766875406379653,
+        "lo": 0.13356611257395629,
+        "hi": 0.14177139555363677
+      },
+      "checkpoint_over_persistence": {
+        "n": 2,
+        "mean": 0.03554329724335596,
+        "lo": 0.03079854904815857,
+        "hi": 0.04028804543855336
+      },
+      "checkpoint_over_input_only": {
+        "n": 2,
+        "mean": 0.00917329300600352,
+        "lo": 0.0057928257072290285,
+        "hi": 0.012553760304778012
+      },
+      "checkpoint_over_reset": {
+        "n": 2,
+        "mean": 0.13742257222224308,
+        "lo": 0.13410844608520792,
+        "hi": 0.1407366983592782
+      },
+      "spectral_radius": 0.40010996119360864
+    }
+  }
+}

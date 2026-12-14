@@ -1,0 +1,33 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=15in,paperheight=10.2in,left=.65in,right=.65in,top=.73in,bottom=.67in]{geometry}
+\newcommand{\Doc}{Network atlas}
+\input{style}
+\begin{document}
+\tagline{Internal network atlas \enspace / \enspace December 2026}
+{\fontsize{34}{41}\selectfont\bfseries What comes to mind next?\par}
+\deck{Named, directed concept associations after matched factual answers.}
+\plate{organic_discovery}{.65}
+\captext{Two initial cues from each of the 18 domains and up to three frequently supplied associates from each primary architecture enter this view. Arrows point from cue to response. Their width follows the pooled elicited frequency across the development temperature mixture. Blue nodes are elicited cues, and rust nodes are response-only in this view. The insets compare the observed frequencies for nurse, key and piano across architectures. The observed edge table contains every development cue and associated word.}
+
+\page{How to read the atlas}{Three quantities with different denominators}
+\begin{minipage}[t]{.47\linewidth}
+\subsection*{Absolute probability}
+For each history, query and cue, score the exact native tokens for a named answer followed by the assistant terminator. Sum the probabilities of its disjoint frozen spellings. An edge of 0.20 means one fifth of the model's response probability. Named probabilities in a row usually sum to less than one.
+\subsection*{Conditional share}
+A square network normalizes the named, non-self targets within a row. The strongest arrow can move when a previously absent word enters the menu. The revised edge table also gives the two original, unnormalized probabilities.
+\subsection*{Elicited frequency}
+A frequency counts actual unrestricted generations. Controlled temperatures, seeds, prompts and histories specify the experiment. With eight temperature-one draws, even a zero observed count is compatible with a nonzero response probability.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\subsection*{Position, size and color}
+A shared layout keeps a concept at the same location across comparisons. Node size follows incoming strength under the stated reference. For the nested menu, node color identifies a community in the 320-concept reference. Arrowheads mark the response end. A difference plot uses teal for gains and rust for losses. A signed visualization scale is identified on the corresponding page.
+\subsection*{What was evaluated}
+Three conversational priorities cross multiple new subjects and independent wordings. The same factual answer separates each history from the association query. Development, validation and held-out families serve different roles. The atlas includes 12 prospectively designated Qwen case cells and two post hoc Phi cases.
+\subsection*{Working with the graphics}
+SVGs support zoom. GEXF files retain the names, coordinates, role and signed edge attributes. CSV files support exact lookups. Distance in the layout is a rendering choice. Scientific geometry estimates use probability arrays and hidden representations.
+\end{minipage}
+\input{generated/atlas_intro}
+
+\input{generated/gallery}
+\input{generated/cases}
+\end{document}
