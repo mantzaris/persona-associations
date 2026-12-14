@@ -75,6 +75,7 @@ targets.update(
         "cue_properties.json",
         "independent_audit.json",
         "coverage.json",
+        "architecture_geometry.json",
         "provenance.json",
         "calibration/weights.npz",
         "calibration/fit.json",
@@ -96,6 +97,7 @@ subprocess.run(
 for job in (
     "calibration",
     "inference",
+    "transfer_audit",
     "secondary",
     "diagnostics",
     "controls",

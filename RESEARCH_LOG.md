@@ -270,3 +270,9 @@ Qwen3-8B could occupy the board in FP32 using file-backed slices transferred to 
 The local and remote main tips were identical at c7513f5f121dada7a4eb81ceecbfb8106d764411 at 2026-12-14T21:01:05.392664+00:00, with zero evaluation observations. The freeze binds 279 inputs. A separate archive-wide text comparison found no exact reused topic label, topic pair, or topical exchange in the new material, after checking 381 earlier situational labels, 201 earlier pairs and 2,053 distinct exchanges. The blinded local reviewers each rated 3,408 items. The independent third model decided 1,182 disagreements before the opening.
 
 The first Qwen acquisition milestone contains all 2,288 registered core cells from the 24 evaluation families assigned to temporal, eight-history and third-writer comparisons. It also covers the 16 families with alternative prompts, factual anchors and common endings. Probabilities and factual outputs are retained for every scheduled cell. The analysis continues with the full preassigned cohort on both primary checkpoints.
+
+### Full first primary checkpoint and supplementary transfer comparison
+
+The 160 assigned Qwen families completed all 3,376 registered core cells with a maximum measured allocation of 30,049 MiB and maximum recorded temperature of 84 °C. The fixed Phi allocation was running at this milestone. No held-out effect estimates had been inspected.
+
+To distinguish architecture transfer from shared schedules, an explicitly exploratory analysis applies the unchanged whole-family geometry comparison to Qwen-writer-1 versus Phi-writer-2, then reverses the evaluator architectures. Each route requires natural factual answers in its own two sets of four histories. A separate paired-family bootstrap supplies an interval for the cross-model margin correlation. This comparison was specified after the confirmatory freeze and is outside the four primary tests.

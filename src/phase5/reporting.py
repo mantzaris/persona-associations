@@ -838,6 +838,8 @@ def run(args, device):
         ),
     )
     cr = sec["cross"]
+    transfer = read(OUT / "architecture_geometry.json")
+    mc = transfer["margin_correlation"]
     ct = []
     for route in ("qwen-to-phi", "phi-to-qwen"):
         for k in (2, 4, 8):
@@ -858,6 +860,7 @@ def run(args, device):
         "architecture",
         para(
             f"The FP32 margins correlated {num(cr['margin_correlation'])} across {cr['n']} mutually eligible families, with leave-one-family range [{num(cr['loo'][0])}, {num(cr['loo'][1])}]. Their signs agreed in {esc(pct(cr['agreement']['mean']))}. The earlier exploratory margin correlation was 0.468. The NeMo six-cue blocked comparison recovered {nr['wins']}/{nr['n']} under BF16.",
+            f"The whole-family 95\\% interval for the cross-model margin correlation was [{num(mc['lo'])}, {num(mc['hi'])}]. An exploratory cross-check added during acquisition compared same-family cross-model geometry against other families under the identical registered schedule and domain strata. The Qwen-to-Phi excess was {ci(transfer['transfer']['qwen-to-phi']['gain'])}. The Phi-to-Qwen excess was {ci(transfer['transfer']['phi-to-qwen']['gain'])}. These estimates are outside the four-test family.",
             f"The average cross-model named-edge contrast correlation was {ci(cr['edge'])}. Agreement between the two model-specific RDMs averaged {ci(cr['rdm'])}. Each statistic uses the same topics on both models.",
             table(
                 [
@@ -1071,7 +1074,7 @@ def run(args, device):
                 ],
                 checks,
             ),
-            "Every natural and supplied history preserves the registered native input alignment within its schedule. Full-vocabulary logits at a shared native prefix define one conditional distribution. The named complete events and disjoint first-token remainder bins conserve mass. An independent teacher-forcing path scores the actual native suffix, including termination, for two cues across eight contexts per audit family.",
+            "Every natural and supplied history preserves the registered native input alignment within its schedule. Full-vocabulary logits at a shared native prefix define one conditional distribution. The named complete events and disjoint first-token remainder bins conserve mass. The acquisition checks both negative remainder mass and deviations of the total from one against its numerical tolerance. Only a negative residual within two parts in a trillion of zero is clipped before a square root. Named probabilities keep their absolute scale. An independent teacher-forcing path scores the actual native suffix, including termination, for two cues across eight contexts per audit family.",
             f"The compact core archive retains {len(excluded)} noncanonical factual responses across the two FP32 checkpoints, including supplementary contexts. The independent affinity formula, exact binomial recurrence and second permutation implementation reproduced the four primary decisions. Prior release manifests were checked before acquisition and at final verification.",
             "On the NeMo development audit, independent native teacher forcing differed by up to 3.49 percentage points and alternate cache layouts by 4.11 points on individual responses. The 16-family NeMo cohort also has one family per neutral schedule before exclusions. Its raw RDM association is descriptive. Its design supplies no matched-family null within schedule. The optional Qwen3-8B FP32 pilot loaded every parameter on the GPU and exhausted working memory during the assay.",
             "All subject inference and scientific computation used the external RTX 5000 Ada. One large model occupied the device at a time. Local LaTeX and Gephi generated the publication artifacts. Rebuild instructions and a machine-readable receipt accompany the release.",
