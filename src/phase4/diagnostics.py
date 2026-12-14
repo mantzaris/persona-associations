@@ -11,6 +11,7 @@ from .design import LAGS
 
 def extended_diagnostics(result, cal, diag):
     panel = read(OUT / "panel.json")["words"]
+    exclusions = []
     rows = []
     context = []
     laws = []
@@ -20,6 +21,19 @@ def extended_diagnostics(result, cal, diag):
         eps = cal[m]["precision"]["per_edge_max"]
         time_rows = []
         for g in getgroup(m, "evaluation"):
+            for row in g.meta["rows"]:
+                if not row["factual"]["exact"]:
+                    exclusions.append(
+                        dict(
+                            model=m,
+                            family=g.f["id"],
+                            **{k: row[k] for k in ("arm", "r", "lag", "anchor", "prompt", "suffix")},
+                            generated=row["factual"]["text"],
+                            generated_ids=row["factual"]["ids"],
+                            expected_ids=row["factual"]["expected"],
+                            terminated=row["factual"]["stopped"],
+                        )
+                    )
             if not g.eligible():
                 continue
             for r in (0, 1):
@@ -216,6 +230,7 @@ def extended_diagnostics(result, cal, diag):
                 mean_common=float(torch.stack(shared).mean()),
                 cells=len(rr),
             )
+    write_rows(OUT / "factual_exclusions.csv", exclusions)
     write_rows(OUT / "exposure_directions.csv", exposures)
     write_rows(OUT / "temporal_model_profiles.csv", profile)
     write_rows(OUT / "conditional_probabilities.csv", rows)

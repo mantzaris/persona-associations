@@ -453,9 +453,9 @@ if any(S[m]["access"] for m in P):
             ],
         )
         + info(
-            "Full-access validated families: "
+            "Validated families with a natural factual match under full access: "
             + ", ".join(L[m] + " " + str(S[m]["access"].get("full", {}).get("n", 0)) + "/8" for m in P)
-            + ". Each method’s naturally correct factual-answer count and paired reduction from full access accompany the data."
+            + ". Rows use families with exact factual digits in the method and full access. All validated supplied-digit results remain available separately."
         ),
     )
     write("access_figure", r"\plate{access_routes}{.285}")
@@ -617,6 +617,19 @@ write(
 )
 
 
+ranks = read("rank_verification.json")
+write(
+    "sampling_natural",
+    "Retaining only exact natural-anchor draws left "
+    + ", ".join(f"{L[m]} {S[m]['sampling_natural_draws']:,}" for m in M)
+    + " draws. Their mean family-level hit-minus-prediction gaps were "
+    + ", ".join(ci(S[m]["sampling_natural_gap"], 100, 2) for m in M)
+    + " pp, respectively.",
+)
+write(
+    "rank_fixture",
+    f"A separate CUDA lattice check enumerated {ranks['total_allocation_comparisons']:,} admissible allocation and rank comparisons, including exact ties. Both fixed-event and open-label certificates agreed with the adverse completions.",
+)
 ordinary = [D[m]["material_sensitivity"]["ordinary_authored_pairs"]["excess"] for m in P]
 write(
     "sensitivity",
@@ -688,6 +701,25 @@ def atlas_document():
             else:
                 rr = [z for z in cases if z["selection"].startswith("post hoc")]
                 body += [page("Post hoc ledger", "What the three extremes actually measured")]
+            if fid in fam:
+                for model in M:
+                    z = next(z for z in rr if z["model"] == model)
+                    misses = [
+                        f"{lab} ({tex(word)})"
+                        for lab, word, ok in zip(
+                            ("AB1", "BA1", "AB2", "BA2"), z["answers"], z["natural_anchor"]
+                        )
+                        if not ok
+                    ]
+                    if misses:
+                        body.append(
+                            info(
+                                L[model]
+                                + " generated "
+                                + ", ".join(misses)
+                                + ". The corresponding association cells use the supplied canonical digit."
+                            )
+                        )
             head = [
                 "Model and family",
                 "Cue",

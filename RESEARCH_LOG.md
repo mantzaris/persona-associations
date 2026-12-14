@@ -220,3 +220,7 @@ Locked 114 inputs before any held-out response at 2026-12-14T18:02:53+00:00. The
 ### First full held-out FP32 cohort
 
 GitHub and local main matched c67c5515103e0ffeb08e03b75d60e433b14a6717 before evaluation. Qwen completed all 32 families. 928 of 928 full history cells produced the exact required digit and terminator. All eight assigned neutral lags are retained in the 16 temporal families. The seven existing host material/device contracts passed.
+
+### All primary outcomes and independent reconstruction
+
+All 72 planned architecture-by-topic cohorts were acquired. Qwen matched 928/928 natural factual cells, Phi 883/928, and NeMo 232/232. Phi’s 45 exceptions all generated “Four.” rather than the registered digit 4. Four of its primary families were excluded. Natural and supplied measurements were retained. The six Holm tests all failed. Mean coarsened block versus control TV was 3.091 versus 2.576 percentage points on Qwen and 2.627 versus 2.361 on Phi. Cross-wording order matching recovered 22/32 and 20/28, with adjusted p=0.1253 and 0.1071. The checkpoint update beat both forecast baselines on average, while persistence above the matched control failed the joint criterion. The independent exact binomial recurrence and raw-vector forecast reconstruction reproduced all six decisions. The two primary raw-effect gates opened the held-out attention experiments.

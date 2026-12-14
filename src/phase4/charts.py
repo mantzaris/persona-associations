@@ -233,7 +233,15 @@ def run(result, secondary, cal):
         x = [100 * float(z["panel_pred"]) for z in rr]
         y = [100 * float(z["panel_hit"]) for z in rr]
         ax.plot([0, 100], [0, 100], c=GREY, lw=0.9)
-        ax.scatter(x, y, s=48, color=MODEL_COL[m], edgecolors="white")
+        ax.scatter(
+            x,
+            y,
+            s=48,
+            facecolors=[
+                MODEL_COL[m] if int(z["natural_draws"]) == int(z["draws"]) else "white" for z in rr
+            ],
+            edgecolors=MODEL_COL[m],
+        )
         ax.set(
             xlim=(0, 100),
             ylim=(0, 100),
@@ -247,7 +255,7 @@ def run(result, secondary, cal):
         "unrestricted_check",
         "Do independent draws land in the measured events?",
         "Response sampling",
-        "Each dot pools 192 fresh temperature-one draws within one held-out family, across six cues, two wordings and two block orders. A hit must have a registered native surface and terminator. The diagonal shows exact agreement; binomial sampling variation remains even for a fixed model law.",
+        "Each dot pools 192 fresh temperature-one draws within one held-out family, across six cues, two wordings and two block orders. An open point includes some supplied factual digits. A hit must have a registered native surface and terminator. The diagonal shows exact agreement; binomial sampling variation remains even for a fixed model law.",
         f,
     )
     f, axes = grid(2, 4.7)

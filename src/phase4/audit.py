@@ -21,6 +21,9 @@ def exact_tail(values):
 
 
 def audit(args, device):
+    from .rank_verification import verify
+
+    verify(device)
     result = read(OUT / "findings.json")
     cal = read(OUT / "calibration.json")["models"]
     features = history_features()

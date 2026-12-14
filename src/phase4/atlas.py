@@ -411,7 +411,10 @@ def mechanism(cards, add, secondary):
             vals = [
                 float(r["tv"]) * 100
                 for r in rows
-                if r["model"] == m and r["method"] == k and r["valid"] == "True"
+                if r["model"] == m
+                and r["method"] == k
+                and r["valid"] == "True"
+                and r["paired_natural"] == "True"
             ]
             ax.scatter(vals, [j + 0.1] * len(vals), color=GREY, s=9, alpha=0.55)
             interval(ax, j, secondary[m]["access"].get(k), MODEL_COL[m], 100, True)
@@ -428,7 +431,7 @@ def mechanism(cards, add, secondary):
         "access_routes",
         "When does a later token need the earlier text?",
         "Attention intervention",
-        "Early keys span the four displaced exchanges. Blocking them during the common suffix still permits the later probe to read them. Blocking only at the probe still permits information to travel through contextualized suffix tokens. Gray marks are validated individual families. Color gives family mean and bootstrap interval. Removal changes position, while neutral replacement preserves the original positions.",
+        "Early keys span the four displaced exchanges. Blocking them during the common suffix still permits the later probe to read them. Blocking only at the probe still permits information to travel through contextualized suffix tokens. Gray marks are validated families that produced the exact factual digit under both the intervention and full access. Color gives family mean and bootstrap interval. Removal changes position, while neutral replacement preserves the original positions.",
     )
     f, axes = grid(2, 3.8)
     names = [
@@ -454,7 +457,7 @@ def mechanism(cards, add, secondary):
         "activation_controls",
         "Replacing one factual-answer representation",
         "Activation replacement",
-        "A middle-layer residual at the identical answer token was replaced by the opposite order’s residual. The score measures reduction in TV distance to that donor’s output. Identity and norm-matched random replacements and the same displacement at another position provide controls. Each interval resamples validated held-out families.",
+        "A middle-layer residual at the identical answer token was replaced by the opposite order’s residual. The score measures reduction in TV distance to that donor’s output. Identity and norm-matched random replacements and the same displacement at another position provide controls. Each interval resamples validated held-out families with the exact natural factual digit.",
     )
 
 
@@ -489,7 +492,12 @@ def galleries(cards, add):
             "case_" + family["id"],
             topics[0].upper() + topics[1:],
             "Prospectively assigned case " + family["id"],
-            "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.",
+            "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel."
+            + (
+                " Some factual digits were supplied after a noncanonical natural response; the ledger identifies their cells."
+                if any(not all(z["natural_anchor"]) for z in group)
+                else ""
+            ),
         )
     f, axes = grid(3, 4.45)
     for ax, z in zip(axes[0], [r for r in cases if r["selection"].startswith("post hoc")]):

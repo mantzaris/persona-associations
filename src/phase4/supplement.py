@@ -25,6 +25,7 @@ def sampling(m, panel):
         wide = []
         legible = []
         terminal = []
+        natural = []
         for d in record["records"]:
             c = d["cue"]
             seq = tuple(d["ids"])
@@ -34,13 +35,18 @@ def sampling(m, panel):
             wide.append(seq in organic)
             legible.append(canonical(d["text"]) in union)
             terminal.append(d["stop"])
+            natural.append(g.meta["rows"][g.ix(d["arm"], d["r"])]["factual"]["exact"])
         observed = tensor(hits).mean()
         pred = torch.stack(probs).mean()
+        mask = tensor(natural, torch.bool)
+        gap = tensor(hits) - torch.stack(probs)
         rows.append(
             dict(
                 model=m,
                 family=f["id"],
                 draws=len(hits),
+                natural_draws=int(mask.sum()),
+                natural_gap=float(gap[mask].mean()) if mask.any() else None,
                 panel_hit=float(observed),
                 panel_pred=float(pred),
                 hit_minus_pred=float(observed - pred),
@@ -72,6 +78,7 @@ def coverage(m, panel):
                     family=f["id"],
                     arm=arm,
                     cue=c,
+                    natural_anchor=rec["factual"]["exact"],
                     initial_k=k,
                     scored_k=len(x),
                     initial_mass=float(x[:k].sum()),
@@ -117,6 +124,7 @@ def access(m):
         x = load_arrays(st.with_suffix(".npz"))
         full = x["full_p"]
         displacement = full[0] - full[1]
+        full_exact = all(row["answer"]["exact"] for row in meta["rows"] if row["method"] == "full")
         for k in (
             "full",
             "remove",
@@ -137,6 +145,7 @@ def access(m):
                     method=k,
                     valid=meta.get("instrument_valid", True),
                     exact=factual,
+                    paired_natural=full_exact and factual,
                     tv=float(z["tv"].mean()),
                     R=float(z["R"].mean()),
                     scale_along_full=float(
@@ -156,6 +165,8 @@ def access(m):
                     family=f["id"],
                     method="patch_" + k,
                     valid=meta.get("instrument_valid", True),
+                    exact=full_exact,
+                    paired_natural=full_exact,
                     gain_toward_donor=float(benefit),
                     patch_layer=meta["patches"][0]["layer"],
                 )
@@ -178,6 +189,7 @@ def examples(panel, cal):
                 measurements = []
                 greedy = []
                 answers = []
+                exact = []
                 for r in (0, 1):
                     for arm in ("AB", "BA"):
                         path = OUT / "examples" / m / f"{f['id']}_{r}_{arm}"
@@ -185,6 +197,7 @@ def examples(panel, cal):
                         measurements.append(load_arrays(path.with_suffix(".npz"))["p"])
                         greedy.append(meta["greedy"])
                         answers.append(meta["factual"]["text"])
+                        exact.append(meta["factual"]["exact"])
                 vals = torch.stack(measurements)
                 for c in groups[i]:
                     j = CFG["extended"].index(c)
@@ -202,6 +215,7 @@ def examples(panel, cal):
                             mass=pv.sum(1).tolist(),
                             greedy=[v[j]["text"] for v in greedy],
                             answers=answers,
+                            natural_anchor=exact,
                             error=cal[m]["precision"]["per_edge_max"],
                         )
                     )
@@ -282,11 +296,13 @@ def compute():
         for method in dict.fromkeys(r["method"] for r in mech):
             eligible = [z for z in mech if z["method"] == method and z["valid"]]
             col = "gain_toward_donor" if method.startswith("patch_") else "tv"
-            am[method] = stat([z[col] for z in eligible])
+            natural = [z for z in eligible if z["paired_natural"]]
+            am[method] = stat([z[col] for z in natural])
+            am[method]["all_valid_supplied"] = stat([z[col] for z in eligible])
             if col == "tv":
                 baseline = {r["family"]: r["tv"] for r in mech if r["method"] == "full" and r["valid"]}
                 am[method]["full_minus_method"] = stat(
-                    [baseline[z["family"]] - z["tv"] for z in eligible]
+                    [baseline[z["family"]] - z["tv"] for z in natural]
                 )
                 am[method]["natural_exact_families"] = sum(r["exact"] for r in eligible)
         covexact = [z for z in c if "full_mass" in z]
@@ -296,6 +312,8 @@ def compute():
             temporal_minus_standard=data,
             projected_heldout_energy=variance,
             access=am,
+            sampling_natural_gap=stat([r["natural_gap"] for r in s if r["natural_gap"] is not None]),
+            sampling_natural_draws=sum(r["natural_draws"] for r in s),
             sampling={
                 k: stat([r[k] for r in s])
                 for k in (
