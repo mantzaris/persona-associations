@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & First / last answer RMS & First / last probe RMS & Last answer RSA & Last probe RSA \\
+\midrule
+Qwen & 0.0102 / 0.2135 & 0.0143 / 0.2864 & 0.426 & 0.574 \\
+Phi & 0.0067 / 0.1644 & 0.0061 / 0.1473 & 0.551 & 0.697 \\
+NeMo & 0.0057 / 0.1458 & 0.0059 / 0.1142 & 0.476 & 0.637 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}

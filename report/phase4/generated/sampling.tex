@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & Predicted mass & Exact panel hits & Hit minus prediction, CI (pp) & Original dictionary hits \\
+\midrule
+Qwen & 84.2\% & 84.0\% & -0.17 [-1.39, 0.93] & 87.2\% \\
+Phi & 82.6\% & 83.2\% & 0.58 [-1.15, 2.18] & 87.0\% \\
+NeMo & 71.8\% & 71.3\% & -0.48 [-3.27, 1.87] & 79.2\% \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}

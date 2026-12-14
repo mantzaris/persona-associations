@@ -40,6 +40,9 @@ for short, stem in (("report", "Phase_4_Experimental_Report"), ("atlas", "Phase_
         w, h = (float(page.attrib[k]) for k in ("width", "height"))
         words = page.findall(".//{*}word")
         assert len(words) > 20, (short, i, len(words))
+        if short == "report":
+            # A short continuation from the temporal section previously occupied its own page.
+            assert len(words) >= 70, ("report paragraph stranded on page", i, len(words))
         for word in words:
             x, y, X, Y = (float(word.attrib[k]) for k in ("xMin", "yMin", "xMax", "yMax"))
             assert x >= -1 and y >= -1 and X <= w + 1 and Y <= h + 1, (short, i, word.text)

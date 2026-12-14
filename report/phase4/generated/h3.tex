@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & 16-turn adjusted excess (pp) & Gain vs copy$^*$ & Gain vs schedule$^*$ & Joint raw $p$ \\
+\midrule
+Qwen & 0.43 [-0.21, 1.20] & 0.449 [0.248, 0.655] & 1.919 [0.618, 3.510] & 0.4018 \\
+Phi & 0.12 [-0.21, 0.43] & 0.159 [0.100, 0.236] & 0.415 [0.300, 0.533] & 0.1051 \\
+NeMo & -99.92 [-100.57, -99.47] & 0.229 [0.042, 0.382] & 0.570 [0.214, 1.103] & descriptive \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{$^*$Mean paired MSE reduction multiplied by 10,000, with family bootstrap intervals. For H3, neither primary model met the registered criteria.}

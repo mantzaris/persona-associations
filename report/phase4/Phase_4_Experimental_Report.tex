@@ -123,7 +123,7 @@ Eight new families per architecture supplied 192 temperature-one draws each. The
 Scoring small word lists independently is economical, but the same next-token distribution can be computed again with a different batch shape. At finite precision these copies can disagree. The first 1,614-word NeMo run exceeded total mass one in a held-out context. Its conservation assertion stopped acquisition. The original vectors and a forensic replay of the remaining baseline batches are released.
 
 \subsection*{One conditional distribution per token prefix}
-We repeated all twelve supplementary dictionary contexts across the three architectures. Each cue has one native first-token law. Every distinct response prefix is evaluated once. Batches contain entire subtrees with different first tokens. Absolute word probabilities add only disjoint terminated paths. Remaining bucket mass is obtained by subtraction. This post-acquisition numerical audit preserves the registered word ordering, stopping rule and factual conditions. It evaluates additional candidate paths to check the budget sequence. The primary cohort had used a single coherent tree from the beginning.
+We repeated all twelve supplementary dictionary contexts across the three architectures. Each cue has one native first-token law. Every distinct response prefix is evaluated once. Batches contain entire subtrees with different first tokens. Absolute word probabilities add only disjoint terminated paths. Remaining bucket mass is obtained by subtraction. This post-acquisition numerical audit preserves the registered word ordering, stopping rule and factual conditions. It evaluates additional candidate paths to check the budget sequence. The primary cohort used a single coherent tree from the beginning. Conservation is an arithmetic guarantee for this implementation. NeMo’s BF16 probabilities retain their separately measured precision uncertainty.
 \input{generated/dictionary_methods}
 \plate{adaptive_coverage}{.32}
 \input{generated/dictionary_example}
@@ -135,10 +135,10 @@ For a prespecified half of the primary topic families, we measured both block or
 \subsection*{A joint requirement}
 H3 requires a positive blocked-minus-within excess after 16 turns, adjusted for arithmetic, and a reduction in held-out forecast MSE against \emph{both} copying the last observation and the best validation-selected schedule-only prediction. The forecast target is the entire signed difference of square-root probabilities, including residuals and padded zeros. Each family supplies one average loss over times and coordinates. H3 uses the largest of the three one-sided component $p$ values.
 \input{generated/h3}
-\input{generated/h3_interpret}
 
 \page{Dynamics and transfer}{What information predicts the next observation?}
 A schedule-only predictor sees text features and elapsed turns. We considered a constant or zero response, recent-history cutoff, exponential, power law, two timescales, discrete switches and state rollouts. A checkpoint-updated predictor can also use the preceding measured association contrast. Competing updates include copying, damping according to the same shape families, and ridge-fitted transitions using 2, 4 or 8 development-derived coordinates. All fits use development families. Validation chooses the schedule and checkpoint methods before held-out inspection.
+\input{generated/h3_interpret}
 \input{generated/forecasts}
 \plate{competing_dynamics}{.30}
 \subsection*{Model shape, reversals and scientific interpretation}

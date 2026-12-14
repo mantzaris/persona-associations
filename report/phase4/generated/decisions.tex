@@ -1,0 +1,12 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{llrrl}\toprule
+Architecture & Question & Eligible families & Holm $p$ & Decision \\
+\midrule
+Qwen & H1 & 32 & 0.8949 & Did not pass \\
+Qwen & H2 & 32 & 0.1253 & Did not pass \\
+Qwen & H3 & 16 & 0.8949 & Did not pass \\
+Phi & H1 & 28 & 0.8949 & Did not pass \\
+Phi & H2 & 28 & 0.1071 & Did not pass \\
+Phi & H3 & 16 & 0.4202 & Did not pass \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}

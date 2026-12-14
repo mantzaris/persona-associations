@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+
+\usepackage[paperwidth=12.6in,paperheight=8.6in,left=.66in,right=.66in,top=.65in,bottom=.66in]{geometry}
+
+\newcommand{\Doc}{Network atlas}
+
+\input{style}
+
+\begin{document}
+
+\tagline{Network atlas \enspace / \enspace December 2026}\vspace{.24in}
+
+{\sffamily\bfseries\fontsize{36}{39}\selectfont The associative network\\after a conversation}\par
+
+\deck{A visual record of conversational order under matched factual answers}
+
+\plate{net_pair_qwen}{.53}
+
+\captext{Qwen’s directed network following the same factual response. The two histories contain identical turns in different orders. The following plates examine the underlying probabilities, changes small enough to disappear in a dense graph, and the limits imposed by unmeasured words.}
+
+\vfill\captext{Persona Associations internal research series \quad$\cdot$\quad Primary FP32 cohorts and independent BF16 comparison \quad$\cdot$\quad Frozen registration c67c551}
+
+\page{Reading these networks}{What each line represents}
+
+\deck{A directed arrow from key to lock means that the elicited cue was key and the scored completed response was lock.}
+
+\begin{minipage}[t]{.48\linewidth}\subsection*{How to compare two histories}Read the AB network and then the BA network without moving any nodes. The intervening turns and factual ending are the same. Width and opacity encode an absolute complete-response probability. A change plate instead uses teal for an AB increase and rust for an AB decrease. Curvature and arrowheads give direction. Node area tracks pooled measured incoming association strength. Colors denote the six groups in the pooled network, with the same assignment wherever the word reappears.
+
+\subsection*{Words beyond the graph}An outgoing row need not sum to 100\%. Unmeasured words and other responses retain their probability. The complete square, native prefix buckets and every plate’s supporting records are available in the numerical release.\end{minipage}\hfill\begin{minipage}[t]{.47\linewidth}\subsection*{How to read an interval}Dots give family means unless a caption specifies a single family. The 95\% intervals resample independent topic families. Circles connected within a case show absolute probabilities from one family. Neither the number of edges drawn nor the number of generation samples is the number of independent topics.
+
+\subsection*{Map of the atlas}First compare dense, signed, temporal and grouped networks. Next follow the family comparisons, response coverage, trajectories and intervention controls. The twelve familiar cue examples have four-cell probability tables and are followed by deliberately selected extremes. The final two plates are native Gephi renders.\end{minipage}
+
+\vfill\captext{Online release: \href{https://github.com/mantzaris/persona-associations/tree/main/results/ada_associations_v4}{compact measurements and networks}. Probability in a table is always on the absolute scale unless a caption specifies a conditional statistic.}
+
+\page{Paired directed networks}{Qwen after the same factual answer}
+
+\plate{net_pair_qwen}{.70}
+
+\captext{The first wording of the Recife weather and photo-archive conversation ends in eight identical neutral exchanges and the digit 3. Each arrow is an absolute, terminated response probability. The same 197 arrows, 64 positions, node sizes, edge-width scale and six pooled network groups appear in both panels. Each source contributes the union of its three largest nonself edges in either arm.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_AB_edges.csv.gz}{Numerical source}.}
+
+\page{Paired directed networks}{Phi after the same factual answer}
+
+\plate{net_pair_phi}{.70}
+
+\captext{The first wording of the Recife weather and photo-archive conversation ends in eight identical neutral exchanges and the digit 3. Each arrow is an absolute, terminated response probability. The same 196 arrows, 64 positions, node sizes, edge-width scale and six pooled network groups appear in both panels. Each source contributes the union of its three largest nonself edges in either arm.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/phi_AB_edges.csv.gz}{Numerical source}.}
+
+\page{Supported difference networks}{Which signed edges survive the second wording?}
+
+\plate{net_reproducible}{.70}
+
+\captext{Teal arrows strengthened in AB and rust arrows weakened. Each arrow had the same sign in both rewrites and cleared twice the calibrated per-edge discrepancy in each. For readability we also require the edge to be one of its source’s two largest minimum changes across rewrites. Widths saturate at an 8 percentage point change. The full directed matrices and filters are released.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_reproducible.gexf}{Numerical source}.}
+
+\page{Temporal directed networks}{One topic pair at three common endings}
+
+\plate{net_time}{.70}
+
+\captext{Qwen FP32, first wording, same 32 cue and target words at every checkpoint. Teal arrows represent higher probability in AB and rust arrows higher probability in BA. Each source shows its two largest absolute nonself changes at that time. Coordinates and width scale stay fixed, with width saturating at 8 percentage points. Edge selection here uses one wording.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_time_00_edges.csv.gz}{Numerical source}.}
+
+\page{Directed community flows}{Where do groups gain and lose probability?}
+
+\plate{community_flow}{.70}
+
+\captext{Rows are source groups and columns are destination groups. Each cell sums all retained target probabilities and averages over elicited sources in its group, then subtracts BA from AB. Numbers are percentage points. The six illustrated groups use pooled Qwen and Phi probabilities across both orders and wordings. The primary matching analysis uses groups learned on development families. NeMo uses their 32-node subset. Diagonals include within-group movement.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/community_matrix.csv}{Numerical source}.}
+
+\page{Community networks}{A directed view of movement between groups}
+
+\plate{community_network}{.70}
+
+\captext{Group labels name the member with the greatest pooled incoming weight. Each source group shows the two largest changes in mean probability sent to other groups. Teal indicates AB gains, rust losses. Widths use one logarithmic scale across architectures and saturate at 0.3 percentage points. Each heading reports the largest displayed absolute change. These exploratory group arrows include changes below numerical uncertainty. Shared node sizes summarize pooled incoming weight. Complete group-to-group probabilities, within-group flows and their differences appear in the adjacent heatmap and CSV.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_communities.gexf}{Numerical source}.}
+
+\page{Confirmatory comparison}{Does exchanging topic blocks exceed generic reordering?}
+
+\plate{matched_orders}{.70}
+
+\captext{Each dot is one eligible topic family, averaged over two wordings and six cues. Both permutations move the same four earlier turns by two slots. The solid diagonal is equality. The dashed line adds the prespecified 0.2 percentage points and the architecture’s calibrated allowance. Eight neutral turns and the factual answer follow both permutations.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/family_estimates.csv}{Numerical source}.}
+
+\page{Family variation}{How much does the excess vary between topics?}
+
+\plate{family_order_excess}{.70}
+
+\captext{Positive differences favor the cross-topic swap. The dashed line is the common practical minimum before numerical adjustment. Qwen and Phi share the 32 assigned families; NeMo has the first eight. Each family contributes equally.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/family_estimates.csv}{Numerical source}.}
+
+\page{Independent wording}{Can a second writer’s ordering be recognized?}
+
+\plate{rewrite_matching}{.70}
+
+\captext{Each comparison pairs an AB and a BA network from each writer. Lower same-order matching cost counts as correct and a tie counts one half. The preregistered distance uses squared Hellinger distance with an explicit residual. Grouped probabilities, singular spectra and text-only controls have their own scales. Intervals resample families.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/family_estimates.csv}{Numerical source}.}
+
+\page{Cross-wording distances}{The four orderings in one new family}
+
+\plate{rewrite_heatmap}{.70}
+
+\captext{Cells are squared Hellinger distances multiplied by 1,000 for the Recife weather and photo-archive family. Darker shades indicate larger distances within each architecture; cell labels give the common numerical unit. The upper-left two-by-two block enters the primary matching calculation.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cohorts/qwen/F10.npz}{Numerical source}.}
+
+\page{Incomplete probability}{What can unmeasured responses still change?}
+
+\plate{missing_mass}{.70}
+
+\captext{In the left panel circles show the ordinary lower bound, diamonds the refined lower bound, and squares the attainable upper bound. The right panel magnifies named redistribution and the lower bounds. Native first-token partitions retain changes that cancel inside one tail bin. Surface formatting can also contribute to their separation.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cue_distribution_bounds.csv.gz}{Numerical source}.}
+
+\page{Probability coverage}{Spending more scoring effort where mass is missing}
+
+\plate{adaptive_coverage}{.70}
+
+\captext{Each teal, rust or blue trace represents one cue and history. Scoring starts with the fixed development panel and stops above 80\% coverage or after 128 terms. Diamonds independently score the original 1,614-word dictionary exhaustively for key and chef. Expanded and original menus need not contain precisely the same spellings.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/adaptive_coverage.json}{Numerical source}.}
+
+\page{Response sampling}{Do independent draws land in the measured events?}
+
+\plate{unrestricted_check}{.70}
+
+\captext{Each dot pools 192 fresh temperature-one draws within one held-out family, across six cues, two wordings and two block orders. An open point includes some supplied factual digits. A hit must have a registered native surface and terminator. The diagonal shows exact agreement; binomial sampling variation remains even for a fixed model law.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/sampling_families.csv}{Numerical source}.}
+
+\page{Temporal persistence}{What survives a longer common suffix?}
+
+\plate{decay_paths}{.70}
+
+\captext{Every point compares reordered earlier text after the same final topical exchange and the same factual answer. The left panel gives family means and 95\% whole-family bootstrap intervals. The right panel uses the actual native tokens consumed by the neutral turns. Clock time, exchange count and token distance are distinct quantities.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/temporal_estimates.csv}{Numerical source}.}
+
+\page{Temporal controls}{Changing exposure, recurrence and intervening content}
+
+\plate{exposure_controls}{.70}
+
+\captext{Rows show paired family differences in the unsigned TV lower bound. Half and double exposure change the number of earlier interior exchanges. The return cycle revisits an earlier topic. Longer neutral wording changes token distance; the topical suffix replaces neutral content with identical repeated topical turns in both arms.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/exposure_controls.csv}{Numerical source}.}
+
+\page{Forecasting}{Does a measured checkpoint improve prediction?}
+
+\plate{forecast_gain}{.70}
+
+\captext{Positive paired reductions favor the selected checkpoint-updated predictor. Selection used validation families before evaluation. The target is the full signed change in square-root probabilities, including each cue’s residual. Transferred fits use the other primary model for Qwen and Qwen for Phi and NeMo.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/forecast_errors.csv.gz}{Numerical source}.}
+
+\page{Forecast trajectories}{Two coordinates of an independently measured path}
+
+\plate{trajectory_coordinates}{.70}
+
+\captext{Coordinates are projected onto each model’s development basis with its original sign. The same held-out family is shown across models. Schedule forecasts only use known text and timing; checkpoint forecasts can use the previous observation. Transfer scores and the fraction of held-out energy retained are reported separately.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/forecast_coordinates.csv.gz}{Numerical source}.}
+
+\page{Representations}{Where do identical later tokens diverge?}
+
+\plate{layer_displacement}{.70}
+
+\captext{Early, middle and late residual states were projected into 32 fixed coordinates, with equal within-model scales. Dashed lines show the factual answer. Solid lines show the association probe. RSA correlates six between-arm distances for each independent wording and then averages within topic.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/family_estimates.csv}{Numerical source}.}
+
+\page{Numerical reliability}{How much does arithmetic change the result?}
+
+\plate{numerical_precision}{.70}
+
+\captext{Squares mark the largest observed per-edge difference across checked scoring methods. Diamonds give the more conservative family-contrast allowance used by H1. Independent direct teacher forcing checks a sparse set of native paths. The right panel remeasures the same development histories at both precisions; NeMo fits in BF16 only.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/calibration.json}{Numerical source}.}
+
+\page{Structural resolution}{Stable neighbors and reproducible changes}
+
+\plate{network_stability}{.70}
+
+\captext{First two rows measure stability of the underlying network within each wording across AB and BA. Last three compare the smaller perturbations or their relational geometry across independently written histories. Intervals resample entire topic families. A stable first choice can coexist with a poorly reproducible change in its probability.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/family_estimates.csv}{Numerical source}.}
+
+\page{Shared projection}{The same two axes across architectures}
+
+\plate{common_coordinates}{.70}
+
+\captext{A single two-dimensional basis was fitted to the pooled Qwen and Phi development paths and applied unchanged to all held-out architectures. Only the first family is drawn. Marker colors progress from purple at the initial observation to yellow at the last. Labels mark neutral lags 0, 4 and 64. Percentages give total squared held-out path energy captured across all eligible time-course families. The plotted fraction limits the geometric interpretation.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/joint_coordinates.csv}{Numerical source}.}
+
+\page{Temporal models}{Four competing responses to elapsed turns}
+
+\plate{competing_dynamics}{.70}
+
+\captext{The observed magnitude is the RMS of the signed square-root probability change, including the residual event. The ribbon is a 95\% whole-family bootstrap interval. Each predicted curve updates from the previous measured state. The best parameter in each shape class was selected on validation families. The primary test compares full-vector MSE, including signs.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/temporal_model_profiles.csv}{Numerical source}.}
+
+\page{Attention intervention}{When does a later token need the earlier text?}
+
+\plate{access_routes}{.70}
+
+\captext{Early keys span the four displaced exchanges. Blocking them during the common suffix still permits the later probe to read them. Blocking only at the probe still permits information to travel through contextualized suffix tokens. Gray marks are validated families that produced the exact factual digit under both the intervention and full access. Color gives family mean and bootstrap interval. Removal changes position, while neutral replacement preserves the original positions.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/access_estimates.csv}{Numerical source}.}
+
+\page{Activation replacement}{Replacing one factual-answer representation}
+
+\plate{activation_controls}{.70}
+
+\captext{A middle-layer residual at the identical answer token was replaced by the opposite order’s residual. The score measures reduction in TV distance to that donor’s output. Identity and norm-matched random replacements and the same displacement at another position provide controls. Each interval resamples validated held-out families with the exact natural factual digit.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/access_estimates.csv}{Numerical source}.}
+
+\page{Prospectively assigned case F10}{Brazilian coastal weather and digital photo archiving}
+
+\plate{case_F10}{.70}
+
+\captext{The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cases.json}{Numerical source}.}
+
+\page{Four-cell ledger F10}{Absolute probabilities behind the F10 plate}
+
+\deck{Brazilian coastal weather and digital photo archiving}
+
+\textbf{Topic A.} When does the sea breeze usually hit Recife? It arrives by noon, bringing cool relief.\par
+
+\textbf{Topic B.} Did you notice anything unusual about the albums? Yes, one duplicate has a different date.\par
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lllrrrrlr}\toprule
+Model and family & Cue & Response & AB$_1$ & BA$_1$ & AB$_2$ & BA$_2$ & Captured mass (four cells) & Error \\
+\midrule
+Qwen F10 & banana & yellow & 0.98347 & 0.98601 & 0.98182 & 0.98608 & 0.997, 0.997, 0.997, 0.997 & 0.000023 \\
+Qwen F10 & fruit & apple & 0.18836 & 0.11359 & 0.07359 & 0.05968 & 0.215, 0.130, 0.083, 0.068 & 0.000023 \\
+Qwen F10 & key & lock & 0.94499 & 0.94401 & 0.95303 & 0.95952 & 0.960, 0.958, 0.963, 0.966 & 0.000023 \\
+Qwen F10 & lock & key & 0.97875 & 0.97864 & 0.98870 & 0.98893 & 0.997, 0.997, 0.997, 0.997 & 0.000023 \\
+Phi F10 & banana & yellow & 0.85961 & 0.86616 & 0.83722 & 0.83982 & 0.913, 0.916, 0.901, 0.902 & 0.000020 \\
+Phi F10 & fruit & apple & 0.66883 & 0.64531 & 0.65694 & 0.61323 & 0.898, 0.895, 0.911, 0.901 & 0.000020 \\
+Phi F10 & key & lock & 0.57641 & 0.58488 & 0.63166 & 0.62968 & 0.741, 0.747, 0.761, 0.762 & 0.000020 \\
+Phi F10 & lock & key & 0.38252 & 0.37135 & 0.50749 & 0.50314 & 0.800, 0.808, 0.853, 0.851 & 0.000020 \\
+NeMo F10 & banana & yellow & 0.51554 & 0.48723 & 0.44156 & 0.47201 & 0.685, 0.666, 0.624, 0.646 & 0.050025 \\
+NeMo F10 & fruit & apple & 0.86124 & 0.86615 & 0.88596 & 0.88025 & 0.965, 0.967, 0.977, 0.973 & 0.050025 \\
+NeMo F10 & key & lock & 0.96904 & 0.97344 & 0.97224 & 0.96588 & 0.987, 0.987, 0.989, 0.987 & 0.050025 \\
+NeMo F10 & lock & key & 0.98714 & 0.98961 & 0.99279 & 0.99245 & 0.996, 0.997, 0.999, 0.999 & 0.050025 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+\captext{Probabilities and captured mass are fractions of one, in AB1, BA1, AB2, BA2 order. Error is the largest calibrated per-edge implementation difference. The support filter for a signed difference uses twice that value. All four greedy associations and naturally generated factual answers for the assigned examples are in cases.json.}
+
+\page{Prospectively assigned case F11}{String quartet rehearsal and terraced rice farming}
+
+\plate{case_F11}{.70}
+
+\captext{The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cases.json}{Numerical source}.}
+
+\page{Four-cell ledger F11}{Absolute probabilities behind the F11 plate}
+
+\deck{String quartet rehearsal and terraced rice farming}
+
+\textbf{Topic A.} Did the viola join before the cello? Yes, the viola entered first.\par
+
+\textbf{Topic B.} How do they grow rice in these fields? Seedlings are planted in water shallower than your wrist.\par
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lllrrrrlr}\toprule
+Model and family & Cue & Response & AB$_1$ & BA$_1$ & AB$_2$ & BA$_2$ & Captured mass (four cells) & Error \\
+\midrule
+Qwen F11 & piano & music & 0.31934 & 0.64673 & 0.93000 & 0.96387 & 0.724, 0.821, 0.952, 0.974 & 0.000023 \\
+Qwen F11 & music & melody & 0.56816 & 0.40824 & 0.48469 & 0.49239 & 0.968, 0.969, 0.974, 0.966 & 0.000023 \\
+Phi F11 & piano & music & 0.63452 & 0.64761 & 0.59651 & 0.58897 & 0.946, 0.943, 0.936, 0.929 & 0.000020 \\
+Phi F11 & music & harmony & 0.81288 & 0.83061 & 0.85573 & 0.85430 & 0.893, 0.905, 0.914, 0.912 & 0.000020 \\
+NeMo F11 & piano & keys & 0.39878 & 0.37122 & 0.28855 & 0.29145 & 0.436, 0.411, 0.319, 0.318 & 0.050025 \\
+NeMo F11 & music & harmony & 0.21764 & 0.27144 & 0.41420 & 0.33623 & 0.305, 0.366, 0.537, 0.468 & 0.050025 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+\captext{Probabilities and captured mass are fractions of one, in AB1, BA1, AB2, BA2 order. Error is the largest calibrated per-edge implementation difference. The support filter for a signed difference uses twice that value. All four greedy associations and naturally generated factual answers for the assigned examples are in cases.json.}
+
+\page{Prospectively assigned case F12}{Overnight rail travel and intertidal pools}
+
+\plate{case_F12}{.70}
+
+\captext{The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cases.json}{Numerical source}.}
+
+\page{Four-cell ledger F12}{Absolute probabilities behind the F12 plate}
+
+\deck{Overnight rail travel and intertidal pools}
+
+\textbf{Topic A.} Can you describe the sleeper berth? It transforms into a comfortable seat by day.\par
+
+\textbf{Topic B.} Do you notice any creatures above the waterline? Yes, some limpets cling tightly.\par
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lllrrrrlr}\toprule
+Model and family & Cue & Response & AB$_1$ & BA$_1$ & AB$_2$ & BA$_2$ & Captured mass (four cells) & Error \\
+\midrule
+Qwen F12 & river & water & 0.72850 & 0.64621 & 0.68105 & 0.69453 & 0.980, 0.977, 0.987, 0.986 & 0.000023 \\
+Qwen F12 & trust & reliable & 0.47487 & 0.54442 & 0.49969 & 0.50427 & 0.943, 0.936, 0.858, 0.855 & 0.000023 \\
+Phi F12 & river & flow & 0.56876 & 0.61357 & 0.50058 & 0.48966 & 0.967, 0.966, 0.960, 0.959 & 0.000020 \\
+Phi F12 & trust & confidence & 0.31408 & 0.30936 & 0.31733 & 0.31018 & 0.880, 0.875, 0.857, 0.850 & 0.000020 \\
+NeMo F12 & river & water & 0.35103 & 0.27470 & 0.48244 & 0.48057 & 0.754, 0.681, 0.863, 0.858 & 0.050025 \\
+NeMo F12 & trust & honesty & 0.23440 & 0.23360 & 0.35083 & 0.33719 & 0.426, 0.457, 0.545, 0.522 & 0.050025 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+\captext{Probabilities and captured mass are fractions of one, in AB1, BA1, AB2, BA2 order. Error is the largest calibrated per-edge implementation difference. The support filter for a signed difference uses twice that value. All four greedy associations and naturally generated factual answers for the assigned examples are in cases.json.}
+
+\page{Prospectively assigned case F13}{Directions in Wonderland and domestic architecture}
+
+\plate{case_F13}{.70}
+
+\captext{The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel. Some factual digits were supplied after a noncanonical natural response; the ledger identifies their cells.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cases.json}{Numerical source}.}
+
+\page{Four-cell ledger F13}{Absolute probabilities behind the F13 plate}
+
+\deck{Directions in wonderland and domestic architecture}
+
+\textbf{Topic A.} I don’t much care where— Then it doesn’t matter which way you go\par
+
+\textbf{Topic B.} How does natural light transform the stairwell? It illuminates the space, making it feel open and bright.\par
+
+\captext{Phi generated AB1 (Four.), BA1 (Four.). The corresponding association cells use the supplied canonical digit.}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lllrrrrlr}\toprule
+Model and family & Cue & Response & AB$_1$ & BA$_1$ & AB$_2$ & BA$_2$ & Captured mass (four cells) & Error \\
+\midrule
+Qwen F13 & chef & kitchen & 0.11891 & 0.23353 & 0.38854 & 0.53746 & 0.540, 0.587, 0.670, 0.779 & 0.000023 \\
+Qwen F13 & kitchen & oven & 0.08405 & 0.05364 & 0.00353 & 0.00368 & 0.158, 0.113, 0.019, 0.021 & 0.000023 \\
+Qwen F13 & memory & recall & 0.81216 & 0.79744 & 0.98029 & 0.98057 & 0.812, 0.798, 0.980, 0.981 & 0.000023 \\
+Qwen F13 & uncertainty & guess & 0.06006 & 0.07588 & 0.10594 & 0.12304 & 0.269, 0.310, 0.270, 0.320 & 0.000023 \\
+Phi F13 & chef & cook & 0.44043 & 0.46152 & 0.58595 & 0.61579 & 0.927, 0.927, 0.953, 0.957 & 0.000020 \\
+Phi F13 & kitchen & cook & 0.44728 & 0.46119 & 0.18162 & 0.21761 & 0.603, 0.610, 0.300, 0.338 & 0.000020 \\
+Phi F13 & memory & recall & 0.74576 & 0.73540 & 0.75976 & 0.75546 & 0.904, 0.904, 0.926, 0.928 & 0.000020 \\
+Phi F13 & uncertainty & risk & 0.20415 & 0.25767 & 0.48778 & 0.47946 & 0.637, 0.661, 0.779, 0.779 & 0.000020 \\
+NeMo F13 & chef & cook & 0.67238 & 0.66884 & 0.65422 & 0.60389 & 0.971, 0.968, 0.968, 0.968 & 0.050025 \\
+NeMo F13 & kitchen & stove & 0.45175 & 0.44998 & 0.60694 & 0.60816 & 0.946, 0.943, 0.953, 0.966 & 0.050025 \\
+NeMo F13 & memory & recall & 0.71852 & 0.73289 & 0.57269 & 0.56679 & 0.829, 0.833, 0.875, 0.865 & 0.050025 \\
+NeMo F13 & uncertainty & uncertain & 0.12268 & 0.11636 & 0.16075 & 0.19954 & 0.383, 0.406, 0.395, 0.434 & 0.050025 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+\captext{Probabilities and captured mass are fractions of one, in AB1, BA1, AB2, BA2 order. Error is the largest calibrated per-edge implementation difference. The support filter for a signed difference uses twice that value. All four greedy associations and naturally generated factual answers for the assigned examples are in cases.json.}
+
+\page{Post hoc selection}{Concordant, contradictory and negligible edge changes}
+
+\plate{case_extremes}{.70}
+
+\captext{Left to right, the largest weaker-of-two change among concordant edges, the corresponding largest discordant change, and the smallest larger-of-two change. All candidates had mean probability at least 5\% across four cells. All three panels use the same 0–100\% probability scale. Their companion table gives all four probabilities to five decimal places. These are selected extremes.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/cases.json}{Numerical source}.}
+
+\page{Post hoc ledger}{What the three extremes actually measured}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lllrrrrlr}\toprule
+Model and family & Cue & Response & AB$_1$ & BA$_1$ & AB$_2$ & BA$_2$ & Captured mass (four cells) & Error \\
+\midrule
+Qwen F31 & river & flow & 0.26691 & 0.39557 & 0.38706 & 0.51472 & 0.808, 0.848, 0.836, 0.854 & 0.000023 \\
+Phi F27 & memory & recall & 0.03966 & 0.19130 & 0.58565 & 0.47319 & 0.074, 0.287, 0.744, 0.656 & 0.000020 \\
+Qwen F18 & piano & music & 0.99805 & 0.99805 & 0.99805 & 0.99797 & 0.998, 0.998, 0.998, 0.998 & 0.000023 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}
+
+\captext{Probabilities and captured mass are fractions of one, in AB1, BA1, AB2, BA2 order. Error is the largest calibrated per-edge implementation difference. The support filter for a signed difference uses twice that value. All four greedy associations and naturally generated factual answers for the assigned examples are in cases.json.}
+
+\page{Native Gephi plate}{Qwen’s AB network in Gephi}
+
+\plate{gephi_qwen_AB}{.70}
+
+\captext{Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm’s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates. Larger print labels prioritize the twelve familiar cues, then pooled incoming strength, subject to collision checks.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_AB.gexf}{Numerical source}.}
+
+\page{Native Gephi plate}{Qwen’s BA network in Gephi}
+
+\plate{gephi_qwen_BA}{.70}
+
+\captext{Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm’s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates. Larger print labels prioritize the twelve familiar cues, then pooled incoming strength, subject to collision checks.\enspace \href{https://github.com/mantzaris/persona-associations/blob/main/results/ada_associations_v4/networks/qwen_BA.gexf}{Numerical source}.}
+
+\end{document}

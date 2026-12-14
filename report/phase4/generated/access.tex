@@ -1,0 +1,14 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrr}\toprule
+Intervention & Qwen TV, 95\% CI (pp) & Phi TV, 95\% CI (pp) \\
+\midrule
+Full access & 5.362 [2.007, 9.174] (n=8) & 2.085 [1.541, 2.622] (n=7) \\
+Remove & 0.000 [0.000, 0.000] (n=8) & 0.000 [0.000, 0.000] (n=7) \\
+Neutral replacement & 0.000 [0.000, 0.000] (n=8) & 0.000 [0.000, 0.000] (n=7) \\
+Blocked during suffix & 5.205 [1.716, 9.217] (n=8) & 1.922 [1.271, 2.661] (n=7) \\
+Blocked at probe & 1.698 [0.752, 2.779] (n=8) & 1.130 [0.812, 1.488] (n=7) \\
+Blocked at both & 0.000 [0.000, 0.000] (n=8) & 0.000 [0.000, 0.000] (n=7) \\
+Count-matched early keys & 1.698 [0.752, 2.779] (n=8) & 1.130 [0.812, 1.488] (n=7) \\
+Count-matched unrelated keys & 5.230 [2.068, 8.819] (n=8) & 2.381 [1.685, 3.280] (n=7) \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Validated families with a natural factual match under full access: Qwen 8/8, Phi 7/8. Rows use families with exact factual digits in the method and full access. All validated supplied-digit results remain available separately.}

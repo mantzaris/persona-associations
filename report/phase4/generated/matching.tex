@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & Correct / eligible & Mean $M$, 95\% CI ($\times10^3$) & Signed cosine & Generic correct \\
+\midrule
+Qwen & 22/32 & 0.952 [0.194, 1.721] & 0.052 & 59.4\% \\
+Phi & 20/28 & 0.348 [-0.189, 0.879] & 0.157 & 42.9\% \\
+NeMo & 5/8 & 0.353 [-0.264, 1.072] & 0.041 & 62.5\% \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}For H2, neither primary model met the registered criteria. Nominal one-sided sign-test $p$ values were 0.0251 and 0.0178, before the six-test adjustment. Applying the conservative all-completion bounds certified a positive margin in 0 Qwen and 0 Phi families. Those sufficient bounds allow different pairwise extremal completions and can be loose.

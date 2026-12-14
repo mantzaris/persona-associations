@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+Model & Families at 16 & 0 turns (pp) & 8 turns (pp) & 16 turns (pp) & 64 turns (pp) \\
+\midrule
+Qwen & 16 & 4.18 & 3.06 & 2.59 & 1.79 \\
+Phi & 16 & 2.91 & 1.97 & 1.81 & 1.28 \\
+NeMo & 4 & 3.68 & 2.57 & 3.01 & 2.29 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Unsigned lower bounds on the naturally matched dense temporal subcohort. Neutral lags consume different native token counts. At 64 turns, Qwen spans 1372--1372 intervening tokens.}

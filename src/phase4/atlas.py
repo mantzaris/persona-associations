@@ -191,9 +191,10 @@ def atlas(args, device):
             mask,
             difference=True,
             label_count=6,
-            scale=0.04,
+            scale=0.003,
+            log_reference=0.00001,
         )
-        ax.set_title(LABEL[m])
+        ax.set_title(f"{LABEL[m]} · max {100 * float(diff[mask].abs().max()):.3f} pp")
         # A linear aggregate may accumulate per-edge error across a destination community.
         error = cal[m]["precision"]["per_edge_max"] * float(counts.max())
         exports.append(
@@ -216,7 +217,7 @@ def atlas(args, device):
         "community_network",
         "A directed view of movement between groups",
         "Community networks",
-        "Group labels name the member with the greatest pooled incoming weight. Each source group shows the two largest changes in mean probability sent to other groups. Teal indicates AB gains, rust losses. Widths saturate at a 4 percentage point change. Shared node sizes summarize pooled incoming weight. Complete group-to-group probabilities, within-group flows and their differences appear in the adjacent heatmap and CSV.",
+        "Group labels name the member with the greatest pooled incoming weight. Each source group shows the two largest changes in mean probability sent to other groups. Teal indicates AB gains, rust losses. Widths use one logarithmic scale across architectures and saturate at 0.3 percentage points. Each heading reports the largest displayed absolute change. These exploratory group arrows include changes below numerical uncertainty. Shared node sizes summarize pooled incoming weight. Complete group-to-group probabilities, within-group flows and their differences appear in the adjacent heatmap and CSV.",
     )
     write_rows(graphs.NET / "community_matrix.csv", communities)
     write_rows(graphs.NET / "strength_bounds.csv", strength)
@@ -358,8 +359,15 @@ def dynamics(cards, add, result, cal, diag):
         ax.axhline(0, c=PALE)
         ax.plot(xs, ys, color=MODEL_COL[m], lw=1.5)
         ax.scatter(xs, ys, c=range(8), cmap="viridis", s=32, zorder=3)
-        for j in (0, 3, 7):
-            ax.annotate(str(LAGS[j]), q[j], xytext=(3, 4), textcoords="offset points", fontsize=8)
+        for j, offset in ((0, (-8, 7)), (3, (5, -10)), (7, (8, 6))):
+            ax.annotate(
+                str(LAGS[j]),
+                q[j],
+                xytext=offset,
+                textcoords="offset points",
+                fontsize=8,
+                bbox=dict(facecolor="white", linewidth=0, alpha=0.82, pad=0.6),
+            )
         ax.set(
             xlim=(-limit, limit),
             ylim=(-limit, limit),
@@ -373,7 +381,7 @@ def dynamics(cards, add, result, cal, diag):
         "common_coordinates",
         "The same two axes across architectures",
         "Shared projection",
-        "A single two-dimensional basis was fitted to the pooled Qwen and Phi development paths and applied unchanged to all held-out architectures. Only the first family is drawn. Labels mark neutral lags 0, 4 and 64. Percentages give total squared held-out path energy captured across all eligible time-course families. The plotted fraction limits the geometric interpretation.",
+        "A single two-dimensional basis was fitted to the pooled Qwen and Phi development paths and applied unchanged to all held-out architectures. Only the first family is drawn. Marker colors progress from purple at the initial observation to yellow at the last. Labels mark neutral lags 0, 4 and 64. Percentages give total squared held-out path energy captured across all eligible time-course families. The plotted fraction limits the geometric interpretation.",
     )
     f, axes = grid(3, 4.45)
     for ax, m in zip(axes[0], MODELS):
@@ -526,6 +534,8 @@ def galleries(cards, add):
             xticks=[0, 1],
             xticklabels=["AB", "BA"],
             xlim=(-0.25, 1.25),
+            ylim=(-3, 103),
+            yticks=(0, 25, 50, 75, 100),
             ylabel="Absolute probability (%)",
             title=z["cue"] + " → " + z["target"] + "\n" + LABEL[z["model"]] + " · " + z["family"],
         )
@@ -536,5 +546,5 @@ def galleries(cards, add):
         "case_extremes",
         "Concordant, contradictory and negligible edge changes",
         "Post hoc selection",
-        "Left to right, the largest weaker-of-two change among concordant edges, the corresponding largest discordant change, and the smallest larger-of-two change. All candidates had mean probability at least 5% across four cells. Vertical scales are local to each panel; the companion table gives the four probabilities on a common scale. These are selected extremes.",
+        "Left to right, the largest weaker-of-two change among concordant edges, the corresponding largest discordant change, and the smallest larger-of-two change. All candidates had mean probability at least 5% across four cells. All three panels use the same 0–100% probability scale. Their companion table gives all four probabilities to five decimal places. These are selected extremes.",
     )

@@ -84,7 +84,18 @@ def interval(ax, i, s, color=TEAL, scale=1, horizontal=False):
 
 
 def probability_graph(
-    ax, names, xy, communities, size, values, mask, *, difference=False, label_count=18, scale=None
+    ax,
+    names,
+    xy,
+    communities,
+    size,
+    values,
+    mask,
+    *,
+    difference=False,
+    label_count=18,
+    scale=None,
+    log_reference=None,
 ):
     ax.set(xlim=(-1.18, 1.18), ylim=(-1.20, 1.20), aspect="equal")
     ax.axis("off")
@@ -96,7 +107,10 @@ def probability_graph(
     scale = scale or (0.075 if difference else 1.0)
     for i, j in indices:
         val = float(arr[i, j])
-        mag = min(1, abs(val) / scale)
+        fraction = abs(val) / scale
+        if log_reference is not None:
+            fraction = math.log1p(abs(val) / log_reference) / math.log1p(scale / log_reference)
+        mag = min(1, fraction)
         if mag <= 1e-7:
             continue
         tone = (
@@ -109,7 +123,7 @@ def probability_graph(
             connectionstyle="arc3,rad=.12",
             shrinkA=2.2,
             shrinkB=2.5,
-            mutation_scale=4.3 + 3 * math.sqrt(mag),
+            mutation_scale=(7 if log_reference is not None else 4.3) + 3 * math.sqrt(mag),
             linewidth=0.32 + 1.8 * math.sqrt(mag),
             color=tone,
             alpha=0.12 + 0.76 * math.sqrt(mag),

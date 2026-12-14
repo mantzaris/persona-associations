@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+Model & Repeat max & Independent direct max & Max edge & TV excess allowance & BF16/FP32 sign \\
+\midrule
+Qwen & 0.0000000 & 0.0000155 & 0.0000230 & 0.0004595 & 84.2\% \\
+Phi & 0.0000000 & 0.0000132 & 0.0000200 & 0.0003998 & 71.9\% \\
+NeMo & 0.0000000 & 0.0254690 & 0.0500254 & 1.0005083 & unavailable \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Errors are fractions of absolute probability. The last column is directional agreement for development edges above the FP32 edge floor. NeMo’s family-level allowance exceeds 1; its BF16 results are descriptive.}

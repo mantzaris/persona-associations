@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+Model & Initial mass & Adaptive mass & Mean words & Reached 80\% & Full dictionary$^*$ \\
+\midrule
+Qwen & 66.3\% & 77.8\% & 41.7 & 75.0\% & 89.0\% \\
+Phi & 76.7\% & 80.2\% & 42.8 & 70.8\% & 87.5\% \\
+NeMo & 65.5\% & 80.6\% & 55.7 & 62.5\% & 97.2\% \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{$^*$The full-dictionary mean uses key and chef only, across two families and two orders. The initial/adaptive columns cover all twelve cues. Development-selected model-specific and shared equal-budget comparisons are in network\_diagnostics.json.}

@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+Model & Reference rows & Failed & Old max mass & Shared max mass & Max edge gap (pp) \\
+\midrule
+Qwen & 8 & 0 & 96.524\% & 96.524\% & 0.0011 \\
+Phi & 8 & 0 & 90.221\% & 90.221\% & 0.0014 \\
+NeMo & 8 & 1 & 100.265\% & 98.848\% & 1.6932 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Each reference row is a cue, topic family and order. The last column is the maximum absolute difference for any one of the 1,614 complete named events between implementations. Original rows exceeding the prespecified tolerance were NeMo F11 AB (key, 100.265\%).}

@@ -735,7 +735,7 @@ def atlas_document():
         r"\tagline{Network atlas \enspace / \enspace December 2026}\vspace{.24in}",
         r"{\sffamily\bfseries\fontsize{36}{39}\selectfont The associative network\\after a conversation}\par",
         r"\deck{A visual record of conversational order under matched factual answers}",
-        r"\plate{net_pair_qwen}{.45}",
+        r"\plate{net_pair_qwen}{.53}",
         info(
             "Qwen’s directed network following the same factual response. The two histories contain identical turns in different orders. The following plates examine the underlying probabilities, changes small enough to disappear in a dense graph, and the limits imposed by unmeasured words."
         ),

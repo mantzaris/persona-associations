@@ -1,0 +1,314 @@
+[
+  {
+    "file": "net_pair_qwen",
+    "title": "Qwen after the same factual answer",
+    "section": "Paired directed networks",
+    "caption": "The first wording of the Recife weather and photo-archive conversation ends in eight identical neutral exchanges and the digit 3. Each arrow is an absolute, terminated response probability. The same 197 arrows, 64 positions, node sizes, edge-width scale and six pooled network groups appear in both panels. Each source contributes the union of its three largest nonself edges in either arm.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_AB_edges.csv.gz",
+      "results/ada_associations_v4/networks/qwen_BA_edges.csv.gz"
+    ]
+  },
+  {
+    "file": "net_pair_phi",
+    "title": "Phi after the same factual answer",
+    "section": "Paired directed networks",
+    "caption": "The first wording of the Recife weather and photo-archive conversation ends in eight identical neutral exchanges and the digit 3. Each arrow is an absolute, terminated response probability. The same 196 arrows, 64 positions, node sizes, edge-width scale and six pooled network groups appear in both panels. Each source contributes the union of its three largest nonself edges in either arm.",
+    "sources": [
+      "results/ada_associations_v4/networks/phi_AB_edges.csv.gz",
+      "results/ada_associations_v4/networks/phi_BA_edges.csv.gz"
+    ]
+  },
+  {
+    "file": "net_reproducible",
+    "title": "Which signed edges survive the second wording?",
+    "section": "Supported difference networks",
+    "caption": "Teal arrows strengthened in AB and rust arrows weakened. Each arrow had the same sign in both rewrites and cleared twice the calibrated per-edge discrepancy in each. For readability we also require the edge to be one of its source\u2019s two largest minimum changes across rewrites. Widths saturate at an 8 percentage point change. The full directed matrices and filters are released.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_reproducible.gexf",
+      "results/ada_associations_v4/networks/phi_reproducible.gexf",
+      "results/ada_associations_v4/networks/nemo_reproducible.gexf"
+    ]
+  },
+  {
+    "file": "net_time",
+    "title": "One topic pair at three common endings",
+    "section": "Temporal directed networks",
+    "caption": "Qwen FP32, first wording, same 32 cue and target words at every checkpoint. Teal arrows represent higher probability in AB and rust arrows higher probability in BA. Each source shows its two largest absolute nonself changes at that time. Coordinates and width scale stay fixed, with width saturating at 8 percentage points. Edge selection here uses one wording.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_time_00_edges.csv.gz",
+      "results/ada_associations_v4/networks/qwen_time_08_edges.csv.gz",
+      "results/ada_associations_v4/networks/qwen_time_32_edges.csv.gz"
+    ]
+  },
+  {
+    "file": "community_flow",
+    "title": "Where do groups gain and lose probability?",
+    "section": "Directed community flows",
+    "caption": "Rows are source groups and columns are destination groups. Each cell sums all retained target probabilities and averages over elicited sources in its group, then subtracts BA from AB. Numbers are percentage points. The six illustrated groups use pooled Qwen and Phi probabilities across both orders and wordings. The primary matching analysis uses groups learned on development families. NeMo uses their 32-node subset. Diagonals include within-group movement.",
+    "sources": [
+      "results/ada_associations_v4/networks/community_matrix.csv",
+      "results/ada_associations_v4/networks/coordinates.csv"
+    ]
+  },
+  {
+    "file": "community_network",
+    "title": "A directed view of movement between groups",
+    "section": "Community networks",
+    "caption": "Group labels name the member with the greatest pooled incoming weight. Each source group shows the two largest changes in mean probability sent to other groups. Teal indicates AB gains, rust losses. Widths use one logarithmic scale across architectures and saturate at 0.3 percentage points. Each heading reports the largest displayed absolute change. These exploratory group arrows include changes below numerical uncertainty. Shared node sizes summarize pooled incoming weight. Complete group-to-group probabilities, within-group flows and their differences appear in the adjacent heatmap and CSV.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_communities.gexf",
+      "results/ada_associations_v4/networks/phi_communities.gexf",
+      "results/ada_associations_v4/networks/nemo_communities.gexf"
+    ]
+  },
+  {
+    "file": "matched_orders",
+    "title": "Does exchanging topic blocks exceed generic reordering?",
+    "section": "Confirmatory comparison",
+    "caption": "Each dot is one eligible topic family, averaged over two wordings and six cues. Both permutations move the same four earlier turns by two slots. The solid diagonal is equality. The dashed line adds the prespecified 0.2 percentage points and the architecture\u2019s calibrated allowance. Eight neutral turns and the factual answer follow both permutations.",
+    "sources": [
+      "results/ada_associations_v4/family_estimates.csv",
+      "results/ada_associations_v4/calibration.json"
+    ]
+  },
+  {
+    "file": "family_order_excess",
+    "title": "How much does the excess vary between topics?",
+    "section": "Family variation",
+    "caption": "Positive differences favor the cross-topic swap. The dashed line is the common practical minimum before numerical adjustment. Qwen and Phi share the 32 assigned families; NeMo has the first eight. Each family contributes equally.",
+    "sources": [
+      "results/ada_associations_v4/family_estimates.csv",
+      "results/ada_associations_v4/factual_exclusions.csv"
+    ]
+  },
+  {
+    "file": "rewrite_matching",
+    "title": "Can a second writer\u2019s ordering be recognized?",
+    "section": "Independent wording",
+    "caption": "Each comparison pairs an AB and a BA network from each writer. Lower same-order matching cost counts as correct and a tie counts one half. The preregistered distance uses squared Hellinger distance with an explicit residual. Grouped probabilities, singular spectra and text-only controls have their own scales. Intervals resample families.",
+    "sources": [
+      "results/ada_associations_v4/family_estimates.csv",
+      "results/ada_associations_v4/findings.json"
+    ]
+  },
+  {
+    "file": "rewrite_heatmap",
+    "title": "The four orderings in one new family",
+    "section": "Cross-wording distances",
+    "caption": "Cells are squared Hellinger distances multiplied by 1,000 for the Recife weather and photo-archive family. Darker shades indicate larger distances within each architecture; cell labels give the common numerical unit. The upper-left two-by-two block enters the primary matching calculation.",
+    "sources": [
+      "results/ada_associations_v4/cohorts/qwen/F10.npz",
+      "results/ada_associations_v4/cohorts/phi/F10.npz",
+      "results/ada_associations_v4/cohorts/nemo/F10.npz"
+    ]
+  },
+  {
+    "file": "missing_mass",
+    "title": "What can unmeasured responses still change?",
+    "section": "Incomplete probability",
+    "caption": "In the left panel circles show the ordinary lower bound, diamonds the refined lower bound, and squares the attainable upper bound. The right panel magnifies named redistribution and the lower bounds. Native first-token partitions retain changes that cancel inside one tail bin. Surface formatting can also contribute to their separation.",
+    "sources": [
+      "results/ada_associations_v4/cue_distribution_bounds.csv.gz",
+      "results/ada_associations_v4/family_estimates.csv",
+      "results/ada_associations_v4/theory_checks.json"
+    ]
+  },
+  {
+    "file": "adaptive_coverage",
+    "title": "Spending more scoring effort where mass is missing",
+    "section": "Probability coverage",
+    "caption": "Each teal, rust or blue trace represents one cue and history. Scoring starts with the fixed development panel and stops above 80% coverage or after 128 terms. Diamonds independently score the original 1,614-word dictionary exhaustively for key and chef. Expanded and original menus need not contain precisely the same spellings.",
+    "sources": [
+      "results/ada_associations_v4/adaptive_coverage.json",
+      "results/ada_associations_v4/full_dictionary_pairs.csv",
+      "results/ada_associations_v4/dictionary_method_audit.csv"
+    ]
+  },
+  {
+    "file": "unrestricted_check",
+    "title": "Do independent draws land in the measured events?",
+    "section": "Response sampling",
+    "caption": "Each dot pools 192 fresh temperature-one draws within one held-out family, across six cues, two wordings and two block orders. An open point includes some supplied factual digits. A hit must have a registered native surface and terminator. The diagonal shows exact agreement; binomial sampling variation remains even for a fixed model law.",
+    "sources": [
+      "results/ada_associations_v4/sampling_families.csv",
+      "results/ada_associations_v4/secondary_findings.json"
+    ]
+  },
+  {
+    "file": "decay_paths",
+    "title": "What survives a longer common suffix?",
+    "section": "Temporal persistence",
+    "caption": "Every point compares reordered earlier text after the same final topical exchange and the same factual answer. The left panel gives family means and 95% whole-family bootstrap intervals. The right panel uses the actual native tokens consumed by the neutral turns. Clock time, exchange count and token distance are distinct quantities.",
+    "sources": [
+      "results/ada_associations_v4/temporal_estimates.csv"
+    ]
+  },
+  {
+    "file": "exposure_controls",
+    "title": "Changing exposure, recurrence and intervening content",
+    "section": "Temporal controls",
+    "caption": "Rows show paired family differences in the unsigned TV lower bound. Half and double exposure change the number of earlier interior exchanges. The return cycle revisits an earlier topic. Longer neutral wording changes token distance; the topical suffix replaces neutral content with identical repeated topical turns in both arms.",
+    "sources": [
+      "results/ada_associations_v4/exposure_controls.csv",
+      "results/ada_associations_v4/exposure_directions.csv"
+    ]
+  },
+  {
+    "file": "forecast_gain",
+    "title": "Does a measured checkpoint improve prediction?",
+    "section": "Forecasting",
+    "caption": "Positive paired reductions favor the selected checkpoint-updated predictor. Selection used validation families before evaluation. The target is the full signed change in square-root probabilities, including each cue\u2019s residual. Transferred fits use the other primary model for Qwen and Qwen for Phi and NeMo.",
+    "sources": [
+      "results/ada_associations_v4/forecast_errors.csv.gz",
+      "results/ada_associations_v4/findings.json"
+    ]
+  },
+  {
+    "file": "trajectory_coordinates",
+    "title": "Two coordinates of an independently measured path",
+    "section": "Forecast trajectories",
+    "caption": "Coordinates are projected onto each model\u2019s development basis with its original sign. The same held-out family is shown across models. Schedule forecasts only use known text and timing; checkpoint forecasts can use the previous observation. Transfer scores and the fraction of held-out energy retained are reported separately.",
+    "sources": [
+      "results/ada_associations_v4/forecast_coordinates.csv.gz"
+    ]
+  },
+  {
+    "file": "layer_displacement",
+    "title": "Where do identical later tokens diverge?",
+    "section": "Representations",
+    "caption": "Early, middle and late residual states were projected into 32 fixed coordinates, with equal within-model scales. Dashed lines show the factual answer. Solid lines show the association probe. RSA correlates six between-arm distances for each independent wording and then averages within topic.",
+    "sources": [
+      "results/ada_associations_v4/family_estimates.csv"
+    ]
+  },
+  {
+    "file": "numerical_precision",
+    "title": "How much does arithmetic change the result?",
+    "section": "Numerical reliability",
+    "caption": "Squares mark the largest observed per-edge difference across checked scoring methods. Diamonds give the more conservative family-contrast allowance used by H1. Independent direct teacher forcing checks a sparse set of native paths. The right panel remeasures the same development histories at both precisions; NeMo fits in BF16 only.",
+    "sources": [
+      "results/ada_associations_v4/calibration.json"
+    ]
+  },
+  {
+    "file": "network_stability",
+    "title": "Stable neighbors and reproducible changes",
+    "section": "Structural resolution",
+    "caption": "First two rows measure stability of the underlying network within each wording across AB and BA. Last three compare the smaller perturbations or their relational geometry across independently written histories. Intervals resample entire topic families. A stable first choice can coexist with a poorly reproducible change in its probability.",
+    "sources": [
+      "results/ada_associations_v4/family_estimates.csv",
+      "results/ada_associations_v4/network_diagnostics.json"
+    ]
+  },
+  {
+    "file": "common_coordinates",
+    "title": "The same two axes across architectures",
+    "section": "Shared projection",
+    "caption": "A single two-dimensional basis was fitted to the pooled Qwen and Phi development paths and applied unchanged to all held-out architectures. Only the first family is drawn. Marker colors progress from purple at the initial observation to yellow at the last. Labels mark neutral lags 0, 4 and 64. Percentages give total squared held-out path energy captured across all eligible time-course families. The plotted fraction limits the geometric interpretation.",
+    "sources": [
+      "results/ada_associations_v4/joint_coordinates.csv",
+      "results/ada_associations_v4/network_diagnostics.json"
+    ]
+  },
+  {
+    "file": "competing_dynamics",
+    "title": "Four competing responses to elapsed turns",
+    "section": "Temporal models",
+    "caption": "The observed magnitude is the RMS of the signed square-root probability change, including the residual event. The ribbon is a 95% whole-family bootstrap interval. Each predicted curve updates from the previous measured state. The best parameter in each shape class was selected on validation families. The primary test compares full-vector MSE, including signs.",
+    "sources": [
+      "results/ada_associations_v4/temporal_model_profiles.csv",
+      "results/ada_associations_v4/forecast_errors.csv.gz"
+    ]
+  },
+  {
+    "file": "access_routes",
+    "title": "When does a later token need the earlier text?",
+    "section": "Attention intervention",
+    "caption": "Early keys span the four displaced exchanges. Blocking them during the common suffix still permits the later probe to read them. Blocking only at the probe still permits information to travel through contextualized suffix tokens. Gray marks are validated families that produced the exact factual digit under both the intervention and full access. Color gives family mean and bootstrap interval. Removal changes position, while neutral replacement preserves the original positions.",
+    "sources": [
+      "results/ada_associations_v4/access_estimates.csv",
+      "results/ada_associations_v4/secondary_findings.json"
+    ]
+  },
+  {
+    "file": "activation_controls",
+    "title": "Replacing one factual-answer representation",
+    "section": "Activation replacement",
+    "caption": "A middle-layer residual at the identical answer token was replaced by the opposite order\u2019s residual. The score measures reduction in TV distance to that donor\u2019s output. Identity and norm-matched random replacements and the same displacement at another position provide controls. Each interval resamples validated held-out families with the exact natural factual digit.",
+    "sources": [
+      "results/ada_associations_v4/access_estimates.csv",
+      "results/ada_associations_v4/secondary_findings.json"
+    ]
+  },
+  {
+    "file": "case_F10",
+    "title": "Brazilian coastal weather and digital photo archiving",
+    "section": "Prospectively assigned case F10",
+    "caption": "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.",
+    "sources": [
+      "results/ada_associations_v4/cases.json",
+      "results/ada_associations_v4/panel.json"
+    ]
+  },
+  {
+    "file": "case_F11",
+    "title": "String quartet rehearsal and terraced rice farming",
+    "section": "Prospectively assigned case F11",
+    "caption": "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.",
+    "sources": [
+      "results/ada_associations_v4/cases.json",
+      "results/ada_associations_v4/panel.json"
+    ]
+  },
+  {
+    "file": "case_F12",
+    "title": "Overnight rail travel and intertidal pools",
+    "section": "Prospectively assigned case F12",
+    "caption": "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel.",
+    "sources": [
+      "results/ada_associations_v4/cases.json",
+      "results/ada_associations_v4/panel.json"
+    ]
+  },
+  {
+    "file": "case_F13",
+    "title": "Directions in Wonderland and domestic architecture",
+    "section": "Prospectively assigned case F13",
+    "caption": "The family and source words were assigned before acquisition. Each destination has the greatest mean absolute probability across the two wordings and both orders for that architecture. Open points mark AB, filled points BA. Teal is the first wording and rust the second. The companion table gives every probability and the mass of the entire response panel. Some factual digits were supplied after a noncanonical natural response; the ledger identifies their cells.",
+    "sources": [
+      "results/ada_associations_v4/cases.json",
+      "results/ada_associations_v4/panel.json"
+    ]
+  },
+  {
+    "file": "case_extremes",
+    "title": "Concordant, contradictory and negligible edge changes",
+    "section": "Post hoc selection",
+    "caption": "Left to right, the largest weaker-of-two change among concordant edges, the corresponding largest discordant change, and the smallest larger-of-two change. All candidates had mean probability at least 5% across four cells. All three panels use the same 0\u2013100% probability scale. Their companion table gives all four probabilities to five decimal places. These are selected extremes.",
+    "sources": [
+      "results/ada_associations_v4/cases.json",
+      "results/ada_associations_v4/panel.json"
+    ]
+  },
+  {
+    "file": "gephi_qwen_AB",
+    "title": "Qwen\u2019s AB network in Gephi",
+    "section": "Native Gephi plate",
+    "caption": "Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm\u2019s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates. Larger print labels prioritize the twelve familiar cues, then pooled incoming strength, subject to collision checks.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_AB.gexf",
+      "results/ada_associations_v4/networks/qwen_AB_edges.csv.gz"
+    ]
+  },
+  {
+    "file": "gephi_qwen_BA",
+    "title": "Qwen\u2019s BA network in Gephi",
+    "section": "Native Gephi plate",
+    "caption": "Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm\u2019s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates. Larger print labels prioritize the twelve familiar cues, then pooled incoming strength, subject to collision checks.",
+    "sources": [
+      "results/ada_associations_v4/networks/qwen_BA.gexf",
+      "results/ada_associations_v4/networks/qwen_BA_edges.csv.gz"
+    ]
+  }
+]

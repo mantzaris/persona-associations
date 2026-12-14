@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & Named top-1 stable & Top-1 fixed / open & Top-3 fixed / open & Incoming sign, open \\
+\midrule
+Qwen & 97.1\% & 89.5\% / 82.4\% & 11.1\% / 8.5\% & 0/64 \\
+Phi & 98.8\% & 92.9\% / 80.8\% & 18.5\% / 7.1\% & 0/64 \\
+NeMo & 97.9\% & 68.8\% / 59.4\% & 16.7\% / 8.9\% & 0/32 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Top-rank rates average the primary cue cells. Fixed/open refers to new labels only versus unseen spellings also supplementing a named label. Incoming sign counts refer to all elicited sources in the first illustrated square. Values use measured probabilities before any extra numerical gap buffer.}

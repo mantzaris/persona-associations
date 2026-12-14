@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrrrr}\toprule
+Target & Schedule & Checkpoint & 2D & 4D & 8D & Own & Transfer \\
+\midrule
+Qwen & zero & two-scale damping (1, 8) & 3.722 & 4.720 & 5.028 & 1.926 & 1.926 \\
+Phi & power law (2) & two-scale damping (1, 8) & 0.829 & 1.030 & 1.122 & 0.408 & 0.408 \\
+NeMo & zero & one-turn damping & 2.532 & 2.519 & 3.174 & 1.774 & 1.486 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Numbers are mean full-vector MSE times 10,000. The final columns compare the selected own and transferred checkpoint method. The selected damping rule transfers identically between the primary models. Moving from two to eight fitted state coordinates worsened held-out MSE on both. The two-coordinate transfer losses were 3.745 for Qwen and 1.251 for Phi.}

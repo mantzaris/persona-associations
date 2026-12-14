@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & Block TV (pp) & Control TV (pp) & Uncentered excess, 95\% CI (pp) & Above floor + 0.2 pp \\
+\midrule
+Qwen & 3.09 & 2.58 & 0.51 [0.11, 0.97] & 56.2\% \\
+Phi & 2.63 & 2.36 & 0.27 [-0.02, 0.56] & 42.9\% \\
+NeMo & 3.28 & 3.04 & 0.24 [-0.34, 0.92] & 0.0\% \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}For H1, neither primary model met the registered criteria. Only 18 of 32 Qwen families and 12 of 28 Phi families cleared the prespecified excess. A positive mean can coexist with this degree of family heterogeneity. The supplied-answer excess was 0.51 pp on Qwen and 0.17 pp on Phi. A secondary two-one-sided median equivalence check within $\pm$0.2 pp, retaining the numerical allowance, gave $p$ 0.8923 and 0.5747.

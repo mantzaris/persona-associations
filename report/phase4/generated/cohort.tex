@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrr}\toprule
+Model & Natural families & All exact factual cells & Family wall min & Peak allocated GiB \\
+\midrule
+Qwen & 32/32 & 928/928 & 15.4 & 29.33 \\
+Phi & 28/32 & 883/928 & 7.9 & 15.26 \\
+NeMo & 8/8 & 232/232 & 1.8 & 23.40 \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Times and peaks cover held-out family acquisition. Model loading, developmental calibration, dense networks and separate interventions are additional. Excluded natural primary families: Qwen none; Phi F13, F23, F29, F39; NeMo none.}

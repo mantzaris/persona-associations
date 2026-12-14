@@ -1,0 +1,9 @@
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\sbox{\measuretable}{\begin{tabular}{lrrrrr}\toprule
+Model & Nonself edges & Above error, writer 1 & Same sign, both above & Plotted & Mean captured \\
+\midrule
+Qwen & 4032 & 148 & 92 & 60 & 46.3\% \\
+Phi & 4032 & 361 & 172 & 70 & 47.8\% \\
+NeMo & 992 & 0 & 0 & 0 & 41.0\% \\
+\bottomrule\end{tabular}}
+\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\end{center}\captext{Error filter requires twice the calibrated edge discrepancy. The display further retains the two strongest minimum changes per source. These counts are descriptive in one family. Source-conditional probabilities and the residual mass are available for every illustrated edge.}
