@@ -102,6 +102,8 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
         "rewrite2_BA",
         "captured_AB",
         "captured_BA",
+        "rewrite2_captured_AB",
+        "rewrite2_captured_BA",
         "edge_error",
     ]
     attrs("edge", [(k, "double") for k in keys])
@@ -123,6 +125,8 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
     aa2, bb2 = p[-2:]
     ma = aa.sum(1)
     mb = bb.sum(1)
+    ma2 = aa2.sum(1)
+    mb2 = bb2.sum(1)
     for edge, (i, j) in enumerate(mask.nonzero().tolist()):
         assert i != j
         w = float(weight[i, j])
@@ -136,6 +140,8 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
             rewrite2_BA=float(bb2[i, j]),
             captured_AB=float(ma[i]),
             captured_BA=float(mb[i]),
+            rewrite2_captured_AB=float(ma2[i]),
+            rewrite2_captured_BA=float(mb2[i]),
             edge_error=error,
         )
         z = ET.SubElement(e, "edge", id=str(edge), source=f"n{i}", target=f"n{j}", weight=f"{w:.12g}")
@@ -157,7 +163,7 @@ def create_gexf(name, nodes, xy, groups, incoming, p, mask, weight, error, extra
         edges=len(rows),
         weight=extra,
         native_preview=name in ("qwen_AB", "qwen_BA"),
-        natural_anchor="F10, main factual anchor, common eight-turn ending",
+        natural_anchor="F10, main factual anchor; neutral lag is encoded in time filenames and fixed at eight otherwise",
     )
 
 
@@ -234,8 +240,9 @@ def build():
             mean_mass=float(v.sum(-1).mean()),
             max_absolute_change=float(diff[off].abs().max()),
         )
-    for lag in (0, 32):
+    for lag in (0, 8, 32):
         ns, v = square("qwen", lag)
+        ns, v = ns[:32], v[:2, :32, :32]
         n = len(ns)
         mask = k_mask((v[0] - v[1]).abs(), 2)
         exports.append(
