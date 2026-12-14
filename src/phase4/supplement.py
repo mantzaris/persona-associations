@@ -63,11 +63,13 @@ def coverage(m, panel):
     pairs = []
     for f in families("evaluation", m)[:2]:
         fulls = []
+        full_bins = []
         for arm in ("AB", "BA"):
-            p = OUT / "coverage" / m / (f["id"] + "_" + arm)
+            p = OUT / "dictionary_recheck" / m / (f["id"] + "_" + arm)
             rec = read(p.with_suffix(".json"))
             a = load_arrays(p.with_suffix(".npz"))
             fulls.append(a["full"])
+            full_bins.append(a["full_bins"])
             for j, c in enumerate(rec["cues"]):
                 x = a[f"c{j}"]
                 orig = rec["words"][j]
@@ -107,7 +109,7 @@ def coverage(m, panel):
                 rows.append(row)
         for j, c in enumerate(rec["full_cues"]):
             a, b = fulls[0][j], fulls[1][j]
-            z = measures(a, b)
+            z = measures(a, b, full_bins[0][j], full_bins[1][j])
             pairs.append(dict(model=m, family=f["id"], cue=c, **{k: float(v) for k, v in z.items()}))
     return rows, pairs
 

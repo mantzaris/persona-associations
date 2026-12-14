@@ -16,6 +16,7 @@ def extended_diagnostics(result, cal, diag):
     rows = []
     context = []
     laws = []
+    dictionary_audit = []
     exposures = []
     profile = []
     for m in MODELS:
@@ -185,11 +186,11 @@ def extended_diagnostics(result, cal, diag):
             for l in LAGS
         }
         # Each raw probability vector is validated at its native menu width.
-        for directory in ("squares", "examples", "coverage", "access"):
+        for directory in ("squares", "examples", "coverage", "dictionary_recheck", "access"):
             for p in sorted((OUT / directory / m).glob("*.npz")):
                 a = load_arrays(p)
                 for k, v in a.items():
-                    if directory == "coverage":
+                    if directory in ("coverage", "dictionary_recheck"):
                         prob = k == "full" or k.startswith("c") and k[1:].isdigit()
                     else:
                         prob = k == "p" or k.endswith("_p") or k.startswith("patch_")
@@ -201,6 +202,13 @@ def extended_diagnostics(result, cal, diag):
                     tol = 2e-5 if directory == "coverage" else 2e-12
                     assert mx <= 1 + tol and mn >= 0 and torch.isfinite(v).all(), (p, k, mx, mn)
                     pref = a.get(k[:-1] + "bins" if k != "p" else "bins")
+                    if directory == "dictionary_recheck":
+                        if k == "full":
+                            pref = a["full_bins"]
+                        else:
+                            j = k[1:]
+                            pref = a["root" + j] - a["parts" + j].sum(0)
+                        assert pref.min() >= -3e-12
                     err = float((mass + pref.sum(-1) - 1).abs().max()) if pref is not None else None
                     if err is not None:
                         assert err < 3e-12
@@ -221,6 +229,32 @@ def extended_diagnostics(result, cal, diag):
             max_mass=max(z["max_named"] for z in rr),
             max_accounting_error=max(z["max_accounting_error"] or 0 for z in rr),
         )
+        for path in sorted((OUT / "dictionary_recheck" / m).glob("*.npz")):
+            a = load_arrays(path)
+            meta = read(path.with_suffix(".json"))
+            original_path = OUT / "coverage" / m / path.name
+            old = load_arrays(original_path)["full"] if original_path.is_file() else a["legacy_full"]
+            for j, cue in enumerate(meta["full_cues"]):
+                new = a["full"][j]
+                oldmass = float(old[j].sum())
+                tail = a["full_bins"][j]
+                assert abs(float(new.sum() + tail.sum()) - 1) < 3e-12
+                dictionary_audit.append(
+                    dict(
+                        model=m,
+                        family=meta["family"],
+                        arm=meta["arm"],
+                        cue=cue,
+                        legacy_mass=oldmass,
+                        failed_registered_mass_gate=oldmass > 1 + 2e-5,
+                        shared_mass=float(new.sum()),
+                        shared_residual=float(tail.sum()),
+                        raw_max_word_discrepancy=float((old[j] - new).abs().max()),
+                        independent_fixed_menu_max_error=meta["independent_menu_max_error"][
+                            meta["cues"].index(cue)
+                        ],
+                    )
+                )
         coverage = [
             r for r in read(OUT / "adaptive_coverage.json") if r["model"] == m and "full_mass" in r
         ]
@@ -233,7 +267,7 @@ def extended_diagnostics(result, cal, diag):
             shared = []
             num = []
             for r in rr:
-                path = OUT / "coverage" / m / (r["family"] + "_" + r["arm"])
+                path = OUT / "dictionary_recheck" / m / (r["family"] + "_" + r["arm"])
                 meta = read(path.with_suffix(".json"))
                 v = load_arrays(path.with_suffix(".npz"))["full"][meta["full_cues"].index(c)]
                 terms = meta["full_terms"]
@@ -256,6 +290,7 @@ def extended_diagnostics(result, cal, diag):
     write_rows(OUT / "conditional_probabilities.csv", rows)
     write_rows(OUT / "history_controls.csv", context)
     write_rows(OUT / "secondary_probability_audit.csv", laws)
+    write_rows(OUT / "dictionary_method_audit.csv", dictionary_audit)
     family_rows = read_rows(OUT / "family_estimates.csv")
     literary = {"F13", "F17", "F21", "F25"}
     for m in MODELS:

@@ -306,7 +306,7 @@ def atlas(args, device):
                 file="gephi_qwen_" + arm,
                 title="Qwen’s " + arm + " network in Gephi",
                 section="Native Gephi plate",
-                caption="Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm’s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates.",
+                caption="Native Gephi Toolkit 0.10.1 preview of the F10 Qwen network after eight common turns. The GEXF contains the absolute weight on every displayed directed edge, the other arm’s probability, both rewrite measurements, captured mass and calibrated error. Node positions and node and edge scales are shared across the two plates. Larger print labels prioritize the twelve familiar cues, then pooled incoming strength, subject to collision checks.",
             )
         )
     from .diagnostics import extended_diagnostics

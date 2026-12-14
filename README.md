@@ -8,6 +8,8 @@ Two fixed ends of the same conversation can surround very different earlier turn
 
 After eight common exchanges, mean blocked-order total variation on the measured response partition was 3.09 percentage points on Qwen and 2.63 on Phi. Within-topic rearrangements of the same displacement gave 2.58 and 2.36 points. Cross-wording matching recovered order in 22 of 32 and 20 of 28 eligible families. None of the six registered tests passed Holm correction. A validation-selected damped update reduced one-step forecast error in both primary models. The joint persistence and forecasting hypothesis failed. Independent implementations recovered the six statistical decisions. [Results](results/ada_associations_v4/findings.json) · [Independent verification](results/ada_associations_v4/independent_hypotheses.json) · [Measurement theory](plan/Phase_4_Measurement_Theory.md)
 
+An independently batched NeMo dictionary measurement assigned 100.27% total probability to 1,614 words for the cue *key*. Reusing a single conditional distribution at every token prefix gave 98.85% for the same words and context. The original and corrected measurements are available together. [Dictionary method comparison](results/ada_associations_v4/dictionary_method_audit.csv)
+
 The internal report and atlas include empirical missing-mass bounds, exact and unrestricted responses, shared-layout directed networks, temporal trajectories, controlled interventions and natural-versus-supplied factual cohorts. [Experimental report (PDF)](report/phase4/Phase_4_Experimental_Report.pdf) · [Network atlas (PDF)](report/phase4/Phase_4_Network_Atlas.pdf) · [Data dictionary](results/ada_associations_v4/DATA_DICTIONARY.md) · [Reproduction guide](report/phase4/BUILD.md)
 
 ## Phase 3

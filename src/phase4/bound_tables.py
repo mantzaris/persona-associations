@@ -144,7 +144,7 @@ def build():
                     b["bins"],
                     ma["factual"]["exact"] and mb["factual"]["exact"],
                 )
-        for pa in sorted((OUT / "coverage" / model).glob("*_AB.json")):
+        for pa in sorted((OUT / "dictionary_recheck" / model).glob("*_AB.json")):
             pb = pa.with_name(pa.name.replace("_AB.json", "_BA.json"))
             ma, mb = read(pa), read(pb)
             a = load_arrays(pa.with_suffix(".npz"))
@@ -166,15 +166,17 @@ def build():
                 [len(ma["full_terms"])] * len(ma["full_cues"]),
                 a["full"],
                 b["full"],
-                None,
-                None,
+                a["full_bins"],
+                b["full_bins"],
                 natural,
             )
             for j, cue in enumerate(ma["cues"]):
                 wa, wb = ma["words"][j], mb["words"][j]
                 common = sorted(set(wa) & set(wb))
-                x = a[f"c{j}"][[wa.index(w) for w in common]][None]
-                y = b[f"c{j}"][[wb.index(w) for w in common]][None]
+                ia, ib = [wa.index(w) for w in common], [wb.index(w) for w in common]
+                x, y = a[f"c{j}"][ia][None], b[f"c{j}"][ib][None]
+                tail_a = (a[f"root{j}"] - a[f"parts{j}"][ia].sum(0))[None]
+                tail_b = (b[f"root{j}"] - b[f"parts{j}"][ib].sum(0))[None]
                 add(
                     "adaptive_intersection",
                     fid,
@@ -189,8 +191,8 @@ def build():
                     [len(common)],
                     x,
                     y,
-                    None,
-                    None,
+                    tail_a,
+                    tail_b,
                     natural,
                 )
         for pa in sorted((OUT / "access" / model).glob("F*.json")):

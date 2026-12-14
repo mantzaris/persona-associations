@@ -15,7 +15,11 @@ def index(cards):
         "rewrite_matching": ["family_estimates.csv", "findings.json"],
         "rewrite_heatmap": ["cohorts/qwen/F10.npz", "cohorts/phi/F10.npz", "cohorts/nemo/F10.npz"],
         "missing_mass": ["cue_distribution_bounds.csv.gz", "family_estimates.csv", "theory_checks.json"],
-        "adaptive_coverage": ["adaptive_coverage.json", "full_dictionary_pairs.csv"],
+        "adaptive_coverage": [
+            "adaptive_coverage.json",
+            "full_dictionary_pairs.csv",
+            "dictionary_method_audit.csv",
+        ],
         "unrestricted_check": ["sampling_families.csv", "secondary_findings.json"],
         "decay_paths": ["temporal_estimates.csv"],
         "exposure_controls": ["exposure_controls.csv", "exposure_directions.csv"],

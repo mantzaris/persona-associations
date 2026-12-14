@@ -53,11 +53,13 @@ class Phase4GephiPreview {
         var core = Set.of("banana", "fruit", "key", "lock", "chef", "kitchen", "piano", "music", "river", "trust", "memory", "uncertainty");
         nodes.sort(Comparator.comparing((Node n) -> !core.contains(n.getLabel()))
                 .thenComparing((Node n) -> -value(n, incoming)).thenComparing(Node::getLabel));
+        Font font = new Font("SansSerif", Font.BOLD, 22);
+        var fontContext = new java.awt.font.FontRenderContext(null, true, true);
         var occupied = new ArrayList<Rectangle2D>();
         for (var node : nodes) {
-            double width = 8 + 6.6 * node.getLabel().length();
-            var label = new Rectangle2D.Double(node.x() - width / 2, node.y() - 9, width, 18);
-            if (occupied.size() < 75 && occupied.stream().noneMatch(label::intersects)) {
+            double width = 12 + font.getStringBounds(node.getLabel(), fontContext).getWidth();
+            var label = new Rectangle2D.Double(node.x() - width / 2, node.y() - 16, width, 32);
+            if (occupied.size() < 36 && occupied.stream().noneMatch(label::intersects)) {
                 occupied.add(label);
             } else {
                 node.setLabel("");
@@ -66,7 +68,7 @@ class Phase4GephiPreview {
         var preview = Lookup.getDefault().lookup(PreviewController.class);
         var properties = preview.getModel(workspace).getProperties();
         properties.putValue(PreviewProperty.SHOW_NODE_LABELS, true);
-        properties.putValue(PreviewProperty.NODE_LABEL_FONT, new Font("SansSerif", Font.BOLD, 12));
+        properties.putValue(PreviewProperty.NODE_LABEL_FONT, font);
         properties.putValue(PreviewProperty.NODE_LABEL_PROPORTIONAL_SIZE, false);
         properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_SIZE, 1.4F);
         properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_COLOR, new DependantColor(Color.WHITE));

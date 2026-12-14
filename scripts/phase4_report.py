@@ -589,6 +589,54 @@ write(
 )
 
 
+dictionary_rows = records("dictionary_method_audit.csv")
+method_rows = []
+for m in M:
+    rr = [r for r in dictionary_rows if r["model"] == m]
+    bad = [r for r in rr if r["failed_registered_mass_gate"] == "True"]
+    method_rows.append(
+        [
+            L[m],
+            len(rr),
+            len(bad),
+            pct(max(float(r["legacy_mass"]) for r in rr), 3),
+            pct(max(float(r["shared_mass"]) for r in rr), 3),
+            fmt(100 * max(float(r["raw_max_word_discrepancy"]) for r in rr), 4),
+        ]
+    )
+offending = [r for r in dictionary_rows if r["failed_registered_mass_gate"] == "True"]
+examples_invalid = ", ".join(
+    f"{L[r['model']]} {r['family']} {r['arm']} ({tex(r['cue'])}, {pct(float(r['legacy_mass']), 3)})"
+    for r in offending
+)
+write(
+    "dictionary_methods",
+    table(
+        ["Model", "Reference rows", "Failed", "Old max mass", "Shared max mass", "Max edge gap (pp)"],
+        method_rows,
+    )
+    + info(
+        "Each reference row is a cue, topic family and order. The last column is the maximum absolute difference for any one of the 1,614 complete named events between implementations. Original rows exceeding the prespecified tolerance were "
+        + examples_invalid
+        + "."
+    ),
+)
+example = next(
+    r
+    for r in read("adaptive_coverage.json")
+    if r["model"] == "qwen" and r["family"] == "F10" and r["arm"] == "AB" and r["cue"] == "kitchen"
+)
+memory = next(
+    r
+    for r in read("adaptive_coverage.json")
+    if r["model"] == "qwen" and r["family"] == "F10" and r["arm"] == "AB" and r["cue"] == "memory"
+)
+write(
+    "dictionary_example",
+    f"For Qwen’s first Recife wording in AB order, {example['initial_k']} kitchen responses captured {pct(example['initial_mass'], 2)}. At {example['scored_k']} responses they captured {pct(example['adaptive_mass'], 2)}. Even {memory['scored_k']} memory responses captured only {pct(memory['adaptive_mass'], 2)}. The unscored mass remains available explicitly for a worst-case completion in each context.",
+)
+
+
 def menu_detail(m):
     v = D[m]["equal_budget_dictionary_audit"]["chef"]
     return f"{L[m]} {pct(v['mean_own'])} versus {pct(v['mean_common'])} with {v['budget']} terms"

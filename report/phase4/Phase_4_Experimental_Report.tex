@@ -112,12 +112,21 @@ The preregistered $d$ averages squared Hellinger distance across six named-plus-
 \page{Independent measurement check}{Coverage, surprise answers and the unrestricted experiment}
 Our development procedure began with the previous 1,614-word discovery dictionary. It considered first-token upper bounds, model-generated candidates and a common panel for each cue. Shared panels stopped at the smallest tested size reaching 80\% mean coverage for both primary models in development, or at 16 words. These same words were scored in all primary arms. The secondary adaptive procedure used the native first-token probabilities of the query to prioritize remaining words, increasing budgets through 16, 32, 64 and 128. Two families, both orders and twelve cues entered the adaptive audit. Independently, key and chef were scored against the entire original dictionary.
 \input{generated/coverage}
-\plate{adaptive_coverage}{.29}
+
 \subsection*{Independent unrestricted draws}
 Eight new families per architecture supplied 192 temperature-one draws each. These draws condition on the canonical digit, including where that digit had to be supplied. A panel hit requires exactly the native token path including the registered terminator. Separately, a normalized word match counts lexical correspondence to the original dictionary. Comparing predictions with these draws checks the response law tested by the model scorer, including surface behavior.
 \input{generated/sampling}
 \input{generated/sampling_natural}
 \input{generated/menu_comparison}
+
+\page{Numerical finding}{Why scoring dictionary batches can count too much probability}
+Scoring small word lists independently is economical, but the same next-token distribution can be computed again with a different batch shape. At finite precision these copies can disagree. The first 1,614-word NeMo run exceeded total mass one in a held-out context. Its conservation assertion stopped acquisition. The original vectors and a forensic replay of the remaining baseline batches are released.
+
+\subsection*{One conditional distribution per token prefix}
+We repeated all twelve supplementary dictionary contexts across the three architectures. Each cue has one native first-token law. Every distinct response prefix is evaluated once. Batches contain entire subtrees with different first tokens. Absolute word probabilities add only disjoint terminated paths. Remaining bucket mass is obtained by subtraction. This post-acquisition numerical audit preserves the registered word ordering, stopping rule and factual conditions. It evaluates additional candidate paths to check the budget sequence. The primary cohort had used a single coherent tree from the beginning.
+\input{generated/dictionary_methods}
+\plate{adaptive_coverage}{.32}
+\input{generated/dictionary_example}
 
 \page{Confirmatory question 3}{Persistence and one-step forecasts}
 For a prespecified half of the primary topic families, we measured both block orders at 0, 1, 2, 4, 8, 16, 32 and 64 common neutral exchanges. Repeated neutral material continues to occupy the visible context. We separately varied suffix token length at the same turn count and replaced neutral material with topic-related exchanges. Changing length also changes absolute positions. The matched within-topic control was measured at 8 and 16 turns. The 64-turn distance alone cannot distinguish generic sensitivity from a block-specific effect. The design does not independently identify a general position law. \input{generated/position}

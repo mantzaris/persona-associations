@@ -29,7 +29,7 @@ subprocess.run(["git", "archive", "--format=tar", "-o", tarpath, rev], cwd=root,
 table_names = """calibration.json theory_checks.json development_contracts.json findings.json family_estimates.csv cue_estimates.csv temporal_estimates.csv exposure_controls.csv
 forecast_errors.csv.gz forecast_coordinates.csv.gz independent_verification.json independent_hypotheses.json rank_verification.json sampling_families.csv adaptive_coverage.json
 full_dictionary_pairs.csv cases.json secondary_findings.json figure_catalog.json network_diagnostics.json architecture_pairs.json
-conditional_probabilities.csv joint_coordinates.csv cue_distribution_bounds.csv.gz history_controls.csv secondary_probability_audit.csv pdf_audit.json""".split()
+conditional_probabilities.csv dictionary_method_audit.csv joint_coordinates.csv cue_distribution_bounds.csv.gz history_controls.csv secondary_probability_audit.csv pdf_audit.json""".split()
 targets = {out / n for n in table_names}
 expected = {}
 for n in ("Phase_4_Experimental_Report.pdf", "Phase_4_Network_Atlas.pdf", "Phase_4_Network_Atlas.tex"):
