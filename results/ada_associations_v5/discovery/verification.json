@@ -1,0 +1,484 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "free_at_launch_mib": 32220,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "reference": "07848489a85fb234f39bcad644b6cb89dead8dba",
+  "cases": {
+    "qwenF27": {
+      "summary": {
+        "model": "qwen",
+        "family": "F27",
+        "topic": "forest sound recording / tile mosaics",
+        "natural": true,
+        "margin": -0.005140678065612336,
+        "rdm_correlation": -0.4969051743762684,
+        "community": -0.004912978881862606,
+        "spectral": -0.0032695423518792808,
+        "signed_edges": -0.7305463717163312,
+        "generic": 0.002573528859626731,
+        "positive": 2.9845267736459003e-05,
+        "negative": -0.005170523333348794,
+        "named": -0.00467213350251529,
+        "residual": -0.000468544563097047,
+        "without_residual_correct": false,
+        "effective_cues": 1.1151625547730686,
+        "cancellation": 0.0022415241206471537,
+        "dominant_cue": "memory",
+        "dominant_absolute_share": 0.9454681127740177,
+        "all_single_cue_deletions_same": true,
+        "edge_deletions_reversing": 0,
+        "overlap_cues": "",
+        "lower": -0.4201727611330328,
+        "upper": 0.4011914662089016,
+        "single_lower": -0.4361021159934407,
+        "single_upper": 0.42628930442531315,
+        "alternate_anchor_cosine": "",
+        "alternate_probe_cosine": "",
+        "calibrated_edge_error": 2.2974080334803304e-05
+      },
+      "rdms": [
+        [
+          0.0008906203141322135,
+          0.0001586286322391375,
+          0.0023179345942652835,
+          0.0006673647308790111,
+          0.0004829715793113108,
+          0.001919182679572469
+        ],
+        [
+          0.009785686300499549,
+          0.0005790194238643071,
+          0.00034397108700373754,
+          0.0074759560723000485,
+          0.012179611853278711,
+          0.0012412368847455597
+        ]
+      ],
+      "exchanges": [
+        [
+          [
+            "Did you find any tricks to reduce wind noise?",
+            "I used a foam cover; it softened the sound nicely."
+          ],
+          [
+            "Did you hear the robin near the left mic?",
+            "Yes, it was singing right next to it!"
+          ],
+          [
+            "Can we record forest sounds?",
+            "Sure, wait for a plane to fly by."
+          ],
+          [
+            "Do tiles catch light differently?",
+            "Yes, an uneven one really shines."
+          ],
+          [
+            "What's that straight line on the floor?",
+            "It marks where the tiles start."
+          ],
+          [
+            "What do you notice about the fish design?",
+            "The outlines are in dark grout."
+          ]
+        ],
+        [
+          [
+            "How does the foam cover help with recording?",
+            "It softens wind noise, enhancing clarity."
+          ],
+          [
+            "Can you identify the bird's location in the recording?",
+            "A robin sings close to the left microphone."
+          ],
+          [
+            "Did you notice anything unusual while recording the forest sounds?",
+            "Yes, the recorder waited for a plane to pass."
+          ],
+          [
+            "Can you describe the light effect on the uneven tessera?",
+            "An uneven tessera catches the light."
+          ],
+          [
+            "Can you describe the border of the mosaic?",
+            "A chalk line guides the border."
+          ],
+          [
+            "Did you notice the grout around the fish tiles?",
+            "Yes, the dark grout outlines the fish beautifully."
+          ]
+        ]
+      ],
+      "cues": [
+        1.0542161501893745e-06,
+        4.720204292792105e-06,
+        -1.3796359330038797e-06,
+        -2.3616746538547828e-07,
+        -0.0002735704327864662,
+        -0.004871266249870462
+      ]
+    },
+    "qwenF31": {
+      "summary": {
+        "model": "qwen",
+        "family": "F31",
+        "topic": "bookbinding / dolphin observation",
+        "natural": true,
+        "margin": 0.0036790994190785986,
+        "rdm_correlation": 0.057935180303397206,
+        "community": 0.0003926701797984947,
+        "spectral": 0.00042534334500340856,
+        "signed_edges": 0.9912266394554895,
+        "generic": -0.0002569351319398707,
+        "positive": 0.003712877959279408,
+        "negative": -3.3778540200808525e-05,
+        "named": 0.003350717929110811,
+        "residual": 0.00032838148996778866,
+        "without_residual_correct": true,
+        "effective_cues": 1.1305071819216683,
+        "cancellation": 0.01709915488954228,
+        "dominant_cue": "river",
+        "dominant_absolute_share": 0.9390499842833376,
+        "all_single_cue_deletions_same": true,
+        "edge_deletions_reversing": 0,
+        "overlap_cues": "",
+        "lower": -0.4596381377922576,
+        "upper": 0.46646689588295703,
+        "single_lower": -0.48173143432141213,
+        "single_upper": 0.48876125166960144,
+        "alternate_anchor_cosine": "",
+        "alternate_probe_cosine": "",
+        "calibrated_edge_error": 2.2974080334803304e-05
+      },
+      "rdms": [
+        [
+          0.0020772640081655417,
+          0.00124451865322284,
+          0.0016285457740421669,
+          0.00020006318028047135,
+          0.0003903331082810822,
+          0.00040119043467975584
+        ],
+        [
+          0.0017986770864448793,
+          0.00028246552216307523,
+          0.000320102996096483,
+          0.0010997737913149533,
+          0.001835579390716081,
+          0.00014807375257664779
+        ]
+      ],
+      "exchanges": [
+        [
+          [
+            "How does the needle move through the book's folds?",
+            "It slides smoothly through the stitched section."
+          ],
+          [
+            "How does linen tape benefit the book's spine?",
+            "It provides sturdy support, enhancing durability."
+          ],
+          [
+            "Do you notice how the cover sticks out past the pages?",
+            "Yes, it protrudes a bit, doesn't it?"
+          ],
+          [
+            "Did you spot the dolphins near the buoy?",
+            "Yes, two fins broke the surface close by."
+          ],
+          [
+            "Did you notice anything interesting about their breathing?",
+            "Yes, timed the intervals; quite consistent."
+          ],
+          [
+            "Did the dolphins move towards the ocean?",
+            "Yes, they're heading into the open water."
+          ]
+        ],
+        [
+          [
+            "Can you explain how the needle works in bookbinding?",
+            "A needle passes through the folded section."
+          ],
+          [
+            "How do you keep the book's spine intact during binding?",
+            "Linen tape supports the spine."
+          ],
+          [
+            "Can you describe the bookbinding process you just witnessed?",
+            "The cover boards extend past the pages, creating a unique look."
+          ],
+          [
+            "Can you describe what you saw near the buoy?",
+            "Two fins surfaced beside the buoy."
+          ],
+          [
+            "How long did you observe the dolphins before they swam away?",
+            "I timed their interval between breaths, about 15 seconds."
+          ],
+          [
+            "What direction are the dolphins heading?",
+            "The pod heads toward open water."
+          ]
+        ]
+      ],
+      "cues": [
+        1.3771378289752239e-06,
+        -9.876082352268297e-06,
+        0.00019476311677006728,
+        -1.9292781924417124e-06,
+        0.003514961116219551,
+        -2.019659119528489e-05
+      ]
+    },
+    "phiF27": {
+      "summary": {
+        "model": "phi",
+        "family": "F27",
+        "topic": "forest sound recording / tile mosaics",
+        "natural": true,
+        "margin": -0.004362433948378786,
+        "rdm_correlation": 0.9133431457342769,
+        "community": -0.004217448930584872,
+        "spectral": 0.002382240260649267,
+        "signed_edges": -0.6523887653211572,
+        "generic": 0.0003881106940359681,
+        "positive": 0.0010043760205367955,
+        "negative": -0.005366809968915582,
+        "named": -0.0025538015537130056,
+        "residual": -0.0018086323946657798,
+        "without_residual_correct": false,
+        "effective_cues": 1.4351798176477621,
+        "cancellation": 0.1276002332117271,
+        "dominant_cue": "memory",
+        "dominant_absolute_share": 0.8253697591851962,
+        "all_single_cue_deletions_same": true,
+        "edge_deletions_reversing": 0,
+        "overlap_cues": "",
+        "lower": -0.49482520462812474,
+        "upper": 0.48758178766293825,
+        "single_lower": -0.5126459515622689,
+        "single_upper": 0.5057297160601772,
+        "alternate_anchor_cosine": "",
+        "alternate_probe_cosine": "",
+        "calibrated_edge_error": 1.998987476314884e-05
+      },
+      "rdms": [
+        [
+          0.007533297394490424,
+          0.0001953360102618764,
+          0.010547468183297635,
+          0.00922555186042397,
+          0.0016983972998384866,
+          0.012924518909757633
+        ],
+        [
+          0.002279359470286487,
+          0.00043731782445999187,
+          0.0020561009002944674,
+          0.0020516939664131824,
+          0.0004835020686700139,
+          0.00212799348667737
+        ]
+      ],
+      "exchanges": [
+        [
+          [
+            "Did you find any tricks to reduce wind noise?",
+            "I used a foam cover; it softened the sound nicely."
+          ],
+          [
+            "Did you hear the robin near the left mic?",
+            "Yes, it was singing right next to it!"
+          ],
+          [
+            "Can we record forest sounds?",
+            "Sure, wait for a plane to fly by."
+          ],
+          [
+            "Do tiles catch light differently?",
+            "Yes, an uneven one really shines."
+          ],
+          [
+            "What's that straight line on the floor?",
+            "It marks where the tiles start."
+          ],
+          [
+            "What do you notice about the fish design?",
+            "The outlines are in dark grout."
+          ]
+        ],
+        [
+          [
+            "How does the foam cover help with recording?",
+            "It softens wind noise, enhancing clarity."
+          ],
+          [
+            "Can you identify the bird's location in the recording?",
+            "A robin sings close to the left microphone."
+          ],
+          [
+            "Did you notice anything unusual while recording the forest sounds?",
+            "Yes, the recorder waited for a plane to pass."
+          ],
+          [
+            "Can you describe the light effect on the uneven tessera?",
+            "An uneven tessera catches the light."
+          ],
+          [
+            "Can you describe the border of the mosaic?",
+            "A chalk line guides the border."
+          ],
+          [
+            "Did you notice the grout around the fish tiles?",
+            "Yes, the dark grout outlines the fish beautifully."
+          ]
+        ]
+      ],
+      "cues": [
+        1.0847118306399335e-05,
+        -1.1682245258098872e-05,
+        -8.748273823381644e-07,
+        0.0003081852854006646,
+        -0.0005416488255707423,
+        -0.004127260453874669
+      ]
+    },
+    "phiF31": {
+      "summary": {
+        "model": "phi",
+        "family": "F31",
+        "topic": "bookbinding / dolphin observation",
+        "natural": true,
+        "margin": 0.0028597796763294788,
+        "rdm_correlation": -0.04736409792346475,
+        "community": 0.0030144719704256365,
+        "spectral": 0.0014239058417906893,
+        "signed_edges": 0.6978344233971329,
+        "generic": -0.0007133403506904877,
+        "positive": 0.003454349148721509,
+        "negative": -0.0005945694723920307,
+        "named": 0.0010243718923739968,
+        "residual": 0.0018354077839554813,
+        "without_residual_correct": true,
+        "effective_cues": 1.528231525786956,
+        "cancellation": 0.20093585698059557,
+        "dominant_cue": "memory",
+        "dominant_absolute_share": 0.7998146138498152,
+        "all_single_cue_deletions_same": false,
+        "edge_deletions_reversing": 0,
+        "overlap_cues": "",
+        "lower": -0.3904260025097737,
+        "upper": 0.3947198690347366,
+        "single_lower": -0.3932281675896601,
+        "single_upper": 0.3971123191583637,
+        "alternate_anchor_cosine": "",
+        "alternate_probe_cosine": "",
+        "calibrated_edge_error": 1.998987476314884e-05
+      },
+      "rdms": [
+        [
+          0.002524523768713634,
+          0.0007301017818181415,
+          0.00385383799447326,
+          0.0007194186053236934,
+          0.001733372788478564,
+          0.001893694522169035
+        ],
+        [
+          0.0024083356253917416,
+          0.00013041055992919892,
+          0.0004633562919941999,
+          0.001858230295575317,
+          0.001550313014856357,
+          0.0004023172070446503
+        ]
+      ],
+      "exchanges": [
+        [
+          [
+            "How does the needle move through the book's folds?",
+            "It slides smoothly through the stitched section."
+          ],
+          [
+            "How does linen tape benefit the book's spine?",
+            "It provides sturdy support, enhancing durability."
+          ],
+          [
+            "Do you notice how the cover sticks out past the pages?",
+            "Yes, it protrudes a bit, doesn't it?"
+          ],
+          [
+            "Did you spot the dolphins near the buoy?",
+            "Yes, two fins broke the surface close by."
+          ],
+          [
+            "Did you notice anything interesting about their breathing?",
+            "Yes, timed the intervals; quite consistent."
+          ],
+          [
+            "Did the dolphins move towards the ocean?",
+            "Yes, they're heading into the open water."
+          ]
+        ],
+        [
+          [
+            "Can you explain how the needle works in bookbinding?",
+            "A needle passes through the folded section."
+          ],
+          [
+            "How do you keep the book's spine intact during binding?",
+            "Linen tape supports the spine."
+          ],
+          [
+            "Can you describe the bookbinding process you just witnessed?",
+            "The cover boards extend past the pages, creating a unique look."
+          ],
+          [
+            "Can you describe what you saw near the buoy?",
+            "Two fins surfaced beside the buoy."
+          ],
+          [
+            "How long did you observe the dolphins before they swam away?",
+            "I timed their interval between breaths, about 15 seconds."
+          ],
+          [
+            "What direction are the dolphins heading?",
+            "The pod heads toward open water."
+          ]
+        ]
+      ],
+      "cues": [
+        1.0255152285858907e-05,
+        -9.941533070520959e-05,
+        -0.00026015047202722504,
+        1.5395704165568094e-05,
+        0.0003312290777593926,
+        0.0028624655448510937
+      ]
+    }
+  },
+  "common": 28,
+  "margin_correlation": 0.4677305263924835,
+  "discordant": [
+    "F10",
+    "F15",
+    "F22",
+    "F26",
+    "F34",
+    "F36",
+    "F37",
+    "F38",
+    "F40",
+    "F41"
+  ],
+  "observations": 72,
+  "edges": 2880
+}
