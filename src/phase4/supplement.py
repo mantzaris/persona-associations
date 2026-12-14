@@ -305,6 +305,25 @@ def compute():
                     [baseline[z["family"]] - z["tv"] for z in natural]
                 )
                 am[method]["natural_exact_families"] = sum(r["exact"] for r in eligible)
+        paired = {}
+        for a, b, field in (
+            ("unrelated_probe", "equal_early_probe", "tv"),
+            ("probe_only", "both", "tv"),
+            ("suffix_only", "both", "tv"),
+            ("patch_donor", "patch_random", "gain_toward_donor"),
+            ("patch_donor", "patch_identity", "gain_toward_donor"),
+        ):
+            x = {
+                r["family"]: r[field]
+                for r in mech
+                if r["method"] == a and r["valid"] and r["paired_natural"]
+            }
+            y = {
+                r["family"]: r[field]
+                for r in mech
+                if r["method"] == b and r["valid"] and r["paired_natural"]
+            }
+            paired[a + "_minus_" + b] = stat([x[i] - y[i] for i in sorted(x.keys() & y.keys())])
         covexact = [z for z in c if "full_mass" in z]
         t0 = tensor([z["initial_mass"] for z in c])
         ad = tensor([z["adaptive_mass"] for z in c])
@@ -312,6 +331,7 @@ def compute():
             temporal_minus_standard=data,
             projected_heldout_energy=variance,
             access=am,
+            paired_access=paired,
             sampling_natural_gap=stat([r["natural_gap"] for r in s if r["natural_gap"] is not None]),
             sampling_natural_draws=sum(r["natural_draws"] for r in s),
             sampling={

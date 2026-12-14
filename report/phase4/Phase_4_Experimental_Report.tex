@@ -41,7 +41,7 @@ Within-topic control 2 & $A_2,\ B_2,\ A_1,\ B_1$\\\bottomrule
 \end{tabular}\end{center}
 Every comparison moves four turns by two slots. The within-topic comparison retains its sequence of topic labels. Native token multisets, question and answer positions, cue positions, neutral text and total length were checked in both rewrites and with both anchors on all three tokenizers. The two matched controls can still differ in semantic salience, discourse coherence or local adjacency. Those properties are plausible contributors to the effect.
 \subsection*{Cohorts and eligible answers}
-Six topic families were reserved for development, four for validation and 32 entirely new families for evaluation. NeMo uses the first four, two and eight respectively. Natural greedy generation had to produce the identical digit and its native message terminator. The alternate factual prompt asks which digit follows three. Models received each later cue in an independent forward branch. A supplied canonical factual continuation was also scored and is tabulated separately. An inexact answer excludes a family from its applicable natural primary comparison.
+Six topic families were reserved for development, four for validation and 32 entirely new families for evaluation. NeMo uses the first four, two and eight respectively. Natural greedy generation had to produce the identical digit and its native message terminator. The alternate factual prompt asks which digit follows three. Models received each later cue in an independent forward branch. A supplied canonical factual continuation was also scored and is tabulated separately. An inexact answer excludes a family from its applicable natural primary comparison. All 45 Phi exceptions produced the word and punctuation ``Four.'' where the native continuation required the digit 4.
 \input{generated/cohort}
 
 \page{Measurement theory}{How to measure change when many answers are missing}
@@ -102,7 +102,7 @@ For two wordings of a topic pair, define the crossed pairing cost minus the same
 \[
  M=d(AB_1,BA_2)+d(BA_1,AB_2)-d(AB_1,AB_2)-d(BA_1,BA_2).
 \]
-The preregistered $d$ averages squared Hellinger distance across six named-plus-residual cue distributions. Positive $M$ recovers order. At least 60\% correct and a successful adjusted test were required. This task can succeed without an association direction shared by unrelated topics.
+The preregistered $d$ averages squared Hellinger distance across six named-plus-residual cue distributions. Positive $M$ recovers order. At least 60\% correct and a successful adjusted test were required. For this squared distance the four-term score also equals the cue-averaged dot product of the two signed square-root probability changes, including the residual. Expanding the four squares cancels the baseline terms exactly. A correct match means positive signed alignment within that family in square-root coordinates. The raw-probability cosine weights edges differently. This task can succeed without an association direction shared by unrelated topics.
 \input{generated/matching}
 \plate{rewrite_matching}{.31}
 \captext{Group aggregation, singular-value spectra and text-only baselines use their own matched-pair costs. An order-invariant bag of words earns half credit when the pair ties. A decayed semantic text representation can distinguish sequence even if the subsequent association panel does so weakly. Randomly swapping one writer’s labels per family gives the paired sign-flip diagnostic.}
@@ -120,12 +120,13 @@ Eight new families per architecture supplied 192 temperature-one draws each. The
 \input{generated/menu_comparison}
 
 \page{Confirmatory question 3}{Persistence and one-step forecasts}
-For a prespecified half of the primary topic families, we measured both block orders at 0, 1, 2, 4, 8, 16, 32 and 64 common neutral exchanges. Repeated neutral material continues to occupy the visible context. We separately varied suffix token length at the same turn count and replaced neutral material with topic-related exchanges. Changing length also changes absolute positions. The design does not independently identify a general position law. \input{generated/position}
+For a prespecified half of the primary topic families, we measured both block orders at 0, 1, 2, 4, 8, 16, 32 and 64 common neutral exchanges. Repeated neutral material continues to occupy the visible context. We separately varied suffix token length at the same turn count and replaced neutral material with topic-related exchanges. Changing length also changes absolute positions. The matched within-topic control was measured at 8 and 16 turns. The 64-turn distance alone cannot distinguish generic sensitivity from a block-specific effect. The design does not independently identify a general position law. \input{generated/position}
 \plate{decay_paths}{.31}
 \input{generated/temporal}
 \subsection*{A joint requirement}
 H3 requires a positive blocked-minus-within excess after 16 turns, adjusted for arithmetic, and a reduction in held-out forecast MSE against \emph{both} copying the last observation and the best validation-selected schedule-only prediction. The forecast target is the entire signed difference of square-root probabilities, including residuals and padded zeros. Each family supplies one average loss over times and coordinates. H3 uses the largest of the three one-sided component $p$ values.
 \input{generated/h3}
+\input{generated/h3_interpret}
 
 \page{Dynamics and transfer}{What information predicts the next observation?}
 A schedule-only predictor sees text features and elapsed turns. We considered a constant or zero response, recent-history cutoff, exponential, power law, two timescales, discrete switches and state rollouts. A checkpoint-updated predictor can also use the preceding measured association contrast. Competing updates include copying, damping according to the same shape families, and ridge-fitted transitions using 2, 4 or 8 development-derived coordinates. All fits use development families. Validation chooses the schedule and checkpoint methods before held-out inspection.
@@ -142,6 +143,7 @@ A raw order distance exceeding the empirical arithmetic allowance in at least th
 We prohibited attention to the four reordered exchanges at each layer during the common suffix, the final probe, or both stages. Factual and association tokens preserve their native positions. Removing the block is a length-changing control. Replacing it with equally many neutral tokens preserves positions. The replacement retains role markers and trims neutral content or adds punctuation to match token count. A probe placebo blocks equally many unrelated common keys. Development compared masked cached and independent paths. Held-out failures of the $10^{-4}$ probability tolerance exclude the corresponding family from intervention estimates.
 \input{generated/access}
 \input{generated/access_figure}
+\input{generated/mechanism_readout}
 \captext{If the probe cannot read the original block but an effect remains, the probe can still use contextualized suffix keys and values. When the suffix is restricted but the probe can read the block directly, that is a different route. The two effects need not add linearly. Both blocks being invisible is a stringent engineering invariance test.}
 
 \page{Layers and interventions}{Local states at identical factual and probe tokens}
@@ -151,6 +153,7 @@ We prohibited attention to the four reordered exchanges at each layer during the
 \subsection*{An intervention at one answer position}
 A donor from the opposite order replaced the factual digit’s middle-layer state. Identity, a displacement of equal norm in a random direction, and the donor displacement at an unrelated position were controls. Other positions remained available to the transformer. A small effect at one site is compatible with information distributed among many suffix positions.
 \input{generated/patch}
+\input{generated/patch_readout}
 \captext{Every comparison recomputes the response distribution from visible text or a controlled cached representation of it. The experiments do not establish persistence through a new session after the context and its cache have been removed.}
 
 \page{Reading individual networks}{From an edge to a claim about a topic family}

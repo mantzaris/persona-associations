@@ -4,13 +4,14 @@ import csv
 import gzip
 from .common import *
 from .study import getgroup, MODELS
-from .statistics import stat, corr
+from .statistics import stat, corr, cosine
 from .theory import measures
 from .design import LAGS
 
 
 def extended_diagnostics(result, cal, diag):
     panel = read(OUT / "panel.json")["words"]
+    heldout = {(r["model"], r["family"]): r for r in read_rows(OUT / "family_estimates.csv")}
     exclusions = []
     rows = []
     context = []
@@ -19,7 +20,9 @@ def extended_diagnostics(result, cal, diag):
     profile = []
     for m in MODELS:
         eps = cal[m]["precision"]["per_edge_max"]
+        margin_errors = []
         time_rows = []
+        alternate = {"anchor": [], "probe": []}
         for g in getgroup(m, "evaluation"):
             for row in g.meta["rows"]:
                 if not row["factual"]["exact"]:
@@ -36,8 +39,12 @@ def extended_diagnostics(result, cal, diag):
                     )
             if not g.eligible():
                 continue
+            root_changes = []
             for r in (0, 1):
                 a, b = (g.get(arm, r) for arm in ("AB", "BA"))
+                full_a = torch.cat((a, 1 - a.sum(1, keepdim=True)), 1).sqrt()
+                full_b = torch.cat((b, 1 - b.sum(1, keepdim=True)), 1).sqrt()
+                root_changes.append(full_a - full_b)
                 ma = a.sum(1)
                 mb = b.sum(1)
                 cond = a / ma[:, None].clamp_min(1e-15) - b / mb[:, None].clamp_min(1e-15)
@@ -65,6 +72,16 @@ def extended_diagnostics(result, cal, diag):
                             conditional_TV=float(0.5 * cond[j, :n].abs().sum()),
                         )
                     )
+
+            direct_margin = (root_changes[0] * root_changes[1]).sum(-1).mean()
+            margin_errors.append((direct_margin - float(heldout[m, g.f["id"]]["matching_margin"])).abs())
+            for kind, ai, pr in (("anchor", 1 - g.ai, g.pr), ("probe", g.ai, 1 - g.pr)):
+                if ("AB", 0, 8, ai, pr, "standard") in g.lookup and g.good(
+                    ("AB", "BA"), 0, ai=ai, pr=pr
+                ):
+                    base = g.get("AB") - g.get("BA")
+                    test = g.get("AB", ai=ai, pr=pr) - g.get("BA", ai=ai, pr=pr)
+                    alternate[kind].append(float(cosine(base, test)))
 
             def tv(arm, other, lag=8, otherlag=8):
                 return float(measures(g.get(arm, lag=lag), g.get(other, lag=otherlag))["tv"].mean())
@@ -142,6 +159,9 @@ def extended_diagnostics(result, cal, diag):
             k: stat([z["aligned_cosine"] for z in rr if z["schedule"] == k])
             for k in ("short", "repeat", "cycle")
         }
+        diag[m]["matching_polarization_max_error"] = float(torch.stack(margin_errors).max())
+        assert diag[m]["matching_polarization_max_error"] < 2e-12
+        diag[m]["alternate_natural_cosine"] = {k: stat(v) for k, v in alternate.items()}
         diag[m]["context_controls"] = {
             k: stat([v[k] for v in context if v["model"] == m])
             for k in context[-1]

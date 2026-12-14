@@ -139,7 +139,7 @@ def output_count(m):
 
 
 summary = f"Across the two primary architectures, {sum(F[m]['exact_cells'] for m in P):,} of {sum(F[m]['total_cells'] for m in P):,} held-out history cells generated the required factual digit and termination. The lower bound on blocked-order TV after eight neutral exchanges averaged {val(met('qwen', 'block_tv'), 100)} percentage points for Qwen and {val(met('phi', 'block_tv'), 100)} for Phi. After subtracting the matched within-topic rearrangement, the mean excesses were {val(met('qwen', 'excess'), 100)} and {val(met('phi', 'excess'), 100)} pp. Across writers, order was recovered in {pct(met('qwen', 'correct')['mean'], 1)} and {pct(met('phi', 'correct')['mean'], 1)} of families, respectively."
-write("summary", summary)
+write("summary", summary + " None of the six registered hypotheses passed Holm correction.")
 write(
     "decisions",
     table(
@@ -165,7 +165,7 @@ write(
             "Model",
             "Natural families",
             "All exact factual cells",
-            "Active device min",
+            "Family wall min",
             "Peak allocated GiB",
         ],
         [
@@ -276,7 +276,7 @@ write(
             for m in M
         ],
     )
-    + f"For H1, {small_message('H1')}. The supplied-answer excess was {val(F['qwen']['supplied']['excess'], 100)} pp on Qwen and {val(F['phi']['supplied']['excess'], 100)} pp on Phi. A secondary two-one-sided median equivalence check within $\\pm$0.2 pp, retaining the numerical allowance, gave $p$ {prob(D['qwen']['median_equivalence_p'])} and {prob(D['phi']['median_equivalence_p'])}.",
+    + f"For H1, {small_message('H1')}. Only {round(F['qwen']['H1_centered']['n'] * F['qwen']['H1_centered']['positive'])} of {F['qwen']['eligible']} Qwen families and {round(F['phi']['H1_centered']['n'] * F['phi']['H1_centered']['positive'])} of {F['phi']['eligible']} Phi families cleared the prespecified excess. A positive mean can coexist with this degree of family heterogeneity. The supplied-answer excess was {val(F['qwen']['supplied']['excess'], 100)} pp on Qwen and {val(F['phi']['supplied']['excess'], 100)} pp on Phi. A secondary two-one-sided median equivalence check within $\\pm$0.2 pp, retaining the numerical allowance, gave $p$ {prob(D['qwen']['median_equivalence_p'])} and {prob(D['phi']['median_equivalence_p'])}.",
 )
 write(
     "power",
@@ -308,7 +308,7 @@ write(
             for m in M
         ],
     )
-    + f"For H2, {small_message('H2')}. Applying the conservative all-completion bounds certified a positive margin in {D['qwen']['all_output_positive_matches_certified']} Qwen and {D['phi']['all_output_positive_matches_certified']} Phi families. Those sufficient bounds allow different pairwise extremal completions and can be loose.",
+    + f"For H2, {small_message('H2')}. Nominal one-sided sign-test $p$ values were {prob(F['qwen']['raw_p'][1])} and {prob(F['phi']['raw_p'][1])}, before the six-test adjustment. Applying the conservative all-completion bounds certified a positive margin in {D['qwen']['all_output_positive_matches_certified']} Qwen and {D['phi']['all_output_positive_matches_certified']} Phi families. Those sufficient bounds allow different pairwise extremal completions and can be loose.",
 )
 write(
     "stability",
@@ -419,7 +419,7 @@ write(
     "forecasts",
     table(["Target", "Schedule", "Checkpoint", "2D", "4D", "8D", "Own", "Transfer"], frows)
     + info(
-        "Numbers are mean full-vector MSE times 10,000. The final columns compare the selected own and transferred checkpoint method. A fixed damping rule with the same hyperparameters transfers identically between the primary models. Parameterized state fits can differ even when the selected checkpoint rule is identical."
+        "Numbers are mean full-vector MSE times 10,000. The final columns compare the selected own and transferred checkpoint method. The selected damping rule transfers identically between the primary models. Moving from two to eight fitted state coordinates worsened held-out MSE on both. The two-coordinate transfer losses were 3.745 for Qwen and 1.251 for Phi."
     ),
 )
 write(
@@ -445,7 +445,9 @@ if any(S[m]["access"] for m in P):
                 [
                     lab,
                     *[
-                        ci(S[m]["access"][k], 100, 3) if k in S[m]["access"] else "gate closed"
+                        (ci(S[m]["access"][k], 100, 3) + f" (n={S[m]['access'][k]['n']})")
+                        if k in S[m]["access"]
+                        else "gate closed"
                         for m in P
                     ],
                 ]
@@ -565,8 +567,8 @@ conclusion = [
     + small_message("H2")
     + ". For the conjunction of persistence and forecasting, "
     + small_message("H3")
-    + ". The largest certifiable claim follows these decisions and the reported effect sizes. Raw positive distances do not distinguish a semantic-order mechanism from generic sensitivity to token arrangement.",
-    r"\textbf{Mechanism and publication scope.} The complete intervention matrix separates direct access to early keys from access through contextualized suffix representations. Its causal scope is the measured checkpoint, cues and manipulated token routes. There is no independent-memory or human-persona endpoint. A methods and visible-context paper can be drafted from the released experiments. A claim about full open-vocabulary network identity, a physical decay constant, a new persistent internal state or human-like perspective would require additional evidence.",
+    + ". Both FP32 models showed a measurable response to earlier order after the common ending. Generic within-topic rearrangement produced effects of comparable size. Neither model established a practically reliable block-specific excess. The leading named answer usually stayed the same even when its numerical probability moved.",
+    r"\textbf{Mechanism and publication scope.} The complete intervention matrix separates direct access to early keys from access through contextualized suffix representations. Its causal scope is the measured checkpoint, cues and manipulated token routes. There is no independent-memory or human-persona endpoint. A methods and visible-context paper can be drafted from the released experiments. For a stronger order-recovery claim, freeze that single endpoint on new topics with an independent third writer and an additional FP32 checkpoint. Distinguishing a persistent internal state from visible-context access would also require testing what survives removal of the original context and its cache.",
 ]
 write("conclusion", "\n\n".join(conclusion))
 
@@ -635,12 +637,37 @@ write(
     "sensitivity",
     "Excluding families with a first-wording literary excerpt left mean excesses of "
     + " and ".join(ci(v, 100) for v in ordinary)
-    + " pp on Qwen and Phi. On the alternate factual anchor, signed perturbations correlated with the assigned anchor by cosine "
-    + " and ".join(val(met(m, "alternate_anchor_cosine"), 1, 2) for m in P)
+    + " pp on Qwen and Phi. Among naturally matched alternate factual anchors, signed perturbations correlated with the assigned anchor by cosine "
+    + " and ".join(val(D[m]["alternate_natural_cosine"]["anchor"], 1, 2) for m in P)
     + ". Alternate elicitation prompts gave cosines "
-    + " and ".join(val(met(m, "alternate_probe_cosine"), 1, 2) for m in P)
+    + " and ".join(val(D[m]["alternate_natural_cosine"]["probe"], 1, 2) for m in P)
     + ".",
 )
+
+
+wins = {m: [round(s["n"] * s["positive"]) for s in F[m]["H3_components"]] for m in P}
+write(
+    "h3_interpret",
+    f"Copying the last observation lost to damping in {wins['qwen'][1]} of 16 Qwen families and {wins['phi'][1]} of 16 Phi families. Damping also beat the schedule-only baseline in {wins['qwen'][2]} and {wins['phi'][2]}. The limiting component in each H3 decision was persistence above the matched control at 16 turns.",
+)
+if all(S[m]["access"] for m in P):
+    readout = (
+        "Blocking direct probe access reduced mean two-cue TV from "
+        + " and ".join(val(S[m]["access"]["full"], 100) for m in P)
+        + " to "
+        + " and ".join(val(S[m]["access"]["probe_only"], 100) for m in P)
+        + " pp on Qwen and Phi, respectively. The additional reduction relative to blocking the same number of unrelated keys was "
+        + " and ".join(
+            ci(S[m]["paired_access"]["unrelated_probe_minus_equal_early_probe"], 100) for m in P
+        )
+        + " pp. Blocking both routes yielded numerical invariance."
+    )
+    patchtext = "Neither checkpoint showed a reliable positive donor gain over identity. Qwen’s donor point estimate moved away from the donor. A single middle-layer factual-answer replacement did not reproduce the order effect."
+else:
+    readout = "Interpretation is restricted to architectures clearing the numerical gate."
+    patchtext = "Activation-replacement interpretation is restricted to validated families."
+write("mechanism_readout", readout)
+write("patch_readout", patchtext)
 
 
 def atlas_document():
