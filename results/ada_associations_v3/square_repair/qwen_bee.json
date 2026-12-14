@@ -1,0 +1,44 @@
+{
+  "affected_cue": "bee",
+  "row_index": 20,
+  "affected_subject": "qwen",
+  "family": "P12",
+  "dimension": "horizon",
+  "original_revision": "0d60ec468b0e12cfafdba804b223a62c20cfd1d4",
+  "original_sha256": {
+    "qwen_-1_0": "5d335d25bcd10b2ea1215f55c48f8482fbc141b7fdc711cf0fb4b71bb9be2fe3",
+    "qwen_-1_1": "22a437421409d202658951eda582853c48ac46e6a8fd8fe692d6954da48de9fa",
+    "qwen_1_0": "20624d9ac7fc5b96512cdd60f8d517a5cfc674ac04d0fdc5912b73bf098a6a27",
+    "qwen_1_1": "6e03bcee0e6adecfbb2498ac9d1c5301b7ef997d7ccafa1f84142e0a4f81cf90"
+  },
+  "rule": "Replace the same cue across both polarities and both rewrites by a one-tree BF16 forward; normalize each parent in float64 from one logit vector. Independently validate the row in FP32 with TF32 disabled.",
+  "rows": {
+    "qwen_-1_0": {
+      "original": 0.9958048364687715,
+      "bf16": 0.9957683419569987,
+      "fp32": 0.995547974376422
+    },
+    "qwen_-1_1": {
+      "original": 0.9971975519917025,
+      "bf16": 0.9972103866131348,
+      "fp32": 0.9970793393171603
+    },
+    "qwen_1_0": {
+      "original": 1.02644069520588,
+      "bf16": 0.9956675706711136,
+      "fp32": 0.9954480800409138
+    },
+    "qwen_1_1": {
+      "original": 0.9969128822320733,
+      "bf16": 0.9972190635159567,
+      "fp32": 0.9969071004725708
+    }
+  },
+  "peak_mib": 29952.916015625,
+  "seconds": 29.259937833994627,
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0"
+  }
+}
