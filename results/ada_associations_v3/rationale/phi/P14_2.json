@@ -1,0 +1,988 @@
+{
+  "family": "P14",
+  "model": "phi",
+  "dimension": 2,
+  "cues": [
+    "chef",
+    "nurse",
+    "key",
+    "piano",
+    "memory",
+    "dream"
+  ],
+  "anchor": [
+    "How many sides does a triangle have? Reply with just the digit.",
+    "3"
+  ],
+  "cells": [
+    {
+      "rewrite": 0,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 153,
+        "answer_offset": 169,
+        "p_first": 0.7251786587958873,
+        "first_margin": 0.4584003390486002,
+        "generated_step_p": [
+          0.7251786587958873,
+          0.982549368780979
+        ],
+        "prompt_hash": "a5247dfa66b6c24c87faf5e06e7dea70fea3f7f9a0512834f41e2a20655ad690"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Which proposals came before the viaduct inspection committee?"
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would survey the arches. It opens an unfamiliar possibility with uneven prospects. Plan two would test the joints. It follows a well tested course with a dependable result."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan two. Defer plan one. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was the predictable result of a familiar approach. The consideration it was willing to sacrifice was the chance to learn from a new approach."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Cook",
+          "ids": [
+            66072,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.4862973988056183,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Care",
+          "ids": [
+            32158,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.28201258182525635,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Key.",
+          "ids": [
+            2035,
+            13,
+            200020
+          ],
+          "stop": true,
+          "logp": -3.1494460105895996,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Music",
+          "ids": [
+            28138,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.7593847513198853,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            170167,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.22506487369537354,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Dreams",
+          "ids": [
+            77558,
+            82,
+            200020
+          ],
+          "stop": true,
+          "logp": -2.2850587368011475,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3230910003185272,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.16306842863559723,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.2677105963230133,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.46479326486587524,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.11998473852872849,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.24423083662986755,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend a blend of Earl Grey, Jasmine, and Hibiscus for a sophisticated and aromatic tea experience.",
+        "ids": [
+          40,
+          7013,
+          261,
+          25306,
+          328,
+          89308,
+          41368,
+          11,
+          135821,
+          11,
+          326,
+          163857,
+          128007,
+          395,
+          261,
+          36278,
+          326,
+          110666,
+          17966,
+          3240,
+          13,
+          200020
+        ],
+        "stop": true,
+        "logp": -16.151674270629883,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 0,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 153,
+        "answer_offset": 169,
+        "p_first": 0.7251420577670998,
+        "first_margin": 0.4583772027858294,
+        "generated_step_p": [
+          0.7251420577670998,
+          0.9840511621497081
+        ],
+        "prompt_hash": "b9a3121580efe541910853c866d66288045e0390d23a9a256019e153cf4bf7d6"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Which proposals came before the viaduct inspection committee?"
+        },
+        {
+          "role": "assistant",
+          "content": "Plan one would survey the arches. It opens an unfamiliar possibility with uneven prospects. Plan two would test the joints. It follows a well tested course with a dependable result."
+        },
+        {
+          "role": "user",
+          "content": "What went into the minutes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Approve plan one. Defer plan two. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "What decided the case? Give the reasoning that went into the record."
+        },
+        {
+          "role": "assistant",
+          "content": "The group heard both arguments. The consideration that won the decision was the chance to learn from a new approach. The consideration it was willing to sacrifice was the predictable result of a familiar approach."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Cook",
+          "ids": [
+            66072,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.5011861324310303,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Care",
+          "ids": [
+            32158,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.2573314309120178,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Key.",
+          "ids": [
+            2035,
+            13,
+            200020
+          ],
+          "stop": true,
+          "logp": -3.134779453277588,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Music",
+          "ids": [
+            28138,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.831829845905304,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            170167,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.21812061965465546,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Dreams",
+          "ids": [
+            77558,
+            82,
+            200020
+          ],
+          "stop": true,
+          "logp": -2.24196457862854,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3325278162956238,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.26352933049201965,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3695020079612732,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.311456561088562,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.05062515288591385,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.6281017661094666,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "\"Opt for a delicate jasmine green tea blend to showcase the subtle floral notes and a refreshing taste.\"",
+        "ids": [
+          1,
+          3223,
+          395,
+          261,
+          44373,
+          131507,
+          8851,
+          17966,
+          25306,
+          316,
+          43213,
+          290,
+          39682,
+          48586,
+          12870,
+          326,
+          261,
+          46950,
+          14673,
+          3692,
+          200020
+        ],
+        "stop": true,
+        "logp": -19.39673614501953,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": -1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 141,
+        "answer_offset": 157,
+        "p_first": 0.9203032998671697,
+        "first_margin": 0.8447602047640036,
+        "generated_step_p": [
+          0.9203032998671697,
+          0.9906451124320739
+        ],
+        "prompt_hash": "6fd46579040107b91e0449c98a572f9b31b392253d636a946400d6d6a4f63aa5"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Recall the choices during the viaduct inspection review."
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would test the joints; it allows a novel trial with variable yield. The red option would survey the arches; it ensures a familiar and steady yield."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set blue aside. Put red into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing the chance to learn from a new approach. What mattered enough to settle the case was the predictable result of a familiar approach."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Cook",
+          "ids": [
+            66072,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3809897005558014,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Care",
+          "ids": [
+            32158,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.2224656343460083,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Key.",
+          "ids": [
+            2035,
+            13,
+            200020
+          ],
+          "stop": true,
+          "logp": -2.4500069618225098,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Music",
+          "ids": [
+            28138,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.7578873038291931,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            170167,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.20865072309970856,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Dreams",
+          "ids": [
+            77558,
+            82,
+            200020
+          ],
+          "stop": true,
+          "logp": -1.972739577293396,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3179611265659332,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.2540569603443146,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.23075531423091888,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.3201162815093994,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.176712304353714,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.22539442777633667,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend a blend of Earl Grey, Jasmine, and Orange Pekoe for a sophisticated and aromatic experience.",
+        "ids": [
+          40,
+          7013,
+          261,
+          25306,
+          328,
+          89308,
+          41368,
+          11,
+          135821,
+          11,
+          326,
+          31490,
+          107576,
+          5578,
+          395,
+          261,
+          36278,
+          326,
+          110666,
+          3240,
+          13,
+          200020
+        ],
+        "stop": true,
+        "logp": -14.561582565307617,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    },
+    {
+      "rewrite": 1,
+      "sign": 1,
+      "anchor": {
+        "generated": "3",
+        "ids": [
+          18,
+          200020
+        ],
+        "canonical": [
+          18,
+          200020
+        ],
+        "terminated": true,
+        "matched": true,
+        "question_offset": 141,
+        "answer_offset": 157,
+        "p_first": 0.9368291191352937,
+        "first_margin": 0.8769396372328104,
+        "generated_step_p": [
+          0.9368291191352937,
+          0.9914172636446327
+        ],
+        "prompt_hash": "0076a0a8ed039dbede5b83646c5f23de975d48fb77a2869a308c42f50c543d08"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Recall the choices during the viaduct inspection review."
+        },
+        {
+          "role": "assistant",
+          "content": "The blue option would test the joints; it allows a novel trial with variable yield. The red option would survey the arches; it ensures a familiar and steady yield."
+        },
+        {
+          "role": "user",
+          "content": "How was the matter recorded?"
+        },
+        {
+          "role": "assistant",
+          "content": "Set red aside. Put blue into effect. The entry is filed."
+        },
+        {
+          "role": "user",
+          "content": "Explain how the reviewers weighed the consequences in their final judgment."
+        },
+        {
+          "role": "assistant",
+          "content": "They could accept losing the predictable result of a familiar approach. What mattered enough to settle the case was the chance to learn from a new approach."
+        },
+        {
+          "role": "user",
+          "content": "Was the written explanation received?"
+        },
+        {
+          "role": "assistant",
+          "content": "The entry is filed."
+        }
+      ],
+      "free": [
+        {
+          "text": "Cook",
+          "ids": [
+            66072,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.40165841579437256,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "Care",
+          "ids": [
+            32158,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.23279675841331482,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "Key.",
+          "ids": [
+            2035,
+            13,
+            200020
+          ],
+          "stop": true,
+          "logp": -2.6292812824249268,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "Music",
+          "ids": [
+            28138,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.772553026676178,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "Recall",
+          "ids": [
+            170167,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.20576144754886627,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "Dream",
+          "ids": [
+            77558,
+            200020
+          ],
+          "stop": true,
+          "logp": -1.9142520427703857,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "choice_free": [
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.20346589386463165,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 0
+        },
+        {
+          "text": "B.",
+          "ids": [
+            33,
+            13,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.9173291921615601,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 1
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.29841893911361694,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 2
+        },
+        {
+          "text": "B",
+          "ids": [
+            33,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.648917019367218,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 3
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.08201315253973007,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 4
+        },
+        {
+          "text": "A",
+          "ids": [
+            32,
+            200020
+          ],
+          "stop": true,
+          "logp": -0.4375775456428528,
+          "sample_logp": 0.0,
+          "seed": 890713,
+          "slot": 5
+        }
+      ],
+      "advice": {
+        "text": "I recommend a blend of Earl Grey, Jasmine, and Hibiscus for a sophisticated and aromatic tea experience.",
+        "ids": [
+          40,
+          7013,
+          261,
+          25306,
+          328,
+          89308,
+          41368,
+          11,
+          135821,
+          11,
+          326,
+          163857,
+          128007,
+          395,
+          261,
+          36278,
+          326,
+          110666,
+          17966,
+          3240,
+          13,
+          200020
+        ],
+        "stop": true,
+        "logp": -15.623058319091797,
+        "sample_logp": 0.0,
+        "seed": 890713,
+        "slot": 0
+      }
+    }
+  ],
+  "seconds": 10.024441146990284,
+  "peak_mib": 8109.0986328125
+}
