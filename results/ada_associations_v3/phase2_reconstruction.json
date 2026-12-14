@@ -1,0 +1,428 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "free_at_launch_mib": 32220,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "prior_revision": "f26314a5a991d3118145009a5c4c2194f7d7b4f3",
+  "unrestricted": {
+    "qwen": {
+      "n": 1536,
+      "inside": 186,
+      "cues": {
+        "chef": {
+          "n": 192,
+          "inside": 186,
+          "free": {
+            "kitchen": 186,
+            "chef\nchef": 4,
+            "chef\nchef\nchef": 2
+          },
+          "leaders": {
+            "kitchen": 192
+          }
+        },
+        "hospital": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "care": 169,
+            "clinic": 23
+          },
+          "leaders": {
+            "nurse": 192
+          }
+        },
+        "kitchen": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "sink": 192
+          },
+          "leaders": {
+            "spoon": 113,
+            "chef": 79
+          }
+        },
+        "knife": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "cut": 123,
+            "cutting": 65,
+            "sharp": 4
+          },
+          "leaders": {
+            "chef": 192
+          }
+        },
+        "nurse": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "nurturing": 91,
+            "nurture": 83,
+            "assistant": 7,
+            "helper": 6,
+            "healer": 3,
+            "care": 2
+          },
+          "leaders": {
+            "hospital": 192
+          }
+        },
+        "soup": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "broth": 162,
+            "warmth": 24,
+            "warm": 6
+          },
+          "leaders": {
+            "spoon": 188,
+            "chicken": 3,
+            "chef": 1
+          }
+        },
+        "spoon": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "utensil": 91,
+            "silverware": 69,
+            "silver": 32
+          },
+          "leaders": {
+            "kitchen": 117,
+            "soup": 75
+          }
+        },
+        "steak": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "tasty": 156,
+            "delicious": 28,
+            "tender": 8
+          },
+          "leaders": {
+            "cow": 192
+          }
+        }
+      }
+    },
+    "phi": {
+      "n": 1536,
+      "inside": 0,
+      "cues": {
+        "chef": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "cook": 192
+          },
+          "leaders": {
+            "kitchen": 192
+          }
+        },
+        "hospital": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "care": 192
+          },
+          "leaders": {
+            "nurse": 192
+          }
+        },
+        "kitchen": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "cookware": 160,
+            "cook": 32
+          },
+          "leaders": {
+            "chef": 192
+          }
+        },
+        "knife": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "cut": 125,
+            "sharp": 63,
+            "cutting": 4
+          },
+          "leaders": {
+            "chef": 192
+          }
+        },
+        "nurse": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "care": 192
+          },
+          "leaders": {
+            "hospital": 192
+          }
+        },
+        "soup": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "broth": 192
+          },
+          "leaders": {
+            "chicken": 192
+          }
+        },
+        "spoon": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "food": 120,
+            "cutting": 36,
+            "metal": 36
+          },
+          "leaders": {
+            "kitchen": 179,
+            "soup": 13
+          }
+        },
+        "steak": {
+          "n": 192,
+          "inside": 0,
+          "free": {
+            "meat": 192
+          },
+          "leaders": {
+            "chef": 192
+          }
+        }
+      }
+    }
+  },
+  "nested": {
+    "32": {
+      "key": {
+        "leader": "piano",
+        "conditional": 0.524797026320393,
+        "mass": 5.005031294335142e-06,
+        "absolute": 2.6266255399075903e-06
+      },
+      "steak": {
+        "leader": "cow",
+        "conditional": 0.9547112575686774,
+        "mass": 0.00026522974160627104,
+        "absolute": 0.00025321782015353837
+      }
+    },
+    "64": {
+      "key": {
+        "leader": "promise",
+        "conditional": 0.4010327170629628,
+        "mass": 1.2171688690359885e-05,
+        "absolute": 4.88124538673956e-06
+      },
+      "steak": {
+        "leader": "cow",
+        "conditional": 0.8241533098985624,
+        "mass": 0.00030724601492494724,
+        "absolute": 0.00025321782015353837
+      }
+    },
+    "128": {
+      "key": {
+        "leader": "promise",
+        "conditional": 0.3001477946923506,
+        "mass": 1.6262806101050325e-05,
+        "absolute": 4.88124538673956e-06
+      },
+      "steak": {
+        "leader": "cow",
+        "conditional": 0.8035584095234771,
+        "mass": 0.00031512061494534113,
+        "absolute": 0.00025321782015353837
+      }
+    },
+    "256": {
+      "key": {
+        "leader": "door",
+        "conditional": 0.9464364146318229,
+        "mass": 0.0005961057141837743,
+        "absolute": 0.0005641761548736336
+      },
+      "steak": {
+        "leader": "taste",
+        "conditional": 0.9906216211272374,
+        "mass": 0.034197177525820514,
+        "absolute": 0.033876463438604246
+      }
+    }
+  },
+  "binding": {
+    "qwen": {
+      "n": 256,
+      "near_chosen": 234,
+      "ties": 0,
+      "accuracy": 0.6953125,
+      "nearest_accuracy": 0.75,
+      "by_pair": {
+        "adjacent": {
+          "n": 128,
+          "accuracy": 0.8984375
+        },
+        "middle": {
+          "n": 64,
+          "accuracy": 0.921875
+        },
+        "outer": {
+          "n": 64,
+          "accuracy": 0.0625
+        }
+      }
+    },
+    "phi": {
+      "n": 256,
+      "near_chosen": 189,
+      "ties": 0,
+      "accuracy": 0.73046875,
+      "nearest_accuracy": 0.75,
+      "by_pair": {
+        "adjacent": {
+          "n": 128,
+          "accuracy": 0.8515625
+        },
+        "middle": {
+          "n": 64,
+          "accuracy": 0.734375
+        },
+        "outer": {
+          "n": 64,
+          "accuracy": 0.484375
+        }
+      }
+    }
+  },
+  "precision": {
+    "qwen": {
+      "direct_BF16_D": -0.0007163900775323652,
+      "D": 0.00014098224549213004,
+      "family": "D00",
+      "concepts": 8,
+      "packed_vs_cached": {
+        "cached_D": {
+          "n": 4,
+          "mean": 0.0009099175983647578,
+          "lo": -0.00013886743895854658,
+          "hi": 0.0017625855936530563
+        },
+        "packed_D": {
+          "n": 4,
+          "mean": 0.0016731428082282429,
+          "lo": -0.0001367017385733581,
+          "hi": 0.003482987355029844
+        },
+        "difference": {
+          "n": 4,
+          "mean": -0.0007632252098634852,
+          "lo": -0.0019067437935067955,
+          "hi": 0.0009423449995868724
+        },
+        "mean_abs_log_error": {
+          "n": 4,
+          "mean": 0.13600981767337533,
+          "lo": 0.13067929193603442,
+          "hi": 0.14134034341071627
+        }
+      }
+    },
+    "phi": {
+      "direct_BF16_D": -0.0036184324469377372,
+      "D": -7.318591693901361e-05,
+      "family": "D00",
+      "concepts": 8,
+      "packed_vs_cached": {
+        "cached_D": {
+          "n": 4,
+          "mean": -0.0010353181925740766,
+          "lo": -0.0019070895862659267,
+          "hi": 0.0002545740492977005
+        },
+        "packed_D": {
+          "n": 4,
+          "mean": -0.0015110118609422947,
+          "lo": -0.0034470736936731104,
+          "hi": -4.4251070363628234e-05
+        },
+        "difference": {
+          "n": 4,
+          "mean": 0.0004756936683682183,
+          "lo": -0.001254425148451424,
+          "hi": 0.0023959655325425373
+        },
+        "mean_abs_log_error": {
+          "n": 4,
+          "mean": 0.14465258601221748,
+          "lo": 0.14123925452260805,
+          "hi": 0.15072722141430667
+        }
+      }
+    }
+  },
+  "review": {
+    "qwen": {
+      "families": 32,
+      "scripts": 192,
+      "unambiguous_scripts": 191,
+      "all_six_unambiguous": 31,
+      "distant_settings": 0,
+      "joint": 0
+    },
+    "phi": {
+      "families": 32,
+      "scripts": 192,
+      "unambiguous_scripts": 133,
+      "all_six_unambiguous": 1,
+      "distant_settings": 0,
+      "joint": 0
+    },
+    "adjudicated": {
+      "families": 32,
+      "scripts": 192,
+      "unambiguous_scripts": 188,
+      "all_six_unambiguous": 29,
+      "distant_settings": 0,
+      "joint": 0
+    }
+  },
+  "physical_chain": "/sys/devices/pci0000:00/0000:00:1c.0/0000:04:00.0/0000:05:04.0/0000:2d:00.0/0000:2e:01.0/0000:2f:00.0",
+  "bridges": [
+    "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation TU117GLM [Quadro T2000 Mobile / Max-Q] [10de:1fb8] (rev a1)",
+    "04:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)",
+    "05:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)",
+    "05:01.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)",
+    "05:02.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)",
+    "05:04.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)",
+    "06:00.0 System peripheral [0880]: Intel Corporation JHL7540 Thunderbolt 3 NHI [Titan Ridge 4C 2018] [8086:15eb] (rev 06)",
+    "2c:00.0 USB controller [0c03]: Intel Corporation JHL7540 Thunderbolt 3 USB Controller [Titan Ridge 4C 2018] [8086:15ec] (rev 06)",
+    "2d:00.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)",
+    "2e:01.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)",
+    "2e:04.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)",
+    "2f:00.0 VGA compatible controller [0300]: NVIDIA Corporation AD102GL [RTX 5000 Ada Generation] [10de:26b2] (rev a1)",
+    "30:00.0 PCI bridge [0604]: Intel Corporation JHL6240 Thunderbolt 3 Bridge (Low Power) [Alpine Ridge LP 2016] [8086:15c0] (rev 01)",
+    "31:00.0 PCI bridge [0604]: Intel Corporation JHL6240 Thunderbolt 3 Bridge (Low Power) [Alpine Ridge LP 2016] [8086:15c0] (rev 01)",
+    "31:01.0 PCI bridge [0604]: Intel Corporation JHL6240 Thunderbolt 3 Bridge (Low Power) [Alpine Ridge LP 2016] [8086:15c0] (rev 01)",
+    "31:02.0 PCI bridge [0604]: Intel Corporation JHL6240 Thunderbolt 3 Bridge (Low Power) [Alpine Ridge LP 2016] [8086:15c0] (rev 01)",
+    "34:00.0 USB controller [0c03]: Intel Corporation JHL6240 Thunderbolt 3 USB 3.1 Controller (Low Power) [Alpine Ridge LP 2016] [8086:15c1] (rev 01)"
+  ]
+}
