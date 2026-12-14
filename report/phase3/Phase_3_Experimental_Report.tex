@@ -8,7 +8,7 @@
 \deck{Organic word associations, decision perspectives and memory for visible conversational history in three instruction-tuned language models.}
 \section*{Executive summary}
 An identical correct answer can precede different distributions over the next word association. The harder questions concern which words were actually measured, whether the effects transfer to other subjects, and whether the associations explain a separate decision. We treat a conversational topic as one observational unit throughout.
-\input{generated/executive}
+\par\input{generated/executive}\par
 \captext{The accompanying Network Atlas provides complete-event probabilities, paired conversational excerpts, independent generations, fixed layouts and native Gephi exports. All formal results are tied to the prospective main-branch protocol.}
 
 \page{Starting evidence}{What the earlier networks measured}
@@ -55,7 +55,7 @@ For a common named support, set \(r=1-\sum p_j\), \(s=1-\sum q_j\), \(D=\sum|p_j
 \[
  \frac{D+|r-s|}{2}\ \leq\ {\rm TV}_{\rm full}\ \leq\ \frac{D+r+s}{2}.
 \]
-The triangle inequality gives the lower bound. Place both remaining masses on one common completion to attain it. Place them on two disjoint completions to attain the upper bound. The interval width is \(\min(r,s)\). Consequently the observed distributions can reveal where the two histories must differ, while unresolved mass limits any global stability claim. Invalid strings, different spellings, unobserved valid words and incomplete continuations can all contribute to the tail.
+Coarsening a distribution contracts statistical divergence, an instance of the data-processing inequality \cite{sason}. Here the coarsening merges all unmeasured completions into one bin. The triangle inequality gives the lower bound. Place both remaining masses on one common completion to attain it. Place them on two disjoint completions to attain the upper bound. The interval width is \(\min(r,s)\). Consequently the observed distributions can reveal where the two histories must differ, while unresolved mass limits any global stability claim. Invalid strings, different spellings, unobserved valid words and incomplete continuations can all contribute to the tail.
 For squared Hellinger distance in the convention \(H^2=1-\sum_j\sqrt{p_jq_j}\), let \(A=\sum_{j\in V}\sqrt{p_jq_j}\). Cauchy--Schwarz bounds the missing affinity by \(\sqrt{rs}\). Hence \(1-A-\sqrt{rs}\le H^2\le 1-A\), with both endpoints attainable by proportional or disjoint tails. Each new shared measurement weakly raises the lower TV and Hellinger bounds and weakly lowers the upper bounds on a fixed cue. This nesting need not hold for conditional-menu distances.
 \input{generated/theory}
 
@@ -90,7 +90,7 @@ A dictionary can contain an answer that ranked far below a cue's leading develop
 \captext{Each domain comprises eight seed words. The three validation histories described an event ending on schedule, a mark on a ticket and the signing of two copies. The cue population and queries are common to all three architectures. Differences by temperature include the choice of stochastic decoding.}
 
 \page{Experiment A}{What additional discovery buys}
-The second primary wave still yielded unseen words. An ancillary growth experiment therefore promoted up to 24 previously unelicited, high-frequency responses per wave to become new cues for each primary model. Each receives both development histories, three queries and three decoding conditions. The stopping rule was two consecutive waves with at most 3\% of all draws introducing a valid unseen word, exhaustion of remaining eligible cues, or six additional waves. Selection and stopping used development responses exclusively.
+The second primary wave still yielded unseen words. An ancillary growth experiment therefore promoted up to 24 previously unelicited, high-frequency responses per wave to become new cues for each primary model. Each receives both development histories, three queries and three decoding conditions. The stopping rule was two consecutive waves with at most 3\% of all draws introducing a valid unseen word, exhaustion of remaining eligible cues, or six additional waves. Selection and stopping used development responses exclusively. Classical frequency estimation treats a sample as draws from one population \cite{good}. Here the next cue set changes with earlier answers. A wave's novelty rate describes that exploration policy, while independent fixed cues measure transfer.
 \plate{frontier_growth}{.30}
 \input{generated/discovery_growth}
 \subsection*{An exact probability-mass check}
@@ -131,7 +131,7 @@ The longer condition has four development, two validation and eight evaluation t
 Each \(z\) stacks the square-root probabilities including the residual category. A family contributes the average of its two polarity-ordering scores, with half credit for ties. This is a within-topic paired discrimination task. It does not train a general conversational personality classifier. Primary comparison requires naturally identical exact factual answers, native terminators and equal offsets in all four cells.
 \plate{perspective_directions}{.28}
 \input{generated/directions}
-The within-model bars use six-comparison Bonferroni percentile intervals. The transferred direction has ordinary 95\% topic intervals. The prespecified decision also requires at least 65\% discrimination, the direct recognition gate and a two-sided whole-topic sign-flip test at \(0.05/6\). All individual topic margins, anchor losses and failed gates remain in the dataset.
+The within-model bars use six-comparison Bonferroni percentile intervals. The transferred direction has ordinary 95\% topic intervals. The prespecified decision also requires at least 65\% discrimination, the direct recognition gate and a two-sided whole-topic sign-flip test at \(0.05/6\). The sign-flip reference assumes that paired topic margins are exchangeable under a reversal of polarity at the null. The topics were purposely constructed. The intervals describe variation among topics of this design. All topic margins, anchor losses and failed gates remain in the dataset.
 
 \page{Experiment G}{Does the network forecast a separate decision?}
 Predict the positive-minus-negative change in two unrelated behavioral scenarios using the opposite conversational wording's association features. Fit ridge regressions using development families only. Compare against a zero-change prediction, word counts, recency, sentence embedding, length and sentiment, factual confidence and position, hidden activations and the combined network-plus-comparator model. Fit strength and the comparator are selected by leaving out entire development topics.
@@ -162,10 +162,21 @@ The axis is local to a topic pair. Small reference separation can amplify noise.
 \input{generated/order}
 Four prefix permutations preserve four positive and four negative exchanges and the same final eight neutral exchanges. The blocked and alternating pairs test order beyond last content, count and native position. Positive and negative washout histories differ throughout the first eight turns, then receive the same eight neutral turns. The plotted sign is fixed by the reference endpoint and ordering conventions in the protocol.
 \input{generated/continuity}
-\subsection*{Two-component state transitions}
+\page{Experiment F / State transitions}{What an observed checkpoint adds}
 A secondary fit estimates \(z_{t+4}=Az_t+Bu_t+b\) in two development-trained coordinates of the reset-centered Hellinger vector. The four-turn input is the average of independently elicited signed endpoint vectors. The no-observation rollout and the forecast with the previous measured checkpoint use the same \(A,B,b\). Gains are paired family reductions in squared error, in component units.
+\plate{bivariate_checkpoints}{.30}
+\captext{The first held-out ordinary family alternates eight-turn blocks of coffee roasting and canal locks. Points mark measured checkpoints. The free rollout knows the input schedule and the elicited endpoint drives. The updated forecast can also use the previous observed coordinates. Each model uses its registered component scale.}
 \input{generated/bivariate}
 A visible transformer context supplies all previous text again at each readout. A good input-output filter characterizes observable behavior. A claim about an independently maintained hidden memory state would require an intervention on what information later tokens can access.
+
+\page{Exploratory order check}{How much probability changes when only order changes?}
+The signed temporal coordinate asks whether an earlier conversation moved associations toward a particular endpoint. We also examined the size of the change in any direction. This follow-up was motivated by opposite signed blocked-order estimates in the two primary architectures.
+\[
+ L_{\mathrm{TV}}(p,q)=\tfrac12\!\left(\sum_{j\in V}|p_j-q_j|+|M_p-M_q|\right).
+\]
+On each topic we first evaluate the bound for each of six cues, then average over the cues. Two blocked prefixes contain the same four turns of each type in opposite block order. Two alternating prefixes reverse which type goes first. All four end in the same eight neutral exchanges at identical native token positions. A third comparison uses different early content and the same ending. Each interval resamples entire held-out topic families. The distance is unsigned, so a positive value alone cannot establish a common direction or a memory mechanism.
+\plate{unsigned_order}{.30}
+\input{generated/unsigned_order}
 
 \page{Experiment H}{Forward direction and internal geometry}
 Four layers span each model. We record the final context token, question, answer, assistant terminator, cue token, generation prefix and first association response token. A fixed 24-coordinate random projection keeps compact displacement measurements. Symmetric cosine between full unprojected cue vectors is retained separately.
@@ -179,14 +190,20 @@ The six-coordinate bilinear map has 36 coefficients per layer with a fixed ridge
 \captext{Displacement norms at different residual layers depend on scale. Directed versus symmetric forecast scores measure generalization directly. The atlas shows position-specific displacements and the raw held-out summary includes the full-state cosine comparator.}
 
 \page{Experiment I}{How large is the arithmetic uncertainty?}
-All precision conditions use the same pinned original model weights on the external Ada. Packed BF16 batches of six and one, a repeat, cached branching, independent teacher forcing and FP32 direct scoring use identical development histories, two rewrites and a common six-cue target subset per model. FP32 disables TF32. Log errors emphasize rare events whereas absolute errors emphasize high-mass events.
+All precision conditions use the same pinned original model weights on the external Ada. Packed BF16 batches of six and one, a repeat, cached branching, independent teacher forcing and FP32 direct scoring use identical development histories, two rewrites and a common six-cue target subset per model. The FP32 forward pass promotes the published weight values and disables TF32. Log errors emphasize rare events whereas absolute errors emphasize high-mass events.
 \input{generated/precision}
 A bitwise repeat checks determinism for a single scoring path. Batch width, causal packing, softmax precision and attention kernels change the arithmetic path. A sample-specific 95th percentile and the RMS of the signed contrast error provide calibration. They do not give a universal error bar on every graph edge. Small signs in anecdotal figures should be read against both this calibration and independent-wording variation.
 
+\subsection*{Independent audit on the overlapping vocabulary}
+The large square network and the repeated 18-cue assay were acquired separately on the same P12 histories, question and canonical answer. Their common words have identical native event definitions. Scoring them in different cue batches and target trees can introduce a numerical difference even when the underlying conditional probabilities are the same. The table compares all common cue--target events under both polarities and wordings. These one-topic checks supplement the development precision experiment.
+\input{generated/score_audit}
+
 \page{Replication and interpretation}{What the three architectures establish}
-\input{generated/replication}
-\subsection*{Publication assessment}
-\input{generated/assessment}
+\input{generated/replication}\par
+\plate{cross_model_changes}{.33}
+\captext{The same held-out railway-timetable decision is shown on all three architectures. Arrows compare complete response probabilities at fixed positions. The four bars in each panel name the largest non-self changes, measured in percentage points. The cross-model direction tests above use all assigned topics.}
+\page{Conclusions and publication}{What the evidence supports}
+\input{generated/assessment}\par
 The corpus uses synthetic English meeting records and explicit binary trade-offs. Word queries, sampled temperatures, token-length padding, trained endpoint axes and restricted model families all constrain generalization. The number of independent topics is modest, particularly for the third model, validation and 64-turn comparisons. Independently generated dialogue collections, longer unscripted interactions and additional languages would test transfer to new populations.
 
 \page{Reproduction}{From compact probabilities to published artifacts}

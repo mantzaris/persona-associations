@@ -1,0 +1,11 @@
+The mean ordinary blocked-order TV lower bounds were Qwen 0.0443 [0.0341, 0.0550], Phi 0.0270 [0.0186, 0.0345], NeMo 0.0412 [0.0351, 0.0474] in probability units. Across all ordinary and perspective families, the largest identical-reset absolute probability difference on each architecture was Qwen 0.0000000, Phi 0.0000000, NeMo 0.0000000. The releases preserve individual distances even when the independent signed endpoint failed.
+
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrr}\toprule
+Subject & First evaluation family & Original BF16 bound & Independent FP32 bound & Contrast RMS error\\\midrule
+Qwen & ordinary & 0.05582 & 0.02061 & 0.02699\\
+Qwen & perspective & 0.06889 & 0.05505 & 0.01494\\
+Phi & ordinary & 0.04068 & 0.02049 & 0.01383\\
+Phi & perspective & 0.02667 & 0.00694 & 0.01589\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+The first ordinary and perspective families and their blocked histories were selected for a precision check before the new measurements. The two cues were chef and key, and the four responses were kitchen, cook, lock and keys. FP32 teacher forcing scored all registered spellings. Its maximum same-input repeat difference in log probability was Qwen 0.0000000, Phi 0.0000000. On the same restricted support, all four FP32 distances were positive and smaller than their BF16 counterparts. The blocked ordinary example retained approximately two percentage points of full-distribution separation on both architectures. The larger BF16--FP32 discrepancy in some cells limits quantitative interpretation of the BF16 population magnitude.

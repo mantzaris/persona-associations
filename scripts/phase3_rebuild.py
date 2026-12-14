@@ -34,9 +34,9 @@ def digest(p):
 
 
 call(["git", "archive", "--format=tar", "-o", archive, rev], root)
-tables = """findings.json family_estimates.csv geometry_families.csv time_families.csv forecasts.csv.gz
+tables = """findings.json order_effects.json score_implementation_audit.json family_estimates.csv geometry_families.csv time_families.csv forecasts.csv.gz
 secondary_findings.json atlas_cases.json representation_comparison.csv denominator_diagnostics.csv nested_networks.csv
-nested_nodes.csv frontier_summary.json dictionary_mass_summary.json bivariate_forecasts.csv.gz coverage_by_cue.csv nemo_discovery_vocabulary.json empirical_networks.csv independent_verification.json""".split()
+nested_nodes.csv frontier_summary.json dictionary_mass_summary.json bivariate_forecasts.csv.gz coverage_by_cue.csv nemo_discovery_vocabulary.json empirical_networks.csv independent_verification.json pdf_audit.json""".split()
 targets = {out / p for p in tables}
 targets.update(
     report / (name + ".pdf") for name in ("Phase_3_Experimental_Report", "Phase_3_Network_Atlas")
@@ -76,21 +76,33 @@ env = {
 py = root / ".venv/bin/python"
 for phase in ("v1", "v2"):
     call(["sha256sum", "--quiet", "-c", f"results/ada_associations_{phase}/checksums.sha256"], dst, env)
+call([py, "scripts/phase3_square_repair.py", "verify"], dst, env)
 for stage in ("analyze", "verify", "atlas"):
     call([py, "scripts/phase3.py", stage], dst, env)
 call([py, "scripts/phase3_gephi.py"], dst, env)
 call([py, "scripts/phase3_report.py"], dst, env)
 call(["make", "-C", "report/phase3"], dst, env)
+call([py, "scripts/phase3_pdf_audit.py"], dst, env)
 bad = [
     str(p) for p, sha in sorted(expected.items()) if not (dst / p).is_file() or digest(dst / p) != sha
 ]
+locked = json.loads((dst / out / "freeze_receipt.json").read_text())
+opened = json.loads((dst / out / "heldout_open.json").read_text())
+assert all(digest(dst / rel) == sha for rel, sha in locked["files"].items())
+assert locked["heldout_observations"] == opened["prior_heldout_assay_cells"] == 0
+assert digest(dst / out / "freeze_receipt.json") == opened["lock_sha256"]
+assert opened["local_main"] == opened["remote_main"] and opened["recorded_utc"] >= locked["recorded_utc"]
+call(["git", "merge-base", "--is-ancestor", opened["remote_main"], rev], root)
 receipt = dict(
     revision=rev,
+    registered_inputs_verified=len(locked["files"]),
+    verified_opening_revision=opened["remote_main"],
     compared=len(targets),
     all_derived_removed_at_start=True,
     model_weights_present=False,
     network_disabled_for_models=True,
     all_prior_manifests_passed=True,
+    original_square_matrix_hashes_recovered=4,
     mismatches=bad,
     device=(json.loads((dst / out / "independent_verification.json").read_text()))["device"],
     pdfs={p.name: digest(dst / p) for p in sorted(targets) if p.parent == report and p.suffix == ".pdf"},

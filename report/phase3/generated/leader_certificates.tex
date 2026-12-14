@@ -1,0 +1,13 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrrr}\toprule
+Model & 32 fixed & 32 open & 120 fixed & 120 open & 1,614 fixed & 1,614 open\\\midrule
+Qwen & 5.6\% & 5.6\% & 68.5\% & 66.7\% & 88.9\% & 77.8\%\\
+Phi & 0.0\% & 0.0\% & 66.7\% & 53.7\% & 83.3\% & 75.9\%\\
+NeMo & 0.0\% & 0.0\% & 25.9\% & 22.2\% & 42.6\% & 33.3\%\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrr}\toprule
+Model & New topics, 120 fixed & New topics, 120 open\\\midrule
+Qwen & 0.81 [0.79, 0.82] & 0.65 [0.63, 0.66]\\
+Phi & 0.65 [0.64, 0.66] & 0.61 [0.61, 0.62]\\
+NeMo & 0.55 [0.53, 0.56] & 0.47 [0.45, 0.48]\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}

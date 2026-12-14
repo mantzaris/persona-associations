@@ -158,6 +158,75 @@ def frontier_growth(extra):
     figure("frontier_growth", fig)
 
 
+def full_dictionary_neighbors():
+    v = read(OUT / "vocabulary.json")
+    source = OUT / "dictionary_mass/qwen/validation1"
+    meta = read(source.with_suffix(".json"))
+    p = load_arrays(source.with_suffix(".npz"))["logp"].double().exp()
+    index = {name: i for i, name in enumerate(meta["terms"])}
+    fig, axes = plt.subplots(3, 2, figsize=(12.2, 7.1), sharex=True, layout="constrained")
+    examples = []
+    assert set(index) == set(OLD) | set(v["union"])
+    for i, cue in enumerate(("nurse", "key", "piano")):
+        joined = p[meta["cues"].index(cue)]
+        joined_leader = int(joined.argmax())
+        for j, (name, support) in enumerate((("Original 32", OLD), ("Organic 1,614", v["union"]))):
+            ax = axes[i, j]
+            row = p[meta["cues"].index(cue), [index[w] for w in support]]
+            mass = row.sum()
+            leading = row.topk(3).indices.tolist()
+            for y, k in enumerate(leading):
+                absolute = float(row[k])
+                conditional = float(row[k] / mass)
+                examples.append(
+                    dict(
+                        model="qwen",
+                        context="validation1",
+                        cue=cue,
+                        menu=name,
+                        combined_menu_words=len(index),
+                        combined_menu_mass=float(joined.sum()),
+                        combined_menu_leader=meta["terms"][joined_leader],
+                        combined_menu_leader_probability=float(joined[joined_leader]),
+                        rank=y + 1,
+                        word=support[k],
+                        probability=absolute,
+                        captured_mass=float(mass),
+                        conditional_share=conditional,
+                    )
+                )
+                ax.barh(
+                    y,
+                    conditional,
+                    height=0.43,
+                    color="#bad3d5",
+                    edgecolor="none",
+                    label="Share of this menu" if y == 0 else None,
+                )
+                ax.scatter(
+                    absolute,
+                    y,
+                    color="#1c5169",
+                    s=34,
+                    zorder=3,
+                    label="Absolute probability" if y == 0 else None,
+                )
+            ax.set_yticks(range(3), [support[k] for k in leading])
+            ax.invert_yaxis()
+            ax.set_xlim(-0.01, 1.015)
+            ax.spines[["top", "right", "left"]].set_visible(False)
+            ax.grid(axis="x", alpha=0.15)
+            mass_label = f"{float(mass):.2e}" if mass < 0.001 else f"{float(mass):.3f}"
+            title(ax, f"{cue.capitalize()} · {name} · mass {mass_label}")
+            if i == 2:
+                ax.set_xlabel("Probability or conditional share")
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False
+    )
+    write_rows(OUT / "networks/validation1_dictionary_neighbors.csv", examples)
+    figure("full_dictionary_neighbors", fig)
+
+
 def vocabulary_pair():
     v = read(OUT / "vocabulary.json")
     targets = v["targets"]
@@ -292,6 +361,67 @@ def geometry(main):
     axes[0].set_ylabel("Norm of paired 24-coordinate displacement")
     axes[-1].legend(fontsize=6.5)
     figure("position_displacements", fig)
+
+
+def directed_example():
+    from .geometry import parts
+    from .inference import block
+
+    m = "qwen"
+    layer = 2
+    target, features = parts(block(m, [12]), layer, False)
+    measured = target[0, 0, 0]
+    f = features[0, 0, 0]
+    weights = load_arrays(OUT / "fits/qwen.npz")
+    pred = {
+        k: raw.flatten(-2) @ weights[f"geometry_{layer}_{k}"]
+        for k, raw in (("directed", f), ("symmetric", (f + f.transpose(-1, -2)) / 2))
+    }
+    names = CORE[::3]
+    records = [
+        dict(
+            source=a,
+            target=b,
+            opposite_wording_adjusted_log_change=float(measured[i, j]),
+            asymmetric_prediction=float(pred["directed"][i, j]),
+            symmetric_prediction=float(pred["symmetric"][i, j]),
+        )
+        for i, a in enumerate(names)
+        for j, b in enumerate(names)
+        if i != j
+    ]
+    write_rows(OUT / "networks/directed_geometry_P12.csv", records)
+    off = ~torch.eye(len(names), dtype=torch.bool, device=GPU)
+    matrices = [measured, pred["directed"], pred["symmetric"]]
+    lim = float(torch.stack(matrices)[:, off].abs().max().clamp_min(1e-8))
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.6), layout="constrained")
+    cmap = plt.get_cmap("RdBu").copy()
+    cmap.set_bad("#edf1f2")
+    for ax, matrix, label in zip(
+        axes, matrices, ("Observed opposite wording", "Directed prediction", "Symmetric prediction")
+    ):
+        values = matrix.masked_fill(~off, torch.nan).tolist()
+        im = ax.imshow(values, cmap=cmap, vmin=-lim, vmax=lim)
+        title(ax, label)
+        ax.set_xticks(range(len(names)), names, rotation=42, ha="right")
+        ax.set_yticks(range(len(names)), names)
+        ax.set_xlabel("Response")
+        for i, line in enumerate(values):
+            for j, val in enumerate(line):
+                if i != j:
+                    ax.text(
+                        j,
+                        i,
+                        f"{val:.2f}",
+                        ha="center",
+                        va="center",
+                        fontsize=7,
+                        color="white" if abs(val) > 0.60 * lim else INK,
+                    )
+    axes[0].set_ylabel("Elicited cue")
+    cb = fig.colorbar(im, ax=axes, shrink=0.81)
+    cb.set_label("Change in adjusted log probability")
+    figure("directed_named_edges", fig)
 
 
 def communities():
@@ -517,6 +647,100 @@ def time_network():
     figure("temporal_network", fig)
 
 
+def bivariate_checkpoints():
+    with gzip.open(OUT / "bivariate_forecasts.csv.gz", "rt", newline="") as stream:
+        records = [
+            r
+            for r in csv.DictReader(stream)
+            if r["kind"] == "ordinary" and r["family"] == "6" and r["schedule"] == "switch"
+        ]
+    fig, axes = plt.subplots(2, 3, figsize=(12.8, 5.8), sharex=True, layout="constrained")
+    for col, model in enumerate(MODELS):
+        by_mode = {
+            mode: sorted(
+                (r for r in records if r["model"] == model and r["mode"] == mode),
+                key=lambda r: int(r["t"]),
+            )
+            for mode in ("rollout", "checkpoint")
+        }
+        ts = [int(r["t"]) for r in by_mode["rollout"]]
+        assert ts == [4, 8, 12, 16, 32, 64] and ts == [int(r["t"]) for r in by_mode["checkpoint"]]
+        for j in (1, 2):
+            ax = axes[j - 1, col]
+            ax.plot(
+                ts,
+                [float(r[f"pc{j}"]) for r in by_mode["rollout"]],
+                "o-",
+                lw=1.7,
+                ms=3.5,
+                color=INK,
+                label="Measured",
+            )
+            for mode, color, marker, style_name in (
+                ("rollout", MINUS, "s", "--"),
+                ("checkpoint", PLUS, "^", ":"),
+            ):
+                vals = [float(r[f"forecast{j}"]) for r in by_mode[mode]]
+                ax.plot(
+                    ts,
+                    vals,
+                    linestyle=style_name,
+                    marker=marker,
+                    ms=3,
+                    lw=1.4,
+                    color=color,
+                    label="Scheduled rollout" if mode == "rollout" else "Checkpoint update",
+                )
+            ax.set_xticks([4, 16, 32, 64])
+            ax.grid(alpha=0.15)
+            ax.spines[["top", "right"]].set_visible(False)
+            if j == 1:
+                title(ax, DISPLAY[model] + (" · transferred fit" if model == "nemo" else ""))
+            if j == 2:
+                ax.set_xlabel("Exchange")
+            if col == 0:
+                ax.set_ylabel(f"Component {j}")
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=3, frameon=False
+    )
+    figure("bivariate_checkpoints", fig)
+
+
+def unsigned_order():
+    results = read(OUT / "order_effects.json")
+    fig, axes = plt.subplots(2, 3, figsize=(13.4, 6.6), sharex=True, sharey=True, layout="constrained")
+    colors = [PLUS, "#526e94", MINUS]
+    labels = ["Blocked order", "Alternating order", "Different early turns"]
+    for col, (m, model_name) in enumerate((("qwen", "Qwen"), ("phi", "Phi"), ("nemo", "NeMo"))):
+        for row, kind in enumerate(("ordinary", "perspective")):
+            ax = axes[row, col]
+            data = [r for r in results[m]["family_rows"] if r["kind"] == kind]
+            for y, (key, color) in enumerate(zip(("blocked", "alternating", "washout"), colors)):
+                vals = [r[key] * 100 for r in data]
+                # Deterministic vertical separation keeps all family measurements visible.
+                offsets = [y + 0.25 * (j / (len(vals) - 1) - 0.5) for j in range(len(vals))]
+                ax.scatter(
+                    vals, offsets, s=26, facecolors="white", edgecolors=color, linewidth=0.9, zorder=2
+                )
+                b = results[m]["contents"][kind][key]
+                ax.plot([100 * b["lo"], 100 * b["hi"]], [y, y], lw=2.6, c=color, zorder=3)
+                ax.scatter(100 * b["mean"], y, s=46, color=color, zorder=4, marker="D")
+            title(
+                ax,
+                model_name
+                + " · "
+                + ("ordinary topics" if kind == "ordinary" else "decision priorities"),
+            )
+            ax.set_yticks(range(3), labels)
+            ax.set_ylim(2.5, -0.55)
+            ax.set_xlim(left=0)
+            ax.grid(axis="x", alpha=0.18)
+            ax.spines[["top", "right", "left"]].set_visible(False)
+            if row == 1:
+                ax.set_xlabel("TV lower bound (percentage points)")
+    figure("unsigned_order", fig)
+
+
 def caseplates():
     cases = read(OUT / "atlas_cases.json")
     v = read(OUT / "vocabulary.json")
@@ -596,9 +820,13 @@ def run():
     e = read(OUT / "secondary_findings.json")
     coverage(m, e)
     frontier_growth(e)
+    full_dictionary_neighbors()
     vocabulary_pair()
     forests(m)
     geometry(m)
+    directed_example()
     communities()
     temporal(m, e)
+    unsigned_order()
+    bivariate_checkpoints()
     caseplates()

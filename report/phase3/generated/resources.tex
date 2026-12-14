@@ -1,0 +1,8 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrrr}\toprule
+Subject & Main histories & Main minutes & Peak main GiB & Temporal prefixes & Temporal minutes & Discovery / full-menu min.\\\midrule
+Qwen & 464 & 51.4 & 14.8 & 1380 & 11.7 & 1.8 / 2.6\\
+Phi & 464 & 38.8 & 7.9 & 1380 & 7.3 & 1.7 / 2.0\\
+NeMo & 182 & 27.3 & 23.4 & 516 & 6.3 & 1.4 / 3.8\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+Times sum recorded per-history or per-stage wall times on the isolated device. Model loading, queued waits, coding, semantic screening and rendering are accounted separately or excluded from these measured subtotals. GPU PCI endpoint 0000:2f:00.0 reported 32,760 MiB. The compact raw study components in the resource inventory occupy 71.1 MiB. Exact revisions, tokenizer paths, seeds, package versions and external dependency checksums are in BUILD.md and the device and lock receipts.

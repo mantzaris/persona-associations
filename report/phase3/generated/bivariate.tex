@@ -1,0 +1,11 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrr}\toprule
+Subject & Content & Spectral radius of \(A\) & Rollout gain vs input only & Checkpoint gain vs persistence\\\midrule
+Qwen & ordinary & 0.728 & -0.00502 [-0.01305, 0.00211] & 0.06339 [0.05413, 0.07181]\\
+Qwen & perspective & 0.616 & 0.00670 [0.00410, 0.00928] & 0.12717 [0.10704, 0.14866]\\
+Phi & ordinary & 0.378 & 0.01009 [0.00904, 0.01115] & 0.02589 [0.01806, 0.03283]\\
+Phi & perspective & 0.400 & 0.00803 [0.00624, 0.01001] & 0.03601 [0.02857, 0.04265]\\
+NeMo & ordinary & 0.728 & 0.00610 [0.00476, 0.00784] & -0.44684 [-0.45954, -0.43663]\\
+NeMo & perspective & 0.616 & 0.01673 [0.00790, 0.02401] & -0.42776 [-0.43083, -0.42468]\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+With the last measured checkpoint available, the two-component transition outperformed persistence, current input and reset in all four Qwen/Phi content comparisons. These family intervals excluded zero. On NeMo, transferred Qwen coefficients increased error relative to persistence and reset for both kinds of content. A useful within-architecture update for these two observed coordinates does not establish a general scalar kernel.

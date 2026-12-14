@@ -1,0 +1,8 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Model & Seed types & Model dictionary & Greedy, union & T = 0.7, union & T = 1, union\\\midrule
+Qwen & 767 & 842 & 89.8\% & 86.3\% & 83.1\%\\
+Phi & 1049 & 1102 & 89.6\% & 83.6\% & 73.8\%\\
+NeMo & 988 & 988 & 75.5\% & 71.3\% & 64.6\%\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+The two primary dictionaries share 330 terms. The second development wave supplied 75 new Qwen types and 53 new Phi types. This was a budgeted two-wave dictionary, with new types still arriving. Greedy original-panel coverage on the same independent prompts was 1.2\% for Qwen and 1.4\% for Phi. At temperature 1, cue-specific coverage after approximate inflection merging was 72.2\% and 63.0\%.

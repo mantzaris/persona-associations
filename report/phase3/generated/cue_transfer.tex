@@ -1,0 +1,8 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Subject & Calendar close & Mark on ticket & Signed copies & Development leader hit & Same word across histories\\\midrule
+Qwen & 87.5\% & 89.6\% & 92.4\% & 0.47 [0.40, 0.55] & 0.74 [0.68, 0.80]\\
+Phi & 91.0\% & 88.2\% & 89.6\% & 0.56 [0.48, 0.63] & 0.80 [0.74, 0.85]\\
+NeMo & 75.7\% & 72.9\% & 77.8\% & 0.54 [0.47, 0.61] & 0.70 [0.64, 0.76]\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+The first three columns use the union of the two primary dictionaries. The last two use fractions and 95 percent cue-bootstrap intervals. The leading development choice tied on Qwen 42, Phi 32, NeMo 39 of 144 cues. Counting a validation hit for any tied development leader favors recurrence. Each history-pair comparison is averaged within its cue before resampling.

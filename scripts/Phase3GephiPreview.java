@@ -1,4 +1,6 @@
 import java.awt.Font;
+import java.awt.Color;
+import org.gephi.preview.types.DependantColor;
 import java.awt.geom.Rectangle2D;
 import java.io.File;
 import java.util.ArrayList;
@@ -67,9 +69,13 @@ class Phase3GephiPreview {
         properties.putValue(PreviewProperty.SHOW_NODE_LABELS, true);
         properties.putValue(PreviewProperty.NODE_LABEL_FONT, new Font("SansSerif", Font.BOLD, 12));
         properties.putValue(PreviewProperty.NODE_LABEL_PROPORTIONAL_SIZE, false);
+        properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_SIZE, 1.4F);
+        properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_COLOR, new DependantColor(Color.WHITE));
+        properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_OPACITY, 95F);
+        properties.putValue(PreviewProperty.ARROW_SIZE, 5F);
         properties.putValue(PreviewProperty.EDGE_CURVED, true);
-        properties.putValue(PreviewProperty.EDGE_OPACITY, 47F);
-        properties.putValue(PreviewProperty.EDGE_THICKNESS, 1.45F);
+        properties.putValue(PreviewProperty.EDGE_OPACITY, 55F);
+        properties.putValue(PreviewProperty.EDGE_THICKNESS, 1.9F);
         preview.refreshPreview(workspace);
         Lookup.getDefault().lookup(ExportController.class).exportFile(new File(args[1]), workspace);
         System.out.println("Rendered dense native preview with " + graph.getNodeCount() + " nodes, "

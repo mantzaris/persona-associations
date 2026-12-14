@@ -1,0 +1,15 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Subject & Original conditional & Organic absolute & Organic conditional & Augmented Hellinger & Centered log\\\midrule
+Qwen & -0.03 [-0.12, 0.06] & -0.09 [-0.15, -0.03] & -0.08 [-0.16, 0.00] & -0.05 [-0.10, -0.01] & -0.02 [-0.03, -0.01]\\
+Phi & 0.02 [-0.09, 0.13] & -0.04 [-0.09, 0.02] & -0.04 [-0.12, 0.03] & -0.03 [-0.08, 0.02] & -0.03 [-0.04, -0.01]\\
+NeMo & 0.03 [-0.09, 0.15] & -0.03 [-0.17, 0.10] & 0.05 [-0.07, 0.16] & -0.05 [-0.12, 0.02] & 0.02 [-0.01, 0.04]\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Subject & TV lower & TV upper & Squared Hellinger lower & Squared Hellinger upper & Row-denominator log RMS\\\midrule
+Qwen & 0.0225 & 0.2382 & 0.0007 & 0.2225 & 0.0382\\
+Phi & 0.0246 & 0.3073 & 0.0008 & 0.2902 & 0.0413\\
+NeMo & 0.0145 & 0.4231 & 0.0003 & 0.4137 & 0.0512\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+Bounds and denominator movements use the 18 repeated cues on all assigned families. The common-target permutation test for absolute row- and column-centered recurrence gave Qwen 0.002, Phi 0.002, NeMo 0.146. Its baseline preserves row distributions and the multiset of target column strengths across the relabeling.

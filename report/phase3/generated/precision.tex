@@ -1,0 +1,17 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrrr}\toprule
+Subject & Scoring method & Log RMS & Abs. prob. RMS & Weak-edge log RMS & Pole effect RMS & FP32 sign agreement\\\midrule
+Qwen & packed6 & 0.153 & 0.00731 & 0.146 & 0.01001 & 67.4\%\\
+Qwen & repeat & 0.153 & 0.00731 & 0.146 & 0.01001 & 67.4\%\\
+Qwen & packed1 & 0.138 & 0.00566 & 0.143 & 0.00441 & 51.5\%\\
+Qwen & cached & 0.161 & 0.00613 & 0.168 & 0.00872 & 57.6\%\\
+Qwen & direct16 & 0.159 & 0.00777 & 0.166 & 0.00816 & 52.3\%\\
+Qwen & fp32 & 0.000 & 0.00000 & 0.000 & 0.00344 & 100.0\%\\
+Phi & packed6 & 0.147 & 0.00605 & 0.154 & 0.00701 & 62.5\%\\
+Phi & repeat & 0.147 & 0.00605 & 0.154 & 0.00701 & 62.5\%\\
+Phi & packed1 & 0.146 & 0.00480 & 0.157 & 0.00513 & 65.8\%\\
+Phi & cached & 0.145 & 0.00661 & 0.154 & 0.01032 & 65.8\%\\
+Phi & direct16 & 0.134 & 0.00727 & 0.140 & 0.00931 & 77.5\%\\
+Phi & fp32 & 0.000 & 0.00000 & 0.000 & 0.00127 & 100.0\%\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+The packed six-row repeat maximum was 0.0000000 (Qwen) and 0.0000000 (Phi). Against FP32, the 95th percentile absolute error in a signed two-pole contrast was 0.00824 and 0.01201. The corresponding fractions of held-out contrast magnitudes above those thresholds were 5.9\% and 4.1\%. NeMo's original 12B weights fit in BF16, while direct full-model FP32 exceeds the physical memory envelope.

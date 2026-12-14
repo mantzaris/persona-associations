@@ -1,0 +1,14 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Model & Priority & Check dev / val & Behavioral reliability dev / val & Check gate & Behavior gate\\\midrule
+Qwen & horizon & 0.66 / 0.81 & -0.91 / 0.23 & no & no\\
+Qwen & beneficiary & 0.69 / 0.69 & 0.06 / -0.26 & no & no\\
+Qwen & uncertainty & 0.75 / 0.94 & 0.29 / -0.32 & yes & no\\
+Phi & horizon & 0.50 / 0.50 & -0.57 / -0.66 & no & no\\
+Phi & beneficiary & 0.66 / 0.50 & -0.94 / -0.61 & no & no\\
+Phi & uncertainty & 0.50 / 0.50 & 0.33 / 0.84 & no & no\\
+NeMo & horizon & 0.75 / 1.00 & -0.20 / 1.00 & yes & no\\
+NeMo & beneficiary & 1.00 / 1.00 & 0.74 / 1.00 & yes & no\\
+NeMo & uncertainty & 0.94 / 0.88 & -0.40 / 1.00 & yes & no\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+Recognition is the orientation-correct rate based on ordered complete alternatives. Behavioral reliability is the cross-wording correlation of topic-paired positive-minus-negative effects. The small validation cohorts, especially the two-topic NeMo cohort, limit the interpretation of correlations.

@@ -1,0 +1,8 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Subject & Last sampled layer & Directed gain vs zero & Directed gain vs symmetric & Symmetric energy & Full cosine alignment\\\midrule
+Qwen & 28 & -0.000204 [-0.000302, -0.000119] & -0.000070 [-0.000148, 0.000003] & 0.464 & -0.013\\
+Phi & 32 & 0.000005 [-0.000012, 0.000025] & -0.000004 [-0.000017, 0.000009] & 0.508 & -0.012\\
+NeMo & 40 & 0.000000 [-0.000001, 0.000001] & 0.000000 [-0.000001, 0.000001] & 0.503 & -0.016\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+A positive directed-over-symmetric gain measures the contribution of an asymmetric mapping. Qwen layer 7 gained 0.000030 [0.000002, 0.000060] and NeMo layer 30 gained 0.000004 [0.000001, 0.000007] in mean squared log-change error. These layer-specific 95\% intervals are unadjusted across layers. Phi showed no corresponding positive interval. Antisymmetric energy is the complement of the reported symmetric fraction. The six held-out cues and projected coordinates bound the scope of this comparison.

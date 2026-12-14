@@ -1,0 +1,9 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrrr}\toprule
+Subject & Common cues / targets & Comparisons & Absolute RMS & Absolute 95th pct. & Contrast sign agreement & Max. row sum\\\midrule
+Qwen & 18 / 89 & 6,408 & 0.00064 & 7.17e-09 & 93.6\% & 0.999822\\
+Phi & 18 / 68 & 4,896 & 0.00088 & 5.41e-08 & 93.8\% & 0.978174\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+One of 1,792 original square-network rows exceeded unit mass. In the first positive Qwen wording, the 320 probabilities for bee summed to 1.02644. Distinct 24-word scoring batches can yield different estimates for a shared native prefix. The release remeasures bee for all four Qwen conditions in a single prefix tree, normalizing each parent once. Its corrected sum was 0.99567 in BF16 and 0.99545 in an independent FP32 forward pass. The square analyses use the coherent BF16 row. All four original compressed matrices are recoverable exactly from the released raw entries. Bee does not enter the primary or temporal cue sets.
+
+The direct constructions allocating both unresolved masses to one completion or to two disjoint completions attained the TV and squared-Hellinger endpoints within 4.4e-16 on all large-network rows. Mean validation menu masses independently reconstructed from the full response arrays agreed to within 2.2e-16.

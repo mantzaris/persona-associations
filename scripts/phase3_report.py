@@ -124,6 +124,15 @@ def report():
         ),
         key=lambda k: t["schedule"][k]["mean"],
     )
+    example_rows = csvrows("networks/validation1_dictionary_neighbors.csv")
+    key_leaders = {
+        row["menu"]: row for row in example_rows if row["cue"] == "key" and row["rank"] == "1"
+    }
+    old_key = key_leaders["Original 32"]
+    mantissa, exponent = f"{float(old_key['captured_mass']):.2e}".split("e")
+    organic_key = key_leaders["Organic 1,614"]
+    assert organic_key["combined_menu_leader"] == organic_key["word"]
+    order_audit = read("order_effects.json")
     time = m["qwen"]["time"]["ordinary"]
     bt = best(time)
     write(
@@ -155,8 +164,17 @@ def report():
         + tex(bt.replace("_", " "))
         + ". Independently worded endpoints had the registered sign in "
         + str(time["oriented"])
-        + "/8 families. Comparisons with the frozen discrete models and matched-final-turn controls appear below.",
-        r"\textbf{Measurement.} The exact raw and conditional networks have different denominators. The same probability array gives nested menus whose shared pairwise odds agree to numerical precision. The mass left outside the panel sets a sharp interval on total distributional change. Individual small numerical signs require particular caution.",
+        + "/8 families. The earlier ordinary-topic equal-history advantage did not replicate in either primary architecture. A separate two-cue FP32 check found that reversing equal-count blocks before eight identical neutral turns changed measured probability by at least 2.06 and 2.05 percentage points on the first ordinary Qwen and Phi family, respectively.",
+        r"\textbf{Measurement.} For one independent Qwen query about \emph{key}, \emph{"
+        + tex(old_key["word"])
+        + "} received "
+        + pct(old_key["conditional_share"])
+        + " of the old menu. Together its 32 words captured only "
+        + rf"\({mantissa}\times10^{{{int(exponent)}}}\) of response probability. The organic dictionary revealed \emph{{"
+        + tex(organic_key["word"])
+        + "} at "
+        + pct(organic_key["probability"])
+        + " absolute probability on precisely the same prompt. Keeping all original words as well gave the same leader. The unresolved mass determines sharp intervals on total distributional change.",
     )
     maxerr = max(float(r["nested_ratio_error"]) for r in nodes if r["nested_ratio_error"])
     large = extra["nested"]["qwen"]["0_320"]
@@ -502,12 +520,19 @@ def report():
                 for d, k in rr[s].items()
             ],
         ),
+        "On eight new topics, longer explanations yielded perfect direct recognition on all three Qwen priorities and 96.9 to 100 percent on Phi. Qwen's highest own-direction accuracy was "
+        + ci(rr["qwen"]["uncertainty"]["rationale_direction"], 3)
+        + " for uncertainty. Phi's short horizon direction transferred at "
+        + ci(rr["phi"]["horizon"]["shorter_to_longer"], 3)
+        + ", while its independently fitted longer direction achieved "
+        + ci(rr["phi"]["horizon"]["rationale_direction"], 3)
+        + ". The short Phi horizon manipulation had failed its development gate. All independent behavioral instruments failed their reliability requirements.",
     )
     fams = csvrows("family_estimates.csv")
     joint = {row["family"]: int(row["distant_cues"]) for row in fams if row["model"] == "qwen"}
     write(
         "distance",
-        f"The Qwen and Phi judges scored 12/12 and 11/12 independent calibration items. In the 16 held-out topics they jointly designated {sum(joint.values())} of 288 topic--cue pairs as distant, ranging from {min(joint.values())} to {max(joint.values())} of 18 per topic. The wholly distant Phase 2 screen had admitted zero settings. Requiring both wordings from both judges to clear threshold by 0.05 retained "
+        f"The Qwen and Phi judges scored 12/12 and 11/12 independent calibration items. In the 16 held-out topics they jointly designated {sum(joint.values())} of 288 topic--cue pairs as distant, ranging from {min(joint.values())} to {max(joint.values())} of 18 per topic. The wholly distant Phase 2 screen had admitted zero settings. Requiring both phrasings of each judge's relatedness question to clear its threshold by 0.05 retained "
         + str(m["qwen"]["primary"]["horizon"]["strict_distant_pairs"])
         + " pairs.",
     )
@@ -621,10 +646,56 @@ def report():
             ],
         ),
     )
+    audit = read("score_implementation_audit.json")
+    bee = read("square_repair/qwen_bee.json")["rows"]["qwen_1_0"]
+    write(
+        "score_audit",
+        tab(
+            [
+                "Subject",
+                "Common cues / targets",
+                "Comparisons",
+                "Absolute RMS",
+                "Absolute 95th pct.",
+                "Contrast sign agreement",
+                "Max. row sum",
+            ],
+            [
+                (
+                    names[s],
+                    str(row["shared_cues"]) + " / " + str(row["shared_words"]),
+                    f"{row['cells_compared']:,}",
+                    num(row["probability_rms"], 5),
+                    f"{row['probability_abs_p95']:.2e}",
+                    pct(row["contrast_sign_agreement"]),
+                    num(row["maximum_row_sum"], 6),
+                )
+                for s in models[:2]
+                for row in [audit[s]["large_vs_repeated_P12"]]
+            ],
+        ),
+        "One of 1,792 original square-network rows exceeded unit mass. In the first positive Qwen wording, the 320 probabilities for bee summed to "
+        + num(bee["original"], 5)
+        + ". Distinct 24-word scoring batches can yield different estimates for a shared native prefix. The release remeasures bee for all four Qwen conditions in a single prefix tree, normalizing each parent once. Its corrected sum was "
+        + num(bee["bf16"], 5)
+        + " in BF16 and "
+        + num(bee["fp32"], 5)
+        + " in an independent FP32 forward pass. The square analyses use the coherent BF16 row. All four original compressed matrices are recoverable exactly from the released raw entries. Bee does not enter the primary or temporal cue sets.",
+        "The direct constructions allocating both unresolved masses to one completion or to two disjoint completions attained the TV and squared-Hellinger endpoints within "
+        + f"{max(audit[s]['large_vs_repeated_P12']['attained_TV_H2_endpoint_max_discrepancy'] for s in models[:2]):.2g}"
+        + " on all large-network rows. Mean validation menu masses independently reconstructed from the full response arrays agreed to within "
+        + f"{max(audit[s]['independent_mass_mean_error'] for s in models):.2g}"
+        + ".",
+    )
     sus = extra["susceptibility"]
     write(
         "susceptibility",
-        "Using equal topic weighting, the mean strongest named response stayed unchanged across paired poles in "
+        "The mean same-topic cosine between the two wordings' full changes was "
+        + ", ".join(
+            names[s] + " " + num(m[s]["structure"]["cross_rewrite_cosine"]["mean"], 3) for s in models
+        )
+        + ". "
+        + "Using equal topic weighting, the mean strongest named response stayed unchanged across paired poles in "
         + ", ".join(names[s] + " " + pct(m[s]["structure"]["leader_unchanged"]["mean"]) for s in models)
         + ". Sensitivity residuals adjust for development probability, captured mass and entropy, plus the empirical arithmetic error where available. Simultaneous cue intervals excluded zero for "
         + ", ".join(
@@ -665,7 +736,7 @@ def report():
                 for kind, t in m[s]["time"].items()
             ],
         ),
-        "Half-life is the selected member of a development grid, in exchanges. Whole-topic confidence intervals and every competitor appear in the machine-readable findings. The limits of the grid and the small family count constrain identification.",
+        "Half-life is the selected member of a development grid, in exchanges. Whole-topic confidence intervals and every competitor appear in the machine-readable findings. Both primary ordinary fits selected the maximum exponential half-life of 64 on development. Their paired held-out last-turn versus equal-history differences spanned zero. An optimum at the boundary does not identify a decay constant. Phase 2 used different readouts, topics and position matching, so this comparison cannot isolate which design change affected the forecast.",
     )
     write(
         "order",
@@ -735,6 +806,45 @@ def report():
                 for kind, t in extra["bivariate"][s].items()
             ],
         ),
+        "With the last measured checkpoint available, the two-component transition outperformed persistence, current input and reset in all four Qwen/Phi content comparisons. These family intervals excluded zero. On NeMo, transferred Qwen coefficients increased error relative to persistence and reset for both kinds of content. A useful within-architecture update for these two observed coordinates does not establish a general scalar kernel.",
+    )
+    write(
+        "unsigned_order",
+        "The mean ordinary blocked-order TV lower bounds were "
+        + ", ".join(
+            names[s] + " " + ci(order_audit[s]["contents"]["ordinary"]["blocked"], 4) for s in models
+        )
+        + " in probability units. Across all ordinary and perspective families, the largest identical-reset absolute probability difference on each architecture was "
+        + ", ".join(
+            names[s] + " " + num(order_audit[s]["reset_probability_max_difference"], 7) for s in models
+        )
+        + ". The releases preserve individual distances even when the independent signed endpoint failed.",
+        tab(
+            [
+                "Subject",
+                "First evaluation family",
+                "Original BF16 bound",
+                "Independent FP32 bound",
+                "Contrast RMS error",
+            ],
+            [
+                (
+                    names[s],
+                    kind,
+                    num(check["bf16_tv_lower"], 5),
+                    num(check["fp32_tv_lower"], 5),
+                    num(check["signed_delta_rms_error"], 5),
+                )
+                for s in models[:2]
+                for kind in ("ordinary", "perspective")
+                for check in [order_audit[s]["contents"][kind]["direct_precision_case"]]
+            ],
+        ),
+        "The first ordinary and perspective families and their blocked histories were selected for a precision check before the new measurements. The two cues were chef and key, and the four responses were kitchen, cook, lock and keys. FP32 teacher forcing scored all registered spellings. Its maximum same-input repeat difference in log probability was "
+        + ", ".join(
+            names[s] + " " + num(order_audit[s]["identical_fp32_repeat_log_max"], 7) for s in models[:2]
+        )
+        + ". On the same restricted support, all four FP32 distances were positive and smaller than their BF16 counterparts. The blocked ordinary example retained approximately two percentage points of full-distribution separation on both architectures. The larger BF16--FP32 discrepancy in some cells limits quantitative interpretation of the BF16 population magnitude.",
     )
     write(
         "geometry",
@@ -751,8 +861,8 @@ def report():
                 (
                     names[s],
                     {"qwen": 28, "phi": 32, "nemo": 40}[s],
-                    ci(g["directed_gain"], 4),
-                    ci(g["directed_over_symmetric"], 4),
+                    ci(g["directed_gain"], 6),
+                    ci(g["directed_over_symmetric"], 6),
                     num(g["symmetric_energy"]["mean"]),
                     num(g["full_cosine_alignment"]["mean"]),
                 )
@@ -760,7 +870,11 @@ def report():
                 for g in [m[s]["geometry"]["3"]]
             ],
         ),
-        "A positive directed-over-symmetric loss gain measures the contribution of an asymmetric mapping. Antisymmetric output energy is the complement of the reported symmetric fraction. These are family estimates from a fixed small projection and a small target vocabulary. They do not measure every representation available to the transformer.",
+        "A positive directed-over-symmetric gain measures the contribution of an asymmetric mapping. Qwen layer 7 gained "
+        + ci(m["qwen"]["geometry"]["0"]["directed_over_symmetric"], 6)
+        + " and NeMo layer 30 gained "
+        + ci(m["nemo"]["geometry"]["2"]["directed_over_symmetric"], 6)
+        + " in mean squared log-change error. These layer-specific 95\\% intervals are unadjusted across layers. Phi showed no corresponding positive interval. Antisymmetric energy is the complement of the reported symmetric fraction. The six held-out cues and projected coordinates bound the scope of this comparison.",
     )
     pp = {s: read("precision_" + s + ".json") for s in models[:2]}
     write(
@@ -848,7 +962,12 @@ def report():
                 for d in dims
             ],
         ),
-        "Transfer uses Phi's direction on Qwen and Qwen's direction on Phi and NeMo. The presented principal angles concern the three-dimensional output subspaces. Identical reset-input maximum absolute log-probability differences across four repeats were "
+        "Transfer uses Phi's direction on Qwen and Qwen's direction on Phi and NeMo. The presented principal angles concern the three-dimensional output subspaces. Alternate-anchor exact responses were "
+        + ", ".join(
+            names[s] + " " + str(audit[s]["heldout_inventory"]["alternate_anchor"]["exact"]) + "/48"
+            for s in models[:2]
+        )
+        + ". Identical reset-input maximum absolute log-probability differences across four repeats were "
         + ", ".join(names[s] + " " + num(extra["neutral"][s]["reset_max"], 6) for s in models[:2])
         + ". The NeMo ordinary and perspective endpoint orientations replicated in "
         + str(extra["nemo_temporal_transfer"]["ordinary"]["results"]["oriented"])
@@ -859,7 +978,29 @@ def report():
     gate = [z for z in extra["causal_prerequisites"] if z["qualifies"]]
     write(
         "assessment",
-        "The most defensible methodological contribution is the joint reporting of organically discovered complete-response events, empirical generation coverage, denominator artifacts and sharp missing-mass bounds. The strongest experimental result is identified by the combination of independent cue validation, new topic families, token-matched temporal contrasts and precision replication. Strong individual graph pictures do not increase the number of independent families.",
+        r"\textbf{Measurement.} Across the 18 core cues and three new validation histories, changing the analytic menu from 32 words to the 1,614-word development dictionary raised mean captured probability from "
+        + ", ".join(pct(extra["dictionary_mass"][s]["old"]["mean_mass"]["mean"]) for s in models)
+        + " to "
+        + ", ".join(pct(extra["dictionary_mass"][s]["organic"]["mean_mass"]["mean"]) for s in models)
+        + " on Qwen, Phi and NeMo, respectively. A named leader with absolute probability above the residual can survive any distinct unseen alternative. Allowing missing spellings to join an existing competitor requires a lead over the runner-up larger than the residual. These sharp criteria identify exactly what a measured top association supports.",
+        r"\textbf{Perspective and dimensionality.} "
+        + str(len(passes))
+        + " of six registered primary directions qualified. NeMo's exploratory-choice direction ordered "
+        + pct(m["nemo"]["primary"]["uncertainty"]["accuracy"]["mean"])
+        + " of the held-out wording pairs correctly on eight topics, with a topic sign-flip probability of "
+        + num(m["nemo"]["primary"]["uncertainty"]["sign_flip_p"], 4)
+        + ". Its nominal signal did not recur as a qualified primary-model effect. The rank-four projection increased opposite-wording prediction error over the zero-change predictor by "
+        + ", ".join(pct(-m[s]["structure"]["rank4"]["mean"]) for s in models)
+        + " on Qwen, Phi and NeMo. High stability of the leading response coexisted with poor prediction of signed changes.",
+        r"\textbf{Visible history.} Ordinary and perspective schedules have separate endpoint checks. On the ordinary Qwen families, the paired last-turn minus equal-history MSE was "
+        + ci(m["qwen"]["time"]["ordinary"]["schedule"]["relative_to_equal"]["last"], 3)
+        + ". On Phi it was "
+        + ci(m["phi"]["time"]["ordinary"]["schedule"]["relative_to_equal"]["last"], 3)
+        + ". The signed contrast after eight identical neutral turns was positive on ordinary Phi families, but neither primary architecture met the independent ordinary endpoint-orientation requirement. NeMo met it on four ordinary families and its forecast-loss interval included zero. The tested continuous filters had no consistent advantage over discrete switching. The study identifies no general memory kernel or continuous persona trajectory. Yet opposite block orders gave different readouts after identical eight-turn endings. The direct FP32 lower bounds on the first ordinary family were "
+        + pct(order_audit["qwen"]["contents"]["ordinary"]["direct_precision_case"]["fp32_tv_lower"], 2)
+        + " (Qwen) and "
+        + pct(order_audit["phi"]["contents"]["ordinary"]["direct_precision_case"]["fp32_tv_lower"], 2)
+        + " (Phi).",
         (
             "The causal gate was closed on all six primary model--dimension combinations. No causal intervention was run. "
             if not gate
@@ -870,7 +1011,7 @@ def report():
             if not behavs
             else "Qualified behavior transfer occurred for " + named(behavs) + ". "
         )
-        + "For a conference submission, the measurement and temporal study can stand on its own. Broader persona or internal-memory claims would require new independently authored families, stronger cross-instrument behavioral reliability, larger architecture replication and targeted intervention on earlier context.",
+        + "The clearest experimental contributions are recovery of substantially more free-response mass on independent contexts and a precision-checked order effect after eight identical turns. A methods paper can pair those measurements with sharp uncertainty bounds and the prospective failures of signed transfer. New independently authored families, reliable cross-domain behavior, and access interventions on earlier context are essential for a mechanistic persona claim.",
     )
     write(
         "resources",
@@ -951,6 +1092,12 @@ def atlas():
         "Cells show the percent of validation responses present in the fixed two-model dictionary. Each domain contains eight cues tested in three independent histories per temperature. The NeMo columns evaluate transfer to a model that supplied no words to this dictionary.",
     )
     plate(
+        "Absolute probability and the leading associate",
+        "What a large share means for nurse, key and piano",
+        "full_dictionary_neighbors",
+        "Qwen received the independent usher conversation followed by the fourth free-association wording. Each panel shows the three leading complete events for its indicated menu, with self responses retained. The bar gives its conditional share among all words in that menu. The point gives its absolute response probability. Nineteen of the original 32 words occur in the organic dictionary. Taking the union of both menus retains all 32 and gives 1,627 words. Its three cue leaders are recorded in the companion CSV. Nearly all of a small captured mass can still represent a very rare response.",
+    )
+    plate(
         "Organic vocabulary / frontier",
         "The return from additional discovery",
         "frontier_growth",
@@ -1012,13 +1159,13 @@ def atlas():
         "Context-sensitive components",
         "How each decision moves the measured network",
         "dynamic_differences",
-        "For P12, positive-minus-negative complete probabilities are averaged across the independent rewrites. Teal means a larger probability under the positive pole. Rust means a smaller probability. The display multiplier is shared across all three panels. Full-strength background edges have been subtracted.",
+        "For P12, positive-minus-negative complete probabilities are averaged across the independent rewrites. Teal means a larger probability under the positive pole. Rust means a smaller probability. The display multiplier is shared across all three panels. The bars give the four largest named changes per priority in percentage points. The GEXF stores both event probabilities and the signed difference.",
     )
     plate(
         "Architecture replication",
         "The same signed contrast on three models",
         "cross_model_changes",
-        "The horizon contrast uses the same common output vocabulary and both rewrites. The diagrams compare signed differences using a common scale. Agreement of one named edge is descriptive. Statistical replication uses whole independent topics and directions fit before evaluation.",
+        "The horizon contrast uses the same common output vocabulary and both rewrites. The diagrams compare signed differences using a common scale. The bars give the four largest named changes for each architecture. Agreement of one named edge is descriptive. Statistical replication uses whole independent topics and directions fit before evaluation.",
     )
     plate(
         "Topology / bridge concepts",
@@ -1057,6 +1204,12 @@ def atlas():
         "After separation, both histories receive eight identical neutral exchanges. The two order contrasts have exactly the same earlier content counts and the same final neutral suffix. A signed shift can differ in either direction across families. The NeMo estimates use four families.",
     )
     plate(
+        "Exploratory order comparison",
+        "The magnitude of an order effect after eight identical turns",
+        "unsigned_order",
+        "Open circles show individual families and diamonds show equal-weight family means with 95\\% bootstrap intervals. Each cue supplies 13 complete named-event probabilities and the omitted mass enters one residual bin. Blocked and alternating order comparisons preserve the exact early words, their counts and the final eight exchanges. The third comparison also changes which words were present. This explicitly post hoc distance is unsigned. The primary signed endpoint and forecasting tests appear on the preceding and following pages.",
+    )
+    plate(
         "Forecasts / dynamics",
         "Competing descriptions of conversational memory",
         "forecast_errors",
@@ -1069,6 +1222,12 @@ def atlas():
         "The displayed exponential and power-law shapes were selected on development histories and normalized over a 32-exchange sequence. Equal history gives the dotted horizontal reference. A smoother fitted curve or a plausible half-life alone does not establish a uniquely identified memory law.",
     )
     plate(
+        "Forecasts / state transitions",
+        "Two measured coordinates and their four-turn forecasts",
+        "bivariate_checkpoints",
+        "Coffee roasting and canal locks alternate in eight-turn blocks. The measured coordinates come from the reset-centered Hellinger vector for six cues. The two forecasts share the same fitted transition. Only the checkpoint update can condition on the previous measured vector. Qwen and Phi have their own development fits. NeMo receives Qwen's coordinates and coefficients. Scales differ across subjects. This fixed first family illustrates the forecast; the report compares errors across all families.",
+    )
+    plate(
         "Trajectory geometry",
         "Held-out paths in a development basis",
         "lowdim_trajectories",
@@ -1079,6 +1238,12 @@ def atlas():
         "Can internal cue states forecast directed edges?",
         "directed_geometry",
         "A regularized source-target bilinear map and its symmetric restriction fit only development topics and 12 cues. Held-out scores use six different cues, different topics and the opposite wording's measured output. Positive loss reduction is favorable.",
+    )
+    plate(
+        "Transformer geometry / named edges",
+        "Reading an association in both directions",
+        "directed_named_edges",
+        "Qwen layer 21, first held-out topic, time-horizon contrast. The two models on the right use hidden features from the first wording to predict the second wording's adjusted log-probability change on six concepts excluded from fitting. Transposing a cell reverses the elicited cue and response. The symmetric predictor must assign the same change to both directions. The left panel is the independent target. All three use one color scale. The companion CSV records all 30 directed comparisons.",
     )
     plate(
         "Transformer layers",
@@ -1106,7 +1271,11 @@ def atlas():
         ]
         desc = f"{names[c['model']]} · {c['family']} · {c['dimension']}. "
         if c["posthoc"]:
-            desc += "Selected for the " + c["posthoc"] + " among 48 eligible Phi cue cells. "
+            desc += (
+                "Selected for the "
+                + c["posthoc"]
+                + " among 24 Phi topic–priority–cue combinations (four topics, three priorities and two cues per topic–priority pair). "
+            )
         else:
             desc += "Topic, dimension and cue were fixed before the held-out run. "
         desc += "The illustrated edges were chosen within this cue after measurement."

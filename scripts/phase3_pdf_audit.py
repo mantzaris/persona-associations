@@ -1,5 +1,6 @@
 """Render every page and check text bounds, key measured values and the presence of case material."""
 
+import csv
 import hashlib
 import json
 import re
@@ -20,6 +21,10 @@ for short, docname in (("report", "Phase_3_Experimental_Report"), ("atlas", "Pha
     pdf = report / (docname + ".pdf")
     dest = qa / short
     dest.mkdir(exist_ok=True)
+    # Each inspection uses fresh renders, including after a document loses a page.
+    for pattern in ("page-*.png", "contact_*.jpg"):
+        for previous_render in dest.glob(pattern):
+            previous_render.unlink()
     subprocess.run(
         [
             "pdftoppm",
@@ -65,6 +70,29 @@ for short, docname in (("report", "Phase_3_Experimental_Report"), ("atlas", "Pha
                         if re.search(r"\b" + label + r"\s+" + dim + r"\b", line)
                     )
                     assert f"{v:.3f}" in line, (m, dim, line, v)
+        memory_page = next(
+            t for t in texts if "Memory for visible conversational history" in " ".join(t.split())
+        )
+        order_page = next(
+            t
+            for t in texts
+            if "How much probability changes when only order changes?" in " ".join(t.split())
+        )
+        orders = json.loads((out / "order_effects.json").read_text())
+        for model, label in (("qwen", "Qwen"), ("phi", "Phi")):
+            for kind in ("ordinary", "perspective"):
+                pattern = r"\b" + label + r"\s+" + kind + r"\b"
+                line = next(line for line in memory_page.splitlines() if re.search(pattern, line))
+                scalar = findings[model]["time"][kind]["schedule"]
+                assert all(
+                    f"{scalar[k]['mean']:.3f}" in line for k in ("last", "equal", "exponential")
+                ), line
+                line = next(line for line in order_page.splitlines() if re.search(pattern, line))
+                check = orders[model]["contents"][kind]["direct_precision_case"]
+                assert all(
+                    f"{check[k]:.5f}" in line
+                    for k in ("bf16_tv_lower", "fp32_tv_lower", "signed_delta_rms_error")
+                ), line
     else:
         for j, case in enumerate(cases, 1):
             label = ("POST HOC CASE " if case["posthoc"] else "PROSPECTIVELY ASSIGNED CASE ") + str(j)
@@ -89,7 +117,26 @@ for short, docname in (("report", "Phase_3_Experimental_Report"), ("atlas", "Pha
                 sheet.paste(p, (ox, oy))
                 draw.text((ox, oy - 13), f"{short} {start + j + 1}", fill="#273d43")
         sheet.save(dest / f"contact_{start + 1:02}.jpg", quality=94)
+    fonts = subprocess.check_output(["pdffonts", str(pdf)], text=True).splitlines()[2:]
+    assert fonts and all(line.split()[-5] == "yes" for line in fonts)
+    sources = []
+    if short == "report":
+        with (out / "reference_records.csv").open(newline="") as f:
+            keys = {r["bib_key"] for r in csv.DictReader(f)}
+        bibliography = (report / "references.bib").read_text()
+        entries = re.split(r"(?m)^@\w+\{", bibliography)[1:]
+        hrefs = {
+            entry.split(",", 1)[0]: re.search(r"\\href\{([^}]+)\}", entry).group(1) for entry in entries
+        }
+        assert set(hrefs) == keys
+        found = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
+        assert all(href in found for href in hrefs.values()), [
+            key for key, href in hrefs.items() if href not in found
+        ]
+        sources = sorted(keys)
     receipt[short] = dict(
+        embedded_font_objects=len(fonts),
+        linked_primary_references=sources,
         file=pdf.name,
         sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
         rendered=len(pages),

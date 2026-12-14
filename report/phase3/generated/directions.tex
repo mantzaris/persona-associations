@@ -1,0 +1,14 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrrr}\toprule
+Subject & Priority & Eligible topics & Paired accuracy & Adjusted interval & Distant cues & Exact $p$\\\midrule
+Qwen & horizon & 16 & 0.406 & 0.188 to 0.656 & 0.357 & 0.9735\\
+Qwen & beneficiary & 16 & 0.469 & 0.250 to 0.688 & 0.464 & 0.3939\\
+Qwen & uncertainty & 16 & 0.312 & 0.094 to 0.562 & 0.429 & 0.2138\\
+Phi & horizon & 16 & 0.438 & 0.219 to 0.656 & 0.500 & 0.5245\\
+Phi & beneficiary & 16 & 0.375 & 0.188 to 0.562 & 0.536 & 0.1622\\
+Phi & uncertainty & 16 & 0.656 & 0.396 to 0.906 & 0.500 & 0.5363\\
+NeMo & horizon & 8 & 0.375 & 0.062 to 0.750 & 0.429 & 0.6094\\
+NeMo & beneficiary & 8 & 0.688 & 0.500 to 0.938 & 0.500 & 0.0234\\
+NeMo & uncertainty & 8 & 0.750 & 0.562 to 0.938 & 0.571 & 0.0156\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+Prespecified primary passes: none. Incremental prediction over the frozen competitor: none. The full result table includes opposite-wording estimates, separate probe halves, centered logs and supplied-answer cohorts.

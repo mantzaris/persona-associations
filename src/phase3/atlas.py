@@ -190,25 +190,80 @@ def nested_graphs(v):
                     raw=(pa, pb),
                 )
             )
-        fig, ax = plt.subplots(figsize=(16, 12) if n > 128 else (12, 9))
-        plotlabels = None
-        if n > 64:
-            ranks = summary["strength"][:n].argsort(descending=True).tolist()
-            plotlabels = {names[i] for i in ranks[: min(n, 56)]} | set(CORE)
-        draw(ax, names, xy[:n], group[:n], sizes[:n], (ca + cb) / 2, display, labels=plotlabels)
-        ax.set_title(f"{n} measured concepts", loc="left", fontsize=21, color=INK, fontweight="bold")
+        from phase2.drawing import spaced_labels
+
+        fig = plt.figure(figsize=(16.3, 9.0))
+        grid = fig.add_gridspec(
+            3,
+            2,
+            width_ratios=(2.25, 1),
+            left=0.025,
+            right=0.96,
+            bottom=0.12,
+            top=0.92,
+            hspace=0.72,
+            wspace=0.27,
+        )
+        ax = fig.add_subplot(grid[:, 0])
+        pooled = (ca + cb) / 2
+        draw(ax, names, xy[:n], group[:n], sizes[:n], pooled, display, labels=set())
+        ax.set_xlim(-1.1, 1.1)
+        ax.set_ylim(-1.1, 1.1)
+        ranks = summary["strength"][:n].argsort(descending=True).tolist()
+        order = list(dict.fromkeys([names.index(w) for w in CORE if w in names] + ranks))
+        labels = order[: n if n <= 64 else 66]
+        spaced_labels(ax, [names[j] for j in labels], [xy[j] for j in labels], 8.0 if n <= 64 else 6.9)
+        title(ax, f"{n} measured concepts")
+        for k, cue in enumerate(("key", "steak", "nurse")):
+            right = fig.add_subplot(grid[k, 1])
+            row = names.index(cue)
+            indices = pooled[row].topk(4).indices.tolist()
+            for rank, j in enumerate(indices):
+                a0, b0 = float(ca[row, j]), float(cb[row, j])
+                right.plot([a0, b0], [rank, rank], color="#889ba3", lw=1.3)
+                right.scatter(
+                    a0,
+                    rank,
+                    facecolor="white",
+                    edgecolor=MINUS,
+                    s=50,
+                    lw=1.45,
+                    zorder=3,
+                    label="Negative pole" if rank == 0 else None,
+                )
+                right.scatter(
+                    b0,
+                    rank,
+                    c=PLUS,
+                    marker="x",
+                    s=33,
+                    lw=1.5,
+                    zorder=4,
+                    label="Positive pole" if rank == 0 else None,
+                )
+            right.set_yticks(range(4), [names[j] for j in indices])
+            right.invert_yaxis()
+            right.set_xlim(-0.03, 1.03)
+            right.grid(axis="x", alpha=0.17)
+            right.spines[["top", "right", "left"]].set_visible(False)
+            right.tick_params(labelsize=9)
+            title(right, cue.capitalize())
+            if k == 0:
+                right.legend(fontsize=8, frameon=False, loc="lower right")
+            if k == 2:
+                right.set_xlabel("Conditional association share")
         fig.text(
-            0.13,
-            0.05,
-            f"Qwen · P12 · horizon contrast pooled over wordings     |     {int(display.sum()):,} shown / {n * (n - 1):,} off-diagonal links     |     arrows carry conditional share",
+            0.03,
+            0.057,
+            f"Qwen · P12 · horizon contrast across two wordings. {int(display.sum()):,} displayed / {n * (n - 1):,} directed, non-self links. Arrow width gives the pooled conditional share.",
             fontsize=11,
             color=INK,
         )
         fig.text(
-            0.13,
-            0.024,
-            "Colors show pooled 320-node communities. Incoming strength sets node area. Every size uses the same coordinates. All node names and edges are available in the export.",
-            fontsize=9,
+            0.03,
+            0.028,
+            "Colors identify communities and incoming strength sets size in the common 320-node layout. The three neighborhoods show both poles on a shared probability scale.",
+            fontsize=10,
             color=INK,
         )
         figure(f"nested_{n}", fig)
@@ -358,14 +413,42 @@ def rect_contexts(v):
     def multi(name, items, titles, diff=False):
         mask = torch.stack([threshold(a) for a in items]).any(0)
         sf = 1 / max(float(torch.stack(items).abs().max()), 1e-6) if diff else 1
-        fig, axes = plt.subplots(1, len(items), figsize=(6.6 * len(items), 6.9))
-        axes = [axes] if len(items) == 1 else axes
+        if diff:
+            fig, rows = plt.subplots(
+                2, len(items), figsize=(15.5, 7.6), gridspec_kw={"height_ratios": [2.7, 1]}
+            )
+            fig.subplots_adjust(left=0.09, right=0.985, bottom=0.14, top=0.95, wspace=0.45, hspace=0.05)
+            axes, bars = rows
+            edge_rows = []
+        else:
+            fig, axes = plt.subplots(1, len(items), figsize=(6.6 * len(items), 6.9))
         labels = set(CORE) | {words[j] for j in pooled.sum(0).topk(9).indices.tolist()}
-        for ax, x, t in zip(axes, items, titles):
+        for index, (ax, x, t) in enumerate(zip(axes, items, titles)):
             draw(ax, words, xy, group, sz, x, mask, change=diff, labels=labels, scale=sf)
             title(ax, t)
+            if diff:
+                eligible = x.abs().clone()
+                eligible.fill_diagonal_(-1)
+                pos = eligible.flatten().topk(4).indices.tolist()
+                pairs = [divmod(n, len(words)) for n in pos]
+                vals = [100 * float(x[i, j]) for i, j in pairs]
+                bar = bars[index]
+                bar.barh(range(4), vals, color=[PLUS if v >= 0 else MINUS for v in vals], height=0.54)
+                bar.set_yticks(range(4), [words[i] + " → " + words[j] for i, j in pairs], fontsize=8.7)
+                bar.invert_yaxis()
+                lim = 104 / sf
+                bar.set_xlim(-lim, lim)
+                bar.axvline(0, color=INK, lw=0.7)
+                bar.grid(axis="x", alpha=0.13)
+                bar.spines[["top", "right", "left"]].set_visible(False)
+                bar.set_xlabel("Change in probability (percentage points)", fontsize=9)
+                edge_rows.extend(
+                    dict(panel=t, source=words[i], target=words[j], change=float(x[i, j]))
+                    for i, j in pairs
+                )
         if diff:
-            caption = f"Positive minus negative pole · teal gain, rust loss · common display scaling ×{sf:.1f} · edges show absolute complete-response probability change"
+            write_rows(NET / (name + "_largest_edges.csv"), edge_rows)
+            caption = f"Positive minus negative pole · teal gain, rust loss · common arrow scaling ×{sf:.1f} · each bar panel names its four largest non-self changes"
         else:
             caption = "Arrows point from elicited cue to named response · width follows absolute response probability · positions, baseline incoming sizes and communities shared"
         fig.text(0.025, 0.029, caption, fontsize=10, color=INK)
@@ -391,7 +474,8 @@ def rect_contexts(v):
         ["Qwen", "Phi", "NeMo"],
         True,
     )
-    return writex(
+    roles = ["measured cue and target" if w in CORE else "target only" for w in words]
+    levels = writex(
         "P12_rectangular",
         words,
         xy,
@@ -400,17 +484,27 @@ def rect_contexts(v):
         a,
         b,
         threshold(a) | threshold(b),
-        role=["measured cue and target" if w in CORE else "target only" for w in words],
+        role=roles,
     )
+    ordered = writex(
+        "P12_horizon_differential", words, xy, group, sz, a, b, threshold(b - a), role=roles
+    )
+    return [levels, ordered]
 
 
 def run(opts, device):
     v = read(OUT / "vocabulary.json")
     if opts == ["organic"]:
         return organic(v)
+    from .release_audit import run as audit_scores
+
+    from .order_audit import summarize as summarize_order
+
+    audit_scores()
+    summarize_order()
     checks = nested_graphs(v)
     checks.append(organic(v))
-    checks.append(rect_contexts(v))
+    checks.extend(rect_contexts(v))
     put(NET / "expected_exports.json", checks)
     from .plates import run as plates
 

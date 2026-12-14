@@ -1,0 +1,14 @@
+\begin{center}\begingroup\small\setlength{\tabcolsep}{4pt}\begin{lrbox}{\measuretable}\begin{tabular}{lrrrrr}\toprule
+Model & Priority & Best comparator & Choice change & Network gain vs zero & Combined gain vs best\\\midrule
+Qwen & horizon & hidden & 0.015 & 0.0002 [0.0001, 0.0003] & -0.0001 [-0.0007, 0.0005]\\
+Qwen & beneficiary & semantic & 0.003 & -0.0000 [-0.0001, 0.0000] & 0.0000 [-0.0001, 0.0001]\\
+Qwen & uncertainty & hidden & 0.005 & 0.0000 [-0.0000, 0.0000] & 0.0003 [0.0002, 0.0004]\\
+Phi & horizon & semantic & 0.001 & 0.0000 [-0.0000, 0.0000] & -0.0000 [-0.0000, -0.0000]\\
+Phi & beneficiary & recency & 0.001 & -0.0001 [-0.0002, -0.0000] & 0.0000 [-0.0000, 0.0001]\\
+Phi & uncertainty & hidden & 0.038 & 0.0000 [-0.0002, 0.0002] & -0.0003 [-0.0007, 0.0002]\\
+NeMo & horizon & hidden & 0.011 & 0.0000 [-0.0000, 0.0000] & 0.0000 [-0.0000, 0.0000]\\
+NeMo & beneficiary & answer & 0.031 & 0.0004 [0.0001, 0.0006] & 0.0006 [-0.0000, 0.0015]\\
+NeMo & uncertainty & hidden & 0.093 & 0.0006 [0.0002, 0.0011] & 0.0008 [-0.0009, 0.0023]\\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\measuretable>\linewidth\resizebox{\linewidth}{!}{\usebox{\measuretable}}\else\usebox{\measuretable}\fi\endgroup\end{center}
+
+Gains are paired reductions in mean squared error. Positive values favor adding the association measurement. Prespecified transfers on the two primary architectures: none.
