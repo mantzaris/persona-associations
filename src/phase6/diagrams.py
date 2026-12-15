@@ -437,10 +437,21 @@ def object_guide(words):
     )
     names = [words[j] for j in chosen.tolist()] + ["Other named", "Outside square"]
     ax = axes[0, 0]
-    bars = ax.barh(names, bar_values.tolist(), color=[TEAL, TEAL, TEAL, "#728B94", GRAY])
+    ax.barh(names, bar_values.tolist(), color=[TEAL, TEAL, TEAL, "#728B94", GRAY])
     ax.invert_yaxis()
-    ax.bar_label(bars, fmt="%.2f%%", padding=3, fontsize=8.5)
-    ax.set_xlim(0, float(bar_values.max()) * 1.27)
+    for index, value in enumerate(bar_values.tolist()):
+        inside = value > 87
+        label = "<0.01%" if 0 < value < 0.005 else f"{value:.2f}%"
+        ax.text(
+            value - 1.5 if inside else value + 1.2,
+            index,
+            label,
+            ha="right" if inside else "left",
+            va="center",
+            color="white" if inside else INK,
+            fontsize=8.5,
+        )
+    ax.set_xlim(0, 100)
     ax.set_xlabel("Absolute probability after wording 1 AB (%)")
     story(ax, "One cue · the response profile for key")
 
@@ -499,7 +510,10 @@ def object_guide(words):
             for j, value in enumerate(values):
                 red, green, blue, _ = tile.cmap(tile.norm(value))
                 ink = "white" if 0.2126 * red + 0.7152 * green + 0.0722 * blue < 0.53 else INK
-                ax.text(j, i, format(value, fmt), ha="center", va="center", color=ink, fontsize=10)
+                label = format(value, fmt)
+                if value and float(label) == 0:
+                    label = format(value, "+.1e" if low < 0 else ".1e")
+                ax.text(j, i, label, ha="center", va="center", color=ink, fontsize=10)
         ax.set_xticks(range(len(labels)), labels)
         ax.set_yticks(range(len(labels)), labels)
         ax.tick_params(length=0)
