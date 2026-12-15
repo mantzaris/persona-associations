@@ -64,6 +64,8 @@ def atlas(d):
             plate("A_first_order_"+phase+".pdf"),
             grid(["Measured row","AB probability","BA probability"],[[r["label"],prob(r["probabilities"][0]),prob(r["probabilities"][1])] for r in (q["source"],q["target"])],True),
             label(f"Qwen {q['family']} belongs to the {word.lower()} full panel. The table gives exact named probabilities for two illustrative edges in wording 1. A small arrow can carry too little probability to be visible at the display scale."))
+        add("A   /   Named first-order edges",word+" familiar associations",plate("A_named_arrows_"+phase+".pdf"),
+            para("These six pairs were named in the research brief. Each arrow points from the separately prompted cue to the measured named response. Each number refers to a full native event, so the six rows have different cue denominators and need not sum to one."))
     for m in MOD:
         g=c[m];obj=by(d,"panel_details_historical",m)["organization"]
         add("B   /   Native Gephi signed network",N[m]+"   ·   256 associations",
@@ -134,6 +136,7 @@ def atlas(d):
             plate("H_transfer_network_"+phase+".pdf",".46\\textheight"),
             grid(["Unwhitened singular value","Qwen → Phi","Phi → Qwen"],[[j+1,*[number(maps[m]["singular_values"][j],4) for m in MOD]] for j in range(8)],True),
             label("The display selects the eight largest factor-row or factor-column energies. These are trained weight examples. The spectral values describe the full rank-eight map, including coefficients outside the displayed submatrix."))
+        pages.append(alignment_budget(phase))
     pages.extend(identity_pages(d))
     add("J   /   Successful and reversed forecasts","Case selection on held-out families",
         plate("J_measured_cases_historical.pdf",".34\\textheight"),plate("J_measured_cases_fresh.pdf",".34\\textheight"),
@@ -170,6 +173,12 @@ def identity_pages(d):
         h("Two orders of the same six exchanges"),
         para(f"Numbering the canonical exchanges 1–6 above, AB uses {book[0]}, 1, 2, 4, 5, {book[1]}. BA uses {book[0]}, 4, 5, 1, 2, {book[1]}. The same eight neutral exchanges and factual anchor follow both orders. The named cue and destination sets in the source square are disjoint from those in the target square."),
         label("The real correspondence and all scores are revealed on the preceding page. The choice of quartet and source index was independent of scores."))]
+    terms=d["conditions_fresh"]["query_contributions"]["qwen"]
+    pages.append(page("I   /   Explaining the decision","Which target associations separated the two candidates?",
+        para("The corresponding target was "+terms["true_code"]+". The highest-scoring incorrect target was "+terms["best_wrong"]+". Each normalized predicted coordinate times the aligned target coordinate contributes exactly one term to absolute cosine. The eight largest absolute correct-minus-incorrect differences appear below. Selecting these terms explains this case retrospectively."),
+        grid(["Withheld target association","Corresponding term","Incorrect term","Difference"],[[r["target"],magnitude(r["true"]),magnitude(r["wrong"]),magnitude(r["difference"])] for r in terms["cells"]],True),
+        grid(["Closure check","Contribution"],[["Other target coordinates combined",magnitude(terms["remainder"])],["Full corresponding similarity",number(terms["true_score"],6)],["Full best incorrect similarity",number(terms["wrong_score"],6)],["Difference, all coordinates",magnitude(terms["total_difference"])]],True),
+        label("Every association in this table belongs to the permitted target vocabulary. The other checkpoint’s independent example and contribution audit are retained in conditions_fresh.json.")))
     for start in (0,2):
         contents=[]
         for c in cases[start:start+2]:
@@ -193,3 +202,22 @@ def familiar_pages(d):
                 [[r["target"]["words"],*[prob(v) for v in r["target"]["probabilities"]],prob(r["target"]["absolute_change"][1])] for r in chosen],True),
             para("Every row uses an independent source dictionary and the same conversation. A supplementary fit permits these named examples even when the registered sparse graph omits a specific cue or target. Their complete turn texts, signed and absolute changes, single-source margin terms and median and opposing examples are in familiar_pairs_fresh.json.")))
     return out
+
+def alignment_budget(phase):
+    rows=tab("alignment_"+phase)
+    selected=[v for v in rows if v["scope"]=="corresponding" and v["method"]=="reduced_ridge"]
+    sizes=sorted({int(v["train_families"]) for v in selected})
+    def count(n,r,m):
+        hit=next(v for v in selected if int(v["train_families"])==n and int(v["rank"])==r and v["source"]==m)
+        return pct(hit["accuracy"])+" / "+number(hit["agreement"])
+    size_table=[]
+    for n in sizes:
+        r=min(8,2*n-1)
+        size_table.append([str(n)+" (rank "+str(r)+")",*[count(n,r,m) for m in MOD]])
+    last=sizes[-1]
+    return page("H   /   Pair and rank budget",phase.capitalize()+" learning curves in numbers",
+        grid(["Paired training families","Qwen → Phi accuracy / cosine","Phi → Qwen accuracy / cosine"],size_table,True),
+        h("Holding the number of teaching pairs fixed"),
+        grid(["Map rank, "+str(last)+" pairs","Qwen → Phi accuracy / cosine","Phi → Qwen accuracy / cosine"],
+             [[r,*[count(last,r,m) for m in MOD]] for r in (1,4,8,16)],True),
+        para("At four teaching families, the two training wordings cap the identifiable source dimension at seven in this fit. The same evaluation families are reused across budgets. Small fluctuations at higher rank or larger training sets belong to the same held-out sample."))

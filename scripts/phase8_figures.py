@@ -10,6 +10,7 @@ os.environ.setdefault("SOURCE_DATE_EPOCH","1797292800")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator, ScalarFormatter
 from matplotlib import colors
 from matplotlib.patches import FancyArrowPatch
 import numpy as np
@@ -110,8 +111,8 @@ def plate_C():
         if j in (0,2):
             a,b=lab.split(" → ")
             for xp,w in ((.19,a),(.80,b)):
-                ax.scatter(xp,.59,s=880,facecolors="white",edgecolors=color,lw=1.9,zorder=2)
-                ax.text(xp,.59,w,ha="center",va="center",fontsize=9.2,color=color,weight="bold")
+                ax.text(xp,.59,w,ha="center",va="center",fontsize=9.2,color=color,weight="bold",zorder=3,
+                    bbox=dict(boxstyle="round,pad=.49,rounding_size=.85",fc="white",ec=color,lw=1.7))
             ax.annotate("",(.66,.59),(.32,.59),arrowprops=dict(arrowstyle="-|>",color=color,lw=1.6))
         else:
             for yp,w in ((.78,r["source"]),(.32,r["target"])):
@@ -124,7 +125,11 @@ def plate_C():
     ax.set(xlabel="Observed source Δ√P",ylabel="Withheld target Δ√P",title="Independent families")
     ax=fig.add_subplot(grid[1,2]);ax.scatter(d["test_prediction"],d["test_target"],s=8,alpha=.48,c=RUST)
     ax.set(xlabel="Full graph prediction of Δ√P",ylabel="Measured target Δ√P",title="Withheld prediction")
-    for ax in fig.axes[-3:]:ax.axhline(0,color="#b9c9cb",lw=.65);ax.axvline(0,color="#b9c9cb",lw=.65);ax.tick_params(labelsize=7.8)
+    for ax in fig.axes[-3:]:
+        ax.axhline(0,color="#b9c9cb",lw=.65);ax.axvline(0,color="#b9c9cb",lw=.65)
+        ax.xaxis.set_major_locator(MaxNLocator(4));ax.yaxis.set_major_locator(MaxNLocator(5))
+        fmt=ScalarFormatter(useMathText=True);fmt.set_powerlimits((-3,3));ax.xaxis.set_major_formatter(fmt)
+        ax.tick_params(labelsize=7.8)
     finish(fig,"C_two_levels_"+PHASE,f"Each dot is one family. Target prediction uses all fitted incoming links. For the displayed family the target forecast is {case['target_prediction']:+.5f}, measured {case['target']['root_change'][1]:+.5f}.")
 def plate_D():
     rows=table("population_geometry");fig=new("What semantic and contextual pooling preserve","Historical Phase 7 evaluation  ·  each group representation fits one rank-eight predictor on the same Phase 6 families")

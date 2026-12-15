@@ -27,7 +27,7 @@ subprocess.run(["git","merge-base","--is-ancestor",opening["local"],commit],cwd=
 for p,h in freeze["operands"].items():assert sha(work/p)==h,p
 local=work/".local";local.mkdir();(local/"ada.lock").symlink_to(root/".local/ada.lock")
 (local/"python").symlink_to(root/".local/python",target_is_directory=True)
-env={**os.environ,"GEPHI_TOOLKIT_JAR":str(root/".local/phase2/gephi-toolkit-0.10.1-all.jar"),"SOURCE_DATE_EPOCH":"1797292800","PYTHONDONTWRITEBYTECODE":"1","HF_HUB_OFFLINE":"1"}
+env={**os.environ,"GEPHI_TOOLKIT_JAR":os.environ.get("GEPHI_TOOLKIT_JAR",str(root/".local/phase2/gephi-toolkit-0.10.1-all.jar")),"SOURCE_DATE_EPOCH":"1797292800","PYTHONDONTWRITEBYTECODE":"1","HF_HUB_OFFLINE":"1"}
 run(["python3","scripts/phase7_seal.py","verify"],work,env)
 # Inputs include original packed measurements, pilot precision repeats and all unrestricted response samples.
 keep_dirs={"core","within","different","precision","generated"}
@@ -49,7 +49,7 @@ for mod in ("replay","development","coupling","aggregate","representations","inv
 for phase in ("historical","fresh"):
     if phase=="fresh":
         invoke("pilot_score");invoke("statistics");invoke("inference");invoke("independent")
-    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization"):invoke(mod,phase)
+    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions"):invoke(mod,phase)
 for m in ("qwen","phi"):invoke("generated","analyze",m)
 invoke("sampled_forecast")
 invoke("synthesis")

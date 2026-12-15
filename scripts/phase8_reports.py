@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -13,7 +14,10 @@ def tab(name):
 def esc(v):
     s=str(v)
     mapping={"&":r"\&","%":r"\%","_":r"\_","#":r"\#","$":r"\$","{":r"\{","}":r"\}","→":r"$\to$","Δ":r"$\Delta$","√":r"$\sqrt{\vphantom P}$","−":"-","≈":r"$\approx$","×":r"$\times$","ᵀ":r"$^{\mathsf T}$","–":"--","—":"---","≤":r"$\le$","≥":r"$\ge$"," ":" "," ":" ","’":"'"}
-    return "".join(mapping.get(ch,ch) for ch in s)
+    # Preserve the scope of the radical in printed probability-change units.
+    mapping.update({"β":r"$\beta$","Δβ":r"$\Delta\beta$","Δ√P":r"$\Delta\sqrt{P}$","√P":r"$\sqrt{P}$","ΔP":r"$\Delta P$"})
+    value=re.sub(r"Δ√P|√P|ΔP|Δβ|.",lambda token:mapping.get(token[0],token[0]),s,flags=re.DOTALL)
+    return re.sub(r"[\u3400-\u9fff\uff01-\uff60]+",lambda token:r"\begin{CJK*}{UTF8}{gbsn}"+token[0]+r"\end{CJK*}",value)
 def number(v,n=3):
     if v is None or v=="":return "n/a"
     return f"{float(v):.{n}f}"
@@ -38,7 +42,7 @@ def link(title,url):return r"\href{\detokenize{"+url+"}}{"+esc(title)+"}"
 def source(p):return p.read_text()
 def render(name,pages):
     tex=REP/(name+".tex")
-    tex.write_text(r"\input{style.tex}"+"\n"+r"\begin{document}"+"\n"+("\n"+r"\breakpage"+"\n").join(pages)+"\n"+r"\end{document}"+"\n")
+    tex.write_text(r"\input{style.tex}"+"\n"+r"\hypersetup{pdftitle={"+esc(name.replace("_"," "))+r"}}"+"\n"+r"\begin{document}"+"\n"+("\n"+r"\breakpage"+"\n").join(pages)+"\n"+r"\end{document}"+"\n")
     env={**os.environ,"SOURCE_DATE_EPOCH":"1797292800","FORCE_SOURCE_DATE":"1","TZ":"UTC"}
     work=ROOT/".local/phase8/latex"/name;work.mkdir(parents=True,exist_ok=True)
     for _ in range(2):
@@ -49,7 +53,7 @@ def render(name,pages):
 def data():
     keys=("primary","independent","design","opening","development","historical_replay","coupling","aggregate","representations",
         "calibration","inventory","geometry_historical","geometry_fresh","secondary_historical","secondary_fresh",
-        "diagnostics_historical","diagnostics_fresh","evidence_fresh","evidence_historical","examples_fresh","examples_historical","synthesis","template_fresh","template_historical","sampled_forecast","panel_details_fresh","panel_details_historical")
+        "diagnostics_historical","diagnostics_fresh","evidence_fresh","evidence_historical","examples_fresh","examples_historical","synthesis","template_fresh","template_historical","sampled_forecast","conditions_fresh","conditions_historical","panel_details_fresh","panel_details_historical")
     return {k:read(k) for k in keys}
 MOD=("qwen","phi");N={"qwen":"Qwen","phi":"Phi"}
 def by(d,k,m):return d[k]["models"][m]
@@ -99,17 +103,19 @@ def report(d):
         para("A family has two topics, three source observations per topic and two independent rewrites of those same six observations. The reordered middle four exchanges encode AB or BA. Their first and last exchanges, subsequent eight neutral exchanges and factual prompt are identical within each comparison. After the factual answer, each cue gets its own branch from that conversation. Candidate word events include native termination in four case/leading-space variants. Probability outside those events is retained."),
         grid(["Instrument property","Phase 6","Phase 7","Phase 8"],[["Assigned historical or prospective families","192","260",plan["n"]],["Named targets per core cue","80","64","32 or 64"],["Core cue count","64","64","32 or 64"],["Common named square","64 × 64","64 × 64","Fixed S and T"],["Rewrites × orders","2 × 2","2 × 2","2 × 2"],["Phase 8 interpretation","Discovery","Historical held-out","Prospective"]]),
         para("Within the historical archive, index modulo 16 aliases several design variables. New quartets independently cross author, factual anchor, bookend order and one of four neutral suffixes. The ordered pair of topic categories is fixed within a quartet. Exact topic labels are new. One repeated exchange identified before evaluation was rewritten by its original LLM author and passed the repeat audit. Three mechanical format transcriptions were retained and documented."),
-        para("Two outcome-blind LLM reviewers rated fidelity and topical relations. Both passed the prespecified fidelity calibration. The Qwen-designated reviewer achieved 0.50 specificity on relation controls and failed that calibration. Reviewer labels describe the materials and never select eligible outcomes. The factual answer and native termination provide the primary eligibility criterion."),
-        h("Numerical and sampling safeguards"),para("FP32 subject inference ran on the external RTX 5000 Ada at PCI 00000000:2f:00.0 with TF32 disabled, under one exclusive hardware lock. Fitting, graph calculations, permutation testing, bootstrap intervals and synthetic experiments used CUDA. Independent packing and full-prefix teacher forcing were checked on the eight pilot families' separate development lane; the detailed repeats used V000. Inference used one subject at a time.")))
+        para("Two outcome-blind LLM reviewers rated fidelity and topical relations. Both passed the prespecified fidelity calibration. The Qwen-designated reviewer achieved 0.50 specificity on relation controls and failed that calibration. One retained answer in V333 repeats a Chinese scientific-name label. It illustrates a defect the automated screen can miss. Reviewer labels describe the materials and never select eligible outcomes. The factual answer and native termination provide the primary eligibility criterion."),
+        h("Numerical and sampling safeguards"),para("FP32 subject inference ran on the external RTX 5000 Ada at PCI 00000000:2f:00.0 with TF32 disabled, under one exclusive hardware lock. Fitting, graph calculations, permutation testing, bootstrap intervals and synthetic experiments used CUDA. Eight pilot families formed the development lane. V000 supplied the independent packing and full-prefix teacher-forcing checks. Inference used one subject at a time.")))
     doc.extend(network_pages(d))
     doc.extend(experiment_pages(d))
+    doc.extend(decision_details(d))
     doc.extend(extended_evidence(d))
+    doc.extend(condition_page(d))
     doc.extend(assessment_pages(d))
     doc.extend(reference_pages())
     return doc
 
 if __name__=="__main__":
-    from phase8_report_sections import network_pages,experiment_pages,assessment_pages,reference_pages,extended_evidence
+    from phase8_report_sections import network_pages,experiment_pages,assessment_pages,reference_pages,extended_evidence,condition_page,decision_details
     from phase8_atlas import atlas
     values=data()
     render("Phase_8_Experimental_Report",report(values))

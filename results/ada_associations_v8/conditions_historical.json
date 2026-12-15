@@ -1,0 +1,438 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "measures": [
+        {
+          "measure": "signed_root",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.5195807197894422,
+          "fixed_training_reference_profile": 0.5181855063030472,
+          "mean_discovery_magnitude": 0.028394325174552263,
+          "mean_held_magnitude": 0.02719010017260299
+        },
+        {
+          "measure": "signed_root",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.06674374801007192,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.019205834178115114,
+          "mean_held_magnitude": 0.013949997987156505
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.3982627171780078,
+          "fixed_training_reference_profile": 0.3972399584405538,
+          "mean_discovery_magnitude": 0.011477274311218852,
+          "mean_held_magnitude": 0.010238693893844863
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.07364308879390816,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.008670497102309247,
+          "mean_held_magnitude": 0.0064745490717924145
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.3494187606190387,
+          "fixed_training_reference_profile": 0.35953827625327495,
+          "mean_discovery_magnitude": 0.012689024937443687,
+          "mean_held_magnitude": 0.010186954508424327
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.11808219981837967,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.0098385752382013,
+          "mean_held_magnitude": 0.006851560540997562
+        }
+      ],
+      "within_wording_rank": {
+        "n": 260,
+        "mean": 0.7816185224935885,
+        "lo": 0.7789608538727631,
+        "hi": 0.7842732978939205
+      },
+      "unrelated_rank": {
+        "n": 260,
+        "mean": 0.7233398357804753,
+        "lo": 0.7206161923157712,
+        "hi": 0.7260981048285465
+      },
+      "energy_rank_associations": {
+        "neutral_probability": 0.893637216596661,
+        "cue_neutral_entropy": 0.17388036642418547,
+        "discovery_absolute_covariance_strength": 0.9687147022320339,
+        "independent_precision_discrepancy": 0.881508903558431,
+        "discovery_variance": 0.9761715236585378
+      },
+      "note": "Rank correlations use midranks across the common 4,096 named cells. Values summarize a fixed vocabulary. Interval units for cross-wording rank replication are families."
+    },
+    "phi": {
+      "measures": [
+        {
+          "measure": "signed_root",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.651312613130761,
+          "fixed_training_reference_profile": 0.6503600341890914,
+          "mean_discovery_magnitude": 0.062382181221481335,
+          "mean_held_magnitude": 0.053498307773123206
+        },
+        {
+          "measure": "signed_root",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.23564734041402927,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.03625682694483852,
+          "mean_held_magnitude": 0.031236994297025575
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.5950116263576671,
+          "fixed_training_reference_profile": 0.5920746832577731,
+          "mean_discovery_magnitude": 0.029821966494998544,
+          "mean_held_magnitude": 0.025746898714292955
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.17150073484348968,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.0179243578758602,
+          "mean_held_magnitude": 0.01583951633455432
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.4762571531142747,
+          "fixed_training_reference_profile": 0.463412637298676,
+          "mean_discovery_magnitude": 0.02639875268429183,
+          "mean_held_magnitude": 0.022321132006786582
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.05842673144184439,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.017673229561917744,
+          "mean_held_magnitude": 0.013246182067789809
+        }
+      ],
+      "within_wording_rank": {
+        "n": 240,
+        "mean": 0.7512600467069008,
+        "lo": 0.7467799497255971,
+        "hi": 0.7556135079412223
+      },
+      "unrelated_rank": {
+        "n": 240,
+        "mean": 0.7204735474313151,
+        "lo": 0.7172611197332341,
+        "hi": 0.7237421469018639
+      },
+      "energy_rank_associations": {
+        "neutral_probability": 0.9622329712336978,
+        "cue_neutral_entropy": 0.12793159984754815,
+        "discovery_absolute_covariance_strength": 0.9878458032939875,
+        "independent_precision_discrepancy": 0.9105167610902085,
+        "discovery_variance": 0.9955667306471344
+      },
+      "note": "Rank correlations use midranks across the common 4,096 named cells. Values summarize a fixed vocabulary. Interval units for cross-wording rank replication are families."
+    }
+  },
+  "transfer": [
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 0,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 96,
+      "families": 130,
+      "paired_cosine": {
+        "n": 130,
+        "mean": 0.1760204940380724,
+        "lo": 0.1479772518908153,
+        "hi": 0.2048600861165907
+      },
+      "paired_order": {
+        "n": 130,
+        "mean": 0.8846153846153847,
+        "lo": 0.8307692307692308,
+        "hi": 0.9384615384615385
+      },
+      "direct_cosine": {
+        "n": 130,
+        "mean": -0.010360417586280745,
+        "lo": -0.023227452911704333,
+        "hi": 0.0018808807806267773
+      },
+      "direct_order": {
+        "n": 130,
+        "mean": 0.46153846153846156,
+        "lo": 0.3769230769230769,
+        "hi": 0.5461538461538462
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 0,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 96,
+      "families": 110,
+      "paired_cosine": {
+        "n": 110,
+        "mean": 0.0805641213369552,
+        "lo": 0.04398793142886483,
+        "hi": 0.11581565606790666
+      },
+      "paired_order": {
+        "n": 110,
+        "mean": 0.6909090909090909,
+        "lo": 0.6034090909090909,
+        "hi": 0.7727272727272727
+      },
+      "direct_cosine": {
+        "n": 110,
+        "mean": 0.001691132284320589,
+        "lo": -0.010320673253123056,
+        "hi": 0.013094308849149115
+      },
+      "direct_order": {
+        "n": 110,
+        "mean": 0.5636363636363636,
+        "lo": 0.4727272727272727,
+        "hi": 0.6545454545454545
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 1,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 79,
+      "families": 130,
+      "paired_cosine": {
+        "n": 130,
+        "mean": 0.12678769210228819,
+        "lo": 0.0975436030861773,
+        "hi": 0.15608503906851284
+      },
+      "paired_order": {
+        "n": 130,
+        "mean": 0.7692307692307693,
+        "lo": 0.6923076923076923,
+        "hi": 0.8384615384615385
+      },
+      "direct_cosine": {
+        "n": 130,
+        "mean": -0.010360417586280745,
+        "lo": -0.023227452911704333,
+        "hi": 0.0018808807806267773
+      },
+      "direct_order": {
+        "n": 130,
+        "mean": 0.46153846153846156,
+        "lo": 0.3769230769230769,
+        "hi": 0.5461538461538462
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 1,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 79,
+      "families": 110,
+      "paired_cosine": {
+        "n": 110,
+        "mean": 0.1267666322458294,
+        "lo": 0.09652363085674681,
+        "hi": 0.15807750903293644
+      },
+      "paired_order": {
+        "n": 110,
+        "mean": 0.7272727272727273,
+        "lo": 0.6454545454545454,
+        "hi": 0.8090909090909091
+      },
+      "direct_cosine": {
+        "n": 110,
+        "mean": 0.001691132284320589,
+        "lo": -0.010320673253123056,
+        "hi": 0.013094308849149115
+      },
+      "direct_order": {
+        "n": 110,
+        "mean": 0.5636363636363636,
+        "lo": 0.4727272727272727,
+        "hi": 0.6545454545454545
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 0,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 96,
+      "families": 130,
+      "paired_cosine": {
+        "n": 130,
+        "mean": 0.17643967283264317,
+        "lo": 0.1501433047421843,
+        "hi": 0.20356017154499864
+      },
+      "paired_order": {
+        "n": 130,
+        "mean": 0.8769230769230769,
+        "lo": 0.8153846153846154,
+        "hi": 0.9307692307692308
+      },
+      "direct_cosine": {
+        "n": 130,
+        "mean": -0.010360417586280745,
+        "lo": -0.023227452911704333,
+        "hi": 0.0018808807806267773
+      },
+      "direct_order": {
+        "n": 130,
+        "mean": 0.46153846153846156,
+        "lo": 0.3769230769230769,
+        "hi": 0.5461538461538462
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 0,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 96,
+      "families": 110,
+      "paired_cosine": {
+        "n": 110,
+        "mean": 0.09076308111063792,
+        "lo": 0.06510745966277914,
+        "hi": 0.1178340976437317
+      },
+      "paired_order": {
+        "n": 110,
+        "mean": 0.7454545454545454,
+        "lo": 0.6636363636363636,
+        "hi": 0.8238636363636364
+      },
+      "direct_cosine": {
+        "n": 110,
+        "mean": 0.001691132284320589,
+        "lo": -0.010320673253123056,
+        "hi": 0.013094308849149115
+      },
+      "direct_order": {
+        "n": 110,
+        "mean": 0.5636363636363636,
+        "lo": 0.4727272727272727,
+        "hi": 0.6545454545454545
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 1,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 79,
+      "families": 130,
+      "paired_cosine": {
+        "n": 130,
+        "mean": 0.13015718173110646,
+        "lo": 0.11014080874382547,
+        "hi": 0.1498328687977932
+      },
+      "paired_order": {
+        "n": 130,
+        "mean": 0.8692307692307693,
+        "lo": 0.8076923076923077,
+        "hi": 0.9230769230769231
+      },
+      "direct_cosine": {
+        "n": 130,
+        "mean": -0.010360417586280745,
+        "lo": -0.023227452911704333,
+        "hi": 0.0018808807806267773
+      },
+      "direct_order": {
+        "n": 130,
+        "mean": 0.46153846153846156,
+        "lo": 0.3769230769230769,
+        "hi": 0.5461538461538462
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 1,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 79,
+      "families": 110,
+      "paired_cosine": {
+        "n": 110,
+        "mean": 0.1460349007877732,
+        "lo": 0.12037111734666911,
+        "hi": 0.17161199010624656
+      },
+      "paired_order": {
+        "n": 110,
+        "mean": 0.8636363636363636,
+        "lo": 0.7999999999999999,
+        "hi": 0.9272727272727272
+      },
+      "direct_cosine": {
+        "n": 110,
+        "mean": 0.001691132284320589,
+        "lo": -0.010320673253123056,
+        "hi": 0.013094308849149115
+      },
+      "direct_order": {
+        "n": 110,
+        "mean": 0.5636363636363636,
+        "lo": 0.4727272727272727,
+        "hi": 0.6545454545454545
+      }
+    }
+  ],
+  "query_contributions": {},
+  "scope": "Supplementary descriptive checks with training-only ranks, probability-unit magnitudes, held-out factual anchors, alternative schedules and actual changed prompt formulations. Anchor comparisons are across independent families and historical anchor aliases are retained."
+}

@@ -88,7 +88,7 @@ def primary_integrity(m):
         counts[lane]=dict(families=len(permits),histories=4*len(permits),logical_cue_prompts=prompts,association_backbone_calls=forwards,
             native_greedy_calls=native_forwards,max_conservation=float(torch.stack(errs).max()),min_bin=float(torch.stack(mins).min()),
             mass=float(agg[:,0].mean()),self=float(agg[:,1].mean()),mean_largest_named=float(agg[:,2].mean()))
-        assert counts[lane]["max_conservation"]<2e-12
+        assert counts[lane]["max_conservation"]<2e-12 and counts[lane]["min_bin"]>=-2e-12
     return counts
 
 
@@ -96,5 +96,29 @@ def run(args,device):
     phase=args[0];cas=read(OUT/("examples_"+phase+".json"))["cases"];r={}
     for m in MODELS:
         r[m]=dict(nodes=graph_info(m),central=central(m,cas,phase))
-        if phase=="fresh":r[m].update(identity=example(m),integrity=primary_integrity(m))
+        if phase=="fresh":r[m].update(identity=example(m),integrity=primary_integrity(m),boundary=boundary_audit(m))
     put(OUT/("evidence_"+phase+".json"),dict(device=device,models=r))
+
+def boundary_audit(model):
+    ids=read(OUT/"design.json")["assigned"]
+    z,good,_=observations(model,ids)
+    ids=[key for key,ok in zip(ids,good.tolist()) if ok]
+    z=z[good]
+    pack=load_arrays(OUT/"operators"/(model+".npz"))
+    graph=pick(pack,"graph")
+    _,identity,_,source,_=metrics(model,z,ids,pack)
+    changed=z.clone()
+    changed[:,1]=z[:,1].roll(1,0)
+    _,switched,_,same_source,_=metrics(model,changed,ids,pack)
+    assert torch.equal(source,same_source)
+    pred=graph_predict(source,graph,len(pack["t"]))
+    after=graph_predict(same_source,graph,len(pack["t"]))
+    assert torch.equal(pred,after)
+    error=(switched-identity.roll(1,1)).abs().max()
+    assert error<1e-10
+    values=torch.linalg.svdvals(pred-pred.mean(0))
+    assert torch.isfinite(values).all()
+    return dict(eligible_sources=len(ids),nonzero_predictions=int((pred.norm(dim=1)>1e-12).sum()),
+        nondegenerate=bool(values[0]>1e-12),centered_numerical_rank=int((values>1e-8*values[0]).sum()),nonconstant_target_coordinates=int((pred.std(0)>1e-12).sum()),
+        prediction_bitwise_invariant=True,independent_target_column_permutation_error=float(error),
+        method="Cycle every eligible target history while preserving every source event. Verify unchanged input and forecast and the same cyclic permutation of orientation-invariant similarities. Numerical rank uses a relative singular-value threshold of 1e-8.")

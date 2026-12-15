@@ -139,7 +139,7 @@ def produce(ctx):
     diag=ctx.read(ctx.OUT/("diagnostics_"+phase+".json"))
     if phase=="historical":
         modules(ctx,detail);core(ctx,detail,phase);endpoint_classes(ctx)
-    topic_support(ctx,detail,phase);reconstruction(ctx,phase);transfer(ctx,phase,diag)
+    familiar_arrows(ctx,phase);topic_support(ctx,detail,phase);reconstruction(ctx,phase);transfer(ctx,phase,diag)
     if phase=="fresh":
         trajectories(ctx);decisions(ctx)
 
@@ -158,3 +158,26 @@ def endpoint_classes(ctx):
         ax.scatter(*zip(*pos.values()),s=8,color="#637e87",alpha=.74,zorder=2)
         ax.set_title(name+"   ·   "+str(len(keep))+" links",fontsize=11);ax.autoscale_view();ax.set_aspect("equal");ax.margins(.04);ax.axis("off")
     ctx.finish(fig,"B_endpoint_classes","Blue-green and rust indicate positive and negative discovery coupling. Both panels use the same discovery display threshold.")
+
+def familiar_arrows(ctx,phase):
+    region=ctx.read(ctx.OUT/("evidence_"+phase+".json"))["models"]["qwen"]["central"]
+    laws=np.load(ctx.OUT/"plates"/("qwen_"+phase+".npz"))
+    words={r["label"]:int(r["id"]) for r in ctx.gz("qwen_"+phase+"_neutral_nodes")}
+    terms=(("banana","fruit"),("piano","music"),("river","water"),("memory","recall"),("key","lock"),("chef","kitchen"))
+    fig=ctx.new("Six familiar arrows in the measured word network",
+        f"Qwen  ·  {region['family']}  ·  fixed word pairs in one canonical conversation and its reorder",11.6,6.4)
+    grid=fig.add_gridspec(1,4,left=.055,right=.98,top=.76,bottom=.16,wspace=.22,width_ratios=(1.2,1,1,1))
+    ku=fig.add_subplot(grid[0,0]);ku.axis("off");ku.set_xlim(0,1);ku.set_ylim(5.5,-.5)
+    for i,(u,v) in enumerate(terms):
+        ku.text(.00,i,u,va="center",fontsize=10.4);ku.text(.67,i,v,va="center",fontsize=10.4)
+        ku.annotate("",(.6,i),(.38,i),arrowprops=dict(arrowstyle="-|>",color=ctx.GRAY,lw=1.1))
+    ku.set_title("Directed association",loc="left")
+    for j,(key,label) in enumerate((("neutral","Neutral"),("ab","History AB"),("ba","History BA"))):
+        ax=fig.add_subplot(grid[0,j+1]);vs=[float(laws[key][words[u],words[v]]) for u,v in terms]
+        ax.barh(range(6),vs,color=(ctx.GRAY,ctx.TEAL,ctx.RUST)[j],height=.40)
+        ax.set_xlim(0,1);ax.set_ylim(5.5,-.5);ax.set_yticks([]);ax.set_xticks([0,.5,1]);ax.set_xlabel("Probability");ax.set_title(label)
+        for i,v in enumerate(vs):
+            ax.text(v-.022 if v>.80 else max(.04,v+.035),i,f"{v:.3g}",fontsize=8,va="center",
+                    color="white" if v>.80 else ctx.INK,ha="right" if v>.80 else "left")
+        ax.spines["left"].set_visible(False);ax.grid(axis="x",color="#dce4e5",lw=.6);ax.set_axisbelow(True)
+    ctx.finish(fig,"A_named_arrows_"+phase,"Each number is the unconditional native probability of the complete named response and terminator. The six named events use identical native spellings across histories.")

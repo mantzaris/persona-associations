@@ -37,3 +37,42 @@ class PhaseEightContracts(unittest.TestCase):
         self.assertEqual(len(primary),len(other))
         for a,b in zip(primary,other,strict=True):
             self.assertAlmostEqual(a["holm"],b,places=10)
+
+    def test_opening_and_immutable_evaluation_operands(self):
+        import hashlib
+        opening=read(OUT/"opening.json")
+        self.assertEqual(opening["acquired_evaluation_families"],0)
+        self.assertEqual(opening["local"],opening["remote"])
+        self.assertEqual(hashlib.sha256((OUT/"freeze.json").read_bytes()).hexdigest(),opening["freeze_sha256"])
+        for name,expected in read(OUT/"freeze.json")["operands"].items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected)
+
+    @unittest.skipUnless((OUT/"primary.json").is_file(),"Confirmatory cohort has not been scored")
+    def test_assigned_counts_and_decision_gate(self):
+        checks=read(OUT/"primary.json");design=read(OUT/"design.json")
+        self.assertEqual([(r["model"],r["hypothesis"]) for r in checks["decisions"]],
+                         [(m,h) for m in ("qwen","phi") for h in ("H1","H2")])
+        for row in checks["decisions"]:
+            m=row["model"];summary=checks["models"][m]["natural"]
+            self.assertEqual(summary["assigned"],len(design["assigned"]))
+            key="minimum" if row["hypothesis"]=="H1" else "h2_minimum"
+            self.assertEqual(row["supported"],row["holm"]<=.05 and row["practical"] and summary[key])
+        for lane in ("core","within","different"):
+            expected=set(design["assigned"] if lane=="core" else design[lane])
+            for m in ("qwen","phi"):
+                receipts={p.stem for p in (OUT/lane/m).glob("*.json") if p.stem in expected}
+                laws={p.stem for p in (OUT/lane/m).glob("*.npz") if p.stem in expected}
+                self.assertEqual(receipts,expected)
+                self.assertEqual(laws,expected)
+
+    @unittest.skipUnless((OUT/"conditions_fresh.json").is_file(),"Prospective explanatory products have not been built")
+    def test_anonymous_example_is_the_scored_case(self):
+        example=read(OUT/"evidence_fresh.json")["models"]
+        terms=read(OUT/"conditions_fresh.json")["query_contributions"]
+        for m,calc in terms.items():
+            display=example[m]["identity"];j=display["true_column"]
+            self.assertEqual(calc["family"],display["source"])
+            self.assertEqual(display["candidates"][j]["code"],calc["true_code"])
+            self.assertAlmostEqual(calc["true_score"],display["scores"][j],places=11)
+            self.assertEqual(len({v["target"] for v in calc["cells"]}),len(calc["cells"]))

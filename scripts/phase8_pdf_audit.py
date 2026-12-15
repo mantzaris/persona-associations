@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from PIL import Image,ImageDraw,ImageFont,ImageChops
+from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageStat
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"results/ada_associations_v8";FIG=ROOT/"figures/phase8";REP=ROOT/"report/phase8"
@@ -49,7 +49,15 @@ figs=[];records={}
 for p in sorted(FIG.glob("*.pdf")):
     svg=p.with_suffix(".svg");root=ET.parse(svg).getroot();assert root.tag.endswith("svg") and len(list(root.iter()))>20
     receipt,items=doc(p);assert len(items)==1
-    records[str(p.relative_to(ROOT))]={**receipt,"svg_sha256":sha(svg)}
+    page=Image.open(items[0]).convert("RGB")
+    from_svg=TMP/(p.stem+"_svg.png")
+    read(["inkscape",svg,"--export-background=#ffffff","--export-background-opacity=1",f"--export-width={page.width}","--export-filename="+str(from_svg)])
+    raster=Image.open(from_svg).convert("RGB")
+    assert abs(raster.height-page.height)<=3,(p.name,page.size,raster.size)
+    delta=ImageStat.Stat(ImageChops.difference(page,raster.resize(page.size))).mean
+    distance=sum(delta)/(3*255)
+    assert distance<.09,(p.name,distance)
+    records[str(p.relative_to(ROOT))]={**receipt,"svg_sha256":sha(svg),"svg_raster_mean_absolute_channel_difference":distance}
     figs+=items
 sheets(MODE+"_figures",figs,True)
 if MODE=="release":
@@ -62,6 +70,17 @@ if MODE=="release":
         bad=[v for v in lines if v.startswith("Overfull") and ("hbox" not in v or float(re.search(r"\(([\d.]+)pt",v)[1])>1)]
         assert not bad,(p.name,bad)
     assert len(documents)==2
+    primary=json.loads((OUT/"primary.json").read_text());report=REP/"Phase_8_Experimental_Report.pdf"
+    front=" ".join(read(["pdftotext","-f","1","-l","1","-layout",report,"-"]).split())
+    for decision in primary["decisions"]:
+        for field in ("p","holm"):
+            token=format(decision[field],".3g")
+            assert token in front,(decision["model"],decision["hypothesis"],token)
+    for phase in ("historical","fresh"):
+        ev=json.loads((OUT/("evidence_"+phase+".json")).read_text())["models"]["qwen"]["central"]["association_diagram"]
+        svg=ET.parse(FIG/("C_two_levels_"+phase+".svg"));printed=" ".join(svg.getroot().itertext())
+        for value in (ev["target_prediction"],ev["target"]["root_change"][1]):
+            assert f"{value:+.5f}" in printed,(phase,value)
     receipt=dict(renderer=read(["pdftoppm","-v"]).splitlines()[0],dpi=112,documents=documents,vector_pairs=len(figs),assets=records)
     (OUT/"pdf_verification.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(documents,len(figs),"PDF/SVG pairs")

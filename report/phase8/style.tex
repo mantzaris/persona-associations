@@ -1,6 +1,7 @@
 \documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
 \usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,fancyhdr,hyperref}
 \usepackage[margin=0.78in,top=0.78in,bottom=0.78in]{geometry}
 \usepackage{microtype}
@@ -21,7 +22,8 @@
 \fancyfoot[R]{\sffamily\small\color{muted}\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \newcommand{\eyebrow}[1]{{\sffamily\small\bfseries\color{ocean}#1}\par}
-\newcommand{\pagetitle}[1]{{\sffamily\fontsize{22}{25}\selectfont\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcounter{researchpage}
+\newcommand{\pagetitle}[1]{\stepcounter{researchpage}\pdfbookmark[0]{#1}{research-\arabic{researchpage}}{\sffamily\fontsize{22}{25}\selectfont\bfseries\color{ink}#1\par}\vspace{4pt}}
 \newcommand{\subhead}[1]{\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1}\par}
 \newcommand{\captionline}[1]{{\sffamily\footnotesize\color{muted}#1\par}}
 \newcommand{\plate}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{../../figures/phase8/#1}\end{center}}

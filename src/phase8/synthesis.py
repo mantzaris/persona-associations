@@ -1,53 +1,50 @@
-"""Numerical release summaries and additional preplanned experimental diagnostics."""
+"""Release summaries of measurement costs and held-out probe performance."""
 from .common import *
+from .inference import full_cohort
 
 
-def rows(name):
-    return read_rows(OUT/"tables"/(name+".csv"))
+def paired_probe_fraction(model):
+    _, laws = full_cohort(model, "core")
+    changes = contrast(laws).flatten(2)
+    indices = load_arrays(OUT / "selectors" / (model + ".npz"))["reproducible"]
+    full = orient(cos(changes[:, 0], changes[:, 1]))
+    draws = torch.randint(len(full), (4096,len(full)), generator=rng(897), device=GPU)
+    denominator = full.mean() - .5
+    bootstrap_den = full[draws].mean(1) - .5
+    valid = bootstrap_den.abs() > 1e-9
+    output = []
+    for count in (4,8,16,32,64,128,256):
+        chosen = indices[:count]
+        limited = orient(cos(changes[:,0,chosen], changes[:,1,chosen]))
+        estimate = (limited.mean() - .5) / denominator if denominator.abs()>1e-9 else None
+        bounds = [None,None]
+        if valid.any():
+            numerator = limited[draws].mean(1) - .5
+            bounds = (numerator[valid]/bootstrap_den[valid]).quantile(tensor([.025,.975])).tolist()
+        cues = int((chosen//64).unique().numel())
+        output.append(dict(k=count,n=len(full),accuracy=float(limited.mean()),
+            excess_retained=float(estimate) if estimate is not None else None,
+            ratio_lo=bounds[0],ratio_hi=bounds[1],bootstrap_defined=int(valid.sum()),
+            full_accuracy=float(full.mean()),physical_cues=cues,
+            projected_logical_prompts=4*cues,projected_packed_calls=4*(1+(cues+1)//2)))
+    return output
 
 
-def paired_probe_fraction(m):
-    from .inference import full_cohort
-    ids,p=full_cohort(m,"core");d=contrast(p).flatten(2)
-    idx=load_arrays(OUT/"selectors"/(m+".npz"))["reproducible"]
-    full=orient(cos(d[:,0],d[:,1]))
-    out=[]
-    for k in (4,8,16,32,64,128,256):
-        reduced=orient(cos(d[:,0,idx[:k]],d[:,1,idx[:k]]))
-        den=(full.mean()-.5)
-        both=torch.randint(len(d),(4096,len(d)),generator=rng(897),device=GPU)
-        n=full[both].mean(1)-.5;v=reduced[both].mean(1)-.5;good=n.abs()>1e-9
-        boot=v[good]/n[good];ci=boot.quantile(tensor([.025,.975]))
-        out.append(dict(k=k,n=len(d),accuracy=float(reduced.mean()),excess_retained=float((reduced.mean()-.5)/den) if den.abs()>1e-9 else None,
-            ratio_lo=float(ci[0]),ratio_hi=float(ci[1]),bootstrap_defined=int(good.sum()),full_accuracy=float(full.mean()),
-            physical_cues=int((idx[:k]//64).unique().numel())))
-    return out
-
-
-def run(args,device):
-    z=read(OUT/"primary.json");mapping={}
-    for m in MODELS:
-        allrows=[r for r in rows("primary_families") if r["model"]==m]
-        def stats(field):
-            return tensor([float(r[field]) for r in allrows])
-        gv=load_arrays(OUT/"operators"/(m+".npz"))
-        g={k:v for k,v in gv.items() if k.startswith("graph_")}
-        table1=[r for r in rows("competitors_fresh") if r["model"]==m]
-        sparse=next(r for r in table1 if r["method"]=="signed_matching_graph")
-        ridge=next(r for r in table1 if r["method"]=="unrestricted_ridge")
-        graph_bytes=int(sparse["serialized_array_payload_bytes"]);ridge_bytes=int(ridge["serialized_array_payload_bytes"])
-        neutral=refs(m)["a"].flatten()
-        # Empirical probability/co-variation across all actual matched histories under the two prompts.
-        self_rows=[r for r in rows("self_trajectories") if r["model"]==m]
-        trained=read(OUT/"coupling.json")["models"][m]
-        raw=read(OUT/"aggregate.json")["models"][m]
-        info=read(OUT/"diagnostics_fresh.json")["lexical"][m]
-        cc=read(OUT/"examples_fresh.json")["cases"]
-        coverage=read(OUT/"evidence_fresh.json")["models"][m]["integrity"]
-        mapping[m]=dict(probe_fractions=paired_probe_fraction(m),graph_bytes=graph_bytes,ridge_bytes=ridge_bytes,
-            compression_ratio=float(tensor(ridge_bytes)/graph_bytes),retrieval_directions_bytes=sum(v.numel()*v.element_size() for k,v in g.items() if k.endswith("mean_x") or k.endswith("mean_y")),
-            graph_payload_bytes_with_retrieval=graph_bytes+sum(v.numel()*v.element_size() for k,v in g.items() if k.endswith("mean_x") or k.endswith("mean_y")),
-            sparse_prompt_count=int(sparse["source_cues"]),core_calls=coverage["core"]["association_backbone_calls"],
-            core_cues=coverage["core"]["logical_cue_prompts"],subject_conservation=coverage["core"]["max_conservation"],
-            quality=read(OUT/"quality"/(m+".json"))["rates"])
-    put(OUT/"synthesis.json",dict(device=device,models=mapping))
+def run(args, device):
+    data = read_rows(OUT / "tables/competitors_fresh.csv")
+    evidence = read(OUT / "evidence_fresh.json")["models"]
+    models = {}
+    for model in MODELS:
+        ops = load_arrays(OUT / "operators" / (model + ".npz"))
+        counts = {r["method"]:r for r in data if r["model"]==model}
+        sparse = counts["signed_matching_graph"]
+        graph_bytes = int(sparse["serialized_array_payload_bytes"])
+        ridge_bytes = int(counts["unrestricted_ridge"]["serialized_array_payload_bytes"])
+        directions_bytes = sum(ops[key].numel()*ops[key].element_size() for key in ("graph_mean_x","graph_mean_y"))
+        coverage = evidence[model]["integrity"]["core"]
+        models[model] = dict(probe_fractions=paired_probe_fraction(model),graph_bytes=graph_bytes,ridge_bytes=ridge_bytes,
+            compression_ratio=float(tensor(ridge_bytes)/graph_bytes),retrieval_directions_bytes=directions_bytes,
+            graph_payload_bytes_with_retrieval=graph_bytes+directions_bytes,sparse_prompt_count=int(sparse["source_cues"]),
+            core_calls=coverage["association_backbone_calls"],core_cues=coverage["logical_cue_prompts"],
+            subject_conservation=coverage["max_conservation"],quality=read(OUT/"quality"/(model+".json"))["rates"])
+    put(OUT/"synthesis.json",dict(device=device,models=models))

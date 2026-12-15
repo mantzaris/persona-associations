@@ -26,10 +26,10 @@ def network_pages(d):
             agg_rows.append([which.replace("_"," ")+", "+{"all":"all pairs","four_word_sets_disjoint":"disjoint word sets","shared_endpoint":"shared endpoint"}[ref["pair_class"]],f"{ref['count']:,}",*[number(ag[m]["all_pairs"][which][ix]["historical_profile_correlation"]) for m in MOD]])
     p2=page("Reliability and multiplicity","Which claims survive a schedule control?",
         grid(["All-pair profile","Pairs","Qwen r","Phi r"],agg_rows,True),
-        para("These coefficients correlate two profiles over association pairs. They describe magnitude replication and do not by themselves supply millions of independent observations. The independent family is the sampling unit. For the omnibus test we derived a signed, four-distinct-word, off-diagonal template within Phase 6 schedules. Phase 7 then contributed one bilinear score per family. Within-schedule target-wording permutations preserve the two word sets and the archive's nuisance strata."),
+        para("These coefficients correlate two profiles over association pairs. The descriptive correlations center and scale each cohort separately. The predictive observer uses fixed training coefficients and scales. They describe magnitude replication and do not by themselves supply millions of independent observations. The independent family is the sampling unit. For the omnibus test we derived a signed, four-distinct-word, off-diagonal template within Phase 6 schedules. Phase 7 then contributed one bilinear score per family. Within-schedule target-wording permutations preserve the two word sets and the archive's nuisance strata."),
         grid(["Phase 7 template score","Qwen mean [95% interval]","Phi mean [95% interval]"],[[k,*[ci(ag[m]["omnibus"][v]["mean"]) for m in MOD]] for k,v in (("Unadjusted","raw"),("Joint adjustment","joint"))],True),
         para("The four historical omnibus tests all survived Holm adjustment at p = "+prob(ag["phi"]["omnibus"]["joint"]["holm_four_exploratory"])+". In the individual tests, both independently worded observations of each target cell traveled together under a within-schedule family permutation. Holm correction covered 24 links, two checkpoints and two adjustment choices. No nominated individual link passed. The displayed links provide hypotheses and examples, while the result supported by multiplicity-controlled testing concerns the joint pattern."),
-        h("Regularization"),para(f"On an independent Phase 6 validation panel, {c['qwen']['selected_estimator']} minimized cross-moment squared error on Qwen, and {c['phi']['selected_estimator']} on Phi. The comparison includes diagonal shrinkage, hard thresholds, signed low-rank approximations and thresholded factor residuals. Thirty-two whole-family half samples gave mean top-3% stability of {c['qwen']['display_stability']:.2f} and {c['phi']['display_stability']:.2f} for the displayed edges. A ridge-stabilized within-wording precision matrix is evaluated on 64 nodes; it answers a conditional question on that limited panel."),
+        h("Regularization"),para(f"On an independent Phase 6 validation panel, {c['qwen']['selected_estimator']} minimized cross-moment squared error on Qwen, and {c['phi']['selected_estimator']} on Phi. The comparison includes diagonal shrinkage, hard thresholds, signed low-rank approximations and thresholded factor residuals. Thirty-two whole-family half samples gave mean top-3% stability of {c['qwen']['display_stability']:.2f} and {c['phi']['display_stability']:.2f} for the displayed edges. The ridge-stabilized within-wording precision matrix measures conditional associations on a limited panel of 64 nodes."),
         label("Subgroup signs and magnitudes by author, major topic category and schedule are archived in coupling.json. Historical factor combinations are partly aliased."))
     p3=page("Global response effects","Control for redistribution of probability",
         grid(["Profile with disjoint endpoint sets across cohorts","Qwen r","Phi r"],rows),
@@ -55,7 +55,7 @@ def network_pages(d):
             ["Sparse array payload, bytes",*[f"{by(d,'synthesis',m)['graph_bytes']:,}" for m in MOD]],
             ["Unrestricted ridge factor payload, bytes",*[f"{by(d,'synthesis',m)['ridge_bytes']:,}" for m in MOD]],
             ["Extra retrieval-direction bytes",*[f"{by(d,'synthesis',m)['retrieval_directions_bytes']:,}" for m in MOD]]]),
-        para("Every selected vertex has the same per-layer signed route count and weight multiset. Each randomized model permutes sources within tight training strata. Node signed degrees and signed strengths are exact in standardized coordinates, with maximum audit error below 1e-11. Coverage, response baseline, precision and reliability remain axis dependent. The index-and-scale overhead is included above; filesystem compression is a separate quantity. Reduced coordinate count translates into a modest reduction in distinct cues because influential cells span many cue rows."))
+        para("Every selected vertex has the same per-layer signed route count and weight multiset. Each randomized model permutes sources within tight training strata. Node signed degrees and signed strengths are exact in standardized coordinates, with maximum audit error below 1e-11. Coverage, response baseline, precision and reliability remain axis dependent. The reported payload includes index and scale arrays. Filesystem compression changes the on-disk size. Reduced coordinate count translates into a modest reduction in distinct cues because influential cells span many cue rows."))
     p5=page("Conversation-specific information","Identify a family after hiding target order",
         para("The observer receives a labeled first wording on S and four independently oriented target contrasts on T. The correct target and three distractors share anchor, suffix, bookend order, source author and both topic categories. The score is absolute cosine after removing training-estimated common directions. Chance is 25%. Token lengths and coverage are similar by construction only to the extent supported by the measured balance table."),
         grid(["Fresh quartet endpoint","Qwen","Phi"],[[lab,*[ci(by(d,"primary",m)["natural"]["matched"][k],as_pct) for m in MOD]] for lab,k,as_pct in
@@ -66,7 +66,7 @@ def network_pages(d):
         h("Nuisance and pool size"),grid(["Fresh sensitivity","Qwen","Phi"],[
             ["Top-one after projecting out lexical and coverage directions",*[ci(d["diagnostics_fresh"]["lexical"][m]["projected_top1"],True) for m in MOD]],
             ["Excess above nearest nuisance-matched incorrect target",*[ci(d["diagnostics_fresh"]["lexical"][m]["nearest_nuisance_wrong_excess"]) for m in MOD]]],True),
-        label("The retrieval tables report K = 2, 4, 8, 16 and 32 where feasible. Larger pools relax exact nuisance matching as documented; their chance baselines and candidate sets change. The Fano expression is a plug-in estimate, not a confidence bound."))
+        label("The retrieval tables report K = 2, 4, 8, 16 and 32 where feasible. Larger pools relax exact nuisance matching and change both the chance baseline and candidate set. The Fano expression is a plug-in estimate."))
     return [p1,p2,p3,p4,p5]
 
 def experiment_pages(d):
@@ -109,7 +109,7 @@ def experiment_pages(d):
             " / ".join(str(next(r for r in syn[m]["probe_fractions"] if r["k"]==k)["physical_cues"]) for m in MOD)] for k in (4,8,16,32,64,128,256)],True),
         grid(["Fresh localization","Qwen","Phi"],[[lab,*[ci(geo[m][key]) for m in MOD]] for lab,key in (("Top-32 within-family rewrite Jaccard","within_rewrite"),("Top-32 unrelated-family Jaccard","other_family"),("Edges to reach 90% energy","ninety_percent"))]+[
             ["Cross-architecture, same-family top-32 Jaccard",ci(geo["cross_architecture_family_support"]),"same paired families"]],True),
-        para("The retained fraction above chance equals (probe accuracy − 0.5)/(full accuracy − 0.5). This is a binary-decision recovery fraction, not a fraction of all mutual information. At 16 fixed cells it is "+", ".join(N[m]+" "+number(syn[m]["probe_fractions"][2]["excess_retained"])+" ["+number(syn[m]["probe_fractions"][2]["ratio_lo"])+", "+number(syn[m]["probe_fractions"][2]["ratio_hi"])+"]" for m in MOD)+". The paired family bootstrap excludes draws whose denominator is zero."),
+        para("The retained fraction above chance equals (probe accuracy − 0.5)/(full accuracy − 0.5). This fraction measures recovery of the binary order decision only. At 16 fixed cells it is "+", ".join(N[m]+" "+number(syn[m]["probe_fractions"][2]["excess_retained"])+" ["+number(syn[m]["probe_fractions"][2]["ratio_lo"])+", "+number(syn[m]["probe_fractions"][2]["ratio_hi"])+"]" for m in MOD)+". The paired family bootstrap excludes draws whose denominator is zero."),
         label("Sparse-versus-universal support, lag-dependent overlap, noise-floor association and most influential labels are provided in geometry_fresh.json, evidence_fresh.json and the selector tables."))
     out=[]
     for m in MOD:
@@ -141,7 +141,7 @@ def experiment_pages(d):
             ["Supplied-answer H1 accuracy",*[pct(results[m]["supplied"]["matched"]["top1"]["mean"]) for m in MOD]],
             ["H2 blocks won / lost / tied vs randomized",*[" / ".join(str(results[m]["natural"]["h2"]["null"][k]) for k in ("positive","negative","ties")) for m in MOD]],
             ["H2 blocks won / lost / tied vs global",*[" / ".join(str(results[m]["natural"]["h2"]["global_model"][k]) for k in ("positive","negative","ties")) for m in MOD]]],True),
-        para("Planned power at the conservative first Holm cutoff was 98.2% and 90.5% for Qwen H1 and H2, and 93.0% and 92.1% for Phi. These simulations assumed 35% four-way accuracy and 70% quartet wins against each control. Historical plug-in expectations were much lower. The difference reflects the size of the alternatives, not information from the prospective cohort."),
+        para("Planned power at the conservative first Holm cutoff was 98.2% and 90.5% for Qwen H1 and H2, and 93.0% and 92.1% for Phi. These simulations assumed 35% four-way accuracy and 70% quartet wins against each control. Historical plug-in expectations were much lower. The simulations occurred before any prospective outcomes were recorded."),
         para("No optional stopping or outcome-dependent replacement was permitted. The independent contraction and permutation implementation verified the decision p-values, Holm adjustment and score matrices. A failure to pass a threshold does not estimate equivalence."))
     return [one,two,three,four,five,six,seven]
 
@@ -163,8 +163,8 @@ def answers(d):
     return [
         ("1. Reproducible coordinated changes?","Yes in aggregate in independent historical families. The signed off-diagonal template survived within-schedule wording permutation and the joint response controls on both checkpoints, with adjusted p = "+prob(ag["qwen"]["omnibus"]["joint"]["holm_four_exploratory"])+"."),
         ("2. Different from ordinary semantic organization?","Yes for the tested definitions. Historical contextual modules agreed little with neutral semantic role pairs (adjusted Rand, "+modelpair(lambda m:number(c[m]["static_context_ari"]))+"). The two graphs also have different nodes and relation definitions."),
-        ("3. Connections without shared concepts?","Aggregate evidence survives the four-distinct-word restriction. None of the 96 individual link-by-adjustment tests passed Holm within schedule. Specific pairs are nominations for replication."),
-        ("4. Survival of response controls?","Aggregate template scores after marginal, self, output and lexical adjustment were "+modelpair(lambda m:ci(ag[m]["omnibus"]["joint"]["mean"]))+". A global marginal observer remains a competitive explanation for order recovery."),
+        ("3. Connections without shared concepts?","Aggregate evidence survives the four-distinct-word restriction. None of the 96 historical individual link-by-adjustment tests passed Holm within schedule. The corresponding fresh full-panel analysis replicated "+str(d["template_fresh"]["individual_replicated"])+" of 96."),
+        ("4. Survival of response controls?","Aggregate template scores after marginal, self, output and lexical adjustment were "+modelpair(lambda m:ci(ag[m]["omnibus"]["joint"]["mean"]))+". The fresh four-word template had separate joint-adjustment Holm p-values of "+modelpair(lambda m:prob(by(d,"template_fresh",m)["joint"]["adjusted_four"]))+". The registered global marginal observer provides a direct comparison for order recovery."),
         ("5. Prediction of unseen associations?","The frozen sparse graph's fresh signed cosines were "+modelpair(lambda m:ci(r[m]["natural"]["cosine"]["graph"]))+". These values concern a target square sharing neither cues nor response words with its source."),
         ("6. Advantage from genuine topology?",incr+" The paired graph-minus-randomized cosine gains were "+modelpair(lambda m:ci(r[m]["natural"]["h2"]["null"]["effect"]))+". Against the global comparator they were "+modelpair(lambda m:ci(r[m]["natural"]["h2"]["global_model"]["effect"]))+"."),
         ("7. Equivalence to ridge and added value?","The unrestricted covariance predictor equals ridge under the pooled within-wording source metric. Sparse matchings impose additional structure. Their payloads were "+modelpair(lambda m:f"{s[m]['graph_bytes']:,} bytes")+", and identify the individual paths contributing to a forecast. The unrestricted ridge comparison is descriptive."),
@@ -188,9 +188,9 @@ def assessment_pages(d):
     cal=d["calibration"];syn=d["synthesis"]["models"];dec=d["primary"]["decisions"]
     out=[page("Alternative explanations and limitations","Interpret the behavioral effect at its measured scale",
         h("Ordinary output redistribution"),para("Different word orders can alter concentration, preferred responses and cue repetition. Neutral strength, source/destination marginals, higher-order principal components, lexical properties and native probability coverage explain part of the relation. Within-schedule aggregate replication remains after the tested controls. Its statistic can still reflect unmeasured shared causes."),
-        h("Matched conversational histories"),para("Within a family, ordering preserves tokens, material, response timings and bookends. Across families, an anonymous matching success could also reflect style, category or coverage. Quartet design fixes factual anchor, suffix, bookend order, author and both topic categories; continuous length and mass remain imperfectly matched. Projected and nearest-nuisance controls estimate the remaining sensitivity. Independent rewrites share a source observation and a finite vocabulary, and both checkpoints also participate as writers."),
+        h("Matched conversational histories"),para("Within a family, ordering preserves tokens, material, response timings and bookends. Across families, an anonymous matching success could also reflect style, category or coverage. Quartet design fixes factual anchor, suffix, bookend order, author and both topic categories. Length and mass still vary within a quartet. Projected and nearest-nuisance controls estimate the remaining sensitivity. Independent rewrites share a source observation and a finite vocabulary. Both subject checkpoints also participate as writers."),
         h("High-dimensional inference"),para("There are more than eight million possible pairs and only hundreds of independent families per archive. An aggregate signal can coexist with many unstable edges. The tested predictive graph is one specific sparse constraint, whose layers allocate equal signed strengths in standardized coordinates. Exact strength preservation in that metric does not preserve every effective coefficient in native probability units. A null comparison cannot confer causality on an edge."),
-        h("Measurement and external validity"),para("Only a small English cue/response instrument is observed. Its missing mass can reallocate among unseen words in many ways. The study tests two checkpoints, two factual anchors, a controlled eight-exchange suffix and a limited range of topic categories. The independent new family set tests within-design generalization. It does not establish clinical, human-cognitive or universal model behavior."),
+        h("Measurement and external validity"),para("Only a small English cue/response instrument is observed. Its missing mass can reallocate among unseen words in many ways. The study tests two checkpoints, two factual anchors, four eight-exchange suffix arrangements and a limited range of topic categories. The independent new family set tests within-design generalization. It does not establish clinical, human-cognitive or universal model behavior."),
         h("Publication recommendation"),para("Center a methods paper on the separation of static and dynamic organization, the aggregate-versus-individual inferential distinction, and independent prospective outcomes. Use the two-level prediction figure and explicit controls to show why binary order recovery, family retrieval and reconstruction are separate empirical achievements."))]
     qs=answers(d)
     for i in range(0,20,5):
@@ -204,6 +204,8 @@ def assessment_pages(d):
             ["Asymmetric sign-null rejection at 0.05",pct(cal["asymmetric_sign_type1_05"])],
             ["Planted strongest-pair recovery at loading 0.6",pct(cal["ground_truth"]["0.6"]["top1_recovery"])],
             ["Planted strongest-pair recovery at loading 1.2",pct(cal["ground_truth"]["1.2"]["top1_recovery"])],
+            ["Nonzero forecasts / eligible sources, Qwen and Phi",", ".join(str(by(d,"evidence_fresh",m)["boundary"]["nonzero_predictions"])+"/"+str(by(d,"evidence_fresh",m)["boundary"]["eligible_sources"]) for m in MOD)],
+            ["Cycling anonymous targets, maximum score matrix error"," / ".join(prob(by(d,"evidence_fresh",m)["boundary"]["independent_target_column_permutation_error"]) for m in MOD)],
             ["Maximum core law conservation error, Qwen / Phi"," / ".join(prob(syn[m]["subject_conservation"]) for m in MOD)],
             ["Actual core association backbone calls, Qwen / Phi"," / ".join(f"{syn[m]['core_calls']:,}" for m in MOD)]],True),
         para("The independent scorer starts from the raw probability arrays, constructs explicit coefficients, sums every quartet label assignment and recomputes paired sign tests and Holm adjustments. The native Gephi readback checks the exported direction, number of nodes and edges, signs, weights, node identities and shared positions. Each PDF and vector figure is rendered and inspected. The clean-build and checksum receipts are kept beside the released results."),
@@ -244,3 +246,65 @@ def extended_evidence(d):
         para("Unobserved source cells are set to zero and only sampled target cues are scored. The numerical tie rule awards half credit. Sparse draws can leave every predictive coordinate at zero. These narrowly sampled curves are descriptive. The larger finite-sampling experiment independently samples full source and target menus from the teacher-forced native law."),
         label("Each interval resamples families. The generated-response JSON records actual unrestricted text, token IDs, output-category assignment and the probability reference."))
     return [first,second]
+
+def condition_page(d):
+    result=d["conditions_fresh"];tr=result["transfer"];z=result["models"]
+    anchor=[]
+    for s,e in ((0,0),(0,1),(1,0),(1,1)):
+        def fetch(m):return next(v for v in tr if v["source"]==m and v["training_anchor"]==s and v["evaluation_anchor"]==e and v["setting"]=="standard")
+        anchor.append([f"{s+1} to {e+1}",*[ci(fetch(m)["paired_order"],True) for m in MOD]])
+    prompt=[]
+    for key in ("core to core","core to intervention","intervention to core","intervention to intervention"):
+        def fetch(m):return next((v for v in tr if v["source"]==m and v["setting"]=="different / "+key),None)
+        vals=[fetch(m) for m in MOD]
+        if all(vals):prompt.append([key.capitalize(),*[ci(v["paired_order"],True) for v in vals]])
+    return [
+        page("Secondary transfer tests","Does transfer continue across changed conditions?",
+            para("For this supplementary rank-eight transfer model we fitted one cross-checkpoint map on each Phase 6 factual anchor, then evaluated it separately on the fresh full-panel families of each anchor. Historical anchor also covaries with other historical design factors. Each row below tests new topics and a fixed training rule."),
+            grid(["Training to test anchor","Qwen → Phi order accuracy","Phi → Qwen order accuracy"],anchor,True),
+            h("Matched changes in the elicitation prompt"),
+            grid(["Source to target condition","Qwen → Phi order accuracy","Phi → Qwen order accuracy"],prompt,True),
+            para("The second table uses the same family set within a direction, retaining both subject checkpoints and both original and different-word prompts. It fits one map on Phase 6 with both anchors. Conditions change the measured response law directly. The associated archive also crosses the within-topic schedule intervention and computes direct-coordinate accuracy on every matched sample.")),
+        page("Magnitude and support checks","What changes when direction is discarded?",
+            para("A raw probability change keeps its sign. An absolute probability difference measures change in either direction. Their separately estimated cross-wording matrices answer different questions. Each effect below correlates a Phase 6 profile to a Phase 8 profile on strictly four-distinct-word pairs, after centering within each cohort's schedules and scaling with discovery variability."),
+            grid(["Source measure","Qwen profile r","Phi profile r"],[[lab,*[number(next(r for r in z[m]["measures"] if r["measure"]==key and r["within_schedule"])["profile_correlation"]) for m in MOD]] for key,lab in (("signed_root","Signed change in square-root probability"),("signed_probability","Signed change in probability"),("absolute_probability","Absolute change in probability"))],True),
+            grid(["Rank correlation across the fixed 4,096 cells","Qwen","Phi"],[[lab,*[number(z[m]["energy_rank_associations"][key]) for m in MOD]] for key,lab in (
+                ("neutral_probability","Mean held-out energy versus neutral probability"),("cue_neutral_entropy","Mean energy versus neutral cue entropy"),
+                ("discovery_absolute_covariance_strength","Mean energy versus discovery coupling strength"),("independent_precision_discrepancy","Mean energy versus archived numerical discrepancy"),
+                ("discovery_variance","Mean energy versus training variance"))],True),
+            para("The family-averaged cross-wording rank correlation in absolute perturbation size was "+", ".join(N[m]+" "+ci(z[m]["within_wording_rank"]) for m in MOD)+". After cyclically substituting a different family it was "+", ".join(N[m]+" "+ci(z[m]["unrelated_rank"]) for m in MOD)+". The fixed-vocabulary correlations above are descriptive. Their sampling interpretation depends on the families and the specified vocabulary."))]
+
+def decision_details(d):
+    models=d["primary"]["models"];settings=d["design"]["models"];rows=[]
+    for m in MOD:
+        z=models[m]["natural"]
+        for k,lab in (("null","Strength-matched rewirings"),("global_model","Validation-selected global"),("ridge","Unrestricted ridge, descriptive")):
+            obj=z["h2"][k]
+            rows.append([N[m]+", "+lab,ci(obj["effect"]),str(obj["positive"])+"/"+str(obj["negative"])+"/"+str(obj["ties"]),prob(obj["p"])])
+    comparisons=page("Prospective effect sizes","What the paired topology comparisons measured",
+        para("For each eligible family the model predicts wording 2 from wording 1. We compare signed cosine against each control in that family and average the paired gain within its eligible quartet. The two component sign tests concern the probability of a positive gain among decisive quartets. The practical criterion also requires a mean gain of at least 0.015 against each control."),
+        grid(["Graph minus comparator","Mean gain [95% interval]","Wins/losses/ties","Sign p"],rows,True),
+        para("The joint H2 p-value is the larger of the rewiring and global comparison p-values. The four primary H1/H2 p-values then undergo Holm correction. The ridge row provides a separate descriptive benchmark. The one-sided sign test allows asymmetric magnitudes and assumes independent design blocks under its sign-probability null."),
+        grid(["Power simulation at 384 assignments","Qwen H1 / H2","Phi H1 / H2"],[[text,*[(lambda v:pct(v["h1"])+" / "+pct(v["h2"]))(next(v for v in settings[m]["rows"] if v["assigned"]==384 and v["scenario"]==k)) for m in MOD]]
+            for k,text in (("null","Null simulation"),("modest","32% retrieval / 65% block wins"),("planned","35% retrieval / 70% block wins"),("historical","Historical plug-in alternative"))],True),
+        label("The pilot-based tolerances were "+", ".join(N[m]+" "+prob(settings[m]["tolerance"]) for m in MOD)+". P-values alone cannot establish a practically large effect. Low power for the historical plug-in alternative limits inference about smaller gains."))
+    pools=[]
+    for m in MOD:
+        for r in by(d,"secondary_fresh",m)["retrieval"]:
+            pools.append([N[m]+", K="+str(r["k"]),r["blocks"],pct(r["top1"])+" ["+pct(r["top1_lo"])+", "+pct(r["top1_hi"])+"]",
+                pct(r["top2"]),number(r["mrr"]),number(r["excess"])])
+    identity=page("Candidate matching","Retrieval as more candidate histories are introduced",
+        grid(["Checkpoint and pool","Blocks","Top-1 [95% interval]","Top-2","MRR","Excess"],pools,True),
+        para("The chance baseline for a uniformly relabeled target is 1/K. K of two or four preserves the assigned matched quartet. Larger pools successively relax domain, suffix and then bookend matching as needed. Author and anchor still match. The source tables record the actual matching level for each pool. Different K values therefore compare both a new baseline and a different candidate set."),
+        grid(["Within-quartet nuisance imbalance","Qwen difference [95% interval]","Phi difference [95% interval]"],[[lab,*[ci(models[m]["natural"]["balance"][key]["difference"]) for m in MOD]] for key,lab in (("input_tokens","Absolute token-count gap"),("block_named_mass","Absolute named-mass gap"))],True),
+        para("A negative imbalance means that the corresponding wordings are closer on that nuisance than an incorrect pairing. Exact randomization of the primary quartet conditionally tests exchangeability of target identities. Continuous token length, vocabulary mass and style can make the corresponding wording resemble its source more closely than a distractor does. The auxiliary projected and nearest-distractor analyses address those limitations."))
+    measured=[]
+    for m in MOD:
+        for lane,v in by(d,"evidence_fresh",m)["integrity"].items():
+            measured.append([N[m]+", "+lane,v["families"],v["histories"],*[format(v[k],",") for k in ("logical_cue_prompts","association_backbone_calls","native_greedy_calls")]])
+    budget=page("Measurement and compression","Which savings are physically available?",
+        grid(["Actual acquisition","Families","Histories","Cue prompts","Packed calls","Factual calls"],measured,True),
+        para("A physical association backbone call either encodes a shared history prefix or evaluates a packed group of two cue queries with their exact word-event branches. The factual decoder uses separate calls. Every core assignment contributes its original recording cost regardless of eligibility. The supplemental within-topic and different-word calls change the physical input."),
+        grid(["Fixed cells on full panels","Qwen cues / packed calls","Phi cues / packed calls"],[[k,*[(lambda z:str(z["physical_cues"])+" / "+str(z["projected_packed_calls"]))(next(r for r in by(d,"synthesis",m)["probe_fractions"] if r["k"]==k)) for m in MOD]] for k in (4,8,16,32,64,128,256)],True),
+        para("The second table describes a counterfactual acquisition over four histories with only the selected cues. Projected counts include four prefix calls. The observed full-panel recordings actually queried all 64 cues per history. Random projections mix the complete cell vector and do not realize a reduction in required cue prompts."))
+    return [comparisons,identity,budget]
