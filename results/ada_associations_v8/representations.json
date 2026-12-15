@@ -1,0 +1,30 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "semantic_percentile": 0.0,
+      "random_seed_range": [
+        0.015222727295809221,
+        0.057273745682058924
+      ],
+      "equal_seed_estimand": "Each partition fits one rank-eight operator at the same penalty. The null distribution averages family scores separately for each of 24 seeds."
+    },
+    "phi": {
+      "semantic_percentile": 0.75,
+      "random_seed_range": [
+        0.02376651433512322,
+        0.08174989713924384
+      ],
+      "equal_seed_estimand": "Each partition fits one rank-eight operator at the same penalty. The null distribution averages family scores separately for each of 24 seeds."
+    }
+  }
+}
