@@ -71,7 +71,20 @@ def complete(d, incremental):
             + " and ".join(
                 SHORT[m] + " " + pct(s[m]["components"]["edge"]["magnitude_share"]) for m in MODELS
             )
-            + " of mean within-family absolute-term share. This residual spans 3,920 of 4,096 dimensions. The positive signed agreement across writers localizes reproducible variation outside the additive and block spaces. A large total leaves the per-degree comparison and the role of graph propagation as separate questions.",
+            + " of the mean absolute-term share. It spans 3,920 of 4,096 dimensions. After dividing by rank, mean residual minus additive agreement per dimension was "
+            + " and ".join(
+                SHORT[m]
+                + " "
+                + ci(
+                    d["mesoscale"][m]["dimension_adjustment"]["edge_minus_other_per_dimension"][
+                        "node"
+                    ],
+                    3,
+                    1e6,
+                )
+                for m in MODELS
+            )
+            + " ×10⁻⁶. This exploratory comparison shows how the size of the residual space affects the interpretation of its total.",
         )
     )
     answers.append(

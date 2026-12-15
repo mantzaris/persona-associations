@@ -246,7 +246,7 @@ def populate(d):
                 "Model",
                 "Component",
                 "Signed margin ×10⁶ [95% CI]",
-                "Per degree ×10⁶",
+                "Per dimension ×10⁶",
                 "Energy share",
                 "Absolute-term share",
             ],
@@ -254,7 +254,7 @@ def populate(d):
             "llYcrr",
         )
         + caption(
-            "The source/destination, ordered-block and remaining edge spaces have 127, 49 and 3,920 dimensions. The final space has 95.7% of all dimensions. The exploratory per-degree column divides the signed total by the numerical rank of its component. "
+            "The source/destination, ordered-block and remaining edge spaces have 127, 49 and 3,920 dimensions. The final space has 95.7% of all dimensions. The exploratory per-dimension column divides the signed total by the numerical rank of its component. "
             "The additive node margin splits exactly into three signed contributions in the same units. "
             + ". ".join(additive)
             + "."

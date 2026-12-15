@@ -151,7 +151,7 @@ def atlas(d):
             "D / Predicting hidden changes",
             name + " predicts a different cue",
             "prediction_" + m,
-            "N032 and the first partition were chosen prospectively. The right panel shows the three largest positive and three most negative products of forecast and measurement. The left panels trace the strongest absolute source contribution for the top target in each group. Read the neutral cue-to-cue probability separately from its fitted weight. The observed cue is measured in wording 1 and the target in wording 2. Each forecast sums contributions over all observed cues.",
+            "N032 and the first partition were chosen prospectively. The right panel shows the three largest positive and three most negative products of forecast and measurement. The left panels trace the strongest absolute source contribution for the top target in each group. Read the neutral cue-to-cue probability separately from its fitted weight. The observed cue is measured in wording 1 and the target in wording 2. The boxes mark roles, so a response word can repeat either cue. Each forecast sums the contributions from all observed cues.",
             panel(
                 "Largest absolute triple in the full partition",
                 "Among all target, source and response combinations, the largest absolute triple used "
