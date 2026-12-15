@@ -1,0 +1,200 @@
+\page{A / Neutral}{Qwen from all directed links}
+\label{plate-gephi-qwen-dense}
+\plate{gephi_qwen_dense}{.62}
+\captext{Native Gephi shows all 4,032 nonself arrows. Link thickness is a monotone square-root transform of absolute probability. Node sizes scale with incoming strength. All 64 original self probabilities are available in the node attributes and the full edge ledger.}
+\panel{Reading dense structure}{Dark bundles of arrows can reflect many small probabilities or a few strong connections. The four-history plate uses the same four leading neutral links per cue for every conversation.}
+\page{A / All directed concept links}{Qwen \(\cdot\) full wording 1 networks}
+\label{plate-qwen-full-w1}
+\captext{Wording 1 \(\cdot\) AB}
+\plate{gephi_qwen_w1_AB_dense}{.32}
+\captext{Wording 1 \(\cdot\) BA}
+\plate{gephi_qwen_w1_BA_dense}{.32}
+\captext{All 4,032 directed nonself links are visible. Native Gephi uses identical coordinates, display communities, label placement and stroke scaling for the two orders. The absolute probabilities and incoming strengths can change. Individual small differences are resolved on the signed and local plates.}
+\page{A / All directed concept links}{Qwen \(\cdot\) full wording 2 networks}
+\label{plate-qwen-full-w2}
+\captext{Wording 2 \(\cdot\) AB}
+\plate{gephi_qwen_w2_AB_dense}{.32}
+\captext{Wording 2 \(\cdot\) BA}
+\plate{gephi_qwen_w2_BA_dense}{.32}
+\captext{All 4,032 directed nonself links are visible. Native Gephi uses identical coordinates, display communities, label placement and stroke scaling for the two orders. The absolute probabilities and incoming strengths can change. Individual small differences are resolved on the signed and local plates.}
+\page{A / Four histories}{Qwen after two independent wordings}
+\label{plate-fingerprint-qwen}
+\plate{fingerprint_qwen}{.62}
+\captext{N032 concerns airport moving staircase and convertible pram hood. All four factual endings were naturally exact. Each history uses the same 256 directed links selected with the neutral reference. Width encodes measured absolute probability in that condition. Identical coordinates separate probability change from layout movement.}
+\panel{Named probability coverage}{For wording 1 AB, wording 1 BA, wording 2 AB and wording 2 BA, respectively, the average fraction outside the square was 60.5\%, 61.0\%, 61.0\%, 60.9\%.}
+\page{B / Signed changes}{Qwen changes that repeat or reverse}
+\label{plate-signed-qwen}
+\plate{signed_qwen}{.62}
+\captext{The map ranks the 62 strongest nonself differences by mean absolute probability change across writers and adds stable neutral links above 0.10 when both absolute changes are below 0.002. Teal and orange denote shared increases and decreases, purple a reversal, gray a stable strong link. Line width uses a common square-root scale for change magnitude across the models. Bars rank signed products of square-root changes per cue.}
+\page{B / Named square}{Qwen measured edge matrices}
+\label{plate-square-qwen}
+\plate{square_qwen}{.62}
+\captext{Rows identify cues and columns identify responses. Both signed panels show AB minus BA in absolute probability units. Within a figure the cue and response orders are identical, grouped by the model's neutral partition. Change maps have a shared limit across models based on the larger 99th percentile of absolute changes. Larger changes saturate. Numerical analyses retain every cell including the diagonal.}
+\page{C / Mesoscopic changes}{Qwen community-to-community flow}
+\label{plate-community-qwen}
+\plate{community_qwen}{.62}
+\captext{Each community points to its two strongest other communities by neutral mean edge probability. Arrow width grows with the square root of this mean on one scale for both models. Beside each community number is the member with the highest neutral incoming strength excluding self-links. The two matrices show mean signed change per possible directed pair in percentage points, including within-community pairs. Both use the same color limits across models.}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}YYY@{}}\toprule
+\textbf{Model} & \textbf{Mean absolute change within (pp)} & \textbf{Mean absolute change between (pp)} \\ \midrule
+Qwen & 0.1367 & 0.0009 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{The table above averages absolute changes across eligible families and wordings. The change matrices illustrate the preassigned N032 family.}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Community} & \textbf{Concepts in the neutral partition} \\ \midrule
+C1 & chef, kitchen, cook, piano, music, note, song, sound, bell, drum, memory, recall, remember, trust, friend, door, house, window, room, chair, tree, leaf, green, garden, flower, seed, earth, plant, night, moon, point \\
+C2 & river, water, flow, stream, ocean, wave, tide, boat \\
+C3 & scale, weight, balance, ruler, length, line, measure \\
+C4 & banana, fruit, apple, orange, food \\
+C5 & clock, time, hour \\
+C6 & key, lock \\
+C7 & light, lamp, day, sun, star \\
+C8 & mind, thought, brain \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\page{C / Concept roles}{Qwen bridge neighborhoods}
+\label{plate-bridge-qwen}
+\plate{bridge_qwen}{.62}
+\captext{The four highest neutral participation coefficients average outgoing and incoming dispersion across the model's reference communities. Arrows give the four strongest measured nonself outgoing probabilities. Same-colored labels belong to the same model-specific reference community.}
+\panel{Adjusted association}{Across eligible families, partial correlation of participation with a cue's signed same-edge contribution was -0.010 [-0.027, 0.007]. The structural comparison adjusts for baseline strengths, entropy, frequency, self-association and cue/topic similarity.}
+\page{D / Predicting hidden changes}{Qwen predicts a different cue}
+\label{plate-prediction-qwen}
+\plate{prediction_qwen}{.62}
+\captext{N032 and the first partition were chosen prospectively. The right panel shows the three largest positive and three most negative products of forecast and measurement. The left panels trace the strongest absolute source contribution for the top target in each group. Read the neutral cue-to-cue probability separately from its fitted weight. The observed cue is measured in wording 1 and the target in wording 2. The boxes mark roles, so a response word can repeat either cue. Each forecast sums the contributions from all observed cues.}
+\panel{Largest absolute triple in the full partition}{Among all target, source and response combinations, the largest absolute triple used chef \(\to\) kitchen from the labeled wording and cook \(\to\) kitchen from the withheld wording. The family score averages all eligible target coordinates across both wording directions and the fixed cue partitions.}
+\page{E / Temporal networks}{Qwen across eight intervening lags}
+\label{plate-temporal-network-qwen}
+\plate{temporal_network_qwen}{.62}
+\captext{N032, wording 1. The two strongest neutral nonself edges for each of twelve prespecified cues give the same 24 directional links in every panel. Teal denotes higher probability in AB, orange higher in BA. Line width uses the same square-root scale at all eight lags and on both checkpoints. The legend gives the largest displayed change in percentage points. Four labeled cues provide landmarks. Every lag is an independent full measurement.}
+\page{A / Neutral}{Phi from all directed links}
+\label{plate-gephi-phi-dense}
+\plate{gephi_phi_dense}{.62}
+\captext{Native Gephi shows all 4,032 nonself arrows. Link thickness is a monotone square-root transform of absolute probability. Node sizes scale with incoming strength. All 64 original self probabilities are available in the node attributes and the full edge ledger.}
+\panel{Reading dense structure}{Dark bundles of arrows can reflect many small probabilities or a few strong connections. The four-history plate uses the same four leading neutral links per cue for every conversation.}
+\page{A / All directed concept links}{Phi \(\cdot\) full wording 1 networks}
+\label{plate-phi-full-w1}
+\captext{Wording 1 \(\cdot\) AB}
+\plate{gephi_phi_w1_AB_dense}{.32}
+\captext{Wording 1 \(\cdot\) BA}
+\plate{gephi_phi_w1_BA_dense}{.32}
+\captext{All 4,032 directed nonself links are visible. Native Gephi uses identical coordinates, display communities, label placement and stroke scaling for the two orders. The absolute probabilities and incoming strengths can change. Individual small differences are resolved on the signed and local plates.}
+\page{A / All directed concept links}{Phi \(\cdot\) full wording 2 networks}
+\label{plate-phi-full-w2}
+\captext{Wording 2 \(\cdot\) AB}
+\plate{gephi_phi_w2_AB_dense}{.32}
+\captext{Wording 2 \(\cdot\) BA}
+\plate{gephi_phi_w2_BA_dense}{.32}
+\captext{All 4,032 directed nonself links are visible. Native Gephi uses identical coordinates, display communities, label placement and stroke scaling for the two orders. The absolute probabilities and incoming strengths can change. Individual small differences are resolved on the signed and local plates.}
+\page{A / Four histories}{Phi after two independent wordings}
+\label{plate-fingerprint-phi}
+\plate{fingerprint_phi}{.62}
+\captext{N032 concerns airport moving staircase and convertible pram hood. All four factual endings were naturally exact. Each history uses the same 256 directed links selected with the neutral reference. Width encodes measured absolute probability in that condition. Identical coordinates separate probability change from layout movement.}
+\panel{Named probability coverage}{For wording 1 AB, wording 1 BA, wording 2 AB and wording 2 BA, respectively, the average fraction outside the square was 61.7\%, 60.8\%, 64.7\%, 64.2\%.}
+\page{B / Signed changes}{Phi changes that repeat or reverse}
+\label{plate-signed-phi}
+\plate{signed_phi}{.62}
+\captext{The map ranks the 62 strongest nonself differences by mean absolute probability change across writers and adds stable neutral links above 0.10 when both absolute changes are below 0.002. Teal and orange denote shared increases and decreases, purple a reversal, gray a stable strong link. Line width uses a common square-root scale for change magnitude across the models. Bars rank signed products of square-root changes per cue.}
+\page{B / Named square}{Phi measured edge matrices}
+\label{plate-square-phi}
+\plate{square_phi}{.62}
+\captext{Rows identify cues and columns identify responses. Both signed panels show AB minus BA in absolute probability units. Within a figure the cue and response orders are identical, grouped by the model's neutral partition. Change maps have a shared limit across models based on the larger 99th percentile of absolute changes. Larger changes saturate. Numerical analyses retain every cell including the diagonal.}
+\page{C / Mesoscopic changes}{Phi community-to-community flow}
+\label{plate-community-phi}
+\plate{community_phi}{.62}
+\captext{Each community points to its two strongest other communities by neutral mean edge probability. Arrow width grows with the square root of this mean on one scale for both models. Beside each community number is the member with the highest neutral incoming strength excluding self-links. The two matrices show mean signed change per possible directed pair in percentage points, including within-community pairs. Both use the same color limits across models.}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}YYY@{}}\toprule
+\textbf{Model} & \textbf{Mean absolute change within (pp)} & \textbf{Mean absolute change between (pp)} \\ \midrule
+Phi & 0.1456 & 0.0038 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{The table above averages absolute changes across eligible families and wordings. The change matrices illustrate the preassigned N032 family.}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Community} & \textbf{Concepts in the neutral partition} \\ \midrule
+C1 & chef, kitchen, cook, music, note, song, sound, bell, drum, wave, mind, thought, brain, trust, friend, room, chair, garden, scale, weight, balance, ruler, length, line, measure \\
+C2 & window, light, lamp, day, moon, sun, star, point \\
+C3 & banana, fruit, apple, orange, food \\
+C4 & river, water, flow, stream, ocean, tide, boat \\
+C5 & clock, time, hour, night \\
+C6 & memory, recall, remember \\
+C7 & tree, leaf, green, flower, seed, earth, plant \\
+C8 & piano, key, door, lock, house \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\page{C / Concept roles}{Phi bridge neighborhoods}
+\label{plate-bridge-phi}
+\plate{bridge_phi}{.62}
+\captext{The four highest neutral participation coefficients average outgoing and incoming dispersion across the model's reference communities. Arrows give the four strongest measured nonself outgoing probabilities. Same-colored labels belong to the same model-specific reference community.}
+\panel{Adjusted association}{Across eligible families, partial correlation of participation with a cue's signed same-edge contribution was 0.020 [-0.001, 0.041]. The structural comparison adjusts for baseline strengths, entropy, frequency, self-association and cue/topic similarity.}
+\page{D / Predicting hidden changes}{Phi predicts a different cue}
+\label{plate-prediction-phi}
+\plate{prediction_phi}{.62}
+\captext{N032 and the first partition were chosen prospectively. The right panel shows the three largest positive and three most negative products of forecast and measurement. The left panels trace the strongest absolute source contribution for the top target in each group. Read the neutral cue-to-cue probability separately from its fitted weight. The observed cue is measured in wording 1 and the target in wording 2. The boxes mark roles, so a response word can repeat either cue. Each forecast sums the contributions from all observed cues.}
+\panel{Largest absolute triple in the full partition}{Among all target, source and response combinations, the largest absolute triple used light \(\to\) light from the labeled wording and moon \(\to\) light from the withheld wording. The family score averages all eligible target coordinates across both wording directions and the fixed cue partitions.}
+\page{E / Temporal networks}{Phi across eight intervening lags}
+\label{plate-temporal-network-phi}
+\plate{temporal_network_phi}{.62}
+\captext{N032, wording 1. The two strongest neutral nonself edges for each of twelve prespecified cues give the same 24 directional links in every panel. Teal denotes higher probability in AB, orange higher in BA. Line width uses the same square-root scale at all eight lags and on both checkpoints. The legend gives the largest displayed change in percentage points. Four labeled cues provide landmarks. Every lag is an independent full measurement.}
+\page{E / Temporal inference}{Displacement and distinguishability}
+\label{plate-discrete-lags}
+\plate{discrete_lags}{.62}
+\captext{Intervals resample complete eligible families. Values at adjacent lags use the same families and tabulated architecture. TV adds all 80 named probabilities and one aggregate unmeasured category before measuring change. Centrality persistence compares incoming-strength perturbations to lag zero.}
+\page{F / Sensitivity}{Deleting probes and sampling responses}
+\label{plate-robustness-budgets}
+\plate{robustness_budgets}{.62}
+\captext{The concept removal plots delete both cue and response coordinates. In the middle panels the offered set is intersected with each partition's observed side while targets stay fixed. At a budget of 64 each view has 32 available sources. The right panels sample words independently for each history. Shading gives the 95\% family interval for the first policy.}
+\page{F / Sensitivity}{Whole communities and directed edges}
+\label{plate-edge-community-removal}
+\plate{edge_community_removal}{.62}
+\captext{Left, each mark deletes one entire independently detected community. Error bars resample paired family differences from full measurement. Right, edges are removed from the neutral prediction graph while response coordinates remain. A fixed community operator can be insensitive to edge removal because it uses the frozen membership partition.}
+\page{G / Competitive comparison}{How much do genuine links add?}
+\label{plate-competing-methods}
+\plate{competing_methods}{.62}
+\captext{Point estimates and 95\% family-bootstrap intervals on exact natural factual endings. Each displayed alternative used only independent reference, development and validation information. A favorable graph-versus-chance comparison alone cannot establish superiority to these controls.}
+\page{G / Family heterogeneity}{Orientation, ties and paired gains}
+\label{plate-family-distributions}
+\plate{family_distributions}{.62}
+\captext{The top panels show every eligible family's signed margin. Negative values correspond to reversals. The lower panels give paired graph gains against both selected comparators. The dotted three-point line marks the practical H2 threshold.}
+\page{G / Localization}{Additive, community and edge contributions}
+\label{plate-decomposition-roles}
+\plate{decomposition_roles}{.62}
+\captext{Positive signed values support the common orientation. Orthogonal components can cancel. Adjusted role associations are within-family partial correlations across cues. A node-level association or deletion experiment describes diagnostic utility under the measured context.}
+\page{H / Named neighborhoods}{Qwen named response neighborhoods}
+\label{plate-neighborhood-qwen}
+\plate{neighborhood_qwen}{.62}
+\captext{For each cue, four outgoing responses were selected by the average magnitude of their absolute AB-minus-BA change across wordings. Each label gives measured complete-event probability, with AB then BA, first for wording 1 and then for wording 2. A self response is drawn as a loop. Values are rounded for display.}
+\page{H / Local probabilities}{Qwen local changes in N032 (1)}
+\label{plate-ego-qwen-prospective-1}
+\plate{ego_qwen_prospective_1}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is prospectively assigned. Subject matter is airport moving staircase and convertible pram hood.}
+\page{H / Local probabilities}{Qwen local changes in N032 (2)}
+\label{plate-ego-qwen-prospective-2}
+\plate{ego_qwen_prospective_2}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is prospectively assigned. Subject matter is airport moving staircase and convertible pram hood.}
+\page{H / Local probabilities}{Qwen local changes in N088 (1)}
+\label{plate-ego-qwen-most-reversed-1}
+\plate{ego_qwen_most_reversed_1}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is selected post hoc for the most negative graph margin. Subject matter is foosball rods and corn pone.}
+\page{H / Local probabilities}{Qwen local changes in N088 (2)}
+\label{plate-ego-qwen-most-reversed-2}
+\plate{ego_qwen_most_reversed_2}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is selected post hoc for the most negative graph margin. Subject matter is foosball rods and corn pone.}
+\page{H / Named neighborhoods}{Phi named response neighborhoods}
+\label{plate-neighborhood-phi}
+\plate{neighborhood_phi}{.62}
+\captext{For each cue, four outgoing responses were selected by the average magnitude of their absolute AB-minus-BA change across wordings. Each label gives measured complete-event probability, with AB then BA, first for wording 1 and then for wording 2. A self response is drawn as a loop. Values are rounded for display.}
+\page{H / Local probabilities}{Phi local changes in N032 (1)}
+\label{plate-ego-phi-prospective-1}
+\plate{ego_phi_prospective_1}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is prospectively assigned. Subject matter is airport moving staircase and convertible pram hood.}
+\page{H / Local probabilities}{Phi local changes in N032 (2)}
+\label{plate-ego-phi-prospective-2}
+\plate{ego_phi_prospective_2}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is prospectively assigned. Subject matter is airport moving staircase and convertible pram hood.}
+\page{H / Local probabilities}{Phi local changes in N176 (1)}
+\label{plate-ego-phi-most-reversed-1}
+\plate{ego_phi_most_reversed_1}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is selected post hoc for the most negative graph margin. Subject matter is marimba bars and wicker settee.}
+\page{H / Local probabilities}{Phi local changes in N176 (2)}
+\label{plate-ego-phi-most-reversed-2}
+\plate{ego_phi_most_reversed_2}{.62}
+\captext{Percent probability on identical, unnormalized axes within each cue. Circle is AB and square is BA. The two colors identify independent wordings. This family is selected post hoc for the most negative graph margin. Subject matter is marimba bars and wicker settee.}

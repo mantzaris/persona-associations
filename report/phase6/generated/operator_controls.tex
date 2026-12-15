@@ -1,0 +1,20 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYlYY@{}}\toprule
+\textbf{Model} & \textbf{Transport rule} & \textbf{Accuracy} & \textbf{Gain vs. same rule on strength null (pp)} & \textbf{Gain vs. shuffled concepts (pp)} \\ \midrule
+Qwen & Forward one hop & 64.6\% & 14.6 [7.0, 22.2] & 14.6 [7.0, 22.2] \\
+Qwen & Reverse one hop (scaled) & 60.1\% & -2.5 [-10.1, 5.1] & 10.1 [2.5, 17.7] \\
+Qwen & Two-hop walk (scaled) & 50.0\% & -5.1 [-12.7, 2.5] & 0.0 [0.0, 0.0] \\
+Qwen & Diffusion (scaled) & 60.1\% & 2.5 [-3.8, 9.5] & 10.1 [2.5, 18.4] \\
+Qwen & Harmonic interpolation (scaled) & 63.9\% & 1.9 [-4.4, 8.2] & 13.9 [6.3, 20.9] \\
+Qwen & Within community (scaled) & 50.0\% & -9.5 [-17.1, -1.9] & 0.0 [0.0, 0.0] \\
+Qwen & Forward + mean (scaled) & 62.0\% & -1.3 [-8.2, 5.7] & 12.0 [4.4, 19.6] \\
+Qwen & Directed graph-prior ridge & 59.8\% & 3.5 [-2.2, 9.2] & -0.3 [-5.7, 5.1] \\
+Phi & Forward one hop & 73.0\% & 5.4 [-1.4, 12.2] & 16.2 [6.8, 25.7] \\
+Phi & Reverse one hop & 69.6\% & 1.4 [-5.4, 8.8] & 5.4 [-4.1, 14.9] \\
+Phi & Two-hop walk & 64.2\% & 2.0 [-5.4, 9.5] & 0.0 [-9.5, 9.5] \\
+Phi & Diffusion (scaled) & 66.2\% & 3.4 [-4.1, 10.1] & 8.4 [-0.7, 17.6] \\
+Phi & Harmonic interpolation & 69.6\% & 2.0 [-4.7, 8.8] & 11.1 [1.7, 20.3] \\
+Phi & Within community & 69.6\% & 2.7 [-4.1, 9.5] & 6.1 [-2.7, 14.9] \\
+Phi & Forward + mean & 73.0\% & 5.4 [-1.4, 12.2] & 5.4 [-2.0, 12.8] \\
+Phi & Directed graph-prior ridge & 69.6\% & 2.0 [-2.0, 6.1] & 2.0 [-2.0, 6.8] \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}

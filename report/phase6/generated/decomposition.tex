@@ -1,0 +1,11 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}llYcrr@{}}\toprule
+\textbf{Model} & \textbf{Component} & \textbf{Signed margin \(\times10^{6}\) [95\% CI]} & \textbf{Per dimension \(\times10^{6}\)} & \textbf{Energy share} & \textbf{Absolute-term share} \\ \midrule
+Qwen & node & 19.80 [16.02, 23.85] & 0.156 & 3.1\% & 4.7\% \\
+Qwen & community & 3.74 [1.80, 5.79] & 0.076 & 1.0\% & 2.8\% \\
+Qwen & edge & 608.73 [502.45, 724.77] & 0.155 & 95.9\% & 92.5\% \\
+Phi & node & 9.01 [7.43, 10.67] & 0.071 & 3.7\% & 5.3\% \\
+Phi & community & 5.26 [3.07, 7.47] & 0.107 & 2.7\% & 8.2\% \\
+Phi & edge & 228.14 [184.93, 274.14] & 0.058 & 93.6\% & 86.6\% \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{The source/destination, ordered-block and remaining edge spaces have 127, 49 and 3,920 dimensions. The final space has 95.7\% of all dimensions. The exploratory per-dimension column divides the signed total by the numerical rank of its component. The additive node margin splits exactly into three signed contributions in the same units. Qwen grand 0.09, source 7.37, destination 12.34. Phi grand 0.43, source 3.20, destination 5.38.}

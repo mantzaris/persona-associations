@@ -1,0 +1,12 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}\toprule
+\textbf{Model} & \textbf{Measurement} & \textbf{Families} & \textbf{Histories} & \textbf{Hours} & \textbf{MiB} \\ \midrule
+Qwen & Primary & 160 & 640 & 2.99 & 35.7 \\
+Qwen & Within-topic order & 8 & 32 & 0.15 & 1.7 \\
+Qwen & Additional lags & 8 & 224 & 1.07 & 11.8 \\
+Phi & Primary & 160 & 640 & 1.86 & 35.4 \\
+Phi & Within-topic order & 8 & 32 & 0.09 & 1.7 \\
+Phi & Additional lags & 8 & 224 & 0.66 & 11.7 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Family wall time covers acquisition and in-family storage on the dedicated external GPU. It excludes loading models, development, fitting, independent precision repeats and direct word generation. MiB counts compressed scientific arrays. Model and timing metadata are additional.}
+Peak allocated device memory across the original acquisition lanes was Qwen 29.38 GiB and Phi 15.48 GiB. The additional lags reuse the primary lag-eight measurement. These overlapping families contribute one independent unit each to the primary test.

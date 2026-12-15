@@ -1,0 +1,9 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}YYYYYY@{}}\toprule
+\textbf{Model} & \textbf{Zero MSE \(\times10^{6}\)} & \textbf{Text MSE \(\times10^{6}\)} & \textbf{Text-only recovery} & \textbf{Distant recovery} & \textbf{Row/column removed} \\ \midrule
+Qwen & 30.68 & 50.04 & 62.0\% & 58.2\% & 61.4\% \\
+Phi & 13.78 & 20.01 & 61.1\% & 63.5\% & 69.6\% \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+Qwen retained 31.2 nonliteral, distant cues on average. Excluding Phi-judged related cues among the four screened probes gave 63.3\%. Subtracting the text model's fitted change from both wordings gave 57.6\% recovery. A response-popularity-only perturbation gave 61.4\%.
+
+Phi retained 31.2 nonliteral, distant cues on average. Excluding Phi-judged related cues among the four screened probes gave 69.6\%. Subtracting the text model's fitted change from both wordings gave 66.2\% recovery. A response-popularity-only perturbation gave 72.6\%.

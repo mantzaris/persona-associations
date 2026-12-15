@@ -1,0 +1,17 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lrrYrr@{}}\toprule
+\textbf{Model} & \textbf{Lag} & \textbf{Complete} & \textbf{TV [95\% CI]} & \textbf{Recovery} & \textbf{Block cosine} \\ \midrule
+Qwen & 0 & 8 & 0.0350 [0.0333, 0.0367] & 68.8\% & 0.336 \\
+Qwen & 8 & 8 & 0.0218 [0.0189, 0.0247] & 62.5\% & 0.225 \\
+Qwen & 64 & 8 & 0.0159 [0.0136, 0.0184] & 50.0\% & 0.064 \\
+Phi & 0 & 7 & 0.0303 [0.0276, 0.0339] & 85.7\% & 0.444 \\
+Phi & 8 & 7 & 0.0197 [0.0178, 0.0214] & 100.0\% & 0.332 \\
+Phi & 64 & 7 & 0.0110 [0.0099, 0.0118] & 100.0\% & 0.348 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+Qwen recovered 50.0\% of 8 eligible families at lag 64 when eligibility was assessed at that lag alone.
+
+Qwen had 4 training and 4 test families. The lowest held error for displacement relative to lag zero was training lag mean (0.0179 squared units). The constant forecast gave 0.1105.
+
+Phi recovered 87.5\% of 8 eligible families at lag 64 when eligibility was assessed at that lag alone.
+
+Phi had 4 training and 3 test families. The lowest held error for displacement relative to lag zero was training lag mean (0.0133 squared units). The constant forecast gave 0.1859.

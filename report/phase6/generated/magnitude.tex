@@ -1,0 +1,13 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}YYYYYY@{}}\toprule
+\textbf{Model} & \textbf{Observer} & \textbf{MSE \(\times10^{6}\)} & \textbf{Margin \(\times10^{6}\)} & \textbf{Cosine} & \textbf{Direction correct} \\ \midrule
+Qwen & graph & 30.666 & 0.008 & 0.024 & 51.9\% \\
+Qwen & baseline & 30.672 & 0.003 & 0.023 & 50.7\% \\
+Qwen & null & 30.671 & 0.004 & 0.018 & 50.9\% \\
+Qwen & zero & 30.677 & 0.000 & --- & --- \\
+Phi & graph & 13.951 & 0.094 & 0.042 & 52.3\% \\
+Phi & baseline & 14.059 & 0.100 & 0.038 & 50.9\% \\
+Phi & null & 14.039 & 0.098 & 0.039 & 52.7\% \\
+Phi & zero & 13.781 & 0.000 & --- & --- \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+Direction correct requires a matching coordinate sign. The zero forecast supplies a squared-error reference and makes no directional prediction. Qwen's fitted graph modestly lowered error relative to zero change. On Phi the graph often recovered orientation while producing larger squared error than a zero forecast.

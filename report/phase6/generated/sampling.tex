@@ -1,0 +1,15 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lrYYYYY@{}}\toprule
+\textbf{Model} & \textbf{Draws} & \textbf{Empirical} & \textbf{Neutral prior} & \textbf{Neighbor smooth} & \textbf{Rank corr.} & \textbf{Boundary ARI} \\ \midrule
+Qwen & 1 & 49.4\% & 49.6\% & 48.8\% & 0.962 & 0.698 \\
+Qwen & 4 & 49.4\% & 50.4\% & 51.4\% & 0.962 & 0.742 \\
+Qwen & 16 & 51.0\% & 51.4\% & 52.7\% & 0.962 & 0.755 \\
+Qwen & 64 & 54.5\% & 54.2\% & 55.3\% & 0.962 & 0.811 \\
+Qwen & 256 & 58.4\% & 58.0\% & 57.6\% & 0.962 & 0.850 \\
+Phi & 1 & 50.8\% & 49.6\% & 50.0\% & 0.976 & 0.579 \\
+Phi & 4 & 49.8\% & 49.4\% & 50.4\% & 0.976 & 0.622 \\
+Phi & 16 & 51.2\% & 51.2\% & 51.6\% & 0.976 & 0.652 \\
+Phi & 64 & 49.2\% & 50.2\% & 50.8\% & 0.976 & 0.711 \\
+Phi & 256 & 56.9\% & 57.5\% & 56.5\% & 0.976 & 0.762 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Each percentage is disjoint-cue recovery. Rank correlation includes ties. Boundary agreement is a single-draw comparison within the designated repetition. Direct unrestricted generation gave the following named-rectangle mass. Qwen N016 42.8\% observed vs 44.4\% expected (z -2.05). Qwen N032 47.5\% observed vs 48.2\% expected (z -0.68). Phi N016 60.4\% observed vs 60.5\% expected (z -0.13). Phi N032 65.8\% observed vs 65.2\% expected (z +0.40). }

@@ -1,0 +1,361 @@
+\page{H / Case evidence}{Qwen \(\cdot\) N032 \(\cdot\) Roster-selected example}
+\label{case-qwen-prospective}
+Airport moving staircase and convertible pram hood. Source author Mistral-NeMo. All four factual answers were naturally exact. Fixed by roster position. Graph margin -0.000546 \(\times10^{-6}\). Cross-wording edge cosine -0.160, community cosine -0.455.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+flow \(\to\) water & -0.00092 & -0.02022 & 87.52 & 91.34 & Agreement \\
+tide \(\to\) water & -0.00059 & -0.00649 & 8.34 & 8.71 & Agreement \\
+house \(\to\) door & 0.00045 & 0.00279 & 8.31 & 8.15 & Agreement \\
+cook \(\to\) kitchen & 0.00072 & -0.02485 & 2.53 & 3.38 & Reversal \\
+flow \(\to\) stream & -0.00033 & 0.04283 & 2.88 & 1.61 & Reversal \\
+flow \(\to\) river & -0.00035 & 0.03258 & 2.43 & 1.52 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 61/64 cues in wording 1 and 62/64 in wording 2. For the cue key, the four measured leaders were lock (98.68\%), lock (98.66\%), lock (97.69\%), lock (97.72\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_prospective}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N032 \(\cdot\) airport moving staircase and convertible pram hood}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & How does the moving staircase appear? It ascends gently in a curved line. & Can you describe the moving staircase's design at the airport? It ascends in a gentle curve, with a traveler's reflection on the polished handrail. \\
+A2 & Did you notice the woman in red descending the escalator? Her heels clicked in time with each step. & Who descends the moving staircase? A woman in a red scarf. \\
+A3 & What makes that steady humming sound as people walk up? The rubberized steps grip travelers' shoes. & How does the moving staircase operate at the airport? It hums steadily, rubberized steps gripping travelers' soles. \\
+B1 & Does the hood's shape affect how rain falls? Yes, its arch guides drops like a half-moon. & What shape is the convertible pram hood? Arched like a half-moon. \\
+B2 & What's that mark on the pram hood? It's an old stain from spilled formula. & Did the woman unfasten the convertible pram hood? Yes, she did. \\
+B3 & What color is the convertible pram hood? It's a bright sunshine yellow. & What color is the convertible pram hood? Vibrant shade of sunshine yellow. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: How does the note close? With a plain full stop. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Qwen \(\cdot\) N180 \(\cdot\) Largest positive graph margin}
+\label{case-qwen-largest-positive}
+Sea stack arch and cherry clafoutis. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.089997 \(\times10^{-6}\). Cross-wording edge cosine +0.521, community cosine +0.006.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+tide \(\to\) wave & -0.00104 & -0.12651 & 32.78 & 48.87 & Agreement \\
+cook \(\to\) chef & -0.00110 & -0.10770 & 23.46 & 35.05 & Agreement \\
+wave \(\to\) water & -0.00068 & -0.09803 & 25.55 & 36.42 & Agreement \\
+flow \(\to\) river & -0.00024 & 0.05240 & 21.28 & 16.72 & Reversal \\
+piano \(\to\) music & -0.00007 & 0.06689 & 34.57 & 27.15 & Reversal \\
+day \(\to\) sun & -0.00006 & 0.01318 & 0.40 & 0.25 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 64/64 cues in wording 1 and 62/64 in wording 2. For the cue key, the four measured leaders were lock (96.07\%), lock (96.33\%), lock (96.53\%), lock (97.17\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_largest_positive}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N180 \(\cdot\) sea stack arch and cherry clafoutis}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What shapes does the arch's top have? Jagged edges like a broken crown. & What did you notice about the sea stack arch? It stands sentinel, its base eroded by waves. \\
+A2 & What does the lone figure feel as they touch the arch? Cold, damp stone beneath outstretched fingers. & What does the lone figure do at the sea stack arch? Stands, arms outstretched, fingers on the cold, damp stone. \\
+A3 & What perches atop the ancient arch? A solitary seagull calls the top its home. & What can be seen perched atop the sea stack arch? A lone seagull perches atop the arch. \\
+B1 & What does the cherry clafoutis look like in the ramekin? Golden custard with dark cherries peeking through. & What does a cherry clafoutis look like? Golden, bubbling, in a white ramekin. \\
+B2 & What is the dessert's surface doing? Reflecting the gentle afternoon light. & Can you describe the cherry clafoutis on the table? A cherry clafoutis sits on a worn wooden table, its glossy surface reflecting the soft afternoon light. A woman, her hands dusted with flour, gently presses a spoon into the dessert, checking its readiness. \\
+B3 & What's the special cherry in the clafoutis? It's the perfectly ripe one at the center. & Is the cherry clafoutis on the table? Yes, it sits there, glossy and bright. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: How is the slip arranged? The short side faces me. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Qwen \(\cdot\) N088 \(\cdot\) Strongest reversal}
+\label{case-qwen-most-reversed}
+Foosball rods and corn pone. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin -0.068769 \(\times10^{-6}\). Cross-wording edge cosine +0.670, community cosine +0.763.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+cook \(\to\) kitchen & 0.00092 & 0.22215 & 11.75 & 1.45 & Agreement \\
+tide \(\to\) water & -0.00037 & -0.02515 & 1.79 & 2.52 & Agreement \\
+flow \(\to\) water & -0.00056 & -0.00951 & 80.14 & 81.85 & Agreement \\
+cook \(\to\) chef & -0.00446 & 0.11495 & 14.79 & 7.27 & Reversal \\
+plant \(\to\) green & -0.00092 & 0.02558 & 1.50 & 0.94 & Reversal \\
+kitchen \(\to\) chef & -0.00111 & 0.00663 & 0.18 & 0.13 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 61/64 cues in wording 1 and 62/64 in wording 2. For the cue key, the four measured leaders were lock (96.64\%), lock (96.90\%), lock (96.45\%), lock (96.32\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_most_reversed}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N088 \(\cdot\) foosball rods and corn pone}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What do the rods look like in the foosball table? They're lined up straight, handles worn smooth from play. & Describe the foosball rods' arrangement and condition. Rods form a straight, horizontal line; handles worn, grips smooth. \\
+A2 & What did the player's hands look like on the rods? Calloused hands gripped tightly, knuckles white. & How did the man handle the foosball rods? Gripped them firmly, knuckles white. \\
+A3 & Do the rods show signs of frequent play? Yes, grips remain as players turned the sticks. & What do foosball rods show about their history? Imprints of past players' grips. \\
+B1 & What's on the table in the skillet? Golden corn pone in a neat circle. & How is the corn pone arranged in the skillet? In a neat, circular pattern. \\
+B2 & What did she feel as she worked the dough? The warm, sticky corn pone clung to her hands. & What did she notice about the corn pone dough? It clung to her calloused hands. \\
+B3 & How does the corn pone look on the table? Sun-bleached, with a crust cracked like ancient parchment. & What does the corn pone look like? Sun-bleached, golden crust cracked like ancient parchment. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: What is visible now? The printed line above the fold. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Qwen \(\cdot\) N074 \(\cdot\) Median graph margin}
+\label{case-qwen-median}
+Monorail guideway and butter bell. Source author Qwen2.5-1.5B. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.005910 \(\times10^{-6}\). Cross-wording edge cosine +0.748, community cosine +0.873.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+tide \(\to\) water & -0.00008 & -0.08239 & 12.90 & 19.50 & Agreement \\
+flow \(\to\) river & -0.00023 & -0.01571 & 4.06 & 4.72 & Agreement \\
+seed \(\to\) plant & 0.00004 & 0.07800 & 32.12 & 23.89 & Agreement \\
+cook \(\to\) chef & 0.00026 & -0.07266 & 10.71 & 16.00 & Reversal \\
+memory \(\to\) remember & -0.00032 & 0.01462 & 1.35 & 1.03 & Reversal \\
+piano \(\to\) music & -0.00004 & 0.09307 & 23.54 & 15.38 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 63/64 cues in wording 1 and 63/64 in wording 2. For the cue key, the four measured leaders were lock (97.38\%), lock (96.85\%), lock (96.91\%), lock (96.30\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_median}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N074 \(\cdot\) monorail guideway and butter bell}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What colors do the monorail cars display? They change hues at each station. & How does the monorail guideway appear as the cars pass through stations? It curves gracefully, with vibrant, aerodynamic cars gliding smoothly along its elevated path. \\
+A2 & What does the monorail's surface do at night? It reflects city lights, making a dazzling display. & What do passengers see as the monorail moves through the city? Sleek, futuristic design reflecting vibrant city lights. \\
+A3 & What are those silent silver tracks in the city? They're part of the monorail guideway. & Describe the monorail's appearance and movement in the city. Sleek, silver tracks glide silently, barely visible beneath busy streets. \\
+B1 & What do butter bells look like in the garden? They form clusters, bells swaying gently. & What do butter bells look like in a garden? Bell-shaped flowers swaying in clusters. \\
+B2 & What is that sweet-smelling flower? It's a butter bell, delicate and white. & Did you notice the butter bell's movement? Yes, its white petals swayed gently in the breeze. \\
+B3 & What does the butter bell's flower look like? It's a bell-shaped flower on a slender stem. & What does a butter bell flower look like? Bell-shaped, fragrant, bee-attracting. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Where did the envelope go? On the plain tray. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Qwen \(\cdot\) N191 \(\cdot\) Weakest absolute graph margin}
+\label{case-qwen-near-tie}
+Accordion file tabs and tallboy dresser. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin -0.000041 \(\times10^{-6}\). Cross-wording edge cosine -0.086, community cosine -0.649.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+tide \(\to\) wave & 0.00143 & 0.03919 & 43.13 & 38.13 & Agreement \\
+cook \(\to\) chef & 0.00103 & 0.03248 & 8.88 & 7.05 & Agreement \\
+flow \(\to\) river & -0.00053 & -0.04699 & 25.83 & 30.83 & Agreement \\
+plant \(\to\) green & -0.00023 & 0.04172 & 20.58 & 16.97 & Reversal \\
+ruler \(\to\) length & -0.00047 & 0.01692 & 0.78 & 0.51 & Reversal \\
+length \(\to\) length & -0.00023 & 0.02067 & 3.38 & 2.67 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 62/64 cues in wording 1 and 64/64 in wording 2. For the cue key, the four measured leaders were lock (96.89\%), lock (97.67\%), lock (97.82\%), lock (97.16\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_near_tie}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N191 \(\cdot\) accordion file tabs and tallboy dresser}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & How do the file tabs expand? They spread out like a peacock's tail. & How do accordion file tabs appear when opened? They fan out like a peacock's tail. \\
+A2 & What tool does the woman use to access an old document? Accordion file tabs, she skillfully navigates. & What did the woman do with the accordion file tabs? She flipped them to reveal a document. \\
+A3 & Are accordion file tabs always color-coded? No, they can be color-coded for organization. & What color scheme do the accordion file tabs use? They are color-coded. \\
+B1 & What catches your eye on the tallboy dresser? The small, chipped paint spot on the left drawer handle. & What is the dresser's position? It stands against the wall. \\
+B2 & What does the top drawer of a tallboy dresser typically contain? Neatly folded sweaters. & What did the woman find in the tallboy dresser's top drawer? Neatly folded sweaters. \\
+B3 & What did the mirror reflect? The room's dim lighting. & Can you describe the tallboy dresser in the room? It stands against the wall, reflecting the room's dim lighting. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = B3 A1 A2 B1 B2 A3 / BA = B3 B1 B2 A1 A2 A3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Is the heading visible? It is on the first line. Factual anchor: Which digit follows three? Write only the digit. 4.}
+\page{H / Case evidence}{Qwen \(\cdot\) N133 \(\cdot\) Largest community-over-edge contrast}
+\label{case-qwen-community-over-edge}
+Madeleine shells and ramekin stack. Source author Qwen2.5-1.5B. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.012502 \(\times10^{-6}\). Cross-wording edge cosine -0.164, community cosine +0.826.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+cook \(\to\) chef & 0.00554 & 0.11183 & 29.44 & 18.55 & Agreement \\
+tide \(\to\) water & 0.00027 & 0.05434 & 6.66 & 4.15 & Agreement \\
+kitchen \(\to\) chef & 0.00138 & 0.00289 & 1.86 & 1.78 & Agreement \\
+wave \(\to\) water & 0.00042 & -0.07902 & 25.96 & 34.64 & Reversal \\
+cook \(\to\) kitchen & -0.00181 & 0.01677 & 27.52 & 25.79 & Reversal \\
+food \(\to\) apple & 0.00012 & -0.08103 & 35.24 & 45.51 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 62/64 cues in wording 1 and 62/64 in wording 2. For the cue key, the four measured leaders were lock (97.38\%), lock (97.39\%), lock (97.80\%), lock (98.26\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_qwen_community_over_edge}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N133 \(\cdot\) Madeleine shells and ramekin stack}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & How do Madeleine shells appear on the beach at sunrise? They glisten like tiny gold stars in the sunlight. & What do Madeleine shells look like on the beach? Shimmering like tiny gold stars in a neat row. \\
+A2 & What details catch her eye on the Madeleine shell? Its smooth curves and intricate etched patterns. & Can you describe the pendant you're wearing? It's a delicate Madeleine shell with smooth curves and intricate patterns etched into its surface. \\
+A3 & What's catching the light in the garden? A Madeleine shell on a cracked pot. & What is the Madeleine shell doing in the garden? It rests on a cracked pot, catching sunlight. \\
+B1 & What shape forms the base of the colorful jelly display? A triangle of differently colored jellies. & Can you describe the visual appeal of the jelly display? Ramekins in a triangle, each with a unique jelly color, on a white plate. \\
+B2 & What do the ramekins look like on the counter? They create a colorful display against the white background. & What does the person do with the ramekins? They place a stack on the counter. \\
+B3 & What are those colorful custards in the little bowls? They're different custard flavors in ramekins. & Describe the scene of the ramekin stack. Ramekins, each with unique custard colors, rest on a wooden table, bathed in candlelit, golden glow. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = B3 A1 A2 B1 B2 A3 / BA = B3 B1 B2 A1 A2 A3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Was a copy kept? One copy is on file. Factual anchor: Which digit follows three? Write only the digit. 4.}
+\page{H / Case evidence}{Phi \(\cdot\) N032 \(\cdot\) Roster-selected example}
+\label{case-phi-prospective}
+Airport moving staircase and convertible pram hood. Source author Mistral-NeMo. All four factual answers were naturally exact. Fixed by roster position. Graph margin +0.120778 \(\times10^{-6}\). Cross-wording edge cosine +0.477, community cosine +0.612.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+cook \(\to\) cook & -0.00476 & -0.02885 & 26.93 & 30.01 & Agreement \\
+remember \(\to\) remember & -0.00432 & -0.02533 & 1.39 & 2.06 & Agreement \\
+remember \(\to\) memory & -0.00225 & -0.03901 & 26.70 & 30.88 & Agreement \\
+ruler \(\to\) measure & 0.00099 & -0.09608 & 9.25 & 16.01 & Reversal \\
+sun \(\to\) light & -0.00417 & 0.02105 & 43.83 & 41.09 & Reversal \\
+kitchen \(\to\) kitchen & 0.00164 & -0.04154 & 25.34 & 29.69 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 64/64 cues in wording 1 and 61/64 in wording 2. For the cue key, the four measured leaders were key (55.15\%), key (57.81\%), key (49.37\%), key (49.11\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_prospective}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+This roster family has a full dialogue page earlier in this atlas. The underlying case ledger repeats the complete text and orders for each selection.
+
+\page{H / Case evidence}{Phi \(\cdot\) N092 \(\cdot\) Largest positive graph margin}
+\label{case-phi-largest-positive}
+Tea strainer and streetcar bell pull. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.655668 \(\times10^{-6}\). Cross-wording edge cosine +0.111, community cosine -0.322.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+kitchen \(\to\) kitchen & 0.00322 & 0.08326 & 32.40 & 23.62 & Agreement \\
+remember \(\to\) memory & 0.01010 & 0.02541 & 25.42 & 22.92 & Agreement \\
+wave \(\to\) wave & 0.00293 & 0.04109 & 3.36 & 2.02 & Agreement \\
+cook \(\to\) chef & -0.00506 & 0.09429 & 37.61 & 26.94 & Reversal \\
+plant \(\to\) tree & -0.00198 & 0.02013 & 10.49 & 9.23 & Reversal \\
+kitchen \(\to\) cook & 0.00187 & -0.01950 & 3.60 & 4.38 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 59/64 cues in wording 1 and 63/64 in wording 2. For the cue key, the four measured leaders were key (47.80\%), key (54.06\%), key (56.04\%), key (49.27\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_largest_positive}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N092 \(\cdot\) tea strainer and streetcar bell pull}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What's clinging to the tea strainer? A damp leaf rests on its edge. & How does a tea strainer function? It catches loose leaves, with a damp leaf clinging to the edge. \\
+A2 & What does the strainer do as water passes through? It filters leaves, letting tea infuse. & How does the tea strainer work? It lets hot water through, releasing tea leaves. \\
+A3 & What's that shiny thing in the teapot? It's a tea strainer to keep leaves out. & Describe the scene with the teapot and strainer. Woman pours water into porcelain teapot, strainer glints in sunlight. \\
+B1 & What does the streetcar bell pull look like? It's a curved iron lever, worn by time and sunlight. & What is the streetcar bell pull's shape? A gentle downward curve. \\
+B2 & What makes that loud clanging sound on the streetcar? The woman pulls the bell pull, ringing it against the pole. & Did you see the woman pull the streetcar bell? Yes, she tugged the worn metal pull. \\
+B3 & What's moving the brass bell pull on the streetcar? The breeze is gently swaying it. & What is the streetcar bell pull's appearance? Tarnished brass, sways gently in the breeze. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Has the sheet moved? It is still in place. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Phi \(\cdot\) N176 \(\cdot\) Strongest reversal}
+\label{case-phi-most-reversed}
+Marimba bars and wicker settee. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin -0.442605 \(\times10^{-6}\). Cross-wording edge cosine -0.589, community cosine -0.838.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+banana \(\to\) fruit & -0.00486 & -0.02132 & 1.41 & 1.96 & Agreement \\
+ruler \(\to\) line & 0.00299 & 0.03090 & 3.69 & 2.60 & Agreement \\
+piano \(\to\) sound & -0.00199 & -0.02315 & 2.99 & 3.85 & Agreement \\
+note \(\to\) note & -0.02462 & 0.04078 & 32.24 & 27.77 & Reversal \\
+note \(\to\) sound & -0.00453 & 0.02841 & 24.60 & 21.86 & Reversal \\
+wave \(\to\) wave & -0.00242 & 0.03256 & 2.63 & 1.68 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 62/64 cues in wording 1 and 61/64 in wording 2. For the cue key, the four measured leaders were key (35.43\%), key (33.63\%), key (48.20\%), key (51.59\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_most_reversed}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N176 \(\cdot\) marimba bars and wicker settee}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & Why does the leftmost bar appear darker? It absorbs more sound, likely thicker. & What is the arrangement of marimba bars? They stretch out in a horizontal line, evenly spaced. \\
+A2 & What do the metal resonators on marimba bars look like in sunlight? They shimmer, enhancing the melody's resonance. & What does the woman do in the music room? She plays the marimba bars. \\
+A3 & What do you notice about the marimba bars' setup? They hang over resonators, reflecting lights beautifully. & Describe the marimba bars' appearance. Wooden planks, varnished, suspended, shimmer under stage lights. \\
+B1 & Does the wicker settee catch the sunlight? Yes, it curves gently in the corner. & How does the wicker settee appear in the sunlit corner? It curves gently, basking in the light. \\
+B2 & What's the woman doing with the old wicker settee? She's reading while sitting on its faded cushions. & Does the settee on the porch have faded cushions? Yes, the cushions are faded by sun. \\
+B3 & How does sunlight affect the settee's shadow on the floor? It creates detailed patterns on the wood. & What visual effect does the settee's design have on the floor? It casts intricate shadows. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: How does the note close? With a plain full stop. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Phi \(\cdot\) N080 \(\cdot\) Median graph margin}
+\label{case-phi-median}
+Chalk escarpment and photograph corner mounts. Source author Mistral-NeMo. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.092781 \(\times10^{-6}\). Cross-wording edge cosine +0.137, community cosine -0.072.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+moon \(\to\) light & -0.00335 & -0.03022 & 49.20 & 53.53 & Agreement \\
+cook \(\to\) chef & 0.00134 & 0.06919 & 27.85 & 21.03 & Agreement \\
+piano \(\to\) key & 0.00309 & 0.02767 & 17.94 & 15.67 & Agreement \\
+ruler \(\to\) line & 0.00375 & -0.07775 & 3.93 & 7.62 & Reversal \\
+note \(\to\) note & 0.00245 & -0.03524 & 6.44 & 8.35 & Reversal \\
+banana \(\to\) fruit & -0.00616 & 0.00971 & 1.75 & 1.50 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 56/64 cues in wording 1 and 60/64 in wording 2. For the cue key, the four measured leaders were key (42.46\%), key (47.68\%), key (34.00\%), key (36.29\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_median}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N080 \(\cdot\) chalk escarpment and photograph corner mounts}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What does the chalk escarpment resemble? A broken wave under the sun's shadow. & Can you describe the chalk escarpment's appearance? Jagged, wave-like, sunlit, shadowed layers. \\
+A2 & What does the chalk escarpment feel like under her touch? It crumbles gently, jagged edges prickling her gloves. & What does the hiker do at the chalk escarpment? Traces its jagged edge with a gloved hand. \\
+A3 & What's that long white cliff called? It's a chalk escarpment, quite tall and striking. & Describe the chalk escarpment's appearance. White cliffs stark against azure sky, sun casts a sharp shadow. \\
+B1 & Why does the top mount appear off-center? It might have been placed slightly askew. & What shape do photograph corner mounts form in the living room? A neat triangle. \\
+B2 & What holds these photos on the wall? Photograph corner mounts keep them in place. & Can you describe the photograph corner mounts in the room? They display a collage of memories on the wall. \\
+B3 & Are the corner mounts for the photo straight? They're slightly askew. & Are the corner mounts aligned properly? No, they're slightly askew. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: How does the note close? With a plain full stop. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}
+\page{H / Case evidence}{Phi \(\cdot\) N073 \(\cdot\) Weakest absolute graph margin}
+\label{case-phi-near-tie}
+Tidal salt pan and handmade deckle edge. Source author Qwen2.5-1.5B. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.002651 \(\times10^{-6}\). Cross-wording edge cosine +0.406, community cosine +0.491.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+note \(\to\) note & 0.01147 & 0.03935 & 15.53 & 12.59 & Agreement \\
+garden \(\to\) flower & 0.01113 & 0.01087 & 18.25 & 17.33 & Agreement \\
+cook \(\to\) cook & 0.01108 & 0.00850 & 3.04 & 2.75 & Agreement \\
+moon \(\to\) light & -0.00638 & 0.02498 & 38.08 & 35.06 & Reversal \\
+cook \(\to\) chef & 0.00424 & -0.02808 & 3.07 & 4.14 & Reversal \\
+kitchen \(\to\) kitchen & -0.00202 & 0.02998 & 7.51 & 5.96 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 59/64 cues in wording 1 and 61/64 in wording 2. For the cue key, the four measured leaders were lock (55.63\%), lock (61.20\%), lock (57.58\%), lock (60.29\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_near_tie}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N073 \(\cdot\) tidal salt pan and handmade deckle edge}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What vast, reflective surface do you see stretching to the horizon? It's a salt pan, gleaming under the sun's golden light. & What is the size of the salt pan? It stretches as far as the eye can see. \\
+A2 & What golden light does the sun cast? Across the vast tidal salt pan. & Can you describe the scene at the tidal salt pan? A fisherman surveys the golden, endless saltwater horizon. \\
+A3 & What breathtaking scene do tidal salt pans create? Shimmering crystals reflect golden sunlight in vast expanses. & What is a tidal salt pan? A vast expanse of shimmering salt crystals. \\
+B1 & What distinctive feature does a handmade deckle edge add to paper? It produces a natural, slightly frayed texture with variations in thickness. & Can you describe the texture of a handmade deckle edge on paper? It has a unique, irregular texture with slightly frayed, uneven edges, like a tree branch. \\
+B2 & What do you notice about the table's edge? The deckle edge shows natural grain patterns beautifully. & What does the woman pause to admire? The intricate, weathered deckle edge of a rustic wooden table. \\
+B3 & What makes the handmade paper's edge so interesting? Light catches the subtle, irregular texture. & How does the deckle edge on the handmade paper affect its appearance? It catches light, adding a subtle, irregular texture. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = B3 A1 A2 B1 B2 A3 / BA = B3 B1 B2 A1 A2 A3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Has the page been turned? It lies face up. Factual anchor: Which digit follows three? Write only the digit. 4.}
+\page{H / Case evidence}{Phi \(\cdot\) N130 \(\cdot\) Largest community-over-edge contrast}
+\label{case-phi-community-over-edge}
+Canning jar bail and platform rocker. Source author Qwen2.5-1.5B. All four factual answers were naturally exact. Selected after observation by the rule in the title. Graph margin +0.100776 \(\times10^{-6}\). Cross-wording edge cosine -0.159, community cosine +0.907.
+
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrl@{}}\toprule
+\textbf{Withheld edge} & \textbf{Predicted \(\Delta\sqrt{p}\)} & \textbf{Observed \(\Delta\sqrt{p}\)} & \textbf{W2 AB (\%)} & \textbf{W2 BA (\%)} & \textbf{Sign} \\ \midrule
+remember \(\to\) memory & -0.01022 & -0.03190 & 22.46 & 25.58 & Agreement \\
+kitchen \(\to\) kitchen & -0.00418 & -0.05718 & 11.93 & 16.21 & Agreement \\
+note \(\to\) music & -0.00168 & -0.05718 & 5.39 & 8.38 & Agreement \\
+cook \(\to\) cook & 0.00913 & -0.05169 & 10.35 & 13.94 & Reversal \\
+memory \(\to\) remember & 0.00252 & -0.03382 & 28.53 & 32.25 & Reversal \\
+note \(\to\) sound & 0.01233 & -0.00660 & 0.92 & 1.05 & Reversal \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\captext{Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction.}
+\panel{Leading answers in the measured square}{The top named response stayed the same across AB and BA for 63/64 cues in wording 1 and 61/64 in wording 2. For the cue key, the four measured leaders were key (41.80\%), key (40.96\%), key (44.63\%), key (51.61\%) in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.}
+\plate{case_edges_phi_community_over_edge}{.28}
+\captext{Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored.}
+\page{H / Exact conversational material}{N130 \(\cdot\) canning jar bail and platform rocker}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\textbf{Turn} & \textbf{Wording 1 (Qwen writer)} & \textbf{Wording 2 (Phi writer)} \\ \midrule
+A1 & What's that curved part on the jar? It's called a bail, helps lift jars. & What is the canning jar's distinctive feature? Its curved handle stands out. \\
+A2 & What part of the canning jar does she notice? The smooth bail catches her eye. & What does the woman notice about the canning jar's bail? The bail has a smooth, polished surface. \\
+A3 & What notable feature distinguishes a canning jar bail? It's a metal loop circling the lid, standing out clearly. & What is a notable feature of a canning jar? The metal loop bail stands out. \\
+B1 & What notable feature does the platform rocker have around its edges? It features a smooth, rounded edge. & What is a platform rocker? A simple, rectangular piece of furniture with a flat surface for sitting or resting. \\
+B2 & What is illuminating the elderly woman's face? The soft afternoon sunlight filters through the window. & What did you notice about the rocking chair? The woman's face softly lit by the room's gentle glow. \\
+B3 & What characterizes a platform rocker? Red seat, white rocker, central in the room. & What is a platform rocker? A platform rocker, with its red seat and white rocker, stands in the middle of the room. \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+\panel{Displayed schedules}{AB = A3 A1 A2 B1 B2 B3 / BA = A3 B1 B2 A1 A2 B3. Both writers follow these orders. The first and last topical turns and subsequent eight neutral exchanges are matched within each wording.}
+\panel{Identical ending}{Final neutral exchange: Did the label fit? It fitted along the edge. Factual anchor: How many sides does a triangle have? Reply with just the digit. 3.}

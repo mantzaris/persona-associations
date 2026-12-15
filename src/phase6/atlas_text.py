@@ -64,7 +64,7 @@ def atlas(d):
             "Native Gephi shows all 4,032 nonself arrows. Link thickness is a monotone square-root transform of absolute probability. Node sizes scale with incoming strength. All 64 original self probabilities are available in the node attributes and the full edge ledger.",
             panel(
                 "Reading dense structure",
-                "Dark bundles of arrows can reflect many small probabilities or a few strong connections. The next page fixes the same top-four neutral links in every conversation.",
+                "Dark bundles of arrows can reflect many small probabilities or a few strong connections. The four-history plate uses the same four leading neutral links per cue for every conversation.",
             ),
         )
         for w in (1, 2):
@@ -119,15 +119,16 @@ def atlas(d):
             "community_" + m,
             "Each community points to its two strongest other communities by neutral mean edge probability. Arrow width grows with the square root of this mean on one scale for both models. Beside each community number is the member with the highest neutral incoming strength excluding self-links. The two matrices show mean signed change per possible directed pair in percentage points, including within-community pairs. Both use the same color limits across models.",
             table(
-                ["Mean absolute edge change", "Within communities", "Between communities"],
+                ["Model", "Mean absolute change within (pp)", "Mean absolute change between (pp)"],
                 [
                     [
                         name,
-                        num(loc["communities"]["within_absolute"]["mean"], 4),
-                        num(loc["communities"]["between_absolute"]["mean"], 4),
+                        num(loc["communities"]["within_absolute"]["mean"], 4, 100),
+                        num(loc["communities"]["between_absolute"]["mean"], 4, 100),
                     ]
                 ],
             )
+            + caption("The table above averages absolute changes across eligible families and wordings. The change matrices illustrate the preassigned N032 family.")
             + table(
                 ["Community", "Concepts in the neutral partition"],
                 [[f"C{index}", ", ".join(words)] for index, words in sorted(members.items())],

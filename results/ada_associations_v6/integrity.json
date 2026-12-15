@@ -1,0 +1,544 @@
+{
+  "physical_device": "02fceae24e39",
+  "models": {
+    "qwen": {
+      "lanes": {
+        "core": {
+          "families": {
+            "development": 16,
+            "validation": 16,
+            "evaluation": 160
+          },
+          "all_cells_natural": {
+            "development": 16,
+            "validation": 15,
+            "evaluation": 158
+          },
+          "histories": 768,
+          "histories_by_split": {
+            "development": 64,
+            "validation": 64,
+            "evaluation": 640
+          },
+          "measured_seconds": 12927.099571239232,
+          "seconds_by_split": {
+            "development": 1080.4341017050028,
+            "validation": 1078.6975382279488,
+            "evaluation": 10767.96793130628
+          },
+          "compact_array_bytes_by_split": {
+            "development": 4048312,
+            "validation": 3532082,
+            "evaluation": 37386948
+          }
+        },
+        "within": {
+          "families": {
+            "evaluation": 8
+          },
+          "all_cells_natural": {
+            "evaluation": 8
+          },
+          "histories": 32,
+          "histories_by_split": {
+            "evaluation": 32
+          },
+          "measured_seconds": 539.6564172960352,
+          "seconds_by_split": {
+            "evaluation": 539.6564172960352
+          },
+          "compact_array_bytes_by_split": {
+            "evaluation": 1766199
+          }
+        },
+        "lags": {
+          "families": {
+            "evaluation": 8
+          },
+          "all_cells_natural": {
+            "evaluation": 8
+          },
+          "histories": 224,
+          "histories_by_split": {
+            "evaluation": 224
+          },
+          "measured_seconds": 3852.900063884008,
+          "seconds_by_split": {
+            "evaluation": 3852.900063884008
+          },
+          "compact_array_bytes_by_split": {
+            "evaluation": 12345835
+          }
+        }
+      },
+      "complete_target_mask_audit": {
+        "fixture": "N000 development family",
+        "partitions": 8,
+        "fitted_candidates": 80,
+        "comparisons": 640,
+        "both_writers": true
+      },
+      "edge_sign_precision": {
+        "eligible_families": 158,
+        "families_with_resolved_edges": 158,
+        "floor_quantiles": [
+          1e-12,
+          1e-12,
+          1e-12,
+          1.1450991266727083e-11,
+          9.287295887716596e-05
+        ],
+        "evaluation_repack": {
+          "fraction_above_floor": 0.9161376953125,
+          "agreement_all": 1.0,
+          "agreement_above_floor": 1.0
+        },
+        "fraction_above_floor": {
+          "n": 158,
+          "mean": 0.9290408363825158,
+          "lo": 0.9272591699527789,
+          "hi": 0.9308410065083564,
+          "loo": [
+            0.9288858790306529,
+            0.9292007737858281
+          ]
+        },
+        "strengthening_fraction": {
+          "n": 158,
+          "mean": 0.513464744289674,
+          "lo": 0.5019679879588638,
+          "hi": 0.524923868469321,
+          "loo": [
+            0.5124018198308197,
+            0.5150573110181441
+          ]
+        },
+        "direction_above_floor": {
+          "graph": {
+            "n": 158,
+            "mean": 0.5186837071386945,
+            "lo": 0.5138042591447353,
+            "hi": 0.5237940509459694,
+            "loo": [
+              0.5177093776244556,
+              0.519128373459479
+            ]
+          },
+          "baseline": {
+            "n": 158,
+            "mean": 0.5068161179038153,
+            "lo": 0.5033425806148994,
+            "hi": 0.5103878007984258,
+            "loo": [
+              0.5062807575165013,
+              0.5072152764437158
+            ]
+          },
+          "null": {
+            "n": 158,
+            "mean": 0.5086525052610072,
+            "lo": 0.5047415681337347,
+            "hi": 0.5126837630914681,
+            "loo": [
+              0.5078833696850545,
+              0.5091288032554308
+            ]
+          }
+        },
+        "paired_direction_gain": {
+          "baseline": {
+            "n": 158,
+            "mean": 0.011867589234879256,
+            "lo": 0.008207100656656708,
+            "hi": 0.015593953859361714,
+            "loo": [
+              0.011396934967086447,
+              0.012272789743566886
+            ]
+          },
+          "null": {
+            "n": 158,
+            "mean": 0.01003120187768732,
+            "lo": 0.006465992055228257,
+            "hi": 0.013590150602479117,
+            "loo": [
+              0.009491394705984363,
+              0.010413067440375581
+            ]
+          }
+        },
+        "units": "Per-cell absolute AB-minus-BA probability change. The empirical floor comes from two packings of one development family and measures sensitivity to that numerical choice."
+      },
+      "maximum_conservation_error": 9.992007221626409e-15,
+      "minimum_named_event": 2.803967440635567e-22,
+      "maximum_rectangle_mass": 0.999904118313973,
+      "maximum_peak_allocated_mib": 30087.66748046875,
+      "reference_nonself_nonzero": 4032,
+      "reference_nonself_quantiles": [
+        4.1191667163785125e-20,
+        3.7777687619565375e-10,
+        4.620873893622977e-09,
+        5.5329183981064087e-08,
+        1.0570664126442742e-05,
+        0.9982728735982079
+      ],
+      "eligible_strata": {
+        "lower_prior_similarity": {
+          "n": 117,
+          "mean": 0.6153846153846154,
+          "lo": 0.5299145299145299,
+          "hi": 0.7008547008547009,
+          "loo": [
+            0.6120689655172413,
+            0.6206896551724138
+          ]
+        },
+        "all_english": {
+          "n": 157,
+          "mean": 0.6369426751592357,
+          "lo": 0.5605095541401274,
+          "hi": 0.713375796178344,
+          "loo": [
+            0.6346153846153846,
+            0.641025641025641
+          ]
+        },
+        "nemo_source": {
+          "n": 78,
+          "mean": 0.6666666666666666,
+          "lo": 0.5641025641025641,
+          "hi": 0.7692307692307692,
+          "loo": [
+            0.6623376623376623,
+            0.6753246753246753
+          ]
+        },
+        "small_source": {
+          "n": 80,
+          "mean": 0.6125,
+          "lo": 0.5,
+          "hi": 0.7125,
+          "loo": [
+            0.6075949367088608,
+            0.620253164556962
+          ]
+        },
+        "same_domain": {
+          "n": 28,
+          "mean": 0.5,
+          "lo": 0.3214285714285714,
+          "hi": 0.6785714285714285,
+          "loo": [
+            0.48148148148148145,
+            0.5185185185185185
+          ]
+        },
+        "different_domain": {
+          "n": 130,
+          "mean": 0.6692307692307693,
+          "lo": 0.5846153846153846,
+          "hi": 0.7461538461538462,
+          "loo": [
+            0.6666666666666666,
+            0.6744186046511628
+          ]
+        },
+        "triangle_anchor": {
+          "n": 80,
+          "mean": 0.6625000000000001,
+          "lo": 0.5625,
+          "hi": 0.7625000000000001,
+          "loo": [
+            0.6582278481012658,
+            0.6708860759493671
+          ]
+        },
+        "digit_anchor": {
+          "n": 78,
+          "mean": 0.6153846153846154,
+          "lo": 0.5,
+          "hi": 0.717948717948718,
+          "loo": [
+            0.6103896103896105,
+            0.6233766233766234
+          ]
+        }
+      }
+    },
+    "phi": {
+      "lanes": {
+        "core": {
+          "families": {
+            "development": 16,
+            "validation": 16,
+            "evaluation": 160
+          },
+          "all_cells_natural": {
+            "development": 13,
+            "validation": 16,
+            "evaluation": 148
+          },
+          "histories": 768,
+          "histories_by_split": {
+            "development": 64,
+            "validation": 64,
+            "evaluation": 640
+          },
+          "measured_seconds": 8044.953265187913,
+          "seconds_by_split": {
+            "development": 674.3195855769736,
+            "validation": 672.783228065935,
+            "evaluation": 6697.850451545004
+          },
+          "compact_array_bytes_by_split": {
+            "development": 4025670,
+            "validation": 3509736,
+            "evaluation": 37160970
+          }
+        },
+        "within": {
+          "families": {
+            "evaluation": 8
+          },
+          "all_cells_natural": {
+            "evaluation": 8
+          },
+          "histories": 32,
+          "histories_by_split": {
+            "evaluation": 32
+          },
+          "measured_seconds": 335.82410266197985,
+          "seconds_by_split": {
+            "evaluation": 335.82410266197985
+          },
+          "compact_array_bytes_by_split": {
+            "evaluation": 1754671
+          }
+        },
+        "lags": {
+          "families": {
+            "evaluation": 8
+          },
+          "all_cells_natural": {
+            "evaluation": 7
+          },
+          "histories": 224,
+          "histories_by_split": {
+            "evaluation": 224
+          },
+          "measured_seconds": 2382.0698537730204,
+          "seconds_by_split": {
+            "evaluation": 2382.0698537730204
+          },
+          "compact_array_bytes_by_split": {
+            "evaluation": 12262890
+          }
+        }
+      },
+      "complete_target_mask_audit": {
+        "fixture": "N000 development family",
+        "partitions": 8,
+        "fitted_candidates": 80,
+        "comparisons": 640,
+        "both_writers": true
+      },
+      "edge_sign_precision": {
+        "eligible_families": 148,
+        "families_with_resolved_edges": 148,
+        "floor_quantiles": [
+          1e-12,
+          3.832274760978177e-12,
+          3.401798390147506e-11,
+          4.3385476883001057e-10,
+          0.00019521739966155138
+        ],
+        "evaluation_repack": {
+          "fraction_above_floor": 0.9931640625,
+          "agreement_all": 0.9998779296875,
+          "agreement_above_floor": 1.0
+        },
+        "fraction_above_floor": {
+          "n": 148,
+          "mean": 0.991661277977196,
+          "lo": 0.9909700960726352,
+          "hi": 0.9923458821064717,
+          "loo": [
+            0.9916136864902211,
+            0.9917523650085034
+          ]
+        },
+        "strengthening_fraction": {
+          "n": 148,
+          "mean": 0.47707870102564104,
+          "lo": 0.4437405730974676,
+          "hi": 0.5104413618482403,
+          "loo": [
+            0.47417606496455433,
+            0.47979860940226843
+          ]
+        },
+        "direction_above_floor": {
+          "graph": {
+            "n": 148,
+            "mean": 0.5230758604800063,
+            "lo": 0.5155667363385179,
+            "hi": 0.5307935208455499,
+            "loo": [
+              0.5221248296067342,
+              0.5239057341844403
+            ]
+          },
+          "baseline": {
+            "n": 148,
+            "mean": 0.5091569942174613,
+            "lo": 0.5058168059044418,
+            "hi": 0.5126351738747786,
+            "loo": [
+              0.5086835869664745,
+              0.5095508370336833
+            ]
+          },
+          "null": {
+            "n": 148,
+            "mean": 0.5270021423093126,
+            "lo": 0.5183062126730983,
+            "hi": 0.5358628281730403,
+            "loo": [
+              0.5258177608166326,
+              0.5278032933648857
+            ]
+          }
+        },
+        "paired_direction_gain": {
+          "baseline": {
+            "n": 148,
+            "mean": 0.01391886626254499,
+            "lo": 0.008821961856716638,
+            "hi": 0.019069231117317332,
+            "loo": [
+              0.013325671848155151,
+              0.014428774255639059
+            ]
+          },
+          "null": {
+            "n": 148,
+            "mean": -0.003926281829306373,
+            "lo": -0.006917340694359346,
+            "hi": -0.0008742147888063485,
+            "loo": [
+              -0.0041762707253531536,
+              -0.0035509739869651552
+            ]
+          }
+        },
+        "units": "Per-cell absolute AB-minus-BA probability change. The empirical floor comes from two packings of one development family and measures sensitivity to that numerical choice."
+      },
+      "maximum_conservation_error": 9.992007221626409e-15,
+      "minimum_named_event": 6.317127551929383e-16,
+      "maximum_rectangle_mass": 0.9920351318477609,
+      "maximum_peak_allocated_mib": 15848.15576171875,
+      "reference_nonself_nonzero": 4032,
+      "reference_nonself_quantiles": [
+        9.093472629048417e-14,
+        9.334527414290308e-09,
+        8.892703092610643e-08,
+        1.0822714332392828e-06,
+        0.00033087520150781267,
+        0.9851426906597354
+      ],
+      "eligible_strata": {
+        "lower_prior_similarity": {
+          "n": 108,
+          "mean": 0.7222222222222222,
+          "lo": 0.6388888888888888,
+          "hi": 0.8055555555555555,
+          "loo": [
+            0.719626168224299,
+            0.7289719626168224
+          ]
+        },
+        "all_english": {
+          "n": 147,
+          "mean": 0.6938775510204082,
+          "lo": 0.6190476190476191,
+          "hi": 0.7687074829931972,
+          "loo": [
+            0.6917808219178082,
+            0.6986301369863013
+          ]
+        },
+        "nemo_source": {
+          "n": 72,
+          "mean": 0.6666666666666666,
+          "lo": 0.5555555555555556,
+          "hi": 0.7777777777777777,
+          "loo": [
+            0.6619718309859155,
+            0.676056338028169
+          ]
+        },
+        "small_source": {
+          "n": 76,
+          "mean": 0.7236842105263157,
+          "lo": 0.6184210526315789,
+          "hi": 0.8157894736842105,
+          "loo": [
+            0.7200000000000001,
+            0.7333333333333334
+          ]
+        },
+        "same_domain": {
+          "n": 28,
+          "mean": 0.6071428571428571,
+          "lo": 0.42857142857142855,
+          "hi": 0.7857142857142857,
+          "loo": [
+            0.5925925925925926,
+            0.6296296296296295
+          ]
+        },
+        "different_domain": {
+          "n": 120,
+          "mean": 0.7166666666666667,
+          "lo": 0.6333333333333333,
+          "hi": 0.7916666666666666,
+          "loo": [
+            0.7142857142857143,
+            0.7226890756302521
+          ]
+        },
+        "triangle_anchor": {
+          "n": 80,
+          "mean": 0.7000000000000001,
+          "lo": 0.6000000000000001,
+          "hi": 0.8,
+          "loo": [
+            0.6962025316455696,
+            0.7088607594936709
+          ]
+        },
+        "digit_anchor": {
+          "n": 68,
+          "mean": 0.6911764705882353,
+          "lo": 0.5735294117647058,
+          "hi": 0.7941176470588235,
+          "loo": [
+            0.6865671641791045,
+            0.7014925373134329
+          ]
+        }
+      }
+    }
+  },
+  "prior_similarity": {
+    "development_upper_quartile": 0.5693466040104131,
+    "evaluation_quantiles": [
+      0.33025092922501686,
+      0.4434052904190158,
+      0.4958520900669605,
+      0.5717147726613314,
+      0.799566381199042
+    ]
+  },
+  "coordinates": "Natural gating, matched native multiset, offsets, topic turn multiset, and neutral suffix checked per ordering pair."
+}

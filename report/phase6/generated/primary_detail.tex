@@ -1,0 +1,16 @@
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}YYYYY@{}}\toprule
+\textbf{Subject} & \textbf{Test} & \textbf{Raw p} & \textbf{Holm p} & \textbf{Decision} \\ \midrule
+Qwen & H1 & 0.00029 & 0.00087 & Supported \\
+Qwen & H2 & 0.4300 & 0.7539 & Unsupported \\
+Phi & H1 & 1.05e-06 & 4.19e-06 & Supported \\
+Phi & H2 & 0.3770 & 0.7539 & Unsupported \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}llYlr@{}}\toprule
+\textbf{Subject} & \textbf{Graph vs.} & \textbf{Paired gain (pp) [95\% CI]} & \textbf{Wins / losses / ties} & \textbf{Component p} \\ \midrule
+Qwen & baseline & 1.3 [-5.7, 8.2] & 17/15/126 & 0.4300 \\
+Qwen & null & 1.3 [-5.1, 7.6] & 15/13/130 & 0.4253 \\
+Phi & baseline & 1.4 [-2.7, 5.4] & 6/4/138 & 0.3770 \\
+Phi & null & 2.0 [-2.0, 6.1] & 6/3/139 & 0.2539 \\
+\bottomrule\end{tabularx}}
+\par\vspace{.35em}
