@@ -452,3 +452,7 @@ The first 64 assigned Phi core families have both raw probability files and prot
 ### Complete acquisition on both subjects
 
 Both checkpoints completed all 260 assigned four-history core families, eight matched within-topic controls, twelve new-word extension families and the independent U004 repeat. No family was replaced. Phi’s U004 maximum absolute discrepancy was 1.9735892e-05 under alternate packing and 1.9958085e-06 under direct teacher forcing, below the 0.0003 gate. All registered raw files and acquisition records were checked by identifier and lane. Both the masked scoring pass and the independent replay follow the complete roster.
+
+### Four prospective decisions and independent replay
+
+Qwen recovered endpoint-disjoint order in 158/260 eligible families (60.77%, family-bootstrap 95% interval 54.62–66.54%, Holm p = 0.00092979). Phi recovered 159/240 (66.25%, 60.00–72.08%, Holm p = 0.00000107263). Both exceeded the preregistered 55% practical threshold. The population-minus-matched and population-minus-word mean cosines were −0.13096 and −0.11630 on Qwen, and −0.11017 and −0.09807 on Phi. Every paired interval excluded zero in favor of the competitor. The H2 conjunction and its adjusted p were 1 on both models. Independent contractions reproduced all family decisions within 3.89e-16 maximum absolute cosine error. Twenty Phi families missed the natural factual gate. All 260 were retained in the supplied-answer analysis.
