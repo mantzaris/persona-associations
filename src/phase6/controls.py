@@ -41,24 +41,24 @@ def run_one(m):
         y = measured.flip(1)[:, :, ref["parts"][:, 1]]
         if allow is None:
             return accuracy(measurements(x, y)["margin"], fit["floors"][key])
-        # Recompute the operator per family so excluded cues contribute on neither side.
-        w = (
-            ref["W_" + method][None]
-            * allow[:, None, :]
-            .expand(-1, len(ref["parts"]), -1)
-            .gather(2, ref["parts"][:, 0].expand(len(delta), -1, -1))[:, :, None, :]
-        )
-        w = w / w.sum(-1, keepdim=True).clamp_min(1e-25)
-        pred = (
-            torch.einsum("fpts,frpsk->frptk", w, delta[:, :, ref["parts"][:, 0]] / sg)
-            * tg
-            * fit["scales"][key]
-        )
-        valid = allow[:, ref["parts"][:, 1]][:, None, :, :, None]
-        score = (pred * y * valid).sum((1, 2, 3, 4)) / (valid.sum((1, 2, 3, 4)) * 2 * n).clamp_min(
-            1
-        )
-        return accuracy(score, fit["floors"][key])
+        # Refit the fixed transport rule on the allowed sources in each partition. This
+        # preserves the scale of harmonic and signed regression coefficients alike.
+        amp = (ref["a"] + 1e-4).pow(0.25) if mode == "neutral_gain" else torch.ones_like(ref["a"])
+        family_scores = []
+        for f, allowed in enumerate(allow):
+            total = delta.new_zeros(())
+            count = 0
+            for source, target in ref["parts"]:
+                src = source[allowed[source]]
+                tar = target[allowed[target]]
+                count += 2 * len(tar) * n
+                if not len(src) or not len(tar):
+                    continue
+                op = weights(method, ref, (src, tar))
+                forecast = (op @ (delta[f][:, src] / amp[src])) * amp[tar] * fit["scales"][key]
+                total += (forecast * measured[f].flip(0)[:, tar]).sum()
+            family_scores.append(total / max(1, count))
+        return accuracy(torch.stack(family_scores), fit["floors"][key])
 
     lit = txt["literal"][[f["index"] for f in fs]]
     sim = txt["similarity"][[f["index"] for f in fs]]

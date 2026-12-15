@@ -127,8 +127,12 @@ for m, obj in main.items():
 for section in ("Withheld", "community", "Reproducibility", "References", "H2", "Phase 5"):
     assert section.lower() in reported.lower(), section
 references = [r["url"] for r in json.loads((root / "data/phase6/literature.json").read_text())]
-urls = subprocess.check_output(["pdfinfo", "-url", str(folder / "Phase_6_Experimental_Report.pdf")], text=True)
-assert len(references) == len(set(references)) and all(url in urls for url in references), [u for u in references if u not in urls]
+urls = subprocess.check_output(
+    ["pdfinfo", "-url", str(folder / "Phase_6_Experimental_Report.pdf")], text=True
+)
+assert len(references) == len(set(references)) and all(url in urls for url in references), [
+    u for u in references if u not in urls
+]
 atlas = texts["Phase_6_Network_Atlas"]
 assert all(s in atlas.lower() for s in ("banana", "memory", "river", "chef", "piano", "gephi"))
 case_count = 0

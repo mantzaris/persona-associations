@@ -84,8 +84,8 @@ Expansion and Cauchy--Schwarz prove the bound. An unknown completion of two row 
 
 \page{Preregistration}{What could count as a topology result}
 \panel{Graph family}{Candidates include target-to-source and reverse links, two-hop propagation, a resolvent, regularized harmonic interpolation, and same-community prediction. A weak or empty row in normalized averaging receives the uniform distribution across the available sources. Harmonic interpolation uses a positive diagonal ridge.}
-\panel{Competitors}{The equally calibrated non-network panel includes zero, destination mean, source plus destination effects, random neighbors, MiniLM embeddings, neutral response-profile similarity, ridge and rank-eight prediction, and supervised cross-wording variants. Each candidate gets one nonnegative development-only least-squares multiplier and both coordinate scalings. Recovery, then squared error, then fixed lexical order choose the validation winner.}
-\panel{Weighted null}{The 24 shuffled positive off-diagonal matrices are iteratively scaled to the original incoming and outgoing strengths. Diagonal support and density are preserved. Rebalancing can change the exact weight histogram. A joint row/column label permutation preserves the histogram exactly and scrambles concept identity. The strongest validation-selected null competitor enters H2.}
+\panel{Competitors}{The equally calibrated non-network panel includes zero, destination mean, source plus destination effects, random neighbors, MiniLM embeddings, neutral response-profile similarity, ridge and rank-eight prediction, and supervised cross-wording variants. The first validation panel motivated one additional graph-prior ridge and equally supervised uniform, semantic and profile priors. Each candidate gets one nonnegative development-only least-squares multiplier and both coordinate scalings. Recovery, then squared error, then fixed lexical order choose the validation winner.}
+\panel{Weighted null}{The 24 shuffled positive off-diagonal matrices are iteratively scaled to the original incoming and outgoing strengths. Diagonal support and density are preserved. Rebalancing can change the exact weight histogram. A joint row/column label permutation preserves the histogram exactly and scrambles concept identity. The strongest validation-selected null competitor enters H2. The neutral gain factors always use the genuine reference, including for the nulls and non-network comparators. This holds response-specific calibration available while testing whether the links between cue nodes add predictive information.}
 \result{development}
 \panel{Decision rule}{H1 gives a family half credit for a numerical tie and uses the exact conditional sign tail on nonties. H2 tests two paired differences separately. Conditional on their absolute twice-scores, enumerate the signs and use the larger one-sided probability for their conjunction. Holm step-down controls the four primary decisions at 0.05. Each model requires at least 100 eligible families. H1 also requires 60\% accuracy. H2 requires at least a three-percentage-point gain against each comparator. Intervals resample entire families 10,000 times.}
 \result{power}
@@ -99,7 +99,7 @@ Expansion and Cauchy--Schwarz prove the bound. An unknown completion of two row 
 \result{operator_controls}
 \captext{Each transport rule uses the coordinate system selected on validation. Its two controls use that same rule and coordinate system with their own development-fitted multiplier and numerical floor. Positive paired differences favor the genuine concept positions. Brackets give descriptive 95\% whole-family intervals.}
 \subsection*{Direction, aggregation and topology}
-Forward propagation weights an observed cue by the probability that the target cue names it. Reverse propagation follows the opposite directed association. The two-hop and diffusion operators retain direction through intermediate nodes. Harmonic interpolation symmetrizes the two directions before solving its regularized boundary problem. The within-community observer averages available sources from the same neutral community. The final mixture gives equal weight to a forward neighborhood and the global mean.
+Forward propagation weights an observed cue by the probability that the target cue names it. Reverse propagation follows the opposite directed association. The two-hop and diffusion operators retain direction through intermediate nodes. Harmonic interpolation symmetrizes the two directions before solving its regularized boundary problem. The within-community observer averages available sources from the same neutral community. The local/global mixture gives equal weight to a forward neighborhood and the global mean. The graph-prior ridge rule shrinks independently fitted cross-wording coefficients toward the genuine forward links using the same penalty as ordinary cross-wording ridge. It also competes with equally supervised uniform, semantic and response-profile priors.
 \smalltext{The H2 decision uses the strongest separately selected null and strongest non-network comparator. These additional matched comparisons distinguish changes associated with a particular transport rule, including effects lost when concept names are permuted.}
 
 \page{Primary results}{Magnitude, orientation and uncertainty}
@@ -141,9 +141,19 @@ The participation coefficient is one minus the sum of squared community shares o
 \page{Sampled words}{How much can an ordinary observer recover?}
 Exact probabilities give potentially tiny signed differences high resolution. In the response-sampling study, independent words fall either in the declared square or in an explicit outside category. Each simulated budget uses 16 repetitions on the first 32 assigned evaluation families. Unrestricted model sampling separately validates the aggregate named event mass in preassigned rows. The multinomial cannot test unmeasured semantic relationships.
 \result{sampling}
-\subsection*{One target history}
+\subsection*{Reliability of sampled community flow}
+\result{sampled_flows}
+\captext{Each raw edge or block cosine compares independent rewrites using the same simulated word draws. The matched comparison averages twelve permutations of the neutral community labels within strength quartiles, preserving group sizes. A zero change vector has cosine score zero.}
+
+\page{Finite observation}{Identifying one anonymous history}
 A labeled pair from one wording provides independent references. The decoder receives a single anonymous network from the other wording. Four query scores are computed one at a time before averaging within family. Each graph version maps neutral-centered reference rows from \(S\) to \(T\). The vector version compares the available same-cue coordinates. This gives the vector method access to more directly comparable measurements.
 \result{single}
+\subsection*{Access to exact probabilities}
+\result{single_rules}
+\captext{The method and coordinate scale were selected on the independent paired validation task. Intervals resample whole topic families.}
+\subsection*{Access to independent samples}
+\result{single_budgets}
+\captext{Both observers use four neutral-prior pseudo-observations per cue. Each labeled reference is independently sampled. Earlier Phase 5 single-history scores used a different vocabulary and observer. The matched comparisons above quantify the contribution of each decoder under the current instrument.}
 
 \page{Control experiments}{Text explanations and architecture transfer}
 A privileged predictor sees the six topical exchanges. Features include recency-weighted literal counts, semantic embeddings projected into 32 coordinates, positional token counts and similarities of consecutive messages. A ridge fit on development families predicts the full square-root change. Its output is tested against independent behavior. A restriction removes literally mentioned and more topic-proximal cues on both sides. Named response coordinates remain in the outcome.

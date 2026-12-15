@@ -144,6 +144,11 @@ def run(args, device):
     tt = tensor([1], torch.long)
     harmonic = weights("harmonic", {"a": small}, (ss, tt))
     assert torch.allclose(harmonic, tensor([[2.0, 1.0]]) / (3 + 0.05 * small.sum(1).mean()))
+    fixture_ref = {"a": small, "cov": eye(3), "cross_cov": torch.zeros_like(small)}
+    directed_prior = weights("out", fixture_ref, (ss, tt))
+    learned = weights("graph_ridge", fixture_ref, (ss, tt))
+    assert torch.allclose(learned, directed_prior * (0.1 / 1.1))
+    assert torch.equal(weights("crossridge", fixture_ref, (ss, tt)), torch.zeros_like(learned))
     partial = weights("harmonic", {"a": small}, (ss[:1], ss[1:]))
     ridge = 0.05 * small.sum(1).mean()
     assert torch.allclose(partial, 2 / ((3 + ridge) * (1 + ridge) - 1))
@@ -168,6 +173,7 @@ def run(args, device):
             max_triple_identity_error=float((dot - expanded).abs().max()),
             missing_completion_bounds=len(missing),
             harmonic_closed_form=True,
+            supervised_graph_prior_closed_form=True,
             unknown_intermediate_closed_form=True,
             geodesic_betweenness=geodesic.tolist(),
             rank_deficiency_example=True,

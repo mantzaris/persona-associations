@@ -25,6 +25,7 @@ def inputs():
         "results/ada_associations_v6/theory.json",
         "results/ada_associations_v6/provenance.json",
         "results/ada_associations_v6/observer_fixtures.json",
+        "results/ada_associations_v6/development_initial_menu.json",
     ]
     paths = {p for pat in patterns for p in ROOT.glob(pat) if p.is_file()}
     primary_modules = (
@@ -95,7 +96,12 @@ def run(args, device):
         assert [
             f["index"] for f in read(DATA / "families.json") if f["split"] == "evaluation"
         ] == list(range(32, 192))
+        initial = read(OUT / "development_initial_menu.json")["models"]
         for m in CFG["models"]:
+            updated = read(OUT / "calibration" / (m + ".json"))
+            assert len(updated["rows"]) == 2 * (len(OTHER) + 3 * len(GRAPH))
+            unchanged = {r["key"]: r for r in updated["rows"]}
+            assert all(unchanged[r["key"]] == r for r in initial[m]["rows"])
             for n in (
                 "calibration/" + m + ".json",
                 "calibration/" + m + ".npz",

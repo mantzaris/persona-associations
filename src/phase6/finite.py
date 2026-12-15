@@ -57,6 +57,22 @@ def ranks(x):
     ).double() / 2
 
 
+def flow_reliability(law, memberships):
+    """Compare signed AB-minus-BA flow changes between independent writers on identical draws."""
+    f, _, n, _ = law.shape
+    p = law.reshape(f, 2, 2, n, n)
+    d = p[:, :, 0] - p[:, :, 1]
+    edge = (unit(d[:, 0].flatten(1)) * unit(d[:, 1].flatten(1))).sum(-1)
+    flow = torch.einsum("gic,frij,gjk->frgck", memberships, d, memberships)
+    cos = (unit(flow[:, 0].flatten(-2)) * unit(flow[:, 1].flatten(-2))).sum(-1)
+    return {
+        "sampled_edge_cosine": edge,
+        "sampled_flow_cosine": cos[:, 0],
+        "sampled_flow_minus_edge": cos[:, 0] - edge,
+        "sampled_flow_minus_matched": cos[:, 0] - cos[:, 1:].mean(1),
+    }
+
+
 def run_one(model):
     fs, all_laws, eligible = load_cohort(model, "evaluation")
     ref = load_arrays(OUT / "calibration" / (model + ".npz"))
@@ -71,6 +87,8 @@ def run_one(model):
         graph_single=estimate(s1),
         vector_single=estimate(v1),
         non_network_single=estimate(non),
+        graph_minus_vector=estimate(s1 - v1),
+        graph_minus_non_network=estimate(s1 - non),
     )
     direct["other_single_observers"] = {}
     for typ in ("community", "diffusion", "uniform"):
@@ -89,6 +107,17 @@ def run_one(model):
     truth = ranks(laws)
     group = ref["comm"]
     full_flow = block_mean(laws, group)
+    neutral_no_self = no_self(neutral)
+    strength_order = (neutral_no_self.sum(0) + neutral_no_self.sum(1)).argsort()
+    groups = [group]
+    shuffle = generator(822)
+    for _ in range(12):
+        control = group.clone()
+        for ix in strength_order.chunk(4):
+            control[ix] = group[ix[torch.randperm(len(ix), device=GPU, generator=shuffle)]]
+        groups.append(control)
+    memberships = torch.nn.functional.one_hot(torch.stack(groups), int(group.max()) + 1).double()
+    memberships = memberships / memberships.sum(1, keepdim=True).clamp_min(1)
     budgets = (1, 4, 16, 64, 256)
     results = {}
     g = generator(829)
@@ -119,6 +148,8 @@ def run_one(model):
                     flow_mse=(block_mean(law, group) - full_flow).square().mean((1, 2, 3)),
                     edge_rank=correlation(ranks(law), truth).mean((1, 2)),
                 )
+                if not reg:
+                    metrics.update(flow_reliability(law, memberships))
                 if rep == 0:
                     scores = []
                     for i in range(len(law)):
@@ -144,6 +175,7 @@ def run_one(model):
         assigned_sampling_families=32,
         natural_sampling_families=len(laws),
         monte_carlo_repeats=16,
+        matched_partitions_for_sampled_flows=12,
         budgets=results,
         simulation="Independent exact draws from the named complete-event probabilities plus a single unmeasured category.",
     )

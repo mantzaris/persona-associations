@@ -188,6 +188,18 @@ def weights(method, ref, part, topology=None, group=None):
         v = torch.stack((row, col, ent), 1)
         v = (v - v.mean(0)) / v.std(0).clamp_min(1e-12)
         return normalized((-torch.cdist(v[t], v[s]).square() / 2).exp())
+    priors = {
+        "graph_ridge": "out",
+        "uniform_ridge": "uniform",
+        "semantic_ridge": "semantic",
+        "profile_ridge": "profile",
+    }
+    if method in priors:
+        prior = weights(priors[method], ref, part, topology, group)
+        cov = ref["cov"]
+        ridge = 0.1 * cov.diag().mean().clamp_min(1e-24)
+        rhs = ref["cross_cov"][t][:, s] + ridge * prior
+        return torch.linalg.solve(cov[s][:, s] + ridge * eye(len(s)), rhs.T).T
     if method in ("ridge", "lowrank", "crossridge", "crosslowrank"):
         c = ref["cov"]
         response = ref["cross_cov"] if method.startswith("cross") else c
@@ -202,7 +214,7 @@ def weights(method, ref, part, topology=None, group=None):
     raise ValueError(method)
 
 
-GRAPH = ("out", "in", "two", "diffusion", "harmonic", "community", "blend")
+GRAPH = ("out", "in", "two", "diffusion", "harmonic", "community", "blend", "graph_ridge")
 OTHER = (
     "zero",
     "uniform",
@@ -217,6 +229,9 @@ OTHER = (
     "semantic_blend",
     "profile_blend",
     "nuisance",
+    "uniform_ridge",
+    "semantic_ridge",
+    "profile_ridge",
 )
 
 

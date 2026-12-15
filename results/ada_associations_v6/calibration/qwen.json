@@ -47,6 +47,12 @@
     "null_blend.neutral_gain": 0.04633532287790075,
     "label_blend.raw": 0.0,
     "label_blend.neutral_gain": 0.0,
+    "graph_ridge.raw": 0.8070626111750699,
+    "graph_ridge.neutral_gain": 0.4982114861405409,
+    "null_graph_ridge.raw": 1.1252536719318509,
+    "null_graph_ridge.neutral_gain": 0.7085681374410858,
+    "label_graph_ridge.raw": 0.8249897827786309,
+    "label_graph_ridge.neutral_gain": 0.7093927412200909,
     "zero.raw": 0.0,
     "zero.neutral_gain": 0.0,
     "uniform.raw": 0.0,
@@ -72,7 +78,13 @@
     "profile_blend.raw": 0.0,
     "profile_blend.neutral_gain": 0.0,
     "nuisance.raw": 0.019342660338534823,
-    "nuisance.neutral_gain": 0.04162489618240001
+    "nuisance.neutral_gain": 0.04162489618240001,
+    "uniform_ridge.raw": 1.1651577725955506,
+    "uniform_ridge.neutral_gain": 0.71026674775486,
+    "semantic_ridge.raw": 1.0538533644566723,
+    "semantic_ridge.neutral_gain": 0.7146500404380983,
+    "profile_ridge.raw": 0.9253014048594745,
+    "profile_ridge.neutral_gain": 0.6023998105621187
   },
   "floors": {
     "out.raw": 2.106931980884857e-12,
@@ -117,6 +129,12 @@
     "null_blend.neutral_gain": 2.2018229674278264e-12,
     "label_blend.raw": 1e-12,
     "label_blend.neutral_gain": 1e-12,
+    "graph_ridge.raw": 1.927188147240566e-10,
+    "graph_ridge.neutral_gain": 2.1229649778611303e-10,
+    "null_graph_ridge.raw": 1.2683038193915052e-10,
+    "null_graph_ridge.neutral_gain": 9.037549183506071e-11,
+    "label_graph_ridge.raw": 9.786054573115214e-11,
+    "label_graph_ridge.neutral_gain": 9.177814055075821e-11,
     "zero.raw": 1e-12,
     "zero.neutral_gain": 1e-12,
     "uniform.raw": 1e-12,
@@ -142,7 +160,13 @@
     "profile_blend.raw": 1e-12,
     "profile_blend.neutral_gain": 1e-12,
     "nuisance.raw": 1e-12,
-    "nuisance.neutral_gain": 2.3353473339224194e-12
+    "nuisance.neutral_gain": 2.3353473339224194e-12,
+    "uniform_ridge.raw": 1.3168360395694338e-10,
+    "uniform_ridge.neutral_gain": 9.614382689653119e-11,
+    "semantic_ridge.raw": 1.4015560867626757e-10,
+    "semantic_ridge.neutral_gain": 1.437093999319606e-10,
+    "profile_ridge.raw": 1.1463366677855592e-10,
+    "profile_ridge.neutral_gain": 1.2850196160297156e-10
   },
   "rows": [
     {
@@ -524,6 +548,60 @@
       "validation_cosine": 0.0
     },
     {
+      "key": "graph_ridge.raw",
+      "train_scale": 0.8070626111750699,
+      "tie_limit": 1.927188147240566e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.7333333333333333,
+      "validation_mse": 3.1343116041653684e-05,
+      "validation_cosine": 0.046932391852433544
+    },
+    {
+      "key": "graph_ridge.neutral_gain",
+      "train_scale": 0.4982114861405409,
+      "tie_limit": 2.1229649778611303e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.6,
+      "validation_mse": 3.1521690123234166e-05,
+      "validation_cosine": 0.03732720048201141
+    },
+    {
+      "key": "null_graph_ridge.raw",
+      "train_scale": 1.1252536719318509,
+      "tie_limit": 1.2683038193915052e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.6666666666666666,
+      "validation_mse": 3.1413822231471195e-05,
+      "validation_cosine": 0.048520256664417574
+    },
+    {
+      "key": "null_graph_ridge.neutral_gain",
+      "train_scale": 0.7085681374410858,
+      "tie_limit": 9.037549183506071e-11,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.7333333333333333,
+      "validation_mse": 3.145509611217974e-05,
+      "validation_cosine": 0.04093709107686282
+    },
+    {
+      "key": "label_graph_ridge.raw",
+      "train_scale": 0.8249897827786309,
+      "tie_limit": 9.786054573115214e-11,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.6666666666666666,
+      "validation_mse": 3.135948753146484e-05,
+      "validation_cosine": 0.04444368111946198
+    },
+    {
+      "key": "label_graph_ridge.neutral_gain",
+      "train_scale": 0.7093927412200909,
+      "tie_limit": 9.177814055075821e-11,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.7333333333333333,
+      "validation_mse": 3.139211579051889e-05,
+      "validation_cosine": 0.04440166586858615
+    },
+    {
       "key": "zero.raw",
       "train_scale": 0.0,
       "tie_limit": 1e-12,
@@ -756,6 +834,60 @@
       "validation_accuracy": 0.6666666666666666,
       "validation_mse": 3.119933152485702e-05,
       "validation_cosine": 0.056624796229368134
+    },
+    {
+      "key": "uniform_ridge.raw",
+      "train_scale": 1.1651577725955506,
+      "tie_limit": 1.3168360395694338e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.6666666666666666,
+      "validation_mse": 3.142009355052557e-05,
+      "validation_cosine": 0.04937754446329023
+    },
+    {
+      "key": "uniform_ridge.neutral_gain",
+      "train_scale": 0.71026674775486,
+      "tie_limit": 9.614382689653119e-11,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.7333333333333333,
+      "validation_mse": 3.1455249071352074e-05,
+      "validation_cosine": 0.04141488835381495
+    },
+    {
+      "key": "semantic_ridge.raw",
+      "train_scale": 1.0538533644566723,
+      "tie_limit": 1.4015560867626757e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.8,
+      "validation_mse": 3.136757979271736e-05,
+      "validation_cosine": 0.05156543495627558
+    },
+    {
+      "key": "semantic_ridge.neutral_gain",
+      "train_scale": 0.7146500404380983,
+      "tie_limit": 1.437093999319606e-10,
+      "development_accuracy": 1.0,
+      "validation_accuracy": 0.7333333333333333,
+      "validation_mse": 3.144542524164939e-05,
+      "validation_cosine": 0.042933141828616815
+    },
+    {
+      "key": "profile_ridge.raw",
+      "train_scale": 0.9253014048594745,
+      "tie_limit": 1.1463366677855592e-10,
+      "development_accuracy": 0.9375,
+      "validation_accuracy": 0.8,
+      "validation_mse": 3.125842897507559e-05,
+      "validation_cosine": 0.05930987564503821
+    },
+    {
+      "key": "profile_ridge.neutral_gain",
+      "train_scale": 0.6023998105621187,
+      "tie_limit": 1.2850196160297156e-10,
+      "development_accuracy": 1.0,
+      "validation_accuracy": 0.8,
+      "validation_mse": 3.1298734373068315e-05,
+      "validation_cosine": 0.055236838885506484
     }
   ],
   "validation_power": {

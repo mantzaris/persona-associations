@@ -126,7 +126,7 @@ def complete(d, incremental):
                 + pct(bridge(m)["accuracy"])
                 + " with 16 offered bridge probes and "
                 + pct(fin[m]["budgets"]["256"]["neighbor_regularized"]["graph_accuracy"])
-                + " with 256 smoothed draws per cue and history; the paired gain from neighbor smoothing over neutral smoothing was "
+                + " with 256 smoothed draws per cue and history. The paired gain from neighbor smoothing over neutral smoothing was "
                 + effect(
                     fin[m]["budgets"]["256"]["neighbor_regularized"]["gain_vs_neutral_smoothing"]
                 )

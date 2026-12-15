@@ -25,6 +25,9 @@ def populate(d):
     time_words = ""
     sm = []
     si = []
+    sample_flows = []
+    single_rules = []
+    single_budgets = []
     val = ""
     tx = []
     tr = []
@@ -115,6 +118,19 @@ def populate(d):
         fv = finite[m]
         for budget in (1, 4, 16, 64, 256):
             z = fv["budgets"][str(budget)]
+            if budget in (1, 16, 256):
+                raw = z["empirical"]
+                prior = z["neutral_prior"]
+                sample_flows.append(
+                    [
+                        name,
+                        budget,
+                        mean(raw["sampled_edge_cosine"]),
+                        mean(raw["sampled_flow_cosine"]),
+                        ci(raw["sampled_flow_minus_matched"]),
+                        ci(prior["sampled_flow_minus_matched"]),
+                    ]
+                )
             sm.append(
                 [
                     name,
@@ -131,6 +147,21 @@ def populate(d):
             samp = read(OUT / "sampling" / m / (ident + ".json"))
             val += f"{name} {ident} {100 * samp['observed_captured']:.1f}% observed vs {100 * samp['expected_captured']:.1f}% expected (z {samp['independent_draw_z']:+.2f}). "
         single = fv["complete_observer"]
+        single_rules.append(
+            [
+                name,
+                "Selected graph",
+                effect(single["graph_single"]),
+                effect(single["graph_minus_vector"]),
+            ]
+        )
+        for key, v in single["other_single_observers"].items():
+            single_rules.append(
+                [name, lab(key), effect(v["accuracy"]), effect(v["difference_vs_vector"])]
+            )
+        for b in ("1", "16", "256"):
+            v = fv["budgets"][b]["neutral_prior"]
+            single_budgets.append([name, b, pct(v["graph_single"]), pct(v["vector_single"])])
         si.append(
             [
                 name,
@@ -299,11 +330,43 @@ def populate(d):
         ),
     )
     emit(
+        "sampled_flows",
+        table(
+            [
+                "Model",
+                "Draws",
+                "Edge cosine",
+                "Block cosine",
+                "Raw block − matched [95% CI]",
+                "Prior-smoothed block − matched [95% CI]",
+            ],
+            sample_flows,
+            "lrllYY",
+        ),
+    )
+    emit(
         "single",
         table(
             ["Model", "Graph single %", "Non-network single %", "Vector single %", "Paired graph"],
             si,
         ),
+    )
+    emit(
+        "single_rules",
+        table(
+            [
+                "Model",
+                "Single-query observer",
+                "Correct % [95% CI]",
+                "Paired gain over same-cue vector (pp)",
+            ],
+            single_rules,
+            "lYYY",
+        ),
+    )
+    emit(
+        "single_budgets",
+        table(["Model", "Draws per cue", "Graph single", "Same-cue vector single"], single_budgets),
     )
     text_stuff = ""
     for m in MODELS:

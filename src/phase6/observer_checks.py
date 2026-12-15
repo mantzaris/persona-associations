@@ -1,7 +1,7 @@
 """Exercise all candidate observers on neutral-derived fixtures before opening the cohort."""
 
 from .graph import *
-from .finite import observed_scores, single_history_costs
+from .finite import flow_reliability, observed_scores
 from .network_stats import roles
 from .robustness import reduced
 
@@ -48,6 +48,14 @@ def run(args, device):
             q.shape == (5,) and torch.isfinite(q).all() and q.min() >= 0 and q.max() <= 1
             for q in (paired, single, vec)
         ), key
+    members = torch.nn.functional.one_hot(ref["comm"], int(ref["comm"].max()) + 1).double()
+    members = members / members.sum(0, keepdim=True).clamp_min(1)
+    repeated = p[:, :2].repeat(1, 2, 1, 1)
+    flows = flow_reliability(repeated, torch.stack((members, members)))
+    assert torch.allclose(
+        flows["sampled_flow_cosine"], torch.ones_like(flows["sampled_flow_cosine"])
+    )
+    assert not flows["sampled_flow_minus_matched"].abs().any()
     from .statistics import validation_power
 
     ones = torch.ones(4, device=GPU, dtype=torch.double)
@@ -66,6 +74,7 @@ def run(args, device):
             mock_families=5,
             poisoned_both_writers_for_all_operators=True,
             conjunction_power_extremes=[0, 1],
+            identical_flow_comparison=True,
             no_evaluation_data=True,
             null_audit=report,
             single_history_interface="two labeled references and exactly one target network",
