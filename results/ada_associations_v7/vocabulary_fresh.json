@@ -1,0 +1,399 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "rows": [
+    {
+      "model": "qwen",
+      "method": "block",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5833333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.8333333333333333
+      },
+      "conditional": 0.5833333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": 0.0264093322985699,
+        "lo": -0.004147931472220204,
+        "hi": 0.060049305802487865
+      },
+      "mse": 9.586772603516643e-05,
+      "energy": 1.3189206253977387e-06
+    },
+    {
+      "model": "qwen",
+      "method": "lowrank",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 1.0
+      },
+      "conditional": 0.75,
+      "cosine": {
+        "n": 12,
+        "mean": -0.001725483484632991,
+        "lo": -0.005377100843314171,
+        "hi": 0.000994010344646139
+      },
+      "mse": 9.534177191429566e-05,
+      "energy": 4.831336905894348e-17
+    },
+    {
+      "model": "qwen",
+      "method": "global",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5833333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.8333333333333333
+      },
+      "conditional": 0.5833333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": 0.023270083595095917,
+        "lo": -0.034086701022323564,
+        "hi": 0.07719075629207231
+      },
+      "mse": 9.530380054779135e-05,
+      "energy": 1.11491733516752e-08
+    },
+    {
+      "model": "qwen",
+      "method": "zero",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 12,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5,
+        "lo": 0.5,
+        "hi": 0.5
+      },
+      "conditional": null,
+      "cosine": {
+        "n": 12,
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "mse": 9.534177190062388e-05,
+      "energy": 0.0
+    },
+    {
+      "model": "qwen",
+      "method": "block",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5833333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.8333333333333333
+      },
+      "conditional": 0.5833333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": 0.030005013037725212,
+        "lo": -0.08949567493672665,
+        "hi": 0.15403434910042857
+      },
+      "mse": 9.516102580153842e-05,
+      "energy": 1.1674172033881492e-07
+    },
+    {
+      "model": "qwen",
+      "method": "lowrank",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 1.0
+      },
+      "conditional": 0.75,
+      "cosine": {
+        "n": 12,
+        "mean": -0.0016524068518033732,
+        "lo": -0.005198797157838228,
+        "hi": 0.0010182388291905427
+      },
+      "mse": 9.534177190220778e-05,
+      "energy": 5.666199481340416e-19
+    },
+    {
+      "model": "qwen",
+      "method": "global",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      },
+      "conditional": 0.41666666666666663,
+      "cosine": {
+        "n": 12,
+        "mean": -0.052816843678196224,
+        "lo": -0.25700605387218123,
+        "hi": 0.15612945150163296
+      },
+      "mse": 9.52996365387041e-05,
+      "energy": 3.301336009129322e-09
+    },
+    {
+      "model": "qwen",
+      "method": "zero",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 12,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5,
+        "lo": 0.5,
+        "hi": 0.5
+      },
+      "conditional": null,
+      "cosine": {
+        "n": 12,
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "mse": 9.534177190062388e-05,
+      "energy": 0.0
+    },
+    {
+      "model": "phi",
+      "method": "block",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      },
+      "conditional": 0.41666666666666663,
+      "cosine": {
+        "n": 12,
+        "mean": -0.015783232773057855,
+        "lo": -0.10704251261960922,
+        "hi": 0.07997107362867681
+      },
+      "mse": 5.257011750234908e-05,
+      "energy": 2.8492907140631293e-07
+    },
+    {
+      "model": "phi",
+      "method": "lowrank",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.3333333333333333,
+        "lo": 0.08333333333333333,
+        "hi": 0.5833333333333333
+      },
+      "conditional": 0.3333333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": -0.18729943669166152,
+        "lo": -0.3936534624560447,
+        "hi": 0.027579593501160828
+      },
+      "mse": 5.213365023662209e-05,
+      "energy": 3.738383418242377e-15
+    },
+    {
+      "model": "phi",
+      "method": "global",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.6666666666666666,
+        "lo": 0.41666666666666663,
+        "hi": 0.9166666666666666
+      },
+      "conditional": 0.6666666666666666,
+      "cosine": {
+        "n": 12,
+        "mean": 0.02673649817291899,
+        "lo": -0.05230485408233041,
+        "hi": 0.10206612625724154
+      },
+      "mse": 5.224935934271103e-05,
+      "energy": 3.6120309795390074e-08
+    },
+    {
+      "model": "phi",
+      "method": "zero",
+      "mode": "raw",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 12,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5,
+        "lo": 0.5,
+        "hi": 0.5
+      },
+      "conditional": null,
+      "cosine": {
+        "n": 12,
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "mse": 5.2133587873259326e-05,
+      "energy": 0.0
+    },
+    {
+      "model": "phi",
+      "method": "block",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      },
+      "conditional": 0.41666666666666663,
+      "cosine": {
+        "n": 12,
+        "mean": -0.02144612413022435,
+        "lo": -0.19953466516317653,
+        "hi": 0.1604575356348619
+      },
+      "mse": 5.251032221654732e-05,
+      "energy": 1.824834104166154e-07
+    },
+    {
+      "model": "phi",
+      "method": "lowrank",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5833333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.8333333333333333
+      },
+      "conditional": 0.5833333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": -0.006688292118092812,
+        "lo": -0.2904085283767138,
+        "hi": 0.26480396468400674
+      },
+      "mse": 5.213357481751947e-05,
+      "energy": 2.6587626159406533e-15
+    },
+    {
+      "model": "phi",
+      "method": "global",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 0,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5833333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.8333333333333333
+      },
+      "conditional": 0.5833333333333333,
+      "cosine": {
+        "n": 12,
+        "mean": 0.008376644784588372,
+        "lo": -0.1766895082493488,
+        "hi": 0.18322137963921256
+      },
+      "mse": 5.22650144424593e-05,
+      "energy": 2.3963108392517462e-08
+    },
+    {
+      "model": "phi",
+      "method": "zero",
+      "mode": "neutral_scaled",
+      "scale": 1.0,
+      "tolerance": 1e-09,
+      "n": 12,
+      "ties": 12,
+      "accuracy": {
+        "n": 12,
+        "mean": 0.5,
+        "lo": 0.5,
+        "hi": 0.5
+      },
+      "conditional": null,
+      "cosine": {
+        "n": 12,
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "mse": 5.2133587873259326e-05,
+      "energy": 0.0
+    }
+  ],
+  "interpretation": "Selected nested vocabularies, one shared neutral history per architecture. Only edges incident to established nodes are supplied for assigning new roles. The withheld new-to-new square supplies scores alone."
+}

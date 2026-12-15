@@ -1,0 +1,357 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "cohort": "fresh",
+  "lane": "same_cues",
+  "allocation": "Eight-role hard co-block encodes two three-bit assignments per word. The word selector encodes one six-bit response index per cue. Both use 384 shared bits and 64 dynamic float64 values per history. Both consume all 64 cue probes. The optional train-only probabilistic slope costs one scalar in either method.",
+  "fit": "The selector maximizes mean cross-wording square-root order cross-product for each cue on eligible historical training families. Its decoded prediction sets unselected measured coordinates to zero. The two projections are scored against the full independent target.",
+  "status": "Exploratory fixed-budget comparator specified during acquisition and before evaluation scoring.",
+  "models": {
+    "qwen": {
+      "training_families": 93,
+      "evaluated_families": 260,
+      "selected_response_indices": [
+        1,
+        0,
+        1,
+        1,
+        4,
+        6,
+        5,
+        2,
+        9,
+        10,
+        10,
+        9,
+        12,
+        14,
+        13,
+        13,
+        18,
+        16,
+        16,
+        17,
+        21,
+        17,
+        21,
+        20,
+        25,
+        29,
+        24,
+        26,
+        27,
+        24,
+        31,
+        30,
+        12,
+        32,
+        32,
+        36,
+        54,
+        36,
+        32,
+        38,
+        2,
+        42,
+        41,
+        44,
+        43,
+        47,
+        46,
+        40,
+        49,
+        50,
+        49,
+        54,
+        53,
+        36,
+        36,
+        52,
+        58,
+        56,
+        56,
+        63,
+        63,
+        60,
+        62,
+        60
+      ],
+      "self_associations": 5,
+      "methods": {
+        "word_coordinate": {
+          "n": 260,
+          "accuracy": 0.8846153846153847,
+          "ci": [
+            0.8461538461538463,
+            0.9230769230769231
+          ],
+          "ties": 0,
+          "conditional": 0.8846153846153847,
+          "energy": 1.7784528857836794e-05,
+          "cosine": 0.24750901772068398,
+          "mse": 3.646932381245677e-05,
+          "directional_scale": 1.0,
+          "tolerance": 1e-09,
+          "trained_logistic_slope": 12.0,
+          "logloss_bits": 0.3553261330218026,
+          "decoder_bits": 0.6446738669781974,
+          "decoder_bits_ci": [
+            0.5453616261727883,
+            0.7328073870146764
+          ],
+          "fano_bits": 0.4840530699925528,
+          "fano_ci": [
+            0.38061780532123657,
+            0.6087564363707445
+          ],
+          "paired_difference": -0.03461538461538462,
+          "difference_ci": [
+            -0.06538461538461539,
+            -0.007692307692307693
+          ],
+          "lower_one_sided": -0.057692307692307696,
+          "retained_excess": 0.9174311926605505,
+          "retention_ci": [
+            0.8474446558284332,
+            0.9818181818181819
+          ],
+          "shared_bits": 384,
+          "dynamic_coordinates": 64,
+          "dynamic_bytes": 512,
+          "cue_probes": 64
+        },
+        "co_dc_8": {
+          "n": 260,
+          "accuracy": 0.7384615384615385,
+          "ci": [
+            0.6846153846153846,
+            0.7923076923076924
+          ],
+          "ties": 0,
+          "conditional": 0.7384615384615385,
+          "energy": 7.097395758954777e-07,
+          "cosine": 0.04366313115452739,
+          "mse": 3.0163633546305867e-05,
+          "directional_scale": 1.0,
+          "tolerance": 1e-09,
+          "trained_logistic_slope": 12.0,
+          "logloss_bits": 0.7896963123645347,
+          "decoder_bits": 0.21030368763546525,
+          "decoder_bits_ci": [
+            0.1396176178128511,
+            0.27503258174222933
+          ],
+          "fano_bits": 0.17094093060033422,
+          "fano_ci": [
+            0.10070839885885952,
+            0.2629515474198929
+          ],
+          "paired_difference": -0.1807692307692308,
+          "difference_ci": [
+            -0.23846153846153847,
+            -0.12307692307692308
+          ],
+          "lower_one_sided": -0.23076923076923078,
+          "retained_excess": 0.5688073394495413,
+          "retention_ci": [
+            0.4414414414414414,
+            0.6981132075471699
+          ],
+          "shared_bits": 384,
+          "dynamic_coordinates": 64,
+          "dynamic_bytes": 512,
+          "cue_probes": 64
+        }
+      },
+      "coordinate_minus_coblock_accuracy": {
+        "n": 260,
+        "mean": 0.14615384615384616,
+        "lo": 0.08461538461538462,
+        "hi": 0.2076923076923077
+      },
+      "coordinate_minus_coblock_cosine": {
+        "n": 260,
+        "mean": 0.2038458865661566,
+        "lo": 0.18285308404917996,
+        "hi": 0.2247785052484314
+      }
+    },
+    "phi": {
+      "training_families": 86,
+      "evaluated_families": 240,
+      "selected_response_indices": [
+        1,
+        2,
+        40,
+        3,
+        6,
+        5,
+        4,
+        2,
+        12,
+        13,
+        24,
+        9,
+        12,
+        9,
+        13,
+        15,
+        18,
+        18,
+        19,
+        18,
+        21,
+        18,
+        18,
+        23,
+        29,
+        24,
+        27,
+        27,
+        26,
+        24,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        54,
+        37,
+        38,
+        39,
+        41,
+        42,
+        41,
+        47,
+        44,
+        45,
+        46,
+        45,
+        48,
+        50,
+        51,
+        51,
+        53,
+        36,
+        36,
+        55,
+        57,
+        57,
+        56,
+        63,
+        63,
+        61,
+        62,
+        60
+      ],
+      "self_associations": 23,
+      "methods": {
+        "word_coordinate": {
+          "n": 240,
+          "accuracy": 0.8375,
+          "ci": [
+            0.7875,
+            0.8833333333333333
+          ],
+          "ties": 0,
+          "conditional": 0.8375,
+          "energy": 8.10272886028191e-06,
+          "cosine": 0.23507766496299537,
+          "mse": 1.689215180084794e-05,
+          "directional_scale": 1.0,
+          "tolerance": 1e-09,
+          "trained_logistic_slope": 8.0,
+          "logloss_bits": 0.5219440800826407,
+          "decoder_bits": 0.4780559199173593,
+          "decoder_bits_ci": [
+            0.3702583520106042,
+            0.5756383751299956
+          ],
+          "fano_bits": 0.35974305631894954,
+          "fano_ci": [
+            0.2537656986345189,
+            0.48029721349569454
+          ],
+          "paired_difference": -0.05,
+          "difference_ci": [
+            -0.08333333333333333,
+            -0.020833333333333332
+          ],
+          "lower_one_sided": -0.075,
+          "retained_excess": 0.870967741935484,
+          "retention_ci": [
+            0.7872340425531916,
+            0.9504950495049507
+          ],
+          "shared_bits": 384,
+          "dynamic_coordinates": 64,
+          "dynamic_bytes": 512,
+          "cue_probes": 64
+        },
+        "co_dc_8": {
+          "n": 240,
+          "accuracy": 0.7333333333333333,
+          "ci": [
+            0.675,
+            0.7875
+          ],
+          "ties": 0,
+          "conditional": 0.7333333333333333,
+          "energy": 4.14224970384911e-07,
+          "cosine": 0.04309063603074518,
+          "mse": 1.4298296259938185e-05,
+          "directional_scale": 1.0,
+          "tolerance": 1e-09,
+          "trained_logistic_slope": 8.0,
+          "logloss_bits": 0.8271974064120998,
+          "decoder_bits": 0.17280259358790018,
+          "decoder_bits_ci": [
+            0.12761100620743812,
+            0.21720248921829632
+          ],
+          "fano_bits": 0.16335925805883278,
+          "fano_ci": [
+            0.09026387746883391,
+            0.2537656986345189
+          ],
+          "paired_difference": -0.15416666666666667,
+          "difference_ci": [
+            -0.2125,
+            -0.1
+          ],
+          "lower_one_sided": -0.2,
+          "retained_excess": 0.6021505376344085,
+          "retention_ci": [
+            0.4623655913978496,
+            0.7368421052631577
+          ],
+          "shared_bits": 384,
+          "dynamic_coordinates": 64,
+          "dynamic_bytes": 512,
+          "cue_probes": 64
+        }
+      },
+      "coordinate_minus_coblock_accuracy": {
+        "n": 240,
+        "mean": 0.10416666666666667,
+        "lo": 0.041666666666666664,
+        "hi": 0.16666666666666666
+      },
+      "coordinate_minus_coblock_cosine": {
+        "n": 240,
+        "mean": 0.1919870289322502,
+        "lo": 0.16768182602893053,
+        "hi": 0.2159792339701676
+      }
+    }
+  }
+}
