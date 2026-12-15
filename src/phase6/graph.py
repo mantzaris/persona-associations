@@ -122,18 +122,28 @@ def weights(method,ref,part,topology=None,group=None):
     if method=="random":
         kernel=torch.rand(n,n,device=GPU,generator=generator(713),dtype=a.dtype)
         return top_kernel(kernel[t][:,s])
-    if method in ("ridge","lowrank"):
+    if method=="marginal":
+        row=a.sum(1); col=a.sum(0)
+        law=torch.cat((a,(1-row)[:,None].clamp_min(0)),1)
+        ent=-torch.special.xlogy(law,law).sum(1)
+        v=torch.stack((row,col,ent),1)
+        v=(v-v.mean(0))/v.std(0).clamp_min(1e-12)
+        return normalized((-torch.cdist(v[t],v[s]).square()/2).exp())
+    if method in ("ridge","lowrank","crossridge","crosslowrank"):
         c=ref["cov"]
-        if method=="lowrank":
+        response=ref["cross_cov"] if method.startswith("cross") else c
+        if method.endswith("lowrank"):
             vals,vec=torch.linalg.eigh(c);rank=min(8,n)
-            c=(vec[:,-rank:]*vals[-rank:].clamp_min(0))@vec[:,-rank:].T
+            basis=vec[:,-rank:]
+            c=(basis*vals[-rank:].clamp_min(0))@basis.T
+            response=(response@basis)@basis.T
         scale=.1*c.diag().mean().clamp_min(1e-24)
-        return torch.linalg.solve(c[s][:,s]+scale*eye(len(s)),c[s][:,t]).T
+        return torch.linalg.solve(c[s][:,s]+scale*eye(len(s)),response[t][:,s].T).T
     raise ValueError(method)
 
 
 GRAPH=("out","in","two","diffusion","harmonic","community")
-OTHER=("zero","uniform","semantic","profile","random","ridge","lowrank")
+OTHER=("zero","uniform","marginal","semantic","profile","random","ridge","lowrank","crossridge","crosslowrank")
 
 
 def make_operators(ref,parts,nulls,permuted):
@@ -148,12 +158,18 @@ def make_operators(ref,parts,nulls,permuted):
     return ops
 
 
-def source_prediction(source,op,source_gain,target_gain):
+def source_prediction(source,op,source_gain,target_gain,marginal=False):
     """Only observed rows and fixed reference-derived tensors enter this boundary.
 
     source is family × direction × partition × observed cue × response.
     """
-    return torch.einsum("pts,frpsk->frptk",op,source/source_gain)*target_gain
+    standardized=source/source_gain
+    if marginal:
+        row=standardized.mean(-1,keepdim=True)
+        column=standardized.mean(-2,keepdim=True)
+        level=torch.einsum("pts,frpsk->frptk",op,row)
+        return (column+level-row.mean(-2,keepdim=True))*target_gain
+    return torch.einsum("pts,frpsk->frptk",op,standardized)*target_gain
 
 
 def gains(a,parts,mode):

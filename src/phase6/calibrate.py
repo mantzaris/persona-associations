@@ -13,7 +13,8 @@ def build(model):
     cov=torch.einsum("frik,frjk->ij",d[ed],d[ed])/(max(int(ed.sum()),1)*2*n)
     assert ed.any() and ev.any()
     comm=communities(a,8,"directed",315)
-    ref=dict(a=a,emb=emb,cov=cov,comm=comm)
+    cross_cov=torch.einsum("frik,frjk->ij",d[ed].flip(1),d[ed])/(int(ed.sum())*2*n)
+    ref=dict(a=a,emb=emb,cov=cov,cross_cov=cross_cov,comm=comm)
     nulls,report=balanced_nulls(a)
     rank=torch.randperm(n,generator=generator(473),device=GPU)
     perm=a[rank][:,rank]
@@ -26,14 +27,14 @@ def build(model):
         for mode in ("raw","neutral_gain"):
             name=k+"."+mode
             sg,tg=gains(a,parts,mode)
-            x=source_prediction(sx,op,sg,tg)
+            x=source_prediction(sx,op,sg,tg,k=='marginal')
             met=measurements(x,ty)
             scale=float((met["margin"][ed].sum()/met["energy"][ed].sum().clamp_min(1e-30)).clamp(0,10))
             scales[name]=scale
-            sensitivity=measurements(source_prediction(ax,op,sg,tg)*scale,alt)["margin"]
+            sensitivity=measurements(source_prediction(ax,op,sg,tg,k=='marginal')*scale,alt)["margin"]
             tol=max(1e-12,4*float((met["margin"][:1]*scale-sensitivity).abs().max()))
             floors[name]=tol
-            valid=measurements(source_prediction(vx,op,sg,tg)*scale,vy)
+            valid=measurements(source_prediction(vx,op,sg,tg,k=='marginal')*scale,vy)
             va=accuracy(valid["margin"][ev],tol)
             rows.append(dict(key=name,train_scale=scale,tie_limit=tol,development_accuracy=float(accuracy(met["margin"][ed]*scale,tol).mean()),
                              validation_accuracy=float(va.mean()),validation_mse=float(valid["mse"][ev].mean()),

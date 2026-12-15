@@ -16,7 +16,7 @@ def evaluate(model,fs,laws,only=None):
     for name in only or fit["scales"]:
         method,mode=name.split(".")
         sg,tg=gains(ref["a"],parts,mode)
-        pred=source_prediction(source,ref["W_"+method],sg,tg)*fit["scales"][name]
+        pred=source_prediction(source,ref["W_"+method],sg,tg,method=='marginal')*fit["scales"][name]
         blind=measurements(pred,observed)["margin"]
         m=measurements(pred,target)
         assert torch.allclose(blind*hidden,m["margin"],rtol=0,atol=1e-18)

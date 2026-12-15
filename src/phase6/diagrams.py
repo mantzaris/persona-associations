@@ -1,0 +1,156 @@
+"""Fixed-coordinate scientific plates from the measured networks and frozen predictions."""
+import math
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.collections import LineCollection
+from matplotlib.lines import Line2D
+from .graph import *
+from .networks import COLORS
+from .network_stats import block_mean
+from phase3.common import read_rows
+
+INK="#233641"; TEAL="#007A71"; RUST="#BD552D"; PURPLE="#875794"; GRAY="#9AA9AC"
+SUBJECT={"qwen":"Qwen2.5-7B","phi":"Phi-4-mini"}
+MODEL_COL={"qwen":TEAL,"phi":RUST}
+def init():
+    plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"axes.titlesize":11,
+        "axes.labelcolor":INK,"text.color":INK,"axes.edgecolor":"#BCC8C9","xtick.color":INK,"ytick.color":INK,
+        "svg.hashsalt":"phase6-610247","pdf.fonttype":42,"svg.fonttype":"none","axes.spines.top":False,"axes.spines.right":False})
+    FIG.mkdir(parents=True,exist_ok=True)
+
+def save(f,name):
+    f.savefig(FIG/(name+".pdf"),metadata={"Creator":"Persona Associations","CreationDate":None,"ModDate":None},bbox_inches="tight",pad_inches=.08)
+    path=FIG/(name+".svg");f.savefig(path,metadata={"Creator":"Persona Associations","Date":"2026-12-14"},bbox_inches="tight",pad_inches=.08)
+    path.write_text("\n".join(l.rstrip(" \t") for l in path.read_text().splitlines())+"\n")
+    plt.close(f)
+
+def page(r,c,w,h):
+    return plt.subplots(r,c,figsize=(w,h),squeeze=False,layout="constrained")
+
+def story(ax,title):
+    ax.set_title(title,loc="left",fontweight="bold",pad=7)
+
+def graph(ax,data,words,a,mask,labels,edge_values=None,edge_colors=None,size=13):
+    xy=data["pos"].tolist();groups=data["display_groups"].tolist()
+    ix=torch.where(mask);ii,jj=ix[0].tolist(),ix[1].tolist()
+    intensity=(a[ix] if edge_values is None else edge_values[ix]).abs().clamp_min(0)
+    widths=(.2+2.0*intensity.sqrt()).tolist() if edge_values is None else (.4+1.7*(intensity/intensity.max().clamp_min(1e-20)).sqrt()).tolist()
+    for k,(s,t) in enumerate(zip(ii,jj)):
+        color=(edge_colors[k] if edge_colors is not None else "#73898C")
+        alpha=.77 if edge_colors is not None else min(.68,.10+.42*min(widths[k],1.3))
+        ax.add_patch(FancyArrowPatch(xy[s],xy[t],arrowstyle="-|>",mutation_scale=4.1+widths[k],shrinkA=2.6,shrinkB=3.2,
+                 linewidth=widths[k],color=color,alpha=alpha,connectionstyle="arc3,rad=.055",zorder=1,rasterized=False))
+    ax.scatter([v[0] for v in xy],[v[1] for v in xy],s=size,c=[COLORS[v%len(COLORS)] for v in groups],
+               edgecolors="white",linewidths=.5,zorder=3)
+    for j in labels:
+        ax.annotate(words[j],xy[j],xytext=(0,4),textcoords="offset points",ha="center",va="bottom",fontsize=7.2,
+             bbox=dict(facecolor="white",edgecolor="none",alpha=.88,pad=.25),zorder=5)
+    ax.set(xlim=(-1.72,1.72),ylim=(-1.20,1.23),aspect="equal");ax.axis("off")
+
+def label_ids(words):
+    return [words.index(w) for w in ("banana","key","memory","river","piano","chef","moon","clock","balance","tree","door","friend")]
+
+def fingerprint(m,d,words):
+    f,axes=page(2,2,13,8)
+    labels=label_ids(words)
+    for r in (0,1):
+        for a,arm in enumerate(("AB","BA")):
+            ax=axes[r,a];graph(ax,d,words,d["example"][r,a],d["display_mask"],labels)
+            story(ax,f"Wording {r+1} · {arm}")
+    save(f,"fingerprint_"+m)
+    f,ax=page(1,2,12,4.65);delta=d["difference"];prod=d["contribution"]
+    keep=no_self(delta.abs().mean(0)).flatten().topk(62).indices
+    mask=torch.zeros_like(prod,dtype=torch.bool).flatten();mask[keep]=True;mask=mask.reshape_as(prod)
+    stable=(d["display_mask"]&(delta.abs().amax(0)<.002))
+    mask|=stable & (d["neutral"]>.10)
+    ii,jj=torch.where(mask);d1,d2=delta[:,ii,jj]
+    pal=[TEAL if a>0 and b>0 else RUST if a<0 and b<0 else PURPLE for a,b in zip(d1.tolist(),d2.tolist())]
+    for i in range(len(pal)):
+        if max(abs(float(d1[i])),abs(float(d2[i])))<.002:pal[i]=GRAY
+    graph(ax[0,0],d,words,d["neutral"],mask,labels,delta.abs().mean(0),pal,size=23)
+    story(ax[0,0],"Directed changes across the two wordings")
+    a=ax[0,1];sort=prod.abs().flatten().argsort(descending=True)[:9];indices=[divmod(z,len(words)) for z in sort.tolist()]
+    y=list(range(len(indices)));v=(prod.flatten()[sort]*1e6).tolist()
+    a.barh(y,v,color=[TEAL if x>=0 else PURPLE for x in v]);a.set_yticks(y,[words[i]+" → "+words[j] for i,j in indices],fontsize=8)
+    a.invert_yaxis();a.axvline(0,color=INK,lw=.7);a.set_xlabel("Signed same-edge contribution × 10⁶");story(a,"Largest contributions by magnitude")
+    f.legend([Line2D([0],[0],color=k,lw=2) for k in (TEAL,RUST,PURPLE,GRAY)],
+        ["strengthens twice","weakens twice","opposite signs","stable strong edge"],loc="outside lower center",ncol=4,frameon=False)
+    save(f,"signed_"+m)
+
+
+def matrices(m,d,words):
+    f,axes=page(1,3,12.5,4.1)
+    order=d["communities"].argsort(stable=True);dd=d["difference"];amp=max(.005,float(dd.abs().quantile(.99)))
+    for j,(a,title) in enumerate(((d["neutral"],"Neutral · absolute probability"),(dd[0],"Wording 1 · AB minus BA"),(dd[1],"Wording 2 · AB minus BA"))):
+        ax=axes[0,j];mat=a[order][:,order].cpu().numpy()
+        im=ax.imshow(mat,interpolation="nearest",cmap="viridis" if j==0 else "RdBu_r",vmin=0 if j==0 else -amp,vmax=1 if j==0 else amp)
+        breaks=torch.where(d["communities"][order][1:]!=d["communities"][order][:-1])[0].tolist()
+        for b in breaks:ax.axhline(b+.5,color="white",lw=.4,alpha=.7);ax.axvline(b+.5,color="white",lw=.4,alpha=.7)
+        ax.set_ylabel("Cue node");ax.set_xlabel("Response node");story(ax,title);f.colorbar(im,ax=ax,shrink=.70)
+    save(f,"square_"+m)
+    f,axes=page(1,3,12,4.1);groups=d["communities"];k=int(groups.max())+1
+    net=block_mean(d["neutral"],groups);angles=torch.arange(k,device=GPU,dtype=torch.double)*2*torch.pi/k
+    cpos=torch.stack((angles.cos(),angles.sin()),1)*.94
+    cm=net.clone();cm.fill_diagonal_(0);mask=torch.zeros_like(cm,dtype=torch.bool).scatter_(1,cm.topk(2).indices,True)
+    graph(axes[0,0],{"pos":cpos,"display_groups":torch.arange(k,device=GPU)},[f"C{i+1}" for i in range(k)],cm,mask,list(range(k)),size=75)
+    story(axes[0,0],"Neutral flow between communities")
+    block=d["community_delta"];vmax=float(block.abs().max().clamp_min(1e-12))*100
+    for r in (0,1):
+        ax=axes[0,r+1];im=ax.imshow((100*block[r]).cpu().numpy(),cmap="RdBu_r",vmin=-vmax,vmax=vmax)
+        ax.set_xticks(range(k),[i+1 for i in range(k)]);ax.set_yticks(range(k),[i+1 for i in range(k)])
+        ax.set(xlabel="Destination community",ylabel="Source community")
+        story(ax,f"Wording {r+1} · mean change (pp)");f.colorbar(im,ax=ax,shrink=.72)
+    save(f,"community_"+m)
+
+
+def predict_case(m,c):
+    f,axes=page(1,2,12,4.15);a=axes[0,0];tri=c["triple"]
+    xy=[(.10,.33),(.56,.82),(.89,.25)]
+    names=[tri["target"],tri["source"],tri["response"]]
+    for i,(x,y) in enumerate(xy):
+        a.scatter(x,y,s=730,color=[RUST,TEAL,"#708392"][i],edgecolor="white",zorder=3)
+        a.text(x,y,names[i],ha="center",va="center",fontsize=10,weight="bold",color="white",zorder=4,
+             bbox=dict(facecolor=[RUST,TEAL,"#708392"][i],edgecolor="none",pad=2))
+    for i,j,col in [(0,1,"#607C87"),(1,2,TEAL),(0,2,RUST)]:
+        a.add_patch(FancyArrowPatch(xy[i],xy[j],arrowstyle="-|>",mutation_scale=15,shrinkA=21,shrinkB=21,lw=2.0,color=col))
+    for x,y,s in [(.24,.72,f"reference weight {tri['weight']:.3f}"),(.84,.66,f"observed Δ√p {tri['source_change']:+.3f}"),
+                  (.49,.18,f"withheld Δ√p {tri['target_change']:+.3f}")]:
+        a.text(x,y,s,ha="center",fontsize=9,bbox=dict(facecolor="white",edgecolor="none",pad=1))
+    a.set(xlim=(-.05,1.06),ylim=(0,1));a.axis("off");story(a,"How an observed cue informs a withheld cue")
+    a=axes[0,1];rows=c["predictions"];y=list(range(len(rows)))
+    a.axvline(0,color="#a4b0b2",lw=.8)
+    for i,v in enumerate(rows):
+        a.plot([v["predicted"],v["actual"]],[i,i],color="#aab4b4",lw=1)
+    a.scatter([v["predicted"] for v in rows],y,color=TEAL,marker="s",s=32,label="predicted")
+    a.scatter([v["actual"] for v in rows],y,color=RUST,marker="o",s=33,label="measured")
+    a.set_yticks(y,[v["cue"]+" → "+v["response"] for v in rows],fontsize=8);a.invert_yaxis();a.legend(frameon=False,loc="best")
+    a.set_xlabel("Signed square-root probability change");story(a,"Agreement and reversal on withheld edges")
+    save(f,"prediction_"+m)
+
+
+def ego(m,c,case_tag):
+    names=list(dict.fromkeys(["banana","key","memory","river","piano","chef",*c["ego"]]))
+    for ix in range(0,len(names),4):
+        group=names[ix:ix+4];f,axes=page(len(group),1,9.8,1.42*len(group)+.35)
+        for ax,w in zip(axes[:,0],group):
+            records=c["ego"][w];x=range(len(records))
+            for j,v in enumerate(records):
+                p=v["p"]
+                ax.plot([j-.21,j-.05],[100*p[0],100*p[1]],color=TEAL,lw=2)
+                ax.plot([j+.05,j+.21],[100*p[2],100*p[3]],color=RUST,lw=2)
+                for dx,val,col,mark in ((-.21,p[0],TEAL,"o"),(-.05,p[1],TEAL,"s"),(.05,p[2],RUST,"o"),(.21,p[3],RUST,"s")):
+                    ax.scatter(j+dx,100*val,color=col,marker=mark,s=15)
+            ax.set_xlim(-.43,3.44);ax.set_xticks(list(x),[v["response"] for v in records]);ax.set_ylabel(w+" →\n%");ax.grid(axis="y",alpha=.15)
+        f.legend([Line2D([0],[0],color=k,marker=m0,lw=0) for k,m0 in ((TEAL,"o"),(TEAL,"s"),(RUST,"o"),(RUST,"s"))],
+                 ["wording 1 AB","wording 1 BA","wording 2 AB","wording 2 BA"],loc="outside lower center",ncol=4,frameon=False)
+        save(f,f"ego_{m}_{case_tag}_{ix//4+1}")
+
+
+def run(args,device):
+    init();words=read(OUT/"instrument.json")["cues"];cases=read(OUT/"networks/cases.json")
+    for m in CFG["models"]:
+        d=load_arrays(OUT/"networks"/(m+"_panels.npz"))
+        fingerprint(m,d,words);matrices(m,d,words);predict_case(m,cases[m][0])
+        for case in (cases[m][0],cases[m][2]):ego(m,case,case["role"])
