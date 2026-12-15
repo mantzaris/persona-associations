@@ -448,3 +448,7 @@ All 260 assigned Qwen families, eight within-topic controls and twelve independe
 ### First two Phi acquisition blocks
 
 The first 64 assigned Phi core families have both raw probability files and protocol records. A second native render of the two archival test networks reproduced both PDF and SVG files and the import receipt byte for byte. The final assessment now reads the membership-only, interaction-only, propensity-only and residual effects directly from the measured attribution records.
+
+### Complete acquisition on both subjects
+
+Both checkpoints completed all 260 assigned four-history core families, eight matched within-topic controls, twelve new-word extension families and the independent U004 repeat. No family was replaced. Phi’s U004 maximum absolute discrepancy was 1.9735892e-05 under alternate packing and 1.9958085e-06 under direct teacher forcing, below the 0.0003 gate. All registered raw files and acquisition records were checked by identifier and lane. Both the masked scoring pass and the independent replay follow the complete roster.
