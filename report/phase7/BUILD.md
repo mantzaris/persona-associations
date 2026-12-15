@@ -51,7 +51,7 @@ make -C report/phase7
 .venv/bin/python scripts/phase7_pdf_audit.py
 ~~~
 
-For independent visual inspection in Gephi, import a decompressed GEXF as a directed graph with self-loops. Disable automatic coordinate rescaling to read the supplied visual positions in their original units. The native audit compares every imported concept label, numeric node attribute, visual position, role color, directed edge and signed scientific weight against the file. The vector audit also checks every plotted node center and fill, the sign colors of all signed strokes and a common frame across matched panels.
+For independent visual inspection in Gephi, import a decompressed GEXF as a directed graph with self-loops. Disable automatic coordinate rescaling to read the supplied visual positions in their original units. The native audit compares every imported concept label, numeric node attribute, visual position, role color, directed edge and signed scientific weight against the file. The vector audit also checks every plotted node center and fill, every directed stroke width, the sign colors of all signed strokes and a common frame across matched panels.
 
 ## Repeating subject acquisition
 

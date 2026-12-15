@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
 ET.register_namespace("", "http://www.gexf.net/1.2draft")
 ET.register_namespace("viz", "http://www.gexf.net/1.2draft/viz")
@@ -79,21 +80,80 @@ def verify_node_symbols(scientific, svg):
     return count
 
 
-def verify_signed_strokes(scientific, svg):
+def verify_strokes(scientific, svg, signed, factor):
     expected = {}
     for edge in scientific.findall(".//{*}edge"):
-        rgb = edge.find("{*}color")
         key = ("id_" + edge.get("source"), "id_" + edge.get("target"))
-        expected[key] = "#" + "".join(f"{int(rgb.get(channel)):02x}" for channel in "rgb")
+        color = None
+        if signed:
+            rgb = edge.find("{*}color")
+            color = "#" + "".join(f"{int(rgb.get(channel)):02x}" for channel in "rgb")
+        expected[key] = (factor * float(edge.get("weight")), color)
     paths = ET.parse(svg).find(".//*[@id='edges']")
-    seen = {}
+    count = 0
     for path in paths:
         ids = path.get("class").split()
-        key = (ids[0], ids[-1])
-        assert key not in seen
-        seen[key] = path.get("stroke").lower()
-    assert expected == seen, "Native Gephi plot lost a scientific edge's direction or sign color"
-    return len(seen)
+        width, color = expected.pop((ids[0], ids[-1]))
+        assert math.isclose(float(path.get("stroke-width")), width, rel_tol=1e-6, abs_tol=1e-8)
+        if signed:
+            assert path.get("stroke").lower() == color
+        count += 1
+    assert not expected, "Native vector preview omitted a directed edge"
+    return count
+
+
+def role_palette(scientific, side):
+    colors = {}
+    for node in scientific.findall(".//{*}node"):
+        role = int(node.find(".//{*}attvalue[@for='" + side + "_role']").get("value"))
+        rgb = node.find("{*}color")
+        value = "#" + "".join(f"{int(rgb.get(c)):02x}" for c in "rgb")
+        assert colors.setdefault(role, value) == value
+    assert sorted(colors) == list(range(8))
+    return [colors[i] for i in range(8)]
+
+
+def print_key(entry, x, y):
+    stem = entry["file"].removesuffix(".gexf.gz")
+    model, name = stem.split("_", 1)
+    titles = {
+        "neutral": "Neutral reference",
+        "neutral_backbone": "Three strongest neutral destinations per cue",
+        "neutral_incoming_roles": "Neutral reference with response roles",
+        "w1_AB": "U004  ·  wording 1  ·  topic order AB",
+        "w1_BA": "U004  ·  wording 1  ·  topic order BA",
+        "signed_backbone": "U004  ·  signed agreement on the neutral display edges",
+        "reproducible": "U004  ·  signed agreement across the two rewrites",
+        "historical_N133": "N133  ·  historical signed change",
+    }
+    title = {"qwen": "Qwen", "phi": "Phi"}[model] + "   /   " + titles[name]
+    signed = entry["weight"] == "absolute signed magnitude"
+    parts = [f'<g id="scientific-key" transform="translate({x} {y})" font-family="DejaVu Sans, sans-serif" fill="#223b46">']
+
+    def label(xp, yp, content, size=23, weight="normal"):
+        parts.append(f'<text x="{xp}" y="{yp}" font-size="{size}" font-weight="{weight}">{escape(content)}</text>')
+
+    label(0, 24, title, 28, "bold")
+    label(0, 65, "Cue roles" if entry["color_side"] == "source" else "Response roles")
+    for i, color in enumerate(entry["role_color_key"]):
+        xp = 197 + i * 68
+        parts.append(f'<circle cx="{xp}" cy="57" r="9" fill="{color}"/>')
+        label(xp + 14, 65, str(i + 1))
+    label(815, 65, "Arrow direction   cue → response")
+    label(0, 106, "Width  ·  |change|" if signed else "Width  ·  probability")
+    factor = 2.0 if entry["edges"] >= 1024 else 2.55
+    for i, value in enumerate((0.01, 0.1, 0.5)):
+        xp = 263 + i * 158
+        width = factor * (0.004 + (6.0 if signed else 2.2) * math.sqrt(value))
+        parts.append(f'<line x1="{xp}" x2="{xp + 48}" y1="98" y2="98" stroke="#344e57" stroke-width="{width:.6f}"/>')
+        label(xp + 58, 106, f"{value:.2f}")
+    if signed:
+        for i, (color, text) in enumerate((("#237593","Gain"),("#b8543d","Loss"),("#b9c4c5","Zero"))):
+            xp = 824 + 158 * i
+            parts.append(f'<rect x="{xp}" y="91" width="19" height="12" fill="{color}"/>')
+            label(xp + 28, 106, text)
+    parts.append("</g>")
+    return "\n".join(parts)
 
 
 entries = []
@@ -137,17 +197,21 @@ for r in json.loads((out / "index.json").read_text()):
             "signed" if is_signed else "absolute",
         ]
     )
+    entry["role_color_key"] = role_palette(tree, r["color_side"])
     entry["native_preview_summary"] = note
     entry["verified_native_node_positions_and_colors"] = verify_node_symbols(tree, svg)
+    factor = 2.0 if r["edges"] >= 1024 else 2.55
+    count = verify_strokes(tree, svg, is_signed, factor)
+    entry["verified_native_stroke_widths"] = count
     if is_signed:
-        entry["verified_native_sign_colors"] = verify_signed_strokes(tree, svg)
+        entry["verified_native_sign_colors"] = count
     bounds = list(map(float, ET.parse(svg).getroot().attrib["viewBox"].split()))
     exports.append((svg, bounds, entry))
 left = math.floor(min(x for _, (x, y, w, h), _ in exports)) - 12
 top = math.floor(min(y for _, (x, y, w, h), _ in exports)) - 12
 right = math.ceil(max(x + w for _, (x, y, w, h), _ in exports)) + 12
 bottom = math.ceil(max(y + h for _, (x, y, w, h), _ in exports)) + 12
-frame = [left, top, right - left, bottom - top]
+frame = [left, top, right - left, bottom - top + 134]
 for svg, _, entry in exports:
     s = svg.read_text()
     header = re.search(r"<svg\b[^>]*>", s, re.S)
@@ -160,6 +224,8 @@ for svg, _, entry in exports:
         head, n = re.subn(r"\b" + k + r'="[^"]*"', k + '="' + v + '"', head)
         assert n == 1
     framed = s[: header.start()] + head + s[header.end() :]
+    assert framed.count("</svg>") == 1
+    framed = framed.replace("</svg>", print_key(entry, left + 28, bottom + 6) + "\n</svg>")
     svg.write_text("\n".join(line.rstrip(" \t") for line in framed.splitlines()) + "\n")
     invoke(
         [

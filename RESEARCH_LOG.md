@@ -436,3 +436,7 @@ Qwen N133 had the highest original eight-community, equal-weight agreement among
 ### Native layout verification and transfer calibration
 
 Completed four 32-family Qwen acquisition blocks through U131. The publication figures use fixed concept coordinates. Native Gephi read-back of the two full archived N133 fixtures now checks every node label, both fitted roles, numeric attributes, scientific position and role color. Gephi’s automatic import rescaling changed positions by a common factor on this fixture. Disabling it reproduced every supplied coordinate. A separate SVG check matched 128 node positions and colors and 8,192 signed strokes to the original two graphs. The archived transfer diagnostics now expose the fitted amplitude gain embedded inside each of the twelve target-trained checkpoint comparisons. They also report the outer scoring multiplier, energy, ties, accuracy and prediction error for each of the 66 transfer rows.
+
+### Network scale keys and six acquisition blocks
+
+The first 192 of 260 fresh Qwen core families are complete. The native vector panels now carry their own role and quantitative line-width keys. The archived fixtures reproduced all 8,192 directed stroke widths after the square-root display transform, in addition to the original colors and positions. A print proof also exercised twelve frozen transcript wordings chosen for long passages, accents and non-Latin characters. They compiled without an overfull line. The prospective coefficients, roster and scoring code remain at the registered versions.
