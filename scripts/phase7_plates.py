@@ -170,6 +170,7 @@ def central():
                 ax.set_xlabel("AB minus BA, probability points")
                 top(ax, "Wording " + str(j + 1))
                 clean(ax, False)
+            common_range(axs, "x")
             save(f, "I_concepts_" + m + "_" + typ)
 
 
@@ -295,6 +296,7 @@ def temporal():
         top(ax, N[m])
         clean(ax)
     legend(axs[1])
+    common_range(axs, "y")
     save(f, "H_temporal_persistence")
     f, axs = figaxes(2, h=3.6)
     for ax, m in zip(axs, MOD):
@@ -317,6 +319,7 @@ def temporal():
         top(ax, N[m])
         clean(ax)
         legend(ax, ncol=2)
+    common_range(axs, "y")
     save(f, "H_interaction_trajectories")
     for m in MOD:
         z = np.load(OUT / "temporal" / (m + ".npz"))

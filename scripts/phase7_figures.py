@@ -133,6 +133,16 @@ def legend(ax, **kw):
     ax.legend(frameon=False, fontsize=8, handlelength=2.0, labelspacing=0.45, **kw)
 
 
+def common_range(axes, direction):
+    limits = [ax.get_xlim() if direction == "x" else ax.get_ylim() for ax in axes]
+    extent = (min(v[0] for v in limits), max(v[1] for v in limits))
+    for ax in axes:
+        if direction == "x":
+            ax.set_xlim(*extent)
+        else:
+            ax.set_ylim(*extent)
+
+
 def top(ax, t):
     ax.set_title(t, loc="left", pad=10)
 
@@ -426,6 +436,7 @@ def mechanisms(stage):
         top(ax, N[m])
         ax.set_ylabel("Mean cross-rewrite directional cosine")
         clean(ax)
+    common_range(axs, "y")
     save(f, "D_change_models_" + stage)
     f, axs = figaxes(2, h=3.95)
     labels = [
@@ -454,6 +465,7 @@ def mechanisms(stage):
         top(ax, N[m])
         ax.set_xlabel("Cross-rewrite inner-product contribution")
         clean(ax, False)
+    common_range(axs, "x")
     save(f, "D_decomposition_" + stage)
 
 
@@ -531,6 +543,7 @@ def compression(stage):
         ax.set_ylabel("Decoder lower bound, bits per family")
         clean(ax)
     legend(axs[1])
+    common_range(axs, "y")
     save(f, "E_information_" + stage)
 
 
@@ -640,6 +653,7 @@ def semantics():
         ax.axhline(0, color=GREY, ls="--", lw=0.8)
         clean(ax)
         legend(ax)
+    common_range(axs, "y")
     save(f, "C_semantics_roles")
     f, axs = figaxes(2, h=3.65)
     for i, m in enumerate(MOD):

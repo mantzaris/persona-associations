@@ -193,6 +193,31 @@ def lag_graphs():
         save(f, "H_lag_networks_" + m)
 
 
+def support_diagram():
+    estimates = read("mathematics")["models"]
+    tones = ["#F4F5F2", "#B1C9D9", "#C06C39", "#277E79"]
+    labels = ["Absent in both", "Observed only", "Withheld only", "Present in both"]
+    f, axs = figaxes(2, w=8.1, h=3.6)
+    for m, ax in zip(MOD, axs):
+        row = estimates[m]["observer_support"][0]
+        grid = np.asarray(row["support_codes"])
+        n = grid.shape[0]
+        ax.pcolormesh(np.arange(n+1)-.5, np.arange(n+1)-.5, grid,
+                      shading="flat", cmap=colors.ListedColormap(tones), vmin=-.5, vmax=3.5,
+                      edgecolors="white", linewidth=.32)
+        ticks = [0, 3, 7, 11, 15]
+        ax.set_xticks(ticks, [str(v+1) for v in ticks])
+        ax.set_yticks(ticks, [str(v+1) for v in ticks])
+        ax.set_xlabel("Response role")
+        ax.set_ylabel("Cue role")
+        ax.set_ylim(n-.5, -.5)
+        ax.set_aspect("equal")
+        top(ax, N[m] + " · first word split")
+    f.legend([patches.Patch(facecolor=c) for c in tones], labels, loc="outside lower center",
+             ncol=4, frameon=False, fontsize=8)
+    save(f, "F_role_support")
+
+
 def sample_efficiency():
     rows = read("efficiency_fresh")["rows"]
     f, axs = figaxes(2, w=8.8, h=3.2)
@@ -221,6 +246,7 @@ def sample_efficiency():
 
 
 def run():
+    support_diagram()
     sample_efficiency()
     evidence()
     hierarchy()

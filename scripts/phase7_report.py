@@ -160,6 +160,27 @@ def report():
         + ". Shrinking an observed law and forecasting unseen words ask different questions. The four registered comparisons below distinguish above-chance population decoding from improvement over both controls.",
     )
     put("executive", executive)
+    n133 = [r for r in read("historical_N133")["rows"] if r["model"] == "qwen" and r["transform"] == "absolute"]
+    original = next(r for r in n133 if r["assignment"] == "phase6_communities" and r["weighting"] == "equal_block_means")
+    learned = next(r for r in n133 if r["assignment"] == "phase7_directed_roles" and r["weighting"] == "equal_block_means")
+    fine = next(r for r in n133 if r["assignment"] == "word_edges")
+    put("historical_note", "The previously selected Madeleine-shell and ramekin family N133 had full-edge cosine "
+        + val(fine["case_cosine"]) + " on Qwen. With the same absolute probabilities and equal block weights, "
+        + "the original communities gave " + val(original["case_cosine"]) + " and the directed roles gave "
+        + val(learned["case_cosine"]) + ". N133 had the largest original community-minus-edge gain in its evaluation cohort. The atlas shows both weightings and probability transforms.")
+    support = read("mathematics")["models"]
+    details = []
+    for i in range(10):
+        label = ("Balanced " + str(i//2+1) if i < 4 else
+                 "Random " + str((i-4)//2+1) if i < 8 else "Distant")
+        row = [label + (" forward" if i % 2 == 0 else " reverse")]
+        for m in mods:
+            entry = support[m]["observer_support"][i]
+            row.extend((f"{entry['unsupported_pair_count']}/{entry['target_role_pairs']}",
+                        f"{entry['unsupported_target_edges']}/{entry['total_target_edges']}"))
+        details.append(row)
+    put("support", table(["Word split", "Qwen role pairs", "Qwen edges", "Phi role pairs", "Phi edges"],
+                          details, "Yrrrr"))
     put(
         "decisions",
         table(

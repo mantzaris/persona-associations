@@ -12,6 +12,30 @@ def information(p):
     ).sum()
 
 
+def observer_support(m, pop, partitions):
+    spec = read(OUT / "observers.json")["models"][m]
+    method = spec["choices"]["population"].split(".")[0]
+    key = spec["methods"][method]["basis_key"]
+    u, v = [pop[key + "_" + side] for side in ("u", "v")]
+    assert torch.equal(u, onehot(u.argmax(1), u.shape[1])) and torch.equal(v, onehot(v.argmax(1), v.shape[1]))
+    book = load_arrays(OUT / "observers" / (m + ".npz"))
+    assert torch.equal(partitions, book["parts"])
+    rows = []
+    for i, (s, t) in enumerate(partitions):
+        src = u[s].sum(0)[:, None] * v[s].sum(0)[None, :]
+        dest = u[t].sum(0)[:, None] * v[t].sum(0)[None, :]
+        unsupported = (src == 0) & (dest > 0)
+        rows.append(dict(
+            model=m, basis=key, view=i, split_class=("balanced" if i < 4 else "unrestricted" if i < 8 else "semantically_distant"),
+            source_rank=int((src > 0).sum()), target_role_pairs=int((dest > 0).sum()),
+            unsupported_pair_count=int(unsupported.sum()), unsupported_target_edges=int(dest[unsupported].sum()),
+            total_target_edges=int(dest.sum()), unsupported_target_fraction=float(dest[unsupported].sum() / dest.sum()),
+            unsupported_role_pairs=torch.nonzero(unsupported).tolist(),
+            support_codes=((src > 0).long() + 2 * (dest > 0).long()).tolist(),
+        ))
+    return rows
+
+
 def model(m):
     ref = load_arrays(V6 / "calibration" / (m + ".npz"))
     pop = load_arrays(OUT / "population" / (m + ".npz"))
@@ -62,11 +86,13 @@ def model(m):
     pred = o @ (o.T @ d @ t) @ t.T
     inner = ((d - pred) * pred).sum((-1, -2)).abs().max()
     assert inner < 1e-12
-    return dict(kl=out, support=info, orthogonal_projection_error=float(inner))
+    return dict(kl=out, support=info, observer_support=observer_support(m, pop, part),
+                orthogonal_projection_error=float(inner))
 
 
 def run(args, device):
     result = {m: model(m) for m in MODELS}
+    rows_csv("observer_support.csv", [r for m in MODELS for r in result[m]["observer_support"]])
     seq = []
     for n in (16, 32, 64, 128, 256):
         a = torch.eye(n, device=GPU, dtype=torch.double)

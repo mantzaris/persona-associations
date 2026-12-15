@@ -29,6 +29,7 @@ JSON records store the natural factual answer and native tokens, exact eligibili
 | `observers.json`, `observers/*.npz` | Validation choices, learned scales and archival floors, source and target partitions, independent neutral scales, trained operators, per-family archival candidates and strata |
 | `primary.json`, `tables/confirmatory_*.csv` | Four preregistered decisions, raw and adjusted tests, paired effect intervals and all compact family-by-method directional decisions |
 | `independent.json`, `integrity.json`, `mathematics.json` | Matrix-contraction/statistical replay, whole-cohort read-back and finite-model identities |
+| `tables/observer_support.csv`, `mathematics.json` | Source rank, target role pairs and edges lacking a source interaction, enumerated role pairs and support codes for each registered 16-role partition direction. Codes 0, 1, 2 and 3 mean absent, source only, target only and shared |
 | `semantics.json`, `tables/semantic_controls.csv` | Structural and semantic similarity, role dictionaries, category enrichment, held-neutral controls and licensed external human comparisons |
 | `mechanisms_{archive,fresh}.json` | History-dependent factor fits, independent rewriting forecasts, role changes and exact averaged five-factor allocation plus edge residual |
 | `compression_{archive,fresh}.json`, `svd_cost_*.json`, `efficiency_*.json` | Dynamic size, shared storage, alternative projection and per-history SVD costs, same-cue and disjoint-cue recovery, paired noninferiority and information bounds, training-size curves |
