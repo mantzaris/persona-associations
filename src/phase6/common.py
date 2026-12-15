@@ -1,5 +1,17 @@
 """Shared storage, numerical precision and registered physical-device conventions."""
-from phase5.common import ROOT, GPU, tensor, torch, read, put, checkpoint, load_arrays, file_hash, digest
+
+from phase5.common import (
+    ROOT,
+    GPU,
+    tensor,
+    torch,
+    read,
+    put,
+    checkpoint,
+    load_arrays,
+    file_hash,
+    digest,
+)
 from phase4.common import CFG as INSTRUMENT
 
 DATA = ROOT / "data/phase6"

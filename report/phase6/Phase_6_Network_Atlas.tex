@@ -1,0 +1,28 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.72in,includeheadfoot]{geometry}
+\newcommand{\Doc}{Network atlas}
+\input{style}
+\hypersetup{pdftitle={A network atlas of conversational association changes},pdfauthor={Persona Associations research project}}
+\begin{document}
+\tagline{Phase 6 \enspace / \enspace Internal network atlas}
+{\sffamily\bfseries\fontsize{30}{32}\selectfont Associations after a conversation\par}
+\deck{A field guide to the measured edges, their signed changes and the prediction problem.}
+\plate{gephi_qwen}{.47}
+\captext{Native Gephi rendering of the independent Qwen reference. Every arrow is a measured cue-to-response association. For readability this plate retains the four strongest neutral outgoing links per cue. The first section also shows the full 4,032 nonself directed links.}
+\result{atlas_overview}
+
+\page{A \enspace / \enspace Reference networks}{Reading the same concept in each panel}
+\panel{What an arrow means}{An arrow from piano to music means that the model was asked about piano and gave music as a complete one-word answer, with an immediate terminator. The reverse arrow requires a separate query. The square contains all 4,096 ordered cells, including 64 self-associations. The labels and directions are identical across the two model architectures.}
+\panel{What the display fixes}{All whole-network plates use coordinates computed once from the two neutral networks. Clusters of similarly colored nodes on those plates represent communities of the shared neutral display graph. Model-specific analyses estimate their own independent partitions. Community numbers in the model-specific matrices refer to that model's own neutral assignment.}
+\panel{What changes between panels}{Links carry absolute probabilities in the history panels. Signed difference maps instead draw AB-minus-BA changes. Native Gephi node area changes with incoming strength. In the four-history vector plates a fixed marker size makes small link changes visible. The drawing cutoff has no role in measuring, training or testing any primary observer.}
+\panel{Reading guide}{A gives the absolute reference and four histories. B--C show signed edges and community flow. D connects independent observed and withheld cues. E follows the same nodes across eight lags. F--G compare perturbation, sampling and prediction performance. H gives named neighborhoods and the original dialogue used in selected examples.}
+\result{atlas_instrument}
+
+\result{atlas_plates}
+\result{atlas_cases}
+\page{Data and layout}{Using the native exports}
+\panel{What can be opened}{The networks directory contains compressed Gephi GEXF files for both subjects, the neutral reference, and the four prospectively chosen history networks. Each has a full and a neutral-threshold preview. Decompress a GEXF and import it as a directed graph. Each exported nonself edge carries the absolute conditional probability and signed AB-minus-BA field. The compact compressed edge tables also include measured self-loops.}
+\panel{What can be reconstructed}{The NumPy archives retain full double-precision probabilities, an additional rectangle and disjoint residual bins. The node tables contain participation, strengths, PageRank, entropy, clustering, reciprocity and weighted geodesic statistics. The layout table gives the shared coordinates. The case ledger retains actual dialogue, orders, lists of withheld cues, four cell probabilities and triple contributions.}
+\result{atlas_verify}
+\captext{Scientific inference uses unthresholded measurements. Visual filtering, selective labels and case selection are described on each plate. The experimental report contains the prospective decisions, detailed methods and limitations.}
+\end{document}

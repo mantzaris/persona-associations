@@ -1,0 +1,33 @@
+# Phase 6 scientific archive
+
+One row of an association matrix means one independent cue prompt after the specified history. One inferential observation means one topic family. Conditions have order W1 AB, W1 BA, W2 AB, W2 BA. Within-order controls substitute within0/within1. Temporal archives name the actual lag in every metadata row.
+
+| Location | Interpretation |
+| --- | --- |
+| instrument.json, pilots/ | Common 64 cue/response labels and 16 additional response words. Size pilots retain measured full 64, 128 and 256 squares and the Phase 5 reference under the same new prompt. |
+| reference/ | Four neutral matrices per architecture. Absolute probabilities and projected states use the same word order as the historical matrices. |
+| features/ | Pinned MiniLM embeddings, privileged order-difference text features, literal and semantic cue controls, local-reviewer diagnostics and book frequency counts. |
+| core/, within/, lags/ | Each NPZ holds one family in a measurement lane. The accompanying JSON records cell order, exact answer tokens, history digests, conserved token offsets, duration, numerical checks and physical device. |
+| precision/, sampling/ | Alternate branch packing, independent full-sequence teacher forcing, and unrestricted temperature-one complete-token samples for assigned held and development cases. |
+| calibration/ | Train/validation sizes, numerical tie floor and gain for each method, selected keys, reference matrix, per-partition operators, genuine communities, 24 weighted null networks and power simulations. |
+| freeze.json, heldout_open.json | SHA-256 register and independent local/remote main opening receipt. The registration commit is the remote main revision named in the opening. |
+| primary.json, tables/*_primary.csv | Four prospective tests, paired effects, Holm adjustment, 95% family-bootstrap intervals and all methods' family results, including supplied-anchor sensitivity. |
+| independent_audit.json, theory.json, observer_fixtures.json | Independent empirical replay, synthetic nested-projector and sign fixtures, directionality, target poisoning, single-query interface and constrained-null checks. |
+| coverage.json, integrity.json | Additional named and residual-bin score contributions, bounds over unobserved completions, acquisition conservation and eligibility checks for all lanes. |
+| structure.json, mesoscale.json, tables/*_structure.csv | Orthogonal cross-wording contributions, weighted and nonself variants, directed roles, community controls and family-wise recurrences. |
+| robustness.json, temporal.json | Node/edge/whole-community deletion curves, source-cue budgets, measured lag trajectories, eligibility and held-family forecast error. |
+| finite.json, controls.json, covariates.json | Empirical and smoothed finite-budget reconstruction, single-network assignment, independent text controls, projected transformer features, covariate-adjusted roles and transfer. |
+| networks/ | Compressed directed GEXFs, measured edge tables with self-loops, aligned display coordinates, descriptive case ledger and native Gephi import checks. |
+| reconstruction.json, checksums.sha256 | Clean-archive replay of derived targets and the file integrity manifest for this phase. |
+
+## Dimensions and units
+
+The primary array **p** is history × 64 cue rows × 80 words. The first 64 columns form the named directed square, including its diagonal. The remaining columns have no corresponding cue measurement in this instrument. **bins** is history × 64 × 32 and groups every unmeasured response by native first-token ID modulo 32. For each row, named probabilities plus bin masses sum to one up to audited double-precision roundoff. No row is normalized before archiving. Four conventional native surface forms followed immediately by the assistant terminator define each word event.
+
+The selected state archives have **cue**, **anchor** and **shared** arrays. Four layer sketches have 32 projected coordinates each. The shared positions are the boundary of the first exchange, end of topical material and end of the common suffix. Neutral matrices contain comparable sketches. Full activations and model weights are excluded.
+
+The orientation score is the mean signed product per withheld square-root probability coordinate over the two wording directions and eight partition orientations. Positive values favor the true correspondence, negative values favor reversal. The tie floor applies in those same units. Reported errors are mean squared differences of signed square-root changes. A community matrix of summed probabilities has different units from the per-pair mean and the fraction of captured outgoing flow.
+
+In every interval record, **n** counts families, **mean** is its central estimate, **lo** and **hi** are the 2.5th and 97.5th percentiles of whole-family bootstrap means, and **loo** covers all leave-one-family-out means. Fractional accuracy can represent numerical ties, averages over independent simulated samples or several single-history questions from the same family. A zero-families record carries null estimates. Raw directions, partitions, links and draws are dependent within a family.
+
+The person-facing reports use rounded presentations. The compact numerical objects retain their original scale and precision.

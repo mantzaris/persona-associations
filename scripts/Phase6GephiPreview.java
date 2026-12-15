@@ -47,7 +47,7 @@ class Phase6GephiPreview {
         for (var node : graph.getNodes()) {
             node.setX((float) (565 * value(node, xc)));
             node.setY((float) (565 * value(node, yc)));
-            node.setSize((float) (3.3 + 2.4 * Math.min(3, Math.sqrt(value(node, incoming)))));
+            node.setSize((float) (6.0 + 4.0 * Math.min(3, Math.sqrt(value(node, incoming)))));
             nodes.add(node);
         }
         var core = Set.of("banana", "fruit", "key", "lock", "chef", "kitchen", "piano", "music", "river", "trust", "memory", "uncertainty");
@@ -74,11 +74,11 @@ class Phase6GephiPreview {
         properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_SIZE, 1.4F);
         properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_COLOR, new DependantColor(Color.WHITE));
         properties.putValue(PreviewProperty.NODE_LABEL_OUTLINE_OPACITY, 95F);
-        properties.putValue(PreviewProperty.ARROW_SIZE, 5F);
+        properties.putValue(PreviewProperty.ARROW_SIZE, dense ? 3.0F : 3.4F);
         properties.putValue(PreviewProperty.EDGE_CURVED, true);
-        properties.putValue(PreviewProperty.EDGE_OPACITY, dense ? 13F : 55F);
+        properties.putValue(PreviewProperty.EDGE_OPACITY, dense ? 23F : 60F);
         properties.putValue(PreviewProperty.EDGE_RESCALE_WEIGHT, false);
-        properties.putValue(PreviewProperty.EDGE_THICKNESS, dense ? 1.2F : 4.2F);
+        properties.putValue(PreviewProperty.EDGE_THICKNESS, dense ? 2.0F : 2.55F);
         preview.refreshPreview(workspace);
         Lookup.getDefault().lookup(ExportController.class).exportFile(new File(args[1]), workspace);
         System.out.println("Rendered dense native preview with " + graph.getNodeCount() + " nodes, "

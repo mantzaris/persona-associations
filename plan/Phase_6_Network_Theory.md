@@ -16,6 +16,12 @@ On disjoint observed and withheld sets S,T, a frozen operator W_TS maps observed
 
 For an undirected nonnegative adjacency and Laplacian L, minimizing squared edge differences with boundary D_S and a positive ridge λ on T yields (L_TT+λI)⁻¹(−L_TS)D_S. This follows by differentiation. At λ=0 every component must meet S for uniqueness; at λ>0 the matrix is positive definite, including isolated vertices. On directed neighbor matrices row normalization is a prediction rule and has no general Dirichlet interpretation. In a known graph Fourier subspace U, noiseless recovery from selected rows is unique iff U_S has full column rank: a nonzero kernel vector gives two indistinguishable completions, and full column rank gives a left inverse. Without such structure arbitrary omitted rows are unidentifiable.
 
+## Directed roles and length
+
+For the absolute subprobability edge weight p in (0,1], define path length as −log p. Summing along a path gives −log of the product, so the shortest path has the largest product of its measured link weights. A structural zero has infinite length. These products define an external graph metric. They would equal sequential response probabilities only under an additional transition model. The analytic three-node fixture makes its indirect path 0→1→2 more probable under products than the direct 0→2 edge and gives node 1 normalized directed betweenness of one half. Degree is almost constant in a dense named square. Strength, entropy with a residual category, the dispersion of mass over communities, and direction-sensitive paths distinguish positions that binary degree cannot.
+
+For ordered communities a,b, total flow is the sum of their directed cell probabilities. Dividing by the two community sizes yields mean probability per possible cell. Dividing the outgoing block sums by the captured named mass of the source block gives its conditional destination composition. Every normalization has a separate interpretation and can change cross-wording similarity.
+
 ## Stability and missing events
 
 For fixed W the absolute error in the graph score from source and target errors E₁,E₂ is bounded by ‖W‖₂(‖E₁‖F‖D₂‖F + ‖D₁‖F‖E₂‖F + ‖E₁‖F‖E₂‖F). A change in W adds at most ‖ΔW‖₂ times the product of the applicable norms. These follow by expanding and applying Cauchy–Schwarz and submultiplicativity. Deleting rows or columns changes exactly the sum of deleted triples if coefficients remain fixed. Recalibration or re-normalization after deletion defines a new predictor.

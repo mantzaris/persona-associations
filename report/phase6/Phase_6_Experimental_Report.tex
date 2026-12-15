@@ -1,0 +1,171 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.8in,includeheadfoot]{geometry}
+\newcommand{\Doc}{Experimental report}
+\input{style}
+\hypersetup{pdftitle={Predicting withheld associations after a conversation},pdfauthor={Persona Associations research project}}
+\begin{document}
+\tagline{Phase 6 \enspace / \enspace Internal experimental report}
+{\sffamily\bfseries\fontsize{29}{32}\selectfont Predicting withheld associations\\after a conversation\par}
+\deck{An independent test of what directed conceptual connections add to conversational-order recovery.}
+\result{executive}
+\subsection*{Two questions for each checkpoint}
+\result{decisions}
+\captext{Natural eligibility requires an exact answer and model-native terminator in all four cells. Accuracy scores a family once. H2 requires superiority over both the selected non-network predictor and the weighted topology null.}
+\subsection*{How to read this report}
+The following sections connect the association assay to an assignment problem on disjoint sets of concepts. The four prospective decisions precede the exploratory evidence on communities, deletions, sampling, dynamics and internal representations. The accompanying network atlas supplies named edges, actual dialogues and fixed-coordinate plates.
+
+\page{Design}{From an answer to a network}
+Consider two dialogues containing the same six topical exchanges. Swap the order of four interior exchanges, leave the first and last exchanges unchanged, and follow both histories with eight identical neutral exchanges. Both conversations ask the same final factual question. When the model gives the same exact answer, a record of that answer alone cannot identify the topic order. Subsequent independent concept cues can elicit different response distributions.
+\subsection*{Four different objects}
+An association profile is one vector over possible responses to a cue. A directed network places these response words in a common vocabulary that can itself be queried. The distance matrix among conversational conditions has conditions as its vertices. A signed network of order changes retains the cue and response labels, assigning every directed cell its AB-minus-BA change. A distance matrix can identify a condition without identifying the organization responsible for those distances.
+\subsection*{What previous experiments established}
+Early phases measured consequences of matched conversational endings, controlled content and changed wording. Phase 5's six-cue observer matched 131/160 Qwen and 134/149 Phi families. Family-specific geometry effects were 0.060 and 0.068. Individual-history identification reached 57.8\% and 61.1\%. The leading named response stayed fixed in 96.8\% and 98.4\% of cue comparisons. Directly measured perturbations can therefore contain order information even when the leading word stays fixed. Few earlier examples measured every directed link of a substantial square. Phase 6 changes the vocabulary and withholds different cues, so its accuracy measures a different task.
+\subsection*{Question in this phase}
+A labeled reference tells us how some cue rows changed in one wording. Can those rows predict hidden rows from an independent rewrite? Can the genuine network outperform a flexible regression trained on independent families, ordinary destination shifts and a randomized graph preserving strengths? These comparisons define incremental information provided by topology. A persona remains one possible behavioral interpretation. The task measures conditional distributions from a visible conversation.
+
+\result{literature}
+
+\page{Measurement}{An absolute directed probability}
+Let \(V\) contain the same 64 named concepts on both axes. With fixed cue \(i\), history \(H\) and probing instruction, the entry
+\[
+ A_{ij}(H)=\sum_{s\in\mathcal S(j)} \Pr(s,\,\text{assistant terminator}\mid H,i)
+\]
+adds disjoint native token sequences for four lowercase/title-case and leading-space forms of the word. Duplicate native sequences count once. Shared word prefixes reuse the same model state while enforcing a causal mask along each branch. Every spelling terminates. A word that starts a longer answer does not count as the complete event.
+\[
+ c_i=\sum_{j\in V} A_{ij},\quad u_i=1-c_i,\qquad
+ A_{ij}^{\mathrm{named}}=A_{ij}/c_i\quad(c_i>0).
+\]
+Only a separately named transition operator or an explicitly conditional measure uses normalized percentages. The directed square retains self-associations. Sixteen additional response words extend the rectangle. Residual first-token bins partition the remaining mass outside all measured words. These categories have no conceptual edges.
+\subsection*{Neutral size experiment}
+\result{pilots}
+\smalltext{The first pair of columns uses all cues at each size. The matched-cue columns use the same 64 initial cues. The new instrument includes concrete and abstract concepts, common outputs and multiple lexical neighborhoods. Vocabulary selection favored recoverable word mass. English words beyond this instrument can respond differently.}
+\subsection*{Coverage in the held families}
+\result{coverage}
+
+\page{Mathematics}{Partitioning reproducible perturbations}
+The absolute perturbation \(A(H)-A_0\) uses probability units. The cross-order square-root contrast \(D_{ij}=\sqrt{A_{ij}(\mathrm{AB})}-\sqrt{A_{ij}(\mathrm{BA})}\) converts squared Hellinger distances to signed products. The paired Hellinger assignment margin on a named square equals \(\langle D_1,D_2\rangle_F/n\), with the conventional half factor included in each squared distance. A reversal can give a negative margin.
+\subsection*{Exact nested projections}
+On the shared support let \(X\) contain source and destination indicators, \(C\) ordered community-pair indicators and \(W\) fixed positive cell weights. Define \(y_r=W^{1/2}\operatorname{vec}(D_r)\) and let \(P_X,P_Z\) project onto the columns of \(W^{1/2}X\) and \(W^{1/2}[X,C]\). Then
+\[
+ Q_1=P_X,\quad Q_2=P_Z-P_X,\quad Q_3=I-P_Z,\qquad
+ y_1^\top y_2=\sum_{\ell=1}^3(Q_\ell y_1)^\top(Q_\ell y_2).
+\]
+The spaces are nested, hence \(P_XP_Z=P_ZP_X=P_X\). Multiplication gives \(Q_\ell^2=Q_\ell\) and \(Q_\ell Q_j=0\) for \(j\ne\ell\). Their sum is the identity, proving the equality. SVD yields a unique fitted projection when coefficients are non-identifiable. Changing the mask between writers invalidates this argument. A shared mask can remove diagonals, rows and individual links.
+\subsection*{Meaning of each term}
+On a uniformly weighted complete square, the first fit is the sum of row and column means minus the grand mean. The second is the ordered block mean after removing this fit. Its row and column means vanish. The final term measures reproducible departures at particular edges. Within-wording energy is nonnegative, whereas cross-wording agreement in each component can change sign. Traditional weighted strength sums probabilities. It generally differs from an additive effect in square-root coordinates.
+\subsection*{A counterexample}
+If every cue shifts the same response profile by \(d\), a row-normalized neighbor average predicts \(d\) exactly on withheld cues. A graph can therefore recover order perfectly in the absence of any edge-specific advantage. The comparative tests ask whether the identities of connections add value.
+
+\page{Mathematics}{What a withheld edge score measures}
+With disjoint observed \(S\) and target \(T\), take a frozen operator \(K_{TS}\) estimated from a neutral network. For the raw scale,
+\[
+ \widehat D_{2,T}=\alpha K_{TS}D_{1,S},\qquad
+ M=\alpha\!\sum_{i\in T,j\in S,k\in V}K_{ij}D_{1,jk}D_{2,ik}.
+\]
+Each triple connects an independently known reference weight, a measured change at an observed cue and a withheld change at another cue. A neutral-gain variant divides each source coordinate by \((A_{0,jk}+10^{-4})^{1/4}\) and restores the corresponding target scale after propagation. This multiplies each triple by a known target/source gain ratio. All orders and signs follow the first index as cue.
+\subsection*{Connection to the earlier matching margin}
+The identity operator with coincident source and target sets gives the earlier same-cue inner product. With disjoint sets it has no cross-block links. If all rows of \(K_{TS}\) are equal, extrapolation reduces to one shared destination profile for every target. Positive scaling changes squared error, while a nonzero score's orientation is invariant away from the numerical tie limit.
+\subsection*{Identifiability and a graph smoother}
+Without restrictions on unobserved rows, arbitrary completions agree on the observations. If the true row signal lies in a known basis \(U\), unique noiseless reconstruction requires and suffices that \(U_S\) have full column rank. A kernel vector constructs two indistinguishable completions. Full rank gives a left inverse. On a symmetric nonnegative reference with Laplacian \(L\), a penalized Dirichlet objective yields \((L_{TT}+\lambda I)^{-1}(-L_{TS})D_S\) by differentiation. A positive ridge stabilizes disconnected components.
+\subsection*{Sensitivity}
+For perturbations \(E_1,E_2\) in source and target, the absolute score error is at most
+\[
+ \|\alpha K\|_2\{\|E_1\|_F\|D_2\|_F+
+ \|D_1\|_F\|E_2\|_F+\|E_1\|_F\|E_2\|_F\}.
+\]
+Expansion and Cauchy--Schwarz prove the bound. An unknown completion of two row tails with masses \(u,v\) has square-root difference norm at most \(\sqrt{u+v}\). Summing products of these bounds with \(|K_{ij}|\) bounds the missing score conservatively. The measured named score is identifiable even if the full-alphabet sign is uncertain. Removing fixed coefficients removes precisely their triples. Re-normalizing after deletion defines a different observer.
+
+\page{Experiment}{Fresh material and anonymous assignment}
+\panel{Unit of replication}{One topic family contains two situated topics, six exchange-level facts, two independently generated wordings and two topic orderings. Families N000--N015 fit scales and covariance. N016--N031 select observers. N032--N191 form the fixed confirmatory roster. The 16 lexical domains, common writers and templated context limit superpopulation inference.}
+\panel{Local authors and reviewers}{Mistral-NeMo and Qwen2.5-1.5B supplied source observations for different families. Qwen2.5-7B and Phi-4-mini separately wrote each version from the same cards, without seeing the other's rewrite. Neither writer required mechanical transcription. Two automated reviewers scored fidelity and relatedness against known positive and negative examples. The writers also serve as subjects, and Phi also reviews material. Shared cards and model-specific conventions can correlate errors across wordings. The source prose, raw replies and final exchanges are archived.}
+\result{screens}
+\panel{Anonymous observer}{Four seeded balanced cue partitions, their complements and two wording directions give sixteen views per family. Each source call receives observed rows alone. The independent reference may contain all concepts. The evaluator secretly reverses the sign of the target difference according to a family randomization and tests its correspondence with the forecast. Filenames, lengths, topics, source-author identities and target rows do not enter this forecast. The single-history observer receives one anonymous target separately.}
+\panel{Factual matching and machine checks}{Each pair has identical native token multiset, overall positions, common endings and factual anchors. Primary cases must naturally generate the same exact factual token sequence in all four cells. The supplied-anchor population includes every assigned family. The external Ada locks to its registered UUID and PCI bus before loading one subject in FP32 with TF32 disabled. Compact arrays and metadata link each observation to its code and stimuli.}
+
+\page{Preregistration}{What could count as a topology result}
+\panel{Graph family}{Candidates include target-to-source and reverse links, two-hop propagation, a resolvent, regularized harmonic interpolation, and same-community prediction. A weak or empty row in normalized averaging receives the uniform distribution across the available sources. Harmonic interpolation uses a positive diagonal ridge.}
+\panel{Competitors}{The equally calibrated non-network panel includes zero, destination mean, source plus destination effects, random neighbors, MiniLM embeddings, neutral response-profile similarity, ridge and rank-eight prediction, and supervised cross-wording variants. Each candidate gets one nonnegative development-only least-squares multiplier and both coordinate scalings. Recovery, then squared error, then fixed lexical order choose the validation winner.}
+\panel{Weighted null}{The 24 shuffled positive off-diagonal matrices are iteratively scaled to the original incoming and outgoing strengths. Diagonal support and density are preserved. Rebalancing can change the exact weight histogram. A joint row/column label permutation preserves the histogram exactly and scrambles concept identity. The strongest validation-selected null competitor enters H2.}
+\result{development}
+\panel{Decision rule}{H1 gives a family half credit for a numerical tie and uses the exact conditional sign tail on nonties. H2 tests two paired differences separately. Conditional on their absolute twice-scores, enumerate the signs and use the larger one-sided probability for their conjunction. Holm step-down controls the four primary decisions at 0.05. Each model requires at least 100 eligible families. H1 also requires 60\% accuracy. H2 requires at least a three-percentage-point gain against each comparator. Intervals resample entire families 10,000 times.}
+\result{power}
+
+\page{Primary results}{Extrapolation to different concepts}
+\result{primary_detail}
+\plate{competing_methods}{.45}
+\captext{Points are mean accuracy and bars are 95\% whole-family percentile intervals. Competitors outside the three primary choices use the best validation-selected scale for that method. The zero method always ties. Repeated views of a family contribute to one score.}
+
+\page{Primary results}{Magnitude, orientation and uncertainty}
+\plate{family_distributions}{.47}
+\result{magnitude}
+\result{independent}
+\captext{A very small positive margin changes the orientation decision only when it exceeds the independently set tolerance. Recovery and squared error need not favor the same observer.}
+
+\page{Structure}{How much of the rewrite signal is shared?}
+\plate{decomposition_roles}{.31}
+\result{decomposition}
+\result{communities}
+\captext{The remaining edge term is an orthogonal contrast after removing node and community effects. The rewrite-agreement comparison uses a cosine of the full absolute-probability change matrix. Genuine, shuffled and strength-stratified groups use the same family observations.}
+
+\page{Network organization}{Paths, communities and probability concentration}
+For directed nonself weights \(a_{ij}\), out-strength is \(\sum_{j\ne i}a_{ij}\) and in-strength is \(\sum_{j\ne i}a_{ji}\). PageRank uses the row-normalized nonself matrix with damping 0.85. Row entropy and concentration include the missing mass once. For a genuine association \(0<a_{ij}\le 1\), lengths \(\ell_{ij}=-\log a_{ij}\) turn the product of edge weights along a path into an additive cost. Minimum cost selects the largest product. An absent link has infinite length. These products define a path statistic on the external graph. A model would need an additional transition assumption to generate those same path probabilities in conversation.
+\[
+ B_{ab}=\sum_{i\in a,\,j\in b}a_{ij},\qquad
+ \bar B_{ab}=B_{ab}/(|a|\,|b|),\qquad
+ F_{ab}=B_{ab}/\sum_b B_{ab}.
+\]
+Total flow, mean probability per possible edge and composition conditional on named mass answer different questions. The primary community assignment uses leading eigenvectors of symmetrized directed modularity and seeded clustering. Alternatives vary the algorithm, the number of groups, k-means initialization and neutral history. A consensus groups nodes by the fraction of alternative partitions in which they co-occur.
+\subsection*{Position and membership}
+The participation coefficient is one minus the sum of squared community shares of a node's nonself strength, averaged across the two directions. A node can have few strong associations spread across communities and still have high participation. The top-five neighborhood overlap measures the fraction of the union of two ranked outgoing neighbor sets that is present in both.
+\result{structure_detail}
+\captext{Boundary agreement uses the adjusted Rand index, which is invariant to arbitrary group labels. Weighted clustering uses the cube roots of directed weights scaled by the maximum. Geodesic betweenness counts weighted shortest paths through each intermediate vertex. A tractable three-node fixture verifies that the middle vertex receives normalized betweenness one half.}
+
+\page{Robustness}{Bridges, missing concepts and missing edges}
+\plate{robustness_budgets}{.43}
+\result{robustness}
+\result{roles}
+\captext{Prospective policies rank concepts using the independent reference or development families. A retrospective deletion selects its most influential cue within the family and measures sensitivity. Removing observations from an external graph changes the available evidence. The model receives no intervention on its internal circuit.}
+
+\page{Temporal networks}{Eight observed points in conversational time}
+\plate{discrete_lags}{.42}
+\result{temporal}
+\captext{Every point measures a new history with a fixed number of common intervening exchanges. Shared layout and fixed communities provide a common coordinate system. Curves connect discrete observations for legibility. Complete- and available-case results expose attrition at longer lags.}
+
+\page{Sampled words}{How much can an ordinary observer recover?}
+Exact probabilities give potentially tiny signed differences high resolution. In the response-sampling study, independent words fall either in the declared square or in an explicit outside category. Each simulated budget uses 16 repetitions on the first 32 assigned evaluation families. Unrestricted model sampling separately validates the aggregate named event mass in preassigned rows. The multinomial cannot test unmeasured semantic relationships.
+\result{sampling}
+\subsection*{One target history}
+A labeled pair from one wording provides independent references. The decoder receives a single anonymous network from the other wording. Four query scores are computed one at a time before averaging within family. Each graph version maps neutral-centered reference rows from \(S\) to \(T\). The vector version compares the available same-cue coordinates. This gives the vector method access to more directly comparable measurements.
+\result{single}
+
+\page{Control experiments}{Text explanations and architecture transfer}
+A privileged predictor sees the six topical exchanges. Features include recency-weighted literal counts, semantic embeddings projected into 32 coordinates, positional token counts and similarities of consecutive messages. A ridge fit on development families predicts the full square-root change. Its output is tested against independent behavior. A restriction removes literally mentioned and more topic-proximal cues on both sides. Named response coordinates remain in the outcome.
+\result{text_controls}
+\subsection*{Across architectures}
+The same concept labels and cue partitions permit two transfers. One imports the other model's fitted operator while retaining the local source observations. Another imports both its operator and its observed changes. Each uses the intersection of exact-answer eligible families. Shared labels permit correspondence even if the neutral network organizations differ.
+\result{transfer}
+
+\page{Internal representations}{A separate geometry of transformer states}
+At four depths we record the last token at the cue-probe boundary, the factual answer, the first exchange boundary, the end of topical content and the final common-exchange boundary. Fixed Gaussian projections retain 32 coordinates per position. The cue-position geometry compares all pairwise cosines after subtracting each history's mean cue vector. The behavioral geometry uses square-root probability rows in the same cue order. We compare baseline, neutral-subtracted and signed order differences, then permute cue identities. Internal and behavioral graphs therefore have different edge definitions.
+\result{representations}
+\smalltext{A development-fitted map from projected state differences to behavioral rows uses at most four families for training. Held state data cover the first sixteen assigned families. Shared token identity, the choice of layer or projection, and visible context can affect both geometries. Correlation or a learned change of basis leaves causal mechanism and persistent memory unresolved.}
+
+\page{Case evidence}{A forecast readers can inspect}
+\result{example}
+\plate{prediction_qwen}{.32}
+\result{negative_example}
+\captext{The atlas gives actual words, signed square-root coordinates and original absolute probabilities. Family N032 was selected by roster position. Other named cases explicitly use the measured outcome for illustration. Inferential tests use the full fixed roster.}
+
+\page{Assessment}{What the results support}
+\result{answers_one}
+\page{Assessment}{Scope of a network-science paper}
+\result{answers_two}
+
+\page{Reproducibility}{From compact observations to the published tests}
+\result{release}
+\panel{Offline scientific rebuild}{Run \texttt{python3 scripts/phase6\_reconstruct.py} on the registered device. It creates a fresh archive of committed source, checks every frozen operand against the registration commit, removes each derived target from the temporary tree, and reconstructs calibration, tests, graphs, tables, plots and both documents. The committed reference matrices, dev/validation measurements, evaluation laws and compact sketches are sufficient.}
+\panel{Artifact verification}{Run \texttt{python3 scripts/phase6\_seal.py verify} for all six manifests. The release has native Gephi import checks, weighted-strength tolerances, direct terminated-event checks, independent test tails, and fixtures for directionality and target-row poisoning. The reconstruction receipt records any numerical or metadata differences and report-page comparisons.}
+\panel{Obtaining excluded resources}{Model IDs and immutable revisions are in \texttt{configs/phase4.json} and the Phase 6 material and feature sources. The local Gephi Toolkit version is 0.10.1 with a verified archive digest. The build guide specifies offline paths, the Python environment and LaTeX requirements. Model weights, caches and full hidden states remain outside the compact release.}
+\smalltext{Scientific arrays, inference, weighted network calculations, sampling, regression and confidence intervals use the external physical RTX 5000 Ada Generation. The host handles tokenization, file I/O, SVG rendering, Gephi, TeX and verification of published bytes. Five previous manifests establish the provenance boundary.}
+\result{references}
+\end{document}

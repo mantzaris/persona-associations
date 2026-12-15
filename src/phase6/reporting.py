@@ -1,0 +1,297 @@
+"""Assemble numerical tables and the internal assessment from compact scientific analysis files."""
+
+from .print_support import *
+
+
+def literature():
+    papers = read(DATA / "literature.json")
+    chunks = (papers[:4], papers[4:8], papers[8:12], papers[12:16], papers[16:])
+    heads = (
+        "Human association and retrieval",
+        "Multilayer and language-model networks",
+        "Geometry and directed communities",
+        "Roles, nulls and graph reconstruction",
+        "Context, associative memory and missing links",
+    )
+    text = ""
+    for j, items in enumerate(chunks):
+        text += page("Literature comparison", heads[j])
+        rows = []
+        for p in items:
+            rows.append(
+                [
+                    p["authors"].split(",")[0] + " (" + p["year"] + ")",
+                    p["representation"] + ". " + p["finding"],
+                    p["limitation"],
+                    p["test"],
+                ]
+            )
+        text += table(
+            [
+                "Study",
+                "Representation and evidence",
+                "Scope limitation",
+                "Falsifiable extension here",
+            ],
+            rows,
+            "YYYY",
+        )
+        text += caption(
+            "Each row compares the published design with a prospective distinction in this study. The reference section links directly to the original publication."
+        )
+    emit("literature", text)
+    refs = ""
+    for i in range(0, len(papers), 8):
+        refs += page("Original literature", "References" + (" continued" if i else ""))
+        for p in papers[i : i + 8]:
+            refs += (
+                r"\textbf{"
+                + esc(p["authors"] + " (" + p["year"] + ")")
+                + "}. "
+                + esc(p["title"])
+                + r". \href{"
+                + p["url"]
+                + r"}{Original publication.}\par"
+                + "\n"
+            )
+    emit("references", refs)
+
+
+def development(d):
+    cov = d["covariates"]
+    st = d["structure"]
+    pilot = []
+    coverage = []
+    screens = []
+    selection = []
+    powtext = ""
+    for k in ("legacy64", "n64", "n128", "n256"):
+        row = ["Legacy 64" if k == "legacy64" else k[1:]]
+        rec = [read(OUT / "pilots" / m / (k + ".json")) for m in MODELS]
+        row.extend(num(q["mean_mass"], 1, 100) for q in rec)
+        row.extend(
+            "—"
+            if k == "legacy64"
+            else num(cov[m]["matched_cue_coverage"][k[1:]]["common_cues_all_columns"], 1, 100)
+            for m in MODELS
+        )
+        row.extend(num(q["seconds_per_history"], 1) for q in rec)
+        pilot.append(row)
+    emit(
+        "pilots",
+        table(
+            [
+                "Concepts",
+                "Qwen mass %",
+                "Phi mass %",
+                "Qwen matched %",
+                "Phi matched %",
+                "Qwen secs",
+                "Phi secs",
+            ],
+            pilot,
+        ),
+    )
+    for m in MODELS:
+        v = st[m]["coverage"]
+        coverage.append(
+            [
+                SHORT[m],
+                pct(v["square"]),
+                pct(v["rectangle"]),
+                pct(v["self"]),
+                pct(cov[m]["top_named_stability"]),
+            ]
+        )
+        js = read(OUT / "features" / ("screen_" + m + ".json"))["diagnostics"]
+        for name, jsr in js.items():
+            screens.append(
+                [
+                    "Qwen3" if m == "qwen" else "Phi",
+                    name,
+                    num(jsr["sensitivity"], 1, 100),
+                    num(jsr["specificity"], 1, 100),
+                    "Qualified" if jsr["qualified"] else "Diagnostic",
+                ]
+            )
+        fit = read(OUT / "calibration" / (m + ".json"))
+        ch = fit["choices"]
+        for k in ("graph", "baseline", "null"):
+            row = elem(fit["rows"], "key", ch[k])
+            selection.append(
+                [
+                    SHORT[m],
+                    k,
+                    lab(ch[k]),
+                    num(row["validation_accuracy"], 1, 100),
+                    pval(row["tie_limit"]),
+                ]
+            )
+        pw = fit["validation_power"]
+        powtext += para(
+            f"{SHORT[m]} had {fit['development_n']} eligible training and {fit['validation_n']} validation families. Validation discordance with the baseline and null was {100 * pw['paired']['baseline']['discordance']:.1f}% and {100 * pw['paired']['null']['discordance']:.1f}%."
+        )
+    bounds = fetch("coverage")
+    observed = " ".join(
+        f"{SHORT[m]} had {bounds[m]['assured_positive']} necessarily positive and {bounds[m]['assured_negative']} necessarily negative full-alphabet raw margins among {bounds[m]['conditional_n']} families under conservative residual-bin bounds."
+        for m in MODELS
+    )
+    emit(
+        "coverage",
+        table(
+            ["Model", "Square mass", "Rectangle mass", "Self probability", "Stable top named word"],
+            coverage,
+        )
+        + caption(observed + " The named score itself is directly measured."),
+    )
+    emit("screens", table(["Reviewer", "Task", "Sensitivity %", "Specificity %", "Use"], screens))
+    emit(
+        "development",
+        table(["Model", "Role", "Frozen method", "Validation %", "Tie floor"], selection, "llYrr"),
+    )
+    cases = read(OUT / "calibration/power.json")
+    sel = [r for r in cases if r["n"] == 160 and r["discordance"] == 0.25]
+    line = ", ".join(f"{100 * r['power']:.1f}% for a {100 * r['gain']:.0f}-point gain" for r in sel)
+    emit(
+        "power",
+        caption(
+            "At 25% discordance, the single-comparison pilot gave "
+            + line
+            + ". Power for superiority over both competitors can be lower. "
+            + powtext.replace("\n", " ").replace(r"\%", "%").strip()
+        ),
+    )
+
+
+def primary(d):
+    main = d["primary"]
+    aud = d["independent_audit"]
+    heads = []
+    allrows = []
+    err = []
+    summary = []
+    detail = []
+    for m in MODELS:
+        v = main[m]
+        nat = v["populations"]["natural"]
+        h1 = nat["h1"]
+        h2 = nat["h2"]
+        decisions = ["Supported" if h["supported"] else "Unsupported" for h in (h1, h2)]
+        heads.append([SHORT[m], nat["n"], effect(nat["graph"]), decisions[0], decisions[1]])
+        for k, method in v["choices"].items():
+            item = v["methods"][method]
+            err.append(
+                [
+                    SHORT[m],
+                    k,
+                    mean(item["mse"], 3, 1e6),
+                    mean(item["margin"], 3, 1e6),
+                    mean(item["cosine"]),
+                    pct(item["direction"]),
+                ]
+            )
+        summary.append(
+            f"{SHORT[m]} recovered {pct(nat['graph'])} of natural families, compared with {pct(nat['baseline'])} for its independent non-network competitor and {pct(nat['null'])} for the strength-preserving null."
+        )
+        detail.extend(
+            [
+                [SHORT[m], "H1", pval(h1["p"]), pval(h1["adjusted_p"]), decisions[0]],
+                [SHORT[m], "H2", pval(h2["p"]), pval(h2["adjusted_p"]), decisions[1]],
+            ]
+        )
+        for k in ("baseline", "null"):
+            t = h2[k]
+            allrows.append(
+                [
+                    SHORT[m],
+                    k,
+                    effect(nat[k + "_gain"]),
+                    f"{t['positive']}/{t['negative']}/{t['ties']}",
+                    pval(t["p"]),
+                ]
+            )
+    both = [main[m]["populations"]["natural"]["h2"]["supported"] for m in MODELS]
+    conclusion = (
+        "Both architectures met the full topology-superiority criterion."
+        if all(both)
+        else "One architecture met the full topology-superiority criterion. The incremental result is architecture-dependent."
+        if any(both)
+        else "Neither architecture met the registered criterion for a practically meaningful advantage of genuine topology over both controls."
+    )
+    emit(
+        "executive",
+        para(
+            "Each reference graph was built from independently measured neutral histories. We hid half the cue nodes and used observed changes in a different wording to predict the missing rows. The unit of inference was a new conversation topic family."
+        )
+        + para(" ".join(summary))
+        + panel("Incremental contribution", conclusion),
+    )
+    emit(
+        "decisions",
+        table(
+            ["Model", "Eligible / 160", "Graph % [95% CI]", "H1 over chance", "H2 over both"],
+            heads,
+            "lrYll",
+        ),
+    )
+    emit(
+        "primary_detail",
+        table(["Subject", "Test", "Raw p", "Holm p", "Decision"], detail)
+        + table(
+            [
+                "Subject",
+                "Graph vs.",
+                "Paired gain (pp) [95% CI]",
+                "Wins / losses / ties",
+                "Component p",
+            ],
+            allrows,
+            "llYlr",
+        ),
+    )
+    emit(
+        "magnitude",
+        table(["Model", "Observer", "MSE ×10⁶", "Margin ×10⁶", "Cosine", "Direction correct"], err)
+        + para(
+            "Direction correct is coordinate sign agreement. It includes cells with zero predicted changes under the declared sign convention. A sign orientation over the full withheld square answers a different decision question."
+        ),
+    )
+    txt = ""
+    for m in MODELS:
+        v = main[m]["populations"]
+        n = v["natural"]
+        s = v["supplied"]
+        errs = aud["models"][m]["max_margin_error"]
+        c = n["accuracy_counts"]
+        txt += para(
+            f"{SHORT[m]} had {c['correct']} correct, {c['reversed']} reversed and {c['tie']} tied. Supplied-anchor accuracy was {pct(s['graph'])} on all {s['n']}. Independently expanded scores agreed within {max(errs.values()):.2g}."
+        )
+    emit("independent", txt)
+    return conclusion
+
+
+def run(args, device):
+    records = {
+        n: fetch(n)
+        for n in (
+            "primary",
+            "independent_audit",
+            "structure",
+            "temporal",
+            "finite",
+            "controls",
+            "robustness",
+            "covariates",
+            "mesoscale",
+        )
+    }
+    literature()
+    development(records)
+    conclusion = primary(records)
+    from .report_secondary import populate
+    from .atlas_text import atlas
+    from .assessment import complete
+
+    populate(records)
+    atlas(records)
+    complete(records, conclusion)
