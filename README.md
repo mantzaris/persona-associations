@@ -59,7 +59,7 @@ Read the [internal experimental report](report/Persona_Associations_Experimental
 
 ## Environment
 
-Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The original Phase 1 subject models and both automated reviewers use unquantized BF16 weights. The Phase 4 and Phase 5 primary evaluations use FP32 with TF32 disabled. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
+Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The original Phase 1 subject models and both automated reviewers use unquantized BF16 weights. The Phase 4, Phase 5 and Phase 6 primary evaluations use FP32 with TF32 disabled. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
 
 ~~~sh
 python3.10 -m venv .venv

@@ -5,6 +5,8 @@ from .print_support import *
 
 def literature():
     papers = read(DATA / "literature.json")
+    details = read(DATA / "publication_details.json")
+    assert {p["key"] for p in papers} == set(details)
     chunks = (papers[:4], papers[4:8], papers[8:12], papers[12:16], papers[16:])
     heads = (
         "Human association and retrieval",
@@ -42,7 +44,12 @@ def literature():
         for p in items:
             rows.append(
                 [
-                    p["authors"].split(",")[0] + " (" + p["year"] + ")",
+                    (
+                        p["authors"].split(",")[0] + " et al."
+                        if "," in p["authors"]
+                        else p["authors"]
+                    )
+                    + f" ({details[p['key']]['year']})",
                     p["representation"] + ". " + p["finding"],
                     p["limitation"],
                     p["test"],
@@ -61,19 +68,31 @@ def literature():
         text += panel(*implications[j])
     emit("literature", text)
     refs = ""
-    for i in range(0, len(papers), 8):
+    for i in range(0, len(papers), 10):
         refs += page("Original literature", "References" + (" continued" if i else ""))
-        for p in papers[i : i + 8]:
+        for p in papers[i : i + 10]:
+            ref = details[p["key"]]
+            date = str(ref["year"])
+            if "online_year" in ref:
+                date += f", online {ref['online_year']}"
             refs += (
                 r"\textbf{"
-                + esc(p["authors"] + " (" + p["year"] + ")")
+                + esc(p["authors"] + " (" + date + ")")
                 + "}. "
-                + esc(p["title"])
-                + r". \href{"
+                + r"\href{"
                 + p["url"]
-                + r"}{Original publication.}\par"
-                + "\n"
+                + "}{"
+                + esc(ref["title"])
+                + "}. "
+                + r"\emph{"
+                + esc(ref["venue"])
+                + "}, "
+                + esc(ref["location"])
+                + "."
             )
+            if "doi" in ref:
+                refs += r" \textcolor{quiet}{\small DOI " + esc(ref["doi"]) + "}."
+            refs += "\\par\n"
     emit("references", refs)
 
 
@@ -334,6 +353,62 @@ def primary(d):
     return conclusion
 
 
+def write_primary_tables(main):
+    from persona_associations.io import write_rows
+    from .common import CFG
+
+    decisions, effects = [], []
+    for model, result in main.items():
+        natural = result["populations"]["natural"]
+        choices = result["choices"]
+        for h in ("h1", "h2"):
+            record = natural[h]
+            decisions.append(
+                dict(
+                    model=SHORT[model],
+                    hypothesis=h.upper(),
+                    eligible_families=natural["n"],
+                    graph_rule=choices["graph"],
+                    unadjusted_p=record["p"],
+                    holm_p=record["adjusted_p"],
+                    practical_threshold_fraction=CFG["practical_" + h],
+                    passed_practical=record["practical"],
+                    passed_minimum_n=record["minimum_n"],
+                    supported=record["supported"],
+                )
+            )
+        for comp, key in (
+            ("chance", "graph"),
+            ("baseline", "baseline_gain"),
+            ("null", "null_gain"),
+        ):
+            absolute = comp == "chance"
+            vote = natural["h1"] if absolute else natural["h2"][comp]
+            estimate = natural[key]
+            counts = natural["accuracy_counts"]
+            effects.append(
+                dict(
+                    model=SHORT[model],
+                    hypothesis="H1" if absolute else "H2",
+                    estimand="graph recovery" if absolute else "paired accuracy gain",
+                    graph_rule=choices["graph"],
+                    comparator="chance" if absolute else choices[comp],
+                    eligible_families=natural["n"],
+                    graph_accuracy=natural["graph"]["mean"],
+                    comparator_accuracy=0.5 if absolute else natural[comp]["mean"],
+                    estimate_fraction=estimate["mean"],
+                    ci95_low=estimate["lo"],
+                    ci95_high=estimate["hi"],
+                    favorable=counts["correct"] if absolute else vote["positive"],
+                    unfavorable=counts["reversed"] if absolute else vote["negative"],
+                    tied=counts["tie"] if absolute else vote["ties"],
+                    one_sided_p=vote["p"],
+                )
+            )
+    write_rows(OUT / "tables/confirmatory_decisions.csv", decisions)
+    write_rows(OUT / "tables/confirmatory_effects.csv", effects)
+
+
 def run(args, device):
     records = {
         n: fetch(n)
@@ -351,6 +426,7 @@ def run(args, device):
     }
     literature()
     development(records)
+    write_primary_tables(records["primary"])
     conclusion = primary(records)
     from .report_secondary import populate
     from .atlas_text import atlas

@@ -35,3 +35,5 @@ A neural replay should use a separate filesystem copy with the registered operan
 ~~~
 
 The runner resumes an already complete family without changing it. To repeat a cell, start with its released family bundle absent only in the fresh replay copy. Original history digests and word menus must match. Schedules and splits are defined in the preregistered protocol. For a new prospective study, generate fresh materials and publish a separate prospective registration.
+
+The report bibliography combines the frozen literature-review records with publisher titles, venues, pagination, and online-first dates in data/phase6/publication_details.json. The original study links remain attached to the paper titles. The PDF audit checks these links, the destinations of the report guide and atlas index, each printed preregistered decision, the plotted locations of the principal estimates and intervals, and the illustrated edge forecasts.

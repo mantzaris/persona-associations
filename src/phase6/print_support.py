@@ -116,8 +116,8 @@ def pct(x):
 
 
 def pval(x):
-    if x < 0.0001:
-        return f"{x:.2g}"
+    if x < 0.001:
+        return f"{x:.3g}"
     return f"{x:.4f}"
 
 
