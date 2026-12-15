@@ -13,6 +13,28 @@ def literature():
         "Roles, nulls and graph reconstruction",
         "Context, associative memory and missing links",
     )
+    implications = (
+        (
+            "From association strength to change",
+            "For a cue such as key, lock may be a frequent response across many contexts. That frequency describes the neutral edge. The present outcome is the signed change in that edge when the same conversation turns change order. Matching its change across two wordings uses the same cue twice. Predicting it from other cue rows asks whether different parts of the network change together.",
+        ),
+        (
+            "Using a shared response vocabulary",
+            "A common word list lets the observed cue rows and hidden cue rows describe a change in the same response, such as music. A global increase in that word can yield correct order recovery even with unrelated cue neighbors. A destination-mean observer tests this account. Direct word sampling separately measures how much of the probability signal a finite list of responses can resolve.",
+        ),
+        (
+            "Comparing levels of organization",
+            "A matrix of distances between histories can repeat while different concept edges carry those distances in each wording. The disjoint-cue test retains the word labels. Community averages ask a second question about scale. Comparing genuine groups with groups of the same sizes and similar strengths tests how much agreement survives ordinary averaging.",
+        ),
+        (
+            "Testing the graph prior",
+            "Interpolation succeeds when the measured change varies sufficiently smoothly across the chosen links. The study compares that assumption with supervised regression and with the same interpolation rule on randomized links. A concept with high participation qualifies as an informative probe only to the extent that its prospective selection improves the measured forecast at a comparable budget.",
+        ),
+        (
+            "What the observer must predict",
+            "Each probe branches directly from its matched conversation. An earlier probe response cannot prime the next cue in the assay. The neutral links are already measured and most directed cells have positive mass. The unknown quantity is how a hidden row changes after reordering. Successful prediction would establish shared behavioral variation under visible context and leave its internal implementation open.",
+        ),
+    )
     text = ""
     for j, items in enumerate(chunks):
         text += page("Literature comparison", heads[j])
@@ -36,9 +58,7 @@ def literature():
             rows,
             "YYYY",
         )
-        text += caption(
-            "Each row compares the published design with a prospective distinction in this study. The reference section links directly to the original publication."
-        )
+        text += panel(*implications[j])
     emit("literature", text)
     refs = ""
     for i in range(0, len(papers), 8):
@@ -300,8 +320,11 @@ def primary(d):
         )
     for m in MODELS:
         gains = main[m]["populations"]["natural"]["paired_other_metrics"]
+        nat = main[m]["populations"]["natural"]
+        loo = nat["graph"]["loo"]
+        halves = [nat["h2"][k]["half_discordance"] for k in ("baseline", "null")]
         txt += para(
-            f"{SHORT[m]} paired baseline-minus-graph squared error ×10⁶ was {ci(gains['baseline']['mse'], 3, 1e6)}. A positive value favors the graph."
+            f"{SHORT[m]} paired baseline-minus-graph squared error ×10⁶ was {ci(gains['baseline']['mse'], 3, 1e6)}. A positive value favors the graph. Leaving out one family at a time gave graph accuracy from {100 * loo[0]:.1f}% to {100 * loo[1]:.1f}%. The baseline and null comparisons had {halves[0]} and {halves[1]} half-credit discordances."
         )
     emit("independent", txt)
     return conclusion

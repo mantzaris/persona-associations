@@ -131,7 +131,7 @@ The participation coefficient is one minus the sum of squared community shares o
 \plate{robustness_budgets}{.43}
 \result{robustness}
 \result{roles}
-\captext{Prospective policies rank concepts using the independent reference or development families. A retrospective deletion selects its most influential cue within the family and measures sensitivity. Removing observations from an external graph changes the available evidence. The model receives no intervention on its internal circuit.}
+\captext{Prospective policies rank concepts using the independent reference or development families. Node deletion removes the corresponding responses and recomputes interpolation on the surviving graph. The supervised rule uses the surviving submatrix of its fixed development covariance. A probe-budget experiment keeps every target and response and restricts which sources can be measured. Half of the offered cues are sources per partition on average across complementary views. A retrospective deletion selects its most influential cue within the family and measures sensitivity. Removing observations from an external graph changes the available evidence. The model receives no intervention on its internal circuit.}
 
 \page{Temporal networks}{Eight observed points in conversational time}
 \plate{discrete_lags}{.42}
@@ -178,8 +178,12 @@ At four depths we record the last token at the cue-probe boundary, the factual a
 \page{Assessment}{Scope of a network-science paper}
 \result{answers_two}
 
-\page{Reproducibility}{From compact observations to the published tests}
+\page{Acquisition}{What the held measurements required}
+\result{acquisition_cost}
+\subsection*{Precision, eligibility and masking checks}
 \result{release}
+
+\page{Reproducibility}{From compact observations to the published tests}
 \panel{Offline scientific rebuild}{Run \texttt{python3 scripts/phase6\_reconstruct.py} on the registered device. It creates a fresh archive of committed source, checks every frozen operand against the registration commit, removes each derived target from the temporary tree, and reconstructs calibration, tests, graphs, tables, plots and both documents. The committed reference matrices, dev/validation measurements, evaluation laws and compact sketches are sufficient.}
 \panel{Artifact verification}{Run \texttt{python3 scripts/phase6\_seal.py verify} for all six manifests. The release has native Gephi import checks, weighted-strength tolerances, direct terminated-event checks, independent test tails, and fixtures for directionality and target-row poisoning. The reconstruction receipt records any numerical or metadata differences and report-page comparisons.}
 \panel{Obtaining excluded resources}{Model IDs and immutable revisions are in \texttt{configs/phase4.json} and the Phase 6 material and feature sources. The local Gephi Toolkit version is 0.10.1 with a verified archive digest. The build guide specifies offline paths, the Python environment and LaTeX requirements. Model weights, caches and full hidden states remain outside the compact release.}

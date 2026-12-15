@@ -1,10 +1,11 @@
-"""Verify every published directed graph in native Gephi; render two common-coordinate reference plates."""
+"""Verify directed graphs in native Gephi and render every condition on one neutral page frame."""
 
 import gzip
 import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,6 +37,7 @@ java = [
     str(jar),
 ]
 rows = []
+exports = []
 for graph in json.loads((out / "index.json").read_text()):
     src = out / graph["file"]
     doc = cache / src.stem
@@ -89,17 +91,41 @@ for graph in json.loads((out / "index.json").read_text()):
             check=True,
         )
         entry["native_legend"] = job.stdout.strip().splitlines()[-1]
-        subprocess.run(
-            [
-                "inkscape",
-                str(svg),
-                "--export-area-drawing",
-                "--export-margin=5",
-                "--export-filename=" + str(svg.with_suffix(".pdf")),
-            ],
-            env={**os.environ, "SOURCE_DATE_EPOCH": "1797206400"},
-            check=True,
-        )
+        native_frame = tuple(map(float, ET.parse(svg).getroot().attrib["viewBox"].split()))
+        exports.append((svg, "_neutral_" in doc.stem, native_frame, entry))
     rows.append(entry)
+
+# Gephi fits the canvas to its placed labels. Import geometry stays fixed, but
+# independently cropped pages can give the same diagram slightly different printed scales.
+reference = [bounds for _, neutral, bounds, _ in exports if neutral]
+left = math.floor(min(x for x, y, w, h in reference)) - 24
+top = math.floor(min(y for x, y, w, h in reference)) - 24
+right = math.ceil(max(x + w for x, y, w, h in reference)) + 24
+bottom = math.ceil(max(y + h for x, y, w, h in reference)) + 24
+frame = [left, top, right - left, bottom - top]
+for svg, _, (x, y, width, height), entry in exports:
+    assert left <= x and top <= y and x + width <= right and y + height <= bottom, svg
+    content = svg.read_text()
+    header = re.search(r"<svg\b[^>]*>", content, flags=re.S)
+    fixed = header.group()
+    for field, value in (
+        ("viewBox", " ".join(map(str, frame))),
+        ("width", str(frame[2])),
+        ("height", str(frame[3])),
+    ):
+        fixed, count = re.subn(r"\b" + field + r'="[^"]*"', field + '="' + value + '"', fixed)
+        assert count == 1, (svg, field)
+    svg.write_text(content[: header.start()] + fixed + content[header.end() :])
+    entry["neutral_print_viewbox"] = frame
+    subprocess.run(
+        [
+            "inkscape",
+            str(svg),
+            "--export-area-page",
+            "--export-filename=" + str(svg.with_suffix(".pdf")),
+        ],
+        env={**os.environ, "SOURCE_DATE_EPOCH": "1797206400"},
+        check=True,
+    )
 (out / "native_imports.json").write_text(json.dumps(rows, indent=2) + "\n")
 print("Verified native weighted directed imports", len(rows))

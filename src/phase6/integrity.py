@@ -1,11 +1,51 @@
 """Replay compact measurements and history-matching gates over every acquired lane."""
 
 from .common import *
-from .graph import no_self
+from .graph import boundary, gains, source_prediction
 from .statistics import estimate
 
 
+def target_mask_audit(model):
+    """Exercise every stored operator and actual partition without reading an evaluation family."""
+    ref = load_arrays(OUT / "calibration" / (model + ".npz"))
+    keys = read(OUT / "calibration" / (model + ".json"))["scales"]
+    law = load_arrays(OUT / "core" / model / "N000.npz")["p"][None]
+    checked = 0
+    for idx, single in enumerate(ref["parts"]):
+        part = single[None]
+        real_source, _, _ = boundary(law, part)
+        poisoned = law.clone()
+        poisoned[:, :, single[1], :] = float("nan")
+        changed_source, target, _ = boundary(poisoned, part)
+        assert torch.isnan(target).all() and torch.equal(real_source, changed_source)
+        for name, scale in keys.items():
+            op, mode = name.split(".")
+            weights = ref["W_" + op][idx : idx + 1]
+            src_scale, tar_scale = gains(ref["a"], part, mode)
+            inputs = (weights, src_scale, tar_scale, op == "marginal")
+            expected = source_prediction(real_source, *inputs) * scale
+            observed = source_prediction(changed_source, *inputs) * scale
+            assert torch.isfinite(expected).all() and torch.equal(expected, observed), (
+                model,
+                idx,
+                name,
+            )
+            checked += 1
+    return dict(
+        fixture="N000 development family",
+        partitions=len(ref["parts"]),
+        fitted_candidates=len(keys),
+        comparisons=checked,
+        both_writers=True,
+    )
+
+
 def run(args, device):
+    if args == ["target-masks"]:
+        print({m: target_mask_audit(m) for m in CFG["models"]}, flush=True)
+        return
+    if args:
+        raise ValueError(args)
     fs = {f["id"]: f for f in read(DATA / "families.json")}
     menu = read(OUT / "instrument.json")
     n = menu["size"]
@@ -26,6 +66,9 @@ def run(args, device):
         for lane in ("core", "within", "lags"):
             totals = {}
             lanetime = []
+            seconds_by_split = {}
+            histories_by_split = {}
+            bytes_by_split = {}
             naturals = {}
             histories = 0
             for base in sorted((OUT / lane / m).glob("N*.json")):
@@ -80,15 +123,25 @@ def run(args, device):
                 assert len(pairs) * 2 == len(rows) and len(calls) == len(rows)
                 histories += len(rows)
                 split = f["split"]
+                histories_by_split[split] = histories_by_split.get(split, 0) + len(rows)
                 totals[split] = totals.get(split, 0) + 1
                 naturals[split] = naturals.get(split, 0) + int(all(ex))
                 lanetime.append(meta["seconds"])
+                seconds_by_split.setdefault(split, []).append(meta["seconds"])
+                bytes_by_split[split] = (
+                    bytes_by_split.get(split, 0) + base.with_suffix(".npz").stat().st_size
+                )
                 peaks.append(meta["peak_mib"])
             counts[lane] = dict(
                 families=totals,
                 all_cells_natural=naturals,
                 histories=histories,
+                histories_by_split=histories_by_split,
                 measured_seconds=float(tensor(lanetime).sum()),
+                seconds_by_split={
+                    split: float(tensor(values).sum()) for split, values in seconds_by_split.items()
+                },
+                compact_array_bytes_by_split=bytes_by_split,
             )
         assert counts["core"]["families"] == {
             "development": 16,
@@ -123,6 +176,7 @@ def run(args, device):
         off = ~torch.eye(n, device=GPU, dtype=torch.bool)
         records[m] = dict(
             lanes=counts,
+            complete_target_mask_audit=target_mask_audit(m),
             maximum_conservation_error=float(torch.stack(errors).max()),
             minimum_named_event=float(torch.stack(minimum).min()),
             maximum_rectangle_mass=float(torch.stack(largest).max()),

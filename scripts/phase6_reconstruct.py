@@ -91,6 +91,7 @@ targets.update(
         "mesoscale",
         "coverage",
         "integrity",
+        "export_verification",
     )
 )
 assert len(targets) > 30

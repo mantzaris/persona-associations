@@ -379,3 +379,6 @@ def run(args, device):
         pictures[m] = picture_cases
     put(folder / "index.json", exports)
     put(folder / "cases.json", pictures)
+    from .export_audit import run as verify_exports
+
+    verify_exports([], device)

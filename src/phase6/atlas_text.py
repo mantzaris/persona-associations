@@ -316,10 +316,13 @@ def atlas(d):
                 + ".",
             )
     emit("atlas_cases", casepages)
+    verified = fetch("export_verification")["models"]
+    counts = sum(v["square_ledger"] + v["external_ledger"] for v in verified.values())
+    case_rows = sum(v["printed_edge_rows"] for v in verified.values())
     emit(
         "atlas_verify",
         panel(
             "Verified imports",
-            f"Native Gephi imported {len(native)} graphs. Each import checked node and edge count, directed endpoints, concept and community attributes, absolute weight and signed difference for every printed link. The same layout table supplies coordinates to every comparable panel.",
+            f"Native Gephi imported {len(native)} graphs. Each import checked node and edge count, directed endpoints, concept and community attributes, absolute weight and signed difference for every printed link. A separate check returned to the original acquisitions to verify {counts:,} square and external ledger rows and {case_rows} displayed edge forecasts. It verified the concept identities, common coordinates and printed edge membership against the neutral layout and reference.",
         ),
     )

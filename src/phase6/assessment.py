@@ -233,12 +233,49 @@ def complete(d, incremental):
     for m in MODELS:
         audit = integ["models"][m]
         pr = read(OUT / "precision" / m / "N032.json")
+        masks = audit["complete_target_mask_audit"]
         eng = audit["eligible_strata"]["all_english"]
         comparisons = d["independent_audit"]["models"][m]["repeat_scores"]
         preserved = sum(
             z["original_orientation"] == z["repeat_orientation"] for z in comparisons.values()
         )
         text += para(
-            f"{SHORT[m]} held repeat-packing maximum absolute difference {pr['full_group_error']:.2g}, independent direct error {pr['direct_error']:.2g}. Repacking preserved {preserved}/{len(comparisons)} selected observer orientations on the preassigned N032 replicate. All acquired rows conserved probability within {audit['maximum_conservation_error']:.2g}. The preregistered all-English sensitivity retained {eng['n']} eligible families and scored {pct(eng)}."
+            f"{SHORT[m]} held repeat-packing maximum absolute difference {pr['full_group_error']:.2g}, independent direct error {pr['direct_error']:.2g}. Repacking preserved {preserved}/{len(comparisons)} selected observer orientations on the preassigned N032 replicate. All acquired rows conserved probability within {audit['maximum_conservation_error']:.2g}. All {masks['comparisons']} candidate-by-partition forecasts survived replacement of both writers' target rows with invalid values in a separate development check. The preregistered all-English sensitivity retained {eng['n']} eligible families and scored {pct(eng)}."
         )
     emit("release", text)
+    resources = []
+    for m in MODELS:
+        audit = integ["models"][m]
+        for key, name in (
+            ("core", "Primary"),
+            ("within", "Within-topic order"),
+            ("lags", "Additional lags"),
+        ):
+            lane = audit["lanes"][key]
+            resources.append(
+                (
+                    SHORT[m],
+                    name,
+                    str(lane["families"]["evaluation"]),
+                    str(lane["histories_by_split"]["evaluation"]),
+                    f"{lane['seconds_by_split']['evaluation'] / 3600:.2f}",
+                    f"{lane['compact_array_bytes_by_split']['evaluation'] / 2**20:.1f}",
+                )
+            )
+    emit(
+        "acquisition_cost",
+        table(
+            ["Model", "Measurement", "Families", "Histories", "Hours", "MiB"], resources, "lYrrrr"
+        )
+        + caption(
+            "Family wall time covers acquisition and in-family storage on the dedicated external GPU. It excludes loading models, development, fitting, independent precision repeats and direct word generation. MiB counts compressed scientific arrays. Model and timing metadata are additional."
+        )
+        + para(
+            "Peak allocated device memory across the original acquisition lanes was "
+            + " and ".join(
+                f"{SHORT[m]} {integ['models'][m]['maximum_peak_allocated_mib'] / 1024:.2f} GiB"
+                for m in MODELS
+            )
+            + ". The additional lags reuse the primary lag-eight measurement. These overlapping families contribute one independent unit each to the primary test."
+        ),
+    )

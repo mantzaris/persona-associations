@@ -15,6 +15,12 @@ make -C report/phase6
 .venv/bin/python scripts/phase6_pdf_audit.py
 ~~~
 
+To exercise all stored cue partitions and fitted candidates against poisoned target rows using the retained development measurements, run the following from the original checkout.
+
+~~~sh
+.venv/bin/python scripts/phase6.py integrity target-masks
+~~~
+
 The report and atlas sources include generated numerical tables and case text from the scientific summaries. The selected graph vertices can have different community IDs in each architecture. Cross-history display coordinates and display-only colors stay fixed across both. Native Gephi imports verify the absolute and signed scientific values before making any print-specific stroke transformation.
 
 ## Repeating neural acquisition
