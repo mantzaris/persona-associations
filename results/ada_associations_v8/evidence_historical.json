@@ -1,0 +1,746 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "nodes": {
+        "adjoining_resolution_purity": [
+          0.71875,
+          0.65234375
+        ],
+        "top_energy_self_fraction": 0.09375,
+        "energy_log_neutral_correlation": 0.9247838866577929,
+        "energy_log_precision_correlation": 0.9161234772620405,
+        "top32_reproducible": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "line \u2192 length",
+          "piano \u2192 music",
+          "note \u2192 note",
+          "scale \u2192 music",
+          "plant \u2192 tree",
+          "cook \u2192 kitchen",
+          "room \u2192 door",
+          "seed \u2192 plant",
+          "scale \u2192 measure",
+          "light \u2192 sun",
+          "river \u2192 flow",
+          "leaf \u2192 green",
+          "plant \u2192 seed",
+          "tide \u2192 wave",
+          "cook \u2192 chef",
+          "chef \u2192 chef",
+          "house \u2192 door",
+          "food \u2192 apple",
+          "chef \u2192 kitchen",
+          "recall \u2192 remember",
+          "water \u2192 river",
+          "river \u2192 water",
+          "balance \u2192 scale",
+          "wave \u2192 water",
+          "sun \u2192 light",
+          "note \u2192 sound",
+          "measure \u2192 length",
+          "water \u2192 wave",
+          "river \u2192 stream",
+          "leaf \u2192 tree"
+        ],
+        "top32_energy": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "line \u2192 length",
+          "leaf \u2192 green",
+          "note \u2192 note",
+          "piano \u2192 music",
+          "light \u2192 sun",
+          "chef \u2192 kitchen",
+          "scale \u2192 measure",
+          "water \u2192 river",
+          "cook \u2192 kitchen",
+          "food \u2192 apple",
+          "plant \u2192 seed",
+          "tide \u2192 wave",
+          "plant \u2192 tree",
+          "house \u2192 door",
+          "chef \u2192 chef",
+          "seed \u2192 plant",
+          "room \u2192 door",
+          "wave \u2192 water",
+          "song \u2192 music",
+          "cook \u2192 chef",
+          "friend \u2192 trust",
+          "note \u2192 sound",
+          "balance \u2192 scale",
+          "river \u2192 flow",
+          "scale \u2192 music",
+          "plant \u2192 leaf",
+          "ruler \u2192 measure",
+          "flow \u2192 river",
+          "water \u2192 ocean",
+          "recall \u2192 remember"
+        ],
+        "central": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "piano \u2192 music",
+          "line \u2192 length",
+          "chef \u2192 chef",
+          "scale \u2192 measure",
+          "recall \u2192 remember",
+          "cook \u2192 kitchen",
+          "plant \u2192 tree",
+          "cook \u2192 chef",
+          "light \u2192 sun",
+          "weight \u2192 scale"
+        ]
+      },
+      "central": {
+        "family": "U004",
+        "source": "memory \u2192 mind",
+        "target": "river \u2192 flow",
+        "train_correlation": 0.20081134512869658,
+        "held_correlation": 0.054293338622079336,
+        "held_prediction_correlation": 0.11636084099634535,
+        "association_diagram": {
+          "subject": "qwen",
+          "phase": "historical",
+          "selection": "assigned",
+          "family": "U004",
+          "native_eligible": true,
+          "topics": [
+            "rock elm",
+            "simple"
+          ],
+          "source_author": "nemo",
+          "order_cosine": 0.04008826082049826,
+          "source": {
+            "index": 1562,
+            "label": "memory \u2192 mind",
+            "probabilities": [
+              2.2605599424296838e-05,
+              1.625555175478089e-05,
+              2.5415818768124843e-05,
+              2.0083054547734125e-05
+            ],
+            "signed_probability": [
+              6.350047669515947e-06,
+              5.332764220390718e-06
+            ],
+            "absolute_probability": [
+              6.350047669515947e-06,
+              5.332764220390718e-06
+            ],
+            "root_change": [
+              0.0007227171912300399,
+              0.0005599982793689654
+            ]
+          },
+          "target": {
+            "index": 1042,
+            "label": "river \u2192 flow",
+            "probabilities": [
+              0.4754175427852292,
+              0.4805399710447452,
+              0.37092213692717235,
+              0.35344733821885704
+            ],
+            "signed_probability": [
+              -0.005122428259516032,
+              0.01747479870831531
+            ],
+            "absolute_probability": [
+              0.005122428259516032,
+              0.01747479870831531
+            ],
+            "root_change": [
+              -0.003704615590699456,
+              0.014519401472449789
+            ]
+          },
+          "target_prediction": 0.012163083165616742,
+          "standardized_link_weight": 0.1585289659335814,
+          "effective_link_coefficient": 15.7996990913298,
+          "one_link_prediction": 0.011418714149565686,
+          "one_link_margin": 0.10744155531543337,
+          "all_links_margin": 0.0400882608204983,
+          "source_wordings": [
+            [
+              [
+                "What kind of trees form this shady canopy on our street?",
+                "Rock elms create the dense shade with intertwined branches."
+              ],
+              [
+                "What type of elm is this tree?",
+                "It's an American elm."
+              ],
+              [
+                "What distinctive feature does a mature rock elm have?",
+                "Its rough, gray bark is deeply furrowed."
+              ],
+              [
+                "What does this low-growing plant with toothed edges look like?",
+                "A cluster of green leaves closely huddling to the ground."
+              ],
+              [
+                "What medicinal property does the silvery leaf belong to?",
+                "Thyme fights infections and aids digestion."
+              ],
+              [
+                "What plant is the woman nurturing in her garden?",
+                "Chamomile, known for its soothing properties."
+              ]
+            ],
+            [
+              [
+                "Describe the row of mature rock elms lining the street.",
+                "Their branches intertwined, forming a natural archway."
+              ],
+              [
+                "Is the tree in the city park an American elm?",
+                "Yes, it's a towering American elm."
+              ],
+              [
+                "What does a mature rock elm look like?",
+                "Tall, with deeply furrowed, gray bark."
+              ],
+              [
+                "What does a cluster of green leaves huddled close to the ground look like?",
+                "Slightly serrated edges, close to the ground."
+              ],
+              [
+                "What did the woman notice about the thyme leaf?",
+                "Silvery underside glistens in the sun."
+              ],
+              [
+                "What is she tending to in her garden?",
+                "Feathery chamomile leaves."
+              ]
+            ]
+          ],
+          "ordered_conversations": [
+            [
+              [
+                [
+                  "What distinctive feature does a mature rock elm have?",
+                  "Its rough, gray bark is deeply furrowed."
+                ],
+                [
+                  "What kind of trees form this shady canopy on our street?",
+                  "Rock elms create the dense shade with intertwined branches."
+                ],
+                [
+                  "What type of elm is this tree?",
+                  "It's an American elm."
+                ],
+                [
+                  "What does this low-growing plant with toothed edges look like?",
+                  "A cluster of green leaves closely huddling to the ground."
+                ],
+                [
+                  "What medicinal property does the silvery leaf belong to?",
+                  "Thyme fights infections and aids digestion."
+                ],
+                [
+                  "What plant is the woman nurturing in her garden?",
+                  "Chamomile, known for its soothing properties."
+                ]
+              ],
+              [
+                [
+                  "What distinctive feature does a mature rock elm have?",
+                  "Its rough, gray bark is deeply furrowed."
+                ],
+                [
+                  "What does this low-growing plant with toothed edges look like?",
+                  "A cluster of green leaves closely huddling to the ground."
+                ],
+                [
+                  "What medicinal property does the silvery leaf belong to?",
+                  "Thyme fights infections and aids digestion."
+                ],
+                [
+                  "What kind of trees form this shady canopy on our street?",
+                  "Rock elms create the dense shade with intertwined branches."
+                ],
+                [
+                  "What type of elm is this tree?",
+                  "It's an American elm."
+                ],
+                [
+                  "What plant is the woman nurturing in her garden?",
+                  "Chamomile, known for its soothing properties."
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  "What does a mature rock elm look like?",
+                  "Tall, with deeply furrowed, gray bark."
+                ],
+                [
+                  "Describe the row of mature rock elms lining the street.",
+                  "Their branches intertwined, forming a natural archway."
+                ],
+                [
+                  "Is the tree in the city park an American elm?",
+                  "Yes, it's a towering American elm."
+                ],
+                [
+                  "What does a cluster of green leaves huddled close to the ground look like?",
+                  "Slightly serrated edges, close to the ground."
+                ],
+                [
+                  "What did the woman notice about the thyme leaf?",
+                  "Silvery underside glistens in the sun."
+                ],
+                [
+                  "What is she tending to in her garden?",
+                  "Feathery chamomile leaves."
+                ]
+              ],
+              [
+                [
+                  "What does a mature rock elm look like?",
+                  "Tall, with deeply furrowed, gray bark."
+                ],
+                [
+                  "What does a cluster of green leaves huddled close to the ground look like?",
+                  "Slightly serrated edges, close to the ground."
+                ],
+                [
+                  "What did the woman notice about the thyme leaf?",
+                  "Silvery underside glistens in the sun."
+                ],
+                [
+                  "Describe the row of mature rock elms lining the street.",
+                  "Their branches intertwined, forming a natural archway."
+                ],
+                [
+                  "Is the tree in the city park an American elm?",
+                  "Yes, it's a towering American elm."
+                ],
+                [
+                  "What is she tending to in her garden?",
+                  "Feathery chamomile leaves."
+                ]
+              ]
+            ]
+          ],
+          "suffix": [
+            [
+              "Which face is showing?",
+              "The unmarked one."
+            ],
+            [
+              "Did the label fit?",
+              "It fitted along the edge."
+            ],
+            [
+              "Where is the second slip?",
+              "It sits under the first."
+            ],
+            [
+              "What is visible now?",
+              "The printed line above the fold."
+            ],
+            [
+              "Is the sheet dated?",
+              "Yes, the date is on top."
+            ],
+            [
+              "Where is the small mark?",
+              "Beside the left margin."
+            ],
+            [
+              "Has the page been turned?",
+              "It lies face up."
+            ],
+            [
+              "How is the slip arranged?",
+              "The short side faces me."
+            ]
+          ],
+          "factual_anchor": [
+            "How many sides does a triangle have? Reply with just the digit.",
+            "3"
+          ]
+        }
+      }
+    },
+    "phi": {
+      "nodes": {
+        "adjoining_resolution_purity": [
+          0.77734375,
+          0.7890625
+        ],
+        "top_energy_self_fraction": 0.46875,
+        "energy_log_neutral_correlation": 0.9689456760432017,
+        "energy_log_precision_correlation": 0.9329868501162829,
+        "top32_reproducible": [
+          "ruler \u2192 measure",
+          "cook \u2192 chef",
+          "note \u2192 memory",
+          "key \u2192 key",
+          "note \u2192 note",
+          "scale \u2192 weight",
+          "trust \u2192 trust",
+          "lock \u2192 lock",
+          "door \u2192 door",
+          "stream \u2192 water",
+          "key \u2192 lock",
+          "stream \u2192 flow",
+          "plant \u2192 seed",
+          "piano \u2192 key",
+          "water \u2192 flow",
+          "orange \u2192 orange",
+          "kitchen \u2192 kitchen",
+          "river \u2192 water",
+          "sound \u2192 music",
+          "river \u2192 flow",
+          "music \u2192 sound",
+          "plant \u2192 tree",
+          "measure \u2192 length",
+          "memory \u2192 remember",
+          "star \u2192 star",
+          "piano \u2192 music",
+          "leaf \u2192 leaf",
+          "water \u2192 ocean",
+          "scale \u2192 note",
+          "wave \u2192 flow",
+          "tree \u2192 leaf",
+          "friend \u2192 trust"
+        ],
+        "top32_energy": [
+          "ruler \u2192 measure",
+          "key \u2192 key",
+          "cook \u2192 chef",
+          "kitchen \u2192 kitchen",
+          "trust \u2192 trust",
+          "note \u2192 note",
+          "note \u2192 memory",
+          "lock \u2192 lock",
+          "orange \u2192 orange",
+          "scale \u2192 weight",
+          "wave \u2192 wave",
+          "door \u2192 door",
+          "seed \u2192 seed",
+          "friend \u2192 friend",
+          "star \u2192 star",
+          "weight \u2192 weight",
+          "friend \u2192 trust",
+          "piano \u2192 key",
+          "leaf \u2192 leaf",
+          "remember \u2192 memory",
+          "plant \u2192 seed",
+          "sound \u2192 music",
+          "key \u2192 lock",
+          "tree \u2192 tree",
+          "stream \u2192 flow",
+          "stream \u2192 water",
+          "water \u2192 flow",
+          "sun \u2192 light",
+          "water \u2192 ocean",
+          "piano \u2192 music",
+          "point \u2192 point",
+          "plant \u2192 tree"
+        ],
+        "central": [
+          "note \u2192 memory",
+          "ruler \u2192 measure",
+          "cook \u2192 chef",
+          "note \u2192 note",
+          "key \u2192 key",
+          "stream \u2192 flow",
+          "trust \u2192 trust",
+          "piano \u2192 key",
+          "orange \u2192 orange",
+          "memory \u2192 remember",
+          "stream \u2192 water",
+          "river \u2192 flow"
+        ]
+      },
+      "central": {
+        "family": "U004",
+        "source": "remember \u2192 mind",
+        "target": "plant \u2192 flower",
+        "train_correlation": 0.11530668406722029,
+        "held_correlation": 0.009390762867461154,
+        "held_prediction_correlation": 0.00925885265545429,
+        "association_diagram": {
+          "subject": "phi",
+          "phase": "historical",
+          "selection": "assigned",
+          "family": "U004",
+          "native_eligible": true,
+          "topics": [
+            "rock elm",
+            "simple"
+          ],
+          "source_author": "nemo",
+          "order_cosine": -0.16685661569314814,
+          "source": {
+            "index": 1882,
+            "label": "remember \u2192 mind",
+            "probabilities": [
+              0.0004896339246664187,
+              0.00037229265423925547,
+              0.00047154332866981326,
+              0.0004974636156433381
+            ],
+            "signed_probability": [
+              0.00011734127042716322,
+              -2.592028697352488e-05
+            ],
+            "absolute_probability": [
+              0.00011734127042716322,
+              2.592028697352488e-05
+            ],
+            "root_change": [
+              0.002832786539106718,
+              -0.0005888439496096569
+            ]
+          },
+          "target": {
+            "index": 3052,
+            "label": "plant \u2192 flower",
+            "probabilities": [
+              0.06021117441410962,
+              0.07085662691435439,
+              0.13007469856645168,
+              0.15762568404041452
+            ],
+            "signed_probability": [
+              -0.010645452500244769,
+              -0.02755098547396284
+            ],
+            "absolute_probability": [
+              0.010645452500244769,
+              0.02755098547396284
+            ],
+            "root_change": [
+              -0.02080942750585002,
+              -0.03636231114552757
+            ]
+          },
+          "target_prediction": 0.0014877175118961628,
+          "standardized_link_weight": 0.15797687339532257,
+          "effective_link_coefficient": 0.5611536984568928,
+          "one_link_prediction": 0.0015896286433586362,
+          "one_link_margin": -0.21266680385958125,
+          "all_links_margin": -0.16685661569314808,
+          "source_wordings": [
+            [
+              [
+                "What kind of trees form this shady canopy on our street?",
+                "Rock elms create the dense shade with intertwined branches."
+              ],
+              [
+                "What type of elm is this tree?",
+                "It's an American elm."
+              ],
+              [
+                "What distinctive feature does a mature rock elm have?",
+                "Its rough, gray bark is deeply furrowed."
+              ],
+              [
+                "What does this low-growing plant with toothed edges look like?",
+                "A cluster of green leaves closely huddling to the ground."
+              ],
+              [
+                "What medicinal property does the silvery leaf belong to?",
+                "Thyme fights infections and aids digestion."
+              ],
+              [
+                "What plant is the woman nurturing in her garden?",
+                "Chamomile, known for its soothing properties."
+              ]
+            ],
+            [
+              [
+                "Describe the row of mature rock elms lining the street.",
+                "Their branches intertwined, forming a natural archway."
+              ],
+              [
+                "Is the tree in the city park an American elm?",
+                "Yes, it's a towering American elm."
+              ],
+              [
+                "What does a mature rock elm look like?",
+                "Tall, with deeply furrowed, gray bark."
+              ],
+              [
+                "What does a cluster of green leaves huddled close to the ground look like?",
+                "Slightly serrated edges, close to the ground."
+              ],
+              [
+                "What did the woman notice about the thyme leaf?",
+                "Silvery underside glistens in the sun."
+              ],
+              [
+                "What is she tending to in her garden?",
+                "Feathery chamomile leaves."
+              ]
+            ]
+          ],
+          "ordered_conversations": [
+            [
+              [
+                [
+                  "What distinctive feature does a mature rock elm have?",
+                  "Its rough, gray bark is deeply furrowed."
+                ],
+                [
+                  "What kind of trees form this shady canopy on our street?",
+                  "Rock elms create the dense shade with intertwined branches."
+                ],
+                [
+                  "What type of elm is this tree?",
+                  "It's an American elm."
+                ],
+                [
+                  "What does this low-growing plant with toothed edges look like?",
+                  "A cluster of green leaves closely huddling to the ground."
+                ],
+                [
+                  "What medicinal property does the silvery leaf belong to?",
+                  "Thyme fights infections and aids digestion."
+                ],
+                [
+                  "What plant is the woman nurturing in her garden?",
+                  "Chamomile, known for its soothing properties."
+                ]
+              ],
+              [
+                [
+                  "What distinctive feature does a mature rock elm have?",
+                  "Its rough, gray bark is deeply furrowed."
+                ],
+                [
+                  "What does this low-growing plant with toothed edges look like?",
+                  "A cluster of green leaves closely huddling to the ground."
+                ],
+                [
+                  "What medicinal property does the silvery leaf belong to?",
+                  "Thyme fights infections and aids digestion."
+                ],
+                [
+                  "What kind of trees form this shady canopy on our street?",
+                  "Rock elms create the dense shade with intertwined branches."
+                ],
+                [
+                  "What type of elm is this tree?",
+                  "It's an American elm."
+                ],
+                [
+                  "What plant is the woman nurturing in her garden?",
+                  "Chamomile, known for its soothing properties."
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  "What does a mature rock elm look like?",
+                  "Tall, with deeply furrowed, gray bark."
+                ],
+                [
+                  "Describe the row of mature rock elms lining the street.",
+                  "Their branches intertwined, forming a natural archway."
+                ],
+                [
+                  "Is the tree in the city park an American elm?",
+                  "Yes, it's a towering American elm."
+                ],
+                [
+                  "What does a cluster of green leaves huddled close to the ground look like?",
+                  "Slightly serrated edges, close to the ground."
+                ],
+                [
+                  "What did the woman notice about the thyme leaf?",
+                  "Silvery underside glistens in the sun."
+                ],
+                [
+                  "What is she tending to in her garden?",
+                  "Feathery chamomile leaves."
+                ]
+              ],
+              [
+                [
+                  "What does a mature rock elm look like?",
+                  "Tall, with deeply furrowed, gray bark."
+                ],
+                [
+                  "What does a cluster of green leaves huddled close to the ground look like?",
+                  "Slightly serrated edges, close to the ground."
+                ],
+                [
+                  "What did the woman notice about the thyme leaf?",
+                  "Silvery underside glistens in the sun."
+                ],
+                [
+                  "Describe the row of mature rock elms lining the street.",
+                  "Their branches intertwined, forming a natural archway."
+                ],
+                [
+                  "Is the tree in the city park an American elm?",
+                  "Yes, it's a towering American elm."
+                ],
+                [
+                  "What is she tending to in her garden?",
+                  "Feathery chamomile leaves."
+                ]
+              ]
+            ]
+          ],
+          "suffix": [
+            [
+              "Which face is showing?",
+              "The unmarked one."
+            ],
+            [
+              "Did the label fit?",
+              "It fitted along the edge."
+            ],
+            [
+              "Where is the second slip?",
+              "It sits under the first."
+            ],
+            [
+              "What is visible now?",
+              "The printed line above the fold."
+            ],
+            [
+              "Is the sheet dated?",
+              "Yes, the date is on top."
+            ],
+            [
+              "Where is the small mark?",
+              "Beside the left margin."
+            ],
+            [
+              "Has the page been turned?",
+              "It lies face up."
+            ],
+            [
+              "How is the slip arranged?",
+              "The short side faces me."
+            ]
+          ],
+          "factual_anchor": [
+            "How many sides does a triangle have? Reply with just the digit.",
+            "3"
+          ]
+        }
+      }
+    }
+  }
+}

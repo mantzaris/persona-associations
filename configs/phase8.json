@@ -1,0 +1,25 @@
+{
+  "base": "01f637fabc745a78ec1443326170505088119cbd",
+  "models": [
+    "qwen",
+    "phi"
+  ],
+  "primary_activations": "float32",
+  "scientific_dtype": "float64",
+  "tf32": false,
+  "seed": 825073,
+  "eligible": "all four factual completions terminate with the exact native answer",
+  "primary_view": "phase7 qwen partition 0, source to target, wording 1 to wording 2, both blocks off-diagonal",
+  "selection": "Phase6 validation; refit Phase6 eligible; neither Phase7 nor prospective topics enter the coefficients",
+  "candidate_size": 4,
+  "graph_nulls": 24,
+  "minimum_eligible_quartets": 24,
+  "h1_eligible_families_per_quartet": 4,
+  "h2_minimum_families_per_quartet": 2,
+  "h2_minimum_eligible_families": 96,
+  "top1_minimum": 0.3,
+  "cosine_gain_minimum": 0.015,
+  "alpha": 0.05,
+  "primary_familywise": "Holm across H1 and H2 independently on both checkpoints",
+  "generated_subset": "first four assigned full-network families; first four fixed cues per permitted block; eight full-vocabulary draws per cue and history"
+}

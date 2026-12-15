@@ -56,8 +56,11 @@ def power(m):
     rate=ok.double().mean();N=8192;rows=[]
     for size in (128,256,384):
         b=size//4;gen=rng(933+b+MODELS.index(m))
-        keep=torch.rand(N,b,device=GPU,generator=gen)<rate.pow(4)
+        family_keep=torch.rand(N,b,4,device=GPU,generator=gen)<rate
+        keep=family_keep.all(-1);paired=family_keep.sum(-1)>=2
+        paired_n=paired.sum(1).clamp_min(1)
         n=keep.sum(1).clamp_min(1);ix=torch.randint(len(blocks),(N,b),device=GPU,generator=gen)
+        block_diff=(gains[blocks[ix]]*family_keep[:,:,:,None]).sum(2)/family_keep.sum(2).clamp_min(1)[:,:,None]
         permutation=tensor(PERMS,torch.long)[torch.randint(24,(N,b),device=GPU,generator=gen)]
         null=(winners0[ix]==permutation)
         basecount=null.sum(-1)
@@ -70,14 +73,14 @@ def power(m):
             else:correct=null|(bern<((h1-.25)/.75))
             total=(correct.sum(-1)*keep).sum(1)
             match=((total-n)/n.sqrt()>critical)&(total/(4*n)>=PRACTICAL_TOP)&(n>=MIN_BLOCKS)
-            d=differences[ix]
-            if h2 is not None:d=d-differences.quantile(1-h2,dim=0)
-            wins=((d>eps)&keep[:,:,None]).sum(1)
-            active=((d.abs()>eps)&keep[:,:,None]).sum(1)
+            d=block_diff
+            if h2 is not None:d=d-block_diff[paired].quantile(1-h2,dim=0)
+            wins=((d>eps)&paired[:,:,None]).sum(1)
+            active=((d.abs()>eps)&paired[:,:,None]).sum(1)
             pvals=exact_binomial(b)[active,wins]
-            means=(d*keep[:,:,None]).sum(1)/n[:,None]
-            graph=(pvals<=.0125).all(1)&(means>=PRACTICAL_GAIN).all(1)&(n>=MIN_BLOCKS)
-            rows.append(dict(assigned=size,scenario=label,expected_complete=float(n.double().mean()),h1=float(match.double().mean()),
+            means=(d*paired[:,:,None]).sum(1)/paired_n[:,None]
+            graph=(pvals<=.0125).all(1)&(means>=PRACTICAL_GAIN).all(1)&(paired_n>=MIN_BLOCKS)&((family_keep.sum(2)*paired).sum(1)>=96)
+            rows.append(dict(assigned=size,scenario=label,expected_complete=float(n.double().mean()),expected_paired_blocks=float(paired_n.double().mean()),h1=float(match.double().mean()),
                 h2=float(graph.double().mean()),true_top=h1,conditional_win=h2))
     return dict(rows=rows,archive_eligibility=float(rate),pilot_eligible=sum(all(v["natural"]["exact"] for v in r["rows"]) for r in pilots),
         restricted_seconds=float(tensor([r["seconds"] for r in pilots if not r["full"]]).median()),
@@ -96,7 +99,7 @@ def run(args,device):
     selected={i for i in torch.linspace(0,n//4-1,8,device=GPU).round().long().tolist()}
     full=[f["id"] for j,f in enumerate(eligible) if j//4 in selected]
     extra=full[::2]
-    schema=dict(n=n,assigned=ids,full=full,within=extra,different=extra,models=models,minimum_complete_blocks=MIN_BLOCKS,
+    schema=dict(n=n,assigned=ids,full=full,within=extra,different=extra,models=models,minimum_complete_blocks=MIN_BLOCKS,h2_minimum_per_quartet=2,h2_minimum_families=96,
                 top_threshold=PRACTICAL_TOP,gain_threshold=PRACTICAL_GAIN,null_realizations=NULL_COUNT,seed=SEED,
                 historical_caveat="Previously observed outcomes are exploratory. Power resamples historical schedule-matched quartet choices and bivariate block gains, retaining within-block and competitor dependence. Planning uses historical eligibility to the fourth power. The first Holm cutoff applies to both hypotheses.")
     put(OUT/"design.json",dict(device=device,**schema))

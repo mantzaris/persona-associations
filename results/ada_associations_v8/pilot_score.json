@@ -1,0 +1,113 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "eligible": 8,
+      "supplied_quartets": 2,
+      "raw_matching_p": 0.8888888888888887,
+      "numerical_tolerance": 0.00039085196768740005,
+      "finite": true,
+      "nuisance_balance": {
+        "input_tokens": {
+          "true_difference": {
+            "n": 2,
+            "mean": 14.75,
+            "lo": 11.0,
+            "hi": 18.5
+          },
+          "wrong_difference": {
+            "n": 2,
+            "mean": 9.666666666666666,
+            "lo": 9.0,
+            "hi": 10.333333333333332
+          },
+          "difference": {
+            "n": 2,
+            "mean": 5.083333333333334,
+            "lo": 0.6666666666666679,
+            "hi": 9.5
+          }
+        },
+        "block_named_mass": {
+          "true_difference": {
+            "n": 2,
+            "mean": 0.04356746170658636,
+            "lo": 0.02810778540711473,
+            "hi": 0.059027138006057994
+          },
+          "wrong_difference": {
+            "n": 2,
+            "mean": 0.04356746170658636,
+            "lo": 0.02810778540711473,
+            "hi": 0.059027138006057994
+          },
+          "difference": {
+            "n": 2,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        }
+      }
+    },
+    "phi": {
+      "eligible": 8,
+      "supplied_quartets": 2,
+      "raw_matching_p": 0.31249999999999994,
+      "numerical_tolerance": 0.0009294769369336819,
+      "finite": true,
+      "nuisance_balance": {
+        "input_tokens": {
+          "true_difference": {
+            "n": 2,
+            "mean": 15.125,
+            "lo": 12.0,
+            "hi": 18.25
+          },
+          "wrong_difference": {
+            "n": 2,
+            "mean": 10.708333333333332,
+            "lo": 10.416666666666666,
+            "hi": 11.0
+          },
+          "difference": {
+            "n": 2,
+            "mean": 4.416666666666667,
+            "lo": 1.0,
+            "hi": 7.833333333333334
+          }
+        },
+        "block_named_mass": {
+          "true_difference": {
+            "n": 2,
+            "mean": 0.017776038636574613,
+            "lo": 0.017658657424108416,
+            "hi": 0.01789341984904081
+          },
+          "wrong_difference": {
+            "n": 2,
+            "mean": 0.01673474810567098,
+            "lo": 0.015810838787233546,
+            "hi": 0.017658657424108416
+          },
+          "difference": {
+            "n": 2,
+            "mean": 0.001041290530903632,
+            "lo": 0.0,
+            "hi": 0.002082581061807264
+          }
+        }
+      }
+    }
+  },
+  "scope": "End-to-end scoring exercise on the eight development families only. The 24-quartet minimum cannot be satisfied."
+}

@@ -69,7 +69,11 @@ def joint_layout(books):
         forces=(diff*(k*k/dist.square()-a*dist/k)[:,:,None]).sum(1)-.05*coords
         coords+=unit(forces)*forces.norm(dim=1,keepdim=True).clamp_max(.07*(1-step/145))
         coords-=coords.mean(0)
-    coords=coords/coords.abs().amax()*620
+    # Equalize display area across radial ranks so disconnected points do not compress
+    # the dense connected core. Angles and common identities are kept across checkpoints.
+    radius=coords.norm(dim=1)
+    rank=radius.argsort(stable=True).argsort(stable=True).double()
+    coords=unit(coords)*(620*((rank+.5)/n).sqrt())[:,None]
     lookup=torch.full((4096,),-1,device=GPU,dtype=torch.long);lookup[ids]=arange(n)
     return ids,coords,lookup
 
@@ -86,13 +90,18 @@ def cases_for(m,phase,pack):
     if phase=="fresh":
         ids,p=full_cohort(m,"core");by={f["id"]:f for f in read(DATA/"families.json")};fs=[by[i] for i in ids]
         fixed=read(OUT/"design.json")["full"][0]
+        eligible_ids=set(ids)
+        if fixed not in ids:
+            extra,_,_=read_measure(m,fixed,"core")
+            p=torch.cat((p,extra[None]));ids=ids+[fixed];fs=fs+[by[fixed]]
     else:
-        fam,q,ok=archive(m,7);p=q[ok];fs=[f for f,b in zip(fam,ok.tolist()) if b];ids=[f["id"] for f in fs];fixed="U004"
+        fam,q,ok=archive(m,7);p=q[ok];fs=[f for f,b in zip(fam,ok.tolist()) if b];ids=[f["id"] for f in fs];fixed="U004";eligible_ids=set(ids)
     s,t=pack["s"],pack["t"];g=pick(pack,"graph")
     x,y=matrices(contrast(p),s,t)
     pred=graph_predict(x[:,0],g,len(t));score=cos(pred,y[:,1])
     indices=[("assigned",ids.index(fixed))] if fixed in ids else []
-    order=score.argsort();indices.extend([("typical",int(order[len(order)//2])),("success",int(order[-1])),("reversal",int(order[0]))])
+    order=arange(len(ids))[tensor([key in eligible_ids for key in ids],torch.bool)]
+    order=order[score[order].argsort()];indices.extend([("typical",int(order[len(order)//2])),("success",int(order[-1])),("reversal",int(order[0]))])
     out=[]
     for kind,j in indices:
         f=fs[j];law=p[j];ix=g["indices"];dest=g["j"]
@@ -110,8 +119,9 @@ def cases_for(m,phase,pack):
         seqs=[[ [original_turns[w][i] for i in slots(sched,arm)] for arm in ("AB","BA")] for w in (0,1)]
         shift=SUFFIXES[f["suffix"]] if phase=="fresh" else 3*f["index"]
         anchor=f["anchor"] if phase=="fresh" else f["index"]%2
-        out.append(dict(subject=m,phase=phase,selection=kind,family=f["id"],topics=f["topics"],source_author=f["source"],
+        out.append(dict(subject=m,phase=phase,selection=kind,family=f["id"],native_eligible=f["id"] in eligible_ids,topics=f["topics"],source_author=f["source"],
             order_cosine=float(score[j]),source=cell(src),target=cell(tar),target_prediction=float(pred[j,dest[v]]),
+            standardized_link_weight=float(g["weights"][layer]),effective_link_coefficient=float(g["weights"][layer]*g["sy"][v]/g["sx"][ix[layer,v]]),
             one_link_prediction=float(each[layer,v]),one_link_margin=float(spread[layer,v]),all_links_margin=float(spread.sum()),
             source_wordings=original_turns,ordered_conversations=seqs,suffix=[NEUTRAL[(shift+j)%len(NEUTRAL)] for j in range(8)],
             factual_anchor=INSTRUMENT["anchors"][anchor]))
