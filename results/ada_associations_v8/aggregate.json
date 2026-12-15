@@ -1,0 +1,152 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "all_pairs": {
+        "mixed": [
+          {
+            "pair_class": "all",
+            "count": 8386560,
+            "historical_profile_correlation": 0.48337232552907855
+          },
+          {
+            "pair_class": "four_word_sets_disjoint",
+            "count": 7876512,
+            "historical_profile_correlation": 0.45978505159222843
+          },
+          {
+            "pair_class": "shared_endpoint",
+            "count": 510048,
+            "historical_profile_correlation": 0.5996851480332428
+          }
+        ],
+        "within_schedule": [
+          {
+            "pair_class": "all",
+            "count": 8386560,
+            "historical_profile_correlation": 0.13057150401443945
+          },
+          {
+            "pair_class": "four_word_sets_disjoint",
+            "count": 7876512,
+            "historical_profile_correlation": 0.06595209271699913
+          },
+          {
+            "pair_class": "shared_endpoint",
+            "count": 510048,
+            "historical_profile_correlation": 0.40785137137339256
+          }
+        ]
+      },
+      "omnibus": {
+        "raw": {
+          "families": 260,
+          "mean": {
+            "n": 260,
+            "mean": 0.4308698462937292,
+            "lo": 0.20751468415570942,
+            "hi": 0.6768518439937788
+          },
+          "p": 0.0003662109375,
+          "permutations": 8191,
+          "support": 22899,
+          "training_norm": 7.618480309905651,
+          "holm_four_exploratory": 0.00048828125
+        },
+        "joint": {
+          "families": 260,
+          "mean": {
+            "n": 260,
+            "mean": 0.44673319032203246,
+            "lo": 0.22613868039470192,
+            "hi": 0.6798568398113887
+          },
+          "p": 0.000244140625,
+          "permutations": 8191,
+          "support": 22899,
+          "training_norm": 8.46118792669509,
+          "holm_four_exploratory": 0.00048828125
+        }
+      }
+    },
+    "phi": {
+      "all_pairs": {
+        "mixed": [
+          {
+            "pair_class": "all",
+            "count": 8386560,
+            "historical_profile_correlation": 0.6379734110430757
+          },
+          {
+            "pair_class": "four_word_sets_disjoint",
+            "count": 7876512,
+            "historical_profile_correlation": 0.6306933758288538
+          },
+          {
+            "pair_class": "shared_endpoint",
+            "count": 510048,
+            "historical_profile_correlation": 0.6985770305329626
+          }
+        ],
+        "within_schedule": [
+          {
+            "pair_class": "all",
+            "count": 8386560,
+            "historical_profile_correlation": 0.47064738778812387
+          },
+          {
+            "pair_class": "four_word_sets_disjoint",
+            "count": 7876512,
+            "historical_profile_correlation": 0.45607705363856343
+          },
+          {
+            "pair_class": "shared_endpoint",
+            "count": 510048,
+            "historical_profile_correlation": 0.5867754451103242
+          }
+        ]
+      },
+      "omnibus": {
+        "raw": {
+          "families": 240,
+          "mean": {
+            "n": 240,
+            "mean": 2.37922372940573,
+            "lo": 1.6546421229619446,
+            "hi": 3.143205471517345
+          },
+          "p": 0.0001220703125,
+          "permutations": 8191,
+          "support": 18150,
+          "training_norm": 10.464919619193166,
+          "holm_four_exploratory": 0.00048828125
+        },
+        "joint": {
+          "families": 240,
+          "mean": {
+            "n": 240,
+            "mean": 1.2885207479843697,
+            "lo": 0.8815462815453771,
+            "hi": 1.7044137159575001
+          },
+          "p": 0.0001220703125,
+          "permutations": 8191,
+          "support": 18150,
+          "training_norm": 10.080756216911823,
+          "holm_four_exploratory": 0.00048828125
+        }
+      }
+    }
+  },
+  "cross_model_within_schedule_correlation": 0.01753617520812739,
+  "definition": "Exploratory omnibus tests apply a Phase 6 within-schedule coupling template to independent Phase 7 families. All selected template pairs exclude self-associations and shared concepts. The null breaks family pairing across rewrites only within historical schedule strata. The result supports or rejects aggregate reproducibility, not any individual link."
+}
