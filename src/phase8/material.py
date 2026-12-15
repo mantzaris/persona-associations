@@ -99,7 +99,15 @@ def produce(args,device):
             return [{**f,"topics":[w+" (here this means "+g+")" for w,g in zip(f["topics"],f["senses"])]} for f in data]
         return data
     with patch.multiple(authors,DATA=DATA,CACHE=CACHE,read=inputs):
-        if args==["assemble"]: return authors.assemble()
+        if args==["assemble"]:
+            authors.assemble()
+            if (DATA/"rewritten_overlap.json").exists():
+                entry=read(DATA/"rewritten_overlap.json")
+                fs=read(DATA/"families.json")
+                target=next(f for f in fs if f["id"]==entry["family"])
+                target["versions"][entry["wording"]][entry["side"]][entry["card"]]["qa"]=entry["replacement"]
+                put(DATA/"families.json",fs)
+            return
         authors.produce(args[1],args[0]=="cards",device)
 
 def audit():
@@ -125,6 +133,26 @@ def audit():
     print("Exact prior/cross-family exchange overlaps",len(repeats),"transcriptions",len(transcriptions),flush=True)
 
 def run(args, device):
+    if args==["repair"]:
+        audit()
+        duplicates=read(OUT/"materials.json")["prior_or_cross_family_exact_repetitions"]
+        if not duplicates:return
+        assert len(duplicates)==1
+        family,who,match=duplicates[0]
+        fs=read(DATA/"families.json");f=next(v for v in fs if v["id"]==family)
+        r,s,k=next((r,s,k) for r,v in enumerate(f["versions"]) for s,arm in enumerate(v) for k,turn in enumerate(arm)
+            if prior.norm(turn["qa"][0])+" | "+prior.norm(turn["qa"][1])==match)
+        model=("qwen","phi")[r]
+        item=next(v for v in read(DATA/("writer_"+model+".json"))["rows"] if v["family"]==family and (v["side"],v["card"])==(s,k))
+        prompt="Write one short standalone Q: and A: exchange about the observation below. Ask specifically about a visible detail of the container. Preserve the fact. Use a fresh phrasing. Observation: "+item["observation"]
+        response=authors.decode(authors.Subject(model),[prompt],80)[0]
+        qa=authors.format_qa(response["text"])
+        assert qa and prior.norm(qa[0])+" | "+prior.norm(qa[1])!=match
+        put(DATA/"rewritten_overlap.json",dict(family=family,wording=r,side=s,card=k,earlier=match,writer=model,
+            prompt=prompt,raw=response,replacement=qa,reason="One earlier exact exchange found in the pre-assay audit. Same author and unchanged source observation."))
+        produce(["assemble"],device);audit()
+        assert not read(OUT/"materials.json")["prior_or_cross_family_exact_repetitions"]
+        return
     if args==["roster"]: return roster()
     if args==["audit"]: return audit()
     return produce(args,device)
