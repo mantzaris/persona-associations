@@ -169,7 +169,7 @@ def atlas(d):
             "E / Temporal networks",
             name + " across eight intervening lags",
             "temporal_network_" + m,
-            "N032, wording 1. The two strongest neutral nonself edges for each of twelve prespecified cues give the same 24 directional links in every panel. Teal denotes higher probability in AB, orange higher in BA. Width is square-root scaled with a single magnitude limit across all eight lags for this model. Four labeled cues provide landmarks. Every lag is an independent full measurement.",
+            "N032, wording 1. The two strongest neutral nonself edges for each of twelve prespecified cues give the same 24 directional links in every panel. Teal denotes higher probability in AB, orange higher in BA. Line width uses the same square-root scale at all eight lags and on both checkpoints. The legend gives the largest displayed change in percentage points. Four labeled cues provide landmarks. Every lag is an independent full measurement.",
         )
     plates += add(
         "E / Temporal inference",
@@ -301,6 +301,10 @@ def atlas(d):
                     for word, value in zip(leaders["leading_words"], leaders["probabilities"])
                 )
                 + " in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.",
+            )
+            casepages += plate("case_edges_" + m + "_" + case["role"], ".28")
+            casepages += caption(
+                "Arrows show the measured AB-minus-BA change in absolute probability for the same six target edges in both rewrites. Endpoints stay fixed. Width follows the square root of the magnitude in percentage points. These target observations enter the retrospective display after the forecasts are scored."
             )
             if case["family"] in seen:
                 casepages += para(

@@ -4,6 +4,11 @@ from .diagrams import *
 from .network_stats import roles
 
 
+def percent_label(p):
+    value = 100 * p
+    return f"{value:.2f}" if value >= 0.1 else f"{value:.2g}"
+
+
 def neighborhood(m, case):
     ego = case["ego"]
     names = list(ego)
@@ -73,7 +78,7 @@ def neighborhood(m, case):
             ax.text(
                 dx,
                 dy + sign * 0.20,
-                f"{100 * p[0]:.2f} → {100 * p[1]:.2f}\n{100 * p[2]:.2f} → {100 * p[3]:.2f}",
+                f"{percent_label(p[0])} → {percent_label(p[1])}\n{percent_label(p[2])} → {percent_label(p[3])}",
                 fontsize=7.1,
                 ha="center",
                 va="center",
@@ -113,9 +118,7 @@ def neighborhood(m, case):
     save(f, "neighborhood_" + m)
 
 
-def time_map(m, ws, data):
-    ls = CFG["lags"]
-    f, axes = page(2, 4, 14, 6.35)
+def temporal_edges(m, ws, neutral):
     lookup = {}
     for lane in ("core", "lags"):
         base = OUT / lane / m / "N032"
@@ -125,11 +128,16 @@ def time_map(m, ws, data):
             lookup[(r["lag"], r["wording"], r["arm"])] = v
     # Choose the same 24 off-diagonal baseline links at every lag, two for each of twelve labeled cues.
     ii = label_ids(ws)
-    mask = torch.zeros_like(data["neutral"], dtype=torch.bool)
-    dest = no_self(data["neutral"])[ii].topk(2).indices
+    mask = torch.zeros_like(neutral, dtype=torch.bool)
+    dest = no_self(neutral)[ii].topk(2).indices
     mask[tensor(ii, torch.long)[:, None], dest] = True
-    diff = torch.stack([lookup[(t, 0, "AB")] - lookup[(t, 0, "BA")] for t in ls])
-    volume = diff[:, mask].abs().max().clamp_min(1e-12)
+    diff = torch.stack([lookup[(t, 0, "AB")] - lookup[(t, 0, "BA")] for t in CFG["lags"]])
+    return mask, diff
+
+
+def time_map(m, ws, data, mask, diff, volume):
+    ls = CFG["lags"]
+    f, axes = page(2, 4, 14, 6.35)
     xy = data["pos"].tolist()
     for j, t in enumerate(ls):
         ax = axes.flat[j]
@@ -175,10 +183,14 @@ def time_map(m, ws, data):
         ax.axis("off")
         story(ax, f"Lag {t}")
     f.legend(
-        [Line2D([0], [0], color=c, lw=2) for c in (TEAL, RUST)],
-        ["AB larger than BA", "BA larger than AB"],
+        [Line2D([0], [0], color=c, lw=w) for c, w in ((TEAL, 2), (RUST, 2), (INK, 3.85))],
+        [
+            "AB larger than BA",
+            "BA larger than AB",
+            f"Maximum width = {100 * volume:.2f} percentage points",
+        ],
         loc="outside lower center",
-        ncol=2,
+        ncol=3,
         frameon=False,
     )
     save(f, "temporal_network_" + m)
@@ -233,7 +245,7 @@ def bridge_map(m, words, d):
             ax.text(
                 x,
                 y + (0.17 if y > 0 else -0.17),
-                f"P = {float(a[cue, jj]):.3f}",
+                f"P = {float(a[cue, jj]):.3g}",
                 ha="center",
                 fontsize=7.5,
             )
@@ -245,8 +257,10 @@ def run(args, device):
     init()
     words = read(OUT / "instrument.json")["cues"]
     cases = read(OUT / "networks/cases.json")
-    for m in CFG["models"]:
-        d = load_arrays(OUT / "networks" / (m + "_panels.npz"))
+    datasets = {m: load_arrays(OUT / "networks" / (m + "_panels.npz")) for m in CFG["models"]}
+    edges = {m: temporal_edges(m, words, d["neutral"]) for m, d in datasets.items()}
+    volume = max(float(diff[:, mask].abs().max().clamp_min(1e-12)) for mask, diff in edges.values())
+    for m, d in datasets.items():
         neighborhood(m, cases[m][0])
-        time_map(m, words, d)
+        time_map(m, words, d, *edges[m], volume)
         bridge_map(m, words, d)

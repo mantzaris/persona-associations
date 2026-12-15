@@ -105,6 +105,10 @@ def populate(d):
                     mean(z["rewrite_community"]),
                 ]
             )
+        at_64 = v["curves"][-1]["available"]["graph_accuracy"]
+        time_words += para(
+            f"{name} recovered {pct(at_64)} of {at_64['n']} eligible families at lag 64 when eligibility was assessed at that lag alone."
+        )
         if v["forecasts"]:
             ranking = sorted(v["forecasts"].items(), key=lambda item: item[1]["test_mse"]["mean"])
             low = ranking[0]

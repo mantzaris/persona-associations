@@ -10,7 +10,7 @@ import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
-from phase6_vector_audit import verify as verify_primary_vectors
+from phase6_vector_audit import verify as verify_primary_vectors, verify_case_plate
 
 root = Path(__file__).resolve().parents[1]
 release = root / "results/ada_associations_v6"
@@ -226,6 +226,13 @@ receipt = dict(
     verified_printed_hypotheses=4,
     primary_vector_coordinates=verify_primary_vectors(root, main),
     verified_printed_edge_rows=case_count,
+    verified_plotted_case_arrows=sum(
+        verify_case_plate(
+            root / "figures/phase6" / ("case_edges_" + m + "_" + entry["role"] + ".svg"), entry
+        )
+        for m, entries in cases.items()
+        for entry in entries
+    ),
     verified_printed_leading_words=leader_count,
     procedure="Rendered each PDF page at 118 dpi and every figure at 108 dpi. Verified word bounds, numeric primary values, section headings, matched SVG/PDF pairs and native files.",
 )

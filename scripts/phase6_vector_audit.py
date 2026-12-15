@@ -104,6 +104,38 @@ def verify(root, primary):
     return checked
 
 
+def verify_case_plate(path, case):
+    """Check each printed arrow against its word labels and measured change in percentage points."""
+    svg = ET.parse(path)
+    count = 0
+    for w in (1, 2):
+        for j, edge in enumerate(case["predictions"], 1):
+            paths = svg.findall(f".//*[@id='wording-{w}-edge-{j}']/{{*}}path")
+            assert len(paths) == 2, (path, w, j)
+            line, head = paths
+            style = dict(item.strip().split(": ", 1) for item in line.get("style").split(";"))
+            ab, ba = edge["p"][2 * (w - 1) : 2 * w]
+            pp = 100 * (ab - ba)
+            color = "#9aa9ac" if abs(pp) < 0.01 else ("#007a71" if pp > 0 else "#bd552d")
+            assert style["stroke"] == color and "fill: " + color in head.get("style")
+            assert ("stroke-dasharray" in style) == (abs(pp) < 0.01)
+            assert abs(float(style.get("stroke-width", 1)) - (0.45 + 1.1 * abs(pp) ** 0.5)) < 1e-5
+            points = [
+                float(v)
+                for v in re.findall(r"[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?", line.get("d"))
+            ]
+            assert len(points) == 6 and points[0] < points[-2], (path, w, j)
+            for role, label, y in (
+                ("cue", edge["cue"], points[1]),
+                ("response", edge["response"], points[-1]),
+            ):
+                text = svg.find(f".//*[@id='wording-{w}-{role}-{label}']/{{*}}text")
+                assert text is not None and "".join(text.itertext()) == label
+                assert abs(float(text.get("y")) - y) < 7, (path, w, j, label)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     primary = json.loads((root / "results/ada_associations_v6/primary.json").read_text())

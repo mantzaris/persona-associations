@@ -395,6 +395,70 @@ def predict_case(m, c, xlim):
     save(f, "prediction_" + m)
 
 
+def case_edges(model, case, changes):
+    """Display the same six held edges in both writers' measured probability changes."""
+    edges = case["predictions"]
+    sources = list(dict.fromkeys(edge["cue"] for edge in edges))
+    targets = list(dict.fromkeys(edge["response"] for edge in edges))
+
+    def positions(words):
+        return {
+            word: 0.5 if len(words) == 1 else 0.88 - 0.74 * i / (len(words) - 1)
+            for i, word in enumerate(words)
+        }
+
+    source_y, target_y = positions(sources), positions(targets)
+    f, axes = plt.subplots(1, 2, figsize=(10.6, 3.45))
+    f.subplots_adjust(left=0.02, right=0.985, bottom=0.15, top=0.80, wspace=0.12)
+    f.suptitle(
+        f"{SUBJECT[model]} · {case['family']} · measured order changes",
+        x=0.02,
+        ha="left",
+        fontsize=12,
+        fontweight="bold",
+    )
+    for w, (ax, values) in enumerate(zip(axes, changes, strict=True), 1):
+        ax.set(xlim=(0, 1), ylim=(0, 1))
+        ax.axis("off")
+        ax.set_title(f"Wording {w}", fontsize=10, pad=4, weight="bold")
+        ax.text(0.19, 0.99, "Cue", ha="right", color=INK, fontsize=8)
+        ax.text(0.79, 0.99, "Response", ha="left", color=INK, fontsize=8)
+        for j, (edge, delta) in enumerate(zip(edges, values, strict=True), 1):
+            small = abs(delta) < 0.01
+            color = GRAY if small else (TEAL if delta > 0 else RUST)
+            arrow = FancyArrowPatch(
+                (0.22, source_y[edge["cue"]]),
+                (0.76, target_y[edge["response"]]),
+                arrowstyle="-|>",
+                shrinkA=0,
+                shrinkB=1,
+                mutation_scale=11,
+                color=color,
+                lw=0.45 + 1.1 * math.sqrt(abs(delta)),
+                linestyle=":" if small else "-",
+                zorder=1,
+            )
+            arrow.set_gid(f"wording-{w}-edge-{j}")
+            ax.add_patch(arrow)
+        sides = (
+            (sources, 0.19, source_y, "right", "cue"),
+            (targets, 0.79, target_y, "left", "response"),
+        )
+        for words, x, ys, align, role in sides:
+            for word in words:
+                label = ax.text(x, ys[word], word, ha=align, va="center", fontsize=9, weight="bold")
+                label.set_gid(f"wording-{w}-{role}-{word}")
+    handles = [
+        Line2D([], [], color=TEAL, lw=2, label="Higher in AB"),
+        Line2D([], [], color=RUST, lw=2, label="Higher in BA"),
+        Line2D([], [], color=GRAY, lw=1, ls=":", label="Under 0.01 pp"),
+        Line2D([], [], color=INK, lw=1.55, label="Width at 1 pp"),
+        Line2D([], [], color=INK, lw=0.45 + 1.1 * math.sqrt(10), label="10 pp"),
+    ]
+    f.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=8)
+    save(f, "case_edges_" + model + "_" + case["role"])
+
+
 def ego(m, c, case_tag):
     names = list(dict.fromkeys(["banana", "key", "memory", "river", "piano", "chef", *c["ego"]]))
     for ix in range(0, len(names), 4):
@@ -635,5 +699,9 @@ def run(args, device):
         fingerprint(m, d, words, change_limit)
         matrices(m, d, words, amp, vmax, block_limit)
         predict_case(m, cases[m][0], prediction_range)
+        for case in cases[m]:
+            p = tensor([edge["p"] for edge in case["predictions"]])
+            changes = (100 * (p[:, ::2] - p[:, 1::2])).T.tolist()
+            case_edges(m, case, changes)
         for case in (cases[m][0], cases[m][2]):
             ego(m, case, case["role"])
