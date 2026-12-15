@@ -1,0 +1,148 @@
+{
+  "physical_device": "02fceae24e39",
+  "models": {
+    "qwen": {
+      "eligible": 158,
+      "max_margin_error": {
+        "harmonic.neutral_gain": 2.183756817139993e-22,
+        "uniform.neutral_gain": 4.632211430296955e-23,
+        "null_in.neutral_gain": 9.26442286059391e-23
+      },
+      "h1": 0.0002900635343446369,
+      "h2_components": [
+        0.430025032954295,
+        0.4252770096063653
+      ],
+      "practical": [
+        true,
+        false
+      ],
+      "precision": {
+        "device": {
+          "device": "NVIDIA RTX 5000 Ada Generation",
+          "device_id": "02fceae24e39",
+          "bus": "00000000:2F:00.0",
+          "nvml_mib": 32760,
+          "free_at_launch_mib": 31772,
+          "runtime": "12.8",
+          "driver": "590.48.01",
+          "torch": "2.8.0+cu128",
+          "native_bf16": true
+        },
+        "full_group_error": 1.630500722504813e-05,
+        "direct_error": 4.7002757669750705e-06,
+        "repeat_error": 5.349722909109289e-08,
+        "cues": [
+          0,
+          21,
+          63
+        ],
+        "words": [
+          0,
+          1,
+          8,
+          32,
+          79
+        ]
+      },
+      "repeat_scores": {
+        "harmonic.neutral_gain": {
+          "error": 3.6054370040168637e-13,
+          "floor": 7.447541610046897e-12,
+          "original_orientation": -1,
+          "repeat_orientation": -1
+        },
+        "uniform.neutral_gain": {
+          "error": 1.639345673086904e-13,
+          "floor": 2.113223201791136e-12,
+          "original_orientation": -1,
+          "repeat_orientation": -1
+        },
+        "null_in.neutral_gain": {
+          "error": 2.052165631645389e-13,
+          "floor": 1e-12,
+          "original_orientation": -1,
+          "repeat_orientation": -1
+        }
+      }
+    },
+    "phi": {
+      "eligible": 148,
+      "max_margin_error": {
+        "graph_ridge.raw": 1.0587911840678754e-21,
+        "crossridge.raw": 1.2705494208814505e-21,
+        "null_graph_ridge.raw": 9.529120656610879e-22
+      },
+      "h1": 1.0484390481811018e-06,
+      "h2_components": [
+        0.37695312500000044,
+        0.25390625000000044
+      ],
+      "practical": [
+        true,
+        false
+      ],
+      "precision": {
+        "device": {
+          "device": "NVIDIA RTX 5000 Ada Generation",
+          "device_id": "02fceae24e39",
+          "bus": "00000000:2F:00.0",
+          "nvml_mib": 32760,
+          "free_at_launch_mib": 32220,
+          "runtime": "12.8",
+          "driver": "590.48.01",
+          "torch": "2.8.0+cu128",
+          "native_bf16": true
+        },
+        "full_group_error": 2.1129700580879707e-05,
+        "direct_error": 5.829613362144659e-07,
+        "repeat_error": 1.580666427802857e-06,
+        "cues": [
+          0,
+          21,
+          63
+        ],
+        "words": [
+          0,
+          1,
+          8,
+          32,
+          79
+        ]
+      },
+      "repeat_scores": {
+        "graph_ridge.raw": {
+          "error": 5.4320776385454024e-11,
+          "floor": 1.5849354404482385e-10,
+          "original_orientation": 1,
+          "repeat_orientation": 1
+        },
+        "crossridge.raw": {
+          "error": 4.564501772070536e-11,
+          "floor": 2.273448459566825e-10,
+          "original_orientation": 1,
+          "repeat_orientation": 1
+        },
+        "null_graph_ridge.raw": {
+          "error": 4.9348927547790845e-11,
+          "floor": 2.2006465727613171e-10,
+          "original_orientation": 1,
+          "repeat_orientation": 1
+        }
+      }
+    }
+  },
+  "holm": [
+    0.0008701906030339107,
+    0.7539062500000009,
+    4.193756192724407e-06,
+    0.7539062500000009
+  ],
+  "decisions": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "scope": "Independent ordered probability products and exact conditional binomial convolutions."
+}
