@@ -104,6 +104,7 @@ def check_cases(model, cases, ref, vocab):
     amplitude = (a + 1e-4).pow(0.25) if mode == "neutral_gain" else torch.ones_like(a)
     errors = []
     rows = 0
+    paths = 0
     for case in cases:
         p = load_arrays(OUT / "core" / model / (case["family"] + ".npz"))["p"][..., : len(vocab)]
         top_p, top_word = p.max(-1)
@@ -130,6 +131,32 @@ def check_cases(model, cases, ref, vocab):
                 ]
             )
             rows += 1
+        for sign, path in case["displayed_paths"].items():
+            first = next(row for row in case["predictions"] if row["kind"] == sign)
+            assert (first["cue"], first["response"]) == (path["target"], path["response"])
+            i, j, k = (idx[path[field]] for field in ("target", "source", "response"))
+            terms = (
+                fit["scales"][key]
+                * w[row_number[i]]
+                * dx[source, k]
+                * amplitude[i, k]
+                / amplitude[source, k]
+            )
+            assert int(source[terms.abs().argmax()]) == j
+            assert (float(dy[i, k] * forecast[row_number[i], k]) > 0) == (sign == "agreement")
+            assert torch.equal(p[:2, j, k], tensor(path["source_probabilities"]))
+            assert torch.equal(p[2:, i, k], tensor(path["target_probabilities"]))
+            for field, observed in (
+                ("weight", w[row_number[i], source_number[j]]),
+                ("neutral_edge", a[i, j]),
+                ("source_change", dx[j, k]),
+                ("target_change", dy[i, k]),
+                ("source_term", terms[source_number[j]]),
+                ("predicted", forecast[row_number[i], k]),
+            ):
+                errors.append((observed - path[field]).abs())
+            paths += 1
+        assert len(case["displayed_paths"]) == (2 if case["role"] == "prospective" else 0)
         tr = case["triple"]
         i, j, k = (idx[tr[field]] for field in ("target", "source", "response"))
         weight = w[row_number[i], source_number[j]]
@@ -158,6 +185,7 @@ def check_cases(model, cases, ref, vocab):
     return dict(
         case_selections=len(cases),
         printed_edge_rows=rows,
+        verified_illustrated_paths=paths,
         verified_key_leaders=4 * len(cases),
         max_case_coordinate_error=largest,
     )

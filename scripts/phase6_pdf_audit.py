@@ -79,8 +79,37 @@ def canonical(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def navigation(pdf, page, expected):
+    payload = subprocess.check_output(
+        ["pdftohtml", "-xml", "-i", "-stdout", str(pdf)], stderr=subprocess.DEVNULL
+    )
+    document = ET.fromstring(payload)
+    guide = document.find(f"page[@number='{page}']")
+    destinations = []
+    for link in guide.iter("a"):
+        label = canonical("".join(link.itertext()))
+        match = re.fullmatch(r"p\.\s*(\d+)", label)
+        if match:
+            shown = int(match.group(1))
+            target = int(link.get("href").rsplit("#", 1)[1])
+            assert shown == target, (pdf, shown, target)
+            destinations.append(target)
+    assert len(set(destinations)) == expected, (pdf, destinations)
+    named = subprocess.check_output(["pdfinfo", "-dests", str(pdf)], text=True)
+    bookmark_pages = [
+        int(s) for s in re.findall(r'^\s*(\d+)\s+\[.*"p6-section-\d+\.1"', named, re.M)
+    ]
+    assert set(destinations) <= set(bookmark_pages)
+    return dict(
+        index_page=page,
+        verified_links=len(destinations),
+        distinct_destinations=sorted(set(destinations)),
+        section_bookmarks=len(bookmark_pages),
+    )
+
+
 def probability_text(value):
-    return f"{value:.2g}" if value < 0.0001 else f"{value:.4f}"
+    return f"{value:.3g}" if value < 0.001 else f"{value:.4f}"
 
 
 records = {}
@@ -101,6 +130,7 @@ for pdf in sorted(folder.glob("Phase_6*.pdf")):
         pdf_sha256=sha(pdf),
         pages=len(pages),
         words_per_page=speclist,
+        navigation=navigation(pdf, 2, 41) if name.endswith("Atlas") else navigation(pdf, 1, 9),
         page_sha256=[sha(p) for p in pages],
     )
 assert len(records) == 2

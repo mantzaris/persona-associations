@@ -289,73 +289,109 @@ def matrices(m, d, words, amp, vmax, block_limit):
     save(f, "community_" + m)
 
 
-def predict_case(m, c):
-    f, axes = page(1, 2, 12, 4.15)
-    a = axes[0, 0]
-    tri = c["triple"]
-    xy = [(0.10, 0.33), (0.56, 0.82), (0.89, 0.25)]
-    names = [tri["target"], tri["source"], tri["response"]]
+def path_panel(ax, record, title, good):
+    xy = [(0.10, 0.36), (0.53, 0.80), (0.90, 0.36)]
+    names = [record["target"], record["source"], record["response"]]
     roles = ["withheld cue", "observed cue", "response word"]
-    for i, (x, y) in enumerate(xy):
-        a.text(x, y + (0.10 if i == 1 else -0.115), roles[i], ha="center", fontsize=8, color=INK)
-        a.scatter(x, y, s=730, color=[RUST, TEAL, "#708392"][i], edgecolor="white", zorder=3)
-        a.text(
+    for (i, j), color in zip(((0, 1), (1, 2), (0, 2)), ("#567480", TEAL, RUST)):
+        ax.add_patch(
+            FancyArrowPatch(
+                xy[i],
+                xy[j],
+                arrowstyle="-|>",
+                mutation_scale=12,
+                shrinkA=14,
+                shrinkB=16,
+                lw=1.8,
+                color=color,
+                zorder=1,
+            )
+        )
+    for i, ((x, y), word, role, color) in enumerate(zip(xy, names, roles, (RUST, TEAL, "#607487"))):
+        ax.text(
             x,
             y,
-            names[i],
+            word,
             ha="center",
             va="center",
             fontsize=10,
             weight="bold",
             color="white",
+            bbox=dict(boxstyle="round,pad=.30", facecolor=color, edgecolor="none"),
+            zorder=3,
+        )
+        ax.text(x, y + (0.115 if i == 1 else -0.13), role, ha="center", fontsize=8, color=INK)
+    source_ab, source_ba = record["source_probabilities"]
+    target_ab, target_ba = record["target_probabilities"]
+    notes = [
+        (
+            0.18,
+            0.78,
+            f"fitted weight {record['weight']:.3f}\nneutral edge {100 * record['neutral_edge']:.2f}%",
+        ),
+        (
+            0.85,
+            0.78,
+            f"observed Δ√p {record['source_change']:+.4f}\nAB {100 * source_ab:.2f}% · BA {100 * source_ba:.2f}%",
+        ),
+        (
+            0.50,
+            0.12,
+            f"forecast {record['predicted']:+.5f} · measured {record['target_change']:+.5f}\nAB {100 * target_ab:.2f}% · BA {100 * target_ba:.2f}%",
+        ),
+    ]
+    for x, y, note in notes:
+        ax.text(
+            x,
+            y,
+            note,
+            ha="center",
+            va="center",
+            fontsize=8.7,
+            linespacing=1.25,
+            bbox=dict(facecolor="white", edgecolor="none", pad=0.7),
             zorder=4,
-            bbox=dict(facecolor=[RUST, TEAL, "#708392"][i], edgecolor="none", pad=2),
         )
-    for i, j, col in [(0, 1, "#607C87"), (1, 2, TEAL), (0, 2, RUST)]:
-        a.add_patch(
-            FancyArrowPatch(
-                xy[i],
-                xy[j],
-                arrowstyle="-|>",
-                mutation_scale=15,
-                shrinkA=21,
-                shrinkB=21,
-                lw=2.0,
-                color=col,
-            )
+    ax.set(xlim=(-0.05, 1.05), ylim=(-0.04, 1.04))
+    ax.axis("off")
+    ax.set_title(title, loc="left", color=TEAL if good else RUST, fontweight="bold", pad=6)
+
+
+def predict_case(m, c):
+    f = plt.figure(figsize=(12.4, 5.9), layout="constrained")
+    grid = f.add_gridspec(2, 2, width_ratios=(1.0, 1.02), hspace=0.14, wspace=0.11)
+    for row, (kind, title) in enumerate(
+        (("agreement", "Correct direction"), ("reversal", "Reversed direction"))
+    ):
+        record = c["displayed_paths"][kind]
+        path_panel(
+            f.add_subplot(grid[row, 0]),
+            record,
+            f"{title} · {record['target']} → {record['response']}",
+            kind == "agreement",
         )
-    for x, y, s in [
-        (
-            0.22,
-            0.72,
-            f"fitted cue weight {tri['weight']:.3f}\nneutral edge {100 * tri['neutral_edge']:.2f}%",
-        ),
-        (0.84, 0.66, f"observed Δ√p {tri['source_change']:+.3f}"),
-        (
-            0.48,
-            0.11,
-            f"predicted Δ√p {tri['predicted']:+.5f}\nmeasured Δ√p {tri['target_change']:+.5f}",
-        ),
-    ]:
-        a.text(
-            x, y, s, ha="center", fontsize=9, bbox=dict(facecolor="white", edgecolor="none", pad=1)
-        )
-    a.set(xlim=(-0.05, 1.06), ylim=(0, 1))
-    a.axis("off")
-    story(a, "How an observed cue informs a withheld cue")
-    a = axes[0, 1]
+    a = f.add_subplot(grid[:, 1])
     rows = c["predictions"]
-    y = list(range(len(rows)))
-    a.axvline(0, color="#a4b0b2", lw=0.8)
-    for i, v in enumerate(rows):
-        a.plot([v["predicted"], v["actual"]], [i, i], color="#aab4b4", lw=1)
-    a.scatter([v["predicted"] for v in rows], y, color=TEAL, marker="s", s=32, label="predicted")
-    a.scatter([v["actual"] for v in rows], y, color=RUST, marker="o", s=33, label="measured")
-    a.set_yticks(y, [v["cue"] + " → " + v["response"] for v in rows], fontsize=8)
-    a.invert_yaxis()
-    a.legend(frameon=False, loc="best")
-    a.set_xlabel("Signed square-root probability change")
-    story(a, "Agreement and reversal on withheld edges")
+    y = [0, 1, 2, 3.6, 4.6, 5.6]
+    a.axvline(0, color="#82979D", lw=0.8)
+    a.axhline(2.8, color="#D6DEDF", lw=0.8)
+    for height, edge in zip(y, rows):
+        a.plot(
+            [edge["predicted"], edge["actual"]], [height, height], color="#9DADAE", lw=1.1, zorder=1
+        )
+    a.scatter(
+        [v["predicted"] for v in rows], y, color=TEAL, marker="s", s=37, label="predicted", zorder=2
+    )
+    a.scatter(
+        [v["actual"] for v in rows], y, color=RUST, marker="o", s=38, label="measured", zorder=3
+    )
+    a.set_yticks(y, [v["cue"] + " → " + v["response"] for v in rows], fontsize=9)
+    a.set_ylim(6.15, -0.55)
+    a.legend(
+        frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.985), ncol=2, handletextpad=0.3
+    )
+    a.set_xlabel("Signed square-root probability change, AB − BA")
+    story(a, "Six withheld edges in the same conversation")
     save(f, "prediction_" + m)
 
 

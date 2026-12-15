@@ -307,11 +307,28 @@ def run(args, device):
             )
             assert abs(float((pred * actual).mean()) - triple["all_triples_score"]) < 1e-14
             trows = []
+            displayed_paths = {}
             for label, v in (("agreement", (pred * actual)), ("reversal", -(pred * actual))):
-                for z in v.flatten().topk(3).indices:
+                for rank, z in enumerate(v.flatten().topk(3).indices):
                     ti, k = torch.unravel_index(z, v.shape)
                     ii = int(T[ti])
                     kk = int(k)
+                    if case["role"] == "prospective" and rank == 0:
+                        sj = int(per[ti, :, k].abs().argmax())
+                        jj = int(S[sj])
+                        displayed_paths[label] = dict(
+                            target=words[ii],
+                            source=words[jj],
+                            response=words[kk],
+                            weight=float(op[ti, sj]),
+                            neutral_edge=float(neutral[ii, jj]),
+                            source_change=float(sd[i, 0, jj, kk]),
+                            target_change=float(actual[ti, k]),
+                            source_probabilities=sh[i, 0, :, jj, kk].tolist(),
+                            target_probabilities=sh[i, 1, :, ii, kk].tolist(),
+                            source_term=float(per[ti, sj, k]),
+                            predicted=float(pred[ti, k]),
+                        )
                     trows.append(
                         dict(
                             kind=label,
@@ -366,6 +383,7 @@ def run(args, device):
                     community_r=float(cc[i]),
                     triple=triple,
                     predictions=trows,
+                    displayed_paths=displayed_paths,
                     ego=ego,
                     named_leaders=stability,
                     square_residual=(1 - sh[i].sum(-1)).mean(-1).flatten().tolist(),

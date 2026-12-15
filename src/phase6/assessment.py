@@ -221,6 +221,34 @@ def complete(d, incremental):
     released = fetch("heldout_open")
     f = fetch("freeze")
     integ = fetch("integrity")
+    sensitivity_rows = []
+    for key, label in (
+        ("lower_prior_similarity", "Below the prior-theme cutoff"),
+        ("all_english", "All-English exchanges"),
+        ("nemo_source", "NeMo-authored source cards"),
+        ("small_source", "Qwen-1.5B-authored source cards"),
+        ("same_domain", "Topics from one domain"),
+        ("different_domain", "Topics from different domains"),
+    ):
+        row = [label]
+        for m in MODELS:
+            subset = integ["models"][m]["eligible_strata"][key]
+            row.extend([subset["n"], effect(subset)])
+        sensitivity_rows.append(row)
+    emit(
+        "material_sensitivity",
+        table(
+            [
+                "Material subset",
+                "Qwen n",
+                "Qwen recovery % [95% CI]",
+                "Phi n",
+                "Phi recovery % [95% CI]",
+            ],
+            sensitivity_rows,
+            "Yrlrl",
+        ),
+    )
     text = para(
         f"The protocol opening was recorded at {released['utc']} after matching local and remote main at {released['remote_main'][:12]}. The manifest binds {len(f['operands'])} inputs before the first evaluation association measurement."
     )

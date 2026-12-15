@@ -55,8 +55,22 @@ def dimension_adjustment(delta, groups):
     for (name, rank), component in zip(ranks.items(), parts_complete(delta, groups)):
         if rank:
             scores[name] = (component[:, 0] * component[:, 1]).sum((-2, -1)) / (n * rank)
+    # Each canonical edge occurs once, with the second writer's amplitude twice the first.
+    # Their uncentered cross moment is I/8, so a rank-r projector has mean agreement r/8.
+    basis = eye(16).reshape(16, 4, 4)
+    pair = torch.stack((basis, 2 * basis), 1)
+    reference = tensor([0, 0, 1, 1], torch.long)
+    mean_terms = torch.stack(
+        [(part[:, 0] * part[:, 1]).sum((-2, -1)).mean() for part in parts_complete(pair, reference)]
+    )
+    expected = tensor([7, 1, 8]) / 8
+    trace_error = float((mean_terms - expected).abs().max())
+    assert trace_error < 1e-12
     return dict(
         ranks=ranks,
+        isotropic_fixture=dict(
+            expected=expected.tolist(), observed=mean_terms.tolist(), max_error=trace_error
+        ),
         signed_margin_per_dimension={name: estimate(score) for name, score in scores.items()},
         edge_minus_other_per_dimension={
             name: estimate(scores["edge"] - scores[name])

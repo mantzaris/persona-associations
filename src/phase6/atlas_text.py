@@ -48,7 +48,8 @@ def atlas(d):
     plates = ""
 
     def add(kind, title, file, note, extra="", height=".62"):
-        return page(kind, title) + plate(file, height) + caption(note) + extra
+        anchor = r"\label{plate-" + file.replace("_", "-") + "}\n"
+        return page(kind, title) + anchor + plate(file, height) + caption(note) + extra
 
     for m in MODELS:
         name = SHORT[m]
@@ -68,6 +69,7 @@ def atlas(d):
         )
         for w in (1, 2):
             plates += page("A / All directed concept links", name + f" · full wording {w} networks")
+            plates += rf"\label{{plate-{m}-full-w{w}}}" + "\n"
             for arm in ("AB", "BA"):
                 plates += caption(f"Wording {w} · {arm}") + plate(
                     f"gephi_{m}_w{w}_{arm}_dense", ".32"
@@ -149,20 +151,18 @@ def atlas(d):
             "D / Predicting hidden changes",
             name + " predicts a different cue",
             "prediction_" + m,
-            "N032 and the first fixed partition were chosen prospectively. Within this example, the displayed triple is selected by absolute contribution, and plotted target cells are selected for high agreement and reversal. The fitted cue weight and raw neutral cue-to-cue edge are printed separately. The forecast combines all observed cues. The raw neutral probability for the displayed cue-to-cue edge is "
-            + num(t["neutral_edge"], 5)
-            + ".",
+            "N032 and the first partition were chosen prospectively. The right panel shows the three largest positive and three most negative products of forecast and measurement. The left panels trace the strongest absolute source contribution for the top target in each group. Read the neutral cue-to-cue probability separately from its fitted weight. The observed cue is measured in wording 1 and the target in wording 2. Each forecast sums contributions over all observed cues.",
             panel(
-                "What the observer can see",
-                "The labeled source supplies "
+                "Largest absolute triple in the full partition",
+                "Among all target, source and response combinations, the largest absolute triple used "
                 + t["source"]
                 + " → "
                 + t["response"]
-                + ". A separate wording supplies the withheld "
+                + " from the labeled wording and "
                 + t["target"]
                 + " → "
                 + t["response"]
-                + " only when scoring. The other predicted edges show how the same operator can succeed and fail within one family.",
+                + " from the withheld wording. The family score averages all eligible target coordinates across both wording directions and the fixed cue partitions.",
             ),
         )
         plates += add(
@@ -247,6 +247,7 @@ def atlas(d):
         for case in ex[m]:
             title = SHORT[m] + " · " + case["family"] + " · " + tags[case["role"]]
             casepages += page("H / Case evidence", title)
+            casepages += r"\label{case-" + m + "-" + case["role"].replace("_", "-") + "}\n"
             casepages += para(
                 " and ".join(case["topics"]).capitalize()
                 + ". Source author "

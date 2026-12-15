@@ -106,11 +106,34 @@ def run_one(m):
             )
     fw, pw, ow = load_cohort(m, "evaluation", "within")
     rw, _ = evaluate(m, fw, pw, only=[key, base])
+    by_family = {f["id"]: i for i, f in enumerate(fs)}
+    assigned = tensor([by_family[f["id"]] for f in fw], torch.long)
+    common = ow & ok[assigned]
+    blocked = v[assigned][common]
+    interleaved = rw[key]["accuracy"][common]
+
+    def order_tv(laws):
+        # Total variation of the 80-word rectangle plus one explicit complement, averaged over cues and wordings.
+        named = laws.reshape(len(laws), 2, 2, n, -1)
+        delta = named[:, :, 0] - named[:, :, 1]
+        return ((delta.abs().sum(-1) + delta.sum(-1).abs()) / 2).mean((1, 2))
+
+    blocked_tv = order_tv(p[assigned])[common]
+    within_tv = order_tv(pw)[common]
     within = dict(
         n=len(fw),
         eligible=int(ow.sum()),
         graph=estimate(rw[key]["accuracy"][ow]),
         baseline=estimate(rw[base]["accuracy"][ow]),
+        matched=dict(
+            family_ids=[f["id"] for f, take in zip(fw, common.tolist()) if take],
+            blocked_accuracy=estimate(blocked),
+            within_accuracy=estimate(interleaved),
+            blocked_minus_within_accuracy=estimate(blocked - interleaved),
+            blocked_tv=estimate(blocked_tv),
+            within_tv=estimate(within_tv),
+            blocked_minus_within_tv=estimate(blocked_tv - within_tv),
+        ),
     )
 
     # Each half estimates its own nuisance subspace. A source mean must never include target cues.

@@ -4,21 +4,59 @@
 \input{style}
 \hypersetup{pdftitle={A network atlas of conversational association changes},pdfauthor={Persona Associations research project}}
 \begin{document}
+\pdfbookmark[0]{Network atlas}{atlas-cover}
 \tagline{Phase 6 \enspace / \enspace Internal network atlas}
 {\sffamily\bfseries\fontsize{30}{32}\selectfont Associations after a conversation\par}
 \deck{A field guide to the measured edges, their signed changes and the prediction problem.}
 \plate{gephi_qwen}{.47}
 \captext{Native Gephi rendering of the independent Qwen reference. Every arrow is a measured cue-to-response association. For readability this plate retains the four strongest neutral outgoing links per cue. The first section also shows the full 4,032 nonself directed links.}
 \result{atlas_overview}
+\smalltext{Plate index \pagelink{atlas-guide}.}
+
+\page{Guide}{Finding the measured networks}
+\label{atlas-guide}
+\subsection*{Compare the two models}
+{\small\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+\textbf{Measured network or contrast} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Neutral reference, all directed links & \pagelink{plate-gephi-qwen-dense} & \pagelink{plate-gephi-phi-dense}\\
+Wording 1, absolute AB and BA networks & \pagelink{plate-qwen-full-w1} & \pagelink{plate-phi-full-w1}\\
+Wording 2, absolute AB and BA networks & \pagelink{plate-qwen-full-w2} & \pagelink{plate-phi-full-w2}\\
+Four histories at the same neutral coordinates & \pagelink{plate-fingerprint-qwen} & \pagelink{plate-fingerprint-phi}\\
+Edges that strengthen, weaken or reverse & \pagelink{plate-signed-qwen} & \pagelink{plate-signed-phi}\\
+All 4,096 cells arranged by community & \pagelink{plate-square-qwen} & \pagelink{plate-square-phi}\\
+Community membership and directed flow & \pagelink{plate-community-qwen} & \pagelink{plate-community-phi}\\
+Bridge concepts and their neighbors & \pagelink{plate-bridge-qwen} & \pagelink{plate-bridge-phi}\\
+Correct and reversed forecasts at withheld cues & \pagelink{plate-prediction-qwen} & \pagelink{plate-prediction-phi}\\
+Eight lags on fixed network coordinates & \pagelink{plate-temporal-network-qwen} & \pagelink{plate-temporal-network-phi}\\
+Named neighborhoods and actual probabilities & \pagelink{plate-neighborhood-qwen} & \pagelink{plate-neighborhood-phi}\\\bottomrule
+\end{tabularx}}\par
+\subsection*{Find a conversation}
+{\small\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+\textbf{Case selection} & \textbf{Qwen} & \textbf{Phi}\\\midrule
+Fixed before evaluation & \pagelink{case-qwen-prospective} & \pagelink{case-phi-prospective}\\
+Largest positive family margin & \pagelink{case-qwen-largest-positive} & \pagelink{case-phi-largest-positive}\\
+Largest reversal & \pagelink{case-qwen-most-reversed} & \pagelink{case-phi-most-reversed}\\
+Median family margin & \pagelink{case-qwen-median} & \pagelink{case-phi-median}\\
+Closest to a tie & \pagelink{case-qwen-near-tie} & \pagelink{case-phi-near-tie}\\
+Largest community-over-edge contrast & \pagelink{case-qwen-community-over-edge} & \pagelink{case-phi-community-over-edge}\\\bottomrule
+\end{tabularx}}\par
+\subsection*{Read across families}
+\smalltext{Response-only words \pagelink{atlas-rectangle}\quad
+Lag estimates \pagelink{plate-discrete-lags}\quad
+Probe and sampling budgets \pagelink{plate-robustness-budgets}\quad
+Removal experiments \pagelink{plate-edge-community-removal}\quad
+Predictor comparisons \pagelink{plate-competing-methods}\quad
+Family-level distributions \pagelink{plate-family-distributions}\quad
+Decomposition \pagelink{plate-decomposition-roles}.}
 
 \page{A \enspace / \enspace Reference networks}{Reading the same concept in each panel}
 \panel{What an arrow means}{An arrow from piano to music means that the model was asked about piano and gave music as a complete one-word answer, with an immediate terminator. The reverse arrow requires a separate query. The square contains all 4,096 ordered cells, including 64 self-associations. The labels and directions are identical across the two model architectures.}
 \panel{What the display fixes}{All whole-network plates use coordinates computed once from the two neutral networks. Clusters of similarly colored nodes on those plates represent communities of the shared neutral display graph. Model-specific analyses estimate their own independent partitions. Community numbers in the model-specific matrices refer to that model's own neutral assignment.}
 \panel{What changes between panels}{Links carry absolute probabilities in the history panels. Signed difference maps instead draw AB-minus-BA changes. Native Gephi node area changes with incoming strength. In the four-history vector plates a fixed marker size makes small link changes visible. The drawing cutoff has no role in measuring, training or testing any primary observer.}
-\panel{Reading guide}{A gives the absolute reference and four histories. B--C show signed edges and community flow. D connects independent observed and withheld cues. E follows the same nodes across eight lags. F--G compare perturbation, sampling and prediction performance. H gives named neighborhoods and the original dialogue used in selected examples.}
 \result{atlas_instrument}
 
 \page{A \enspace / \enspace Complementary rectangle}{Where responses leave the named square}
+\label{atlas-rectangle}
 \plate{external_responses}{.64}
 \captext{The 64 cues also point to 16 measured response-only words. The upper panels use the same six external words with the largest total incoming mass and their two strongest cue links in the cross-model neutral average. Line width follows neutral absolute probability. Teal means a mean AB-minus-BA increase of at least 0.01 percentage points in N032, orange a decrease of that size and gray a smaller difference.}
 \captext{The lower panels plot each wording separately and average over all 64 cues. These external words have measured incoming associations. The study did not query their outgoing edges. The supplementary ledgers include all 1,024 cue-to-external-word probabilities for each displayed history.}

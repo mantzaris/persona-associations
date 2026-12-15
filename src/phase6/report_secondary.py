@@ -371,6 +371,41 @@ def populate(d):
         "single_budgets",
         table(["Model", "Draws per cue", "Graph single", "Same-cue vector single"], single_budgets),
     )
+    matched_rows = []
+    for m in MODELS:
+        matched = ctrl[m]["controls"]["within"]["matched"]
+        for label, keys, gain in (
+            (
+                "Order recovery (%)",
+                ("blocked_accuracy", "within_accuracy"),
+                "blocked_minus_within_accuracy",
+            ),
+            ("Total variation (%)", ("blocked_tv", "within_tv"), "blocked_minus_within_tv"),
+        ):
+            matched_rows.append(
+                [
+                    SHORT[m],
+                    label,
+                    len(matched["family_ids"]),
+                    *[mean(matched[k], 1 if "accuracy" in k else 3, 100) for k in keys],
+                    ci(matched[gain], 1 if "accuracy" in gain else 3, 100),
+                ]
+            )
+    emit(
+        "within_matched",
+        table(
+            [
+                "Model",
+                "Quantity",
+                "Joint n",
+                "Blocked",
+                "Within topic",
+                "Paired difference (pp) [95% CI]",
+            ],
+            matched_rows,
+            "llrrrY",
+        ),
+    )
     text_stuff = ""
     for m in MODELS:
         ctl = ctrl[m]["controls"]

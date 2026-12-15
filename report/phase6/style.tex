@@ -28,7 +28,9 @@
 \newcommand{\deck}[1]{{\large #1}\par}
 \newcommand{\captext}[1]{{\sffamily\small\color{quiet}#1}\par}
 \newcommand{\plate}[2]{\begin{center}\includegraphics[width=.98\linewidth,height=#2\textheight,keepaspectratio]{../../figures/phase6/#1.pdf}\end{center}}
-\newcommand{\page}[2]{\clearpage\tagline{#1}\section*{#2}}
+\newcounter{studysection}
+\newcommand{\page}[2]{\clearpage\refstepcounter{studysection}\pdfbookmark[1]{#2}{p6-section-\arabic{studysection}}\tagline{#1}\section*{#2}}
+\newcommand{\pagelink}[1]{\hyperref[#1]{\textcolor{sea}{p.~\pageref*{#1}}}}
 \setlist[itemize]{leftmargin=1.3em,itemsep=.13em,topsep=.14em}
 \newsavebox{\measuretable}
 \pdftrailerid{}
