@@ -28,7 +28,7 @@ def calculate(m,ids,lane="core",parts_override=None):
     per={};diagnosis=[];raw=[]
     for label,key in spec["choices"].items():
         fit=spec["fits"][key]
-        scale=fit["scale"];eps=fit["tolerance"]
+        scale=fit["scale"];eps=read(OUT/"pilot_checks.json")["models"][m]["scores"][label]["tolerance"]
         pred=forecast(x,book,spec["methods"],key)
         # The observer makes a choice on anonymously oriented networks before decoding the held sign.
         scored=measures(pred*scale,anonymous,parts_override or slice(0,MAIN_PARTS))

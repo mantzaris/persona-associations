@@ -11,14 +11,17 @@ def git(*args):
 def paths():
     selected=["configs/phase7.json","configs/phase4.json","scripts/phase7.py","scripts/phase7_lanes.py",
               "plan/Phase_7_Protocol.md","plan/Phase_7_Network_Theory.md"]
-    for m in ("common","material","quality","populations","observer","acquire","statistics","inference","independent","registration"):
+    for m in ("common","material","quality","populations","observer","acquire","statistics","inference","independent","registration","pilot","compression","transfer","vocabulary"):
         selected.append("src/phase7/"+m+".py")
     for pat in ("src/phase[23456]/*.py","src/persona_associations/*.py","data/phase7/*",
+                "configs/phase6.json","data/phase6/families.json","results/ada_associations_v6/calibration/*","results/ada_associations_v6/instrument.json",
+                "results/ada_associations_v6/core/*/*.npz","results/ada_associations_v6/core/*/*.json","results/ada_associations_v6/precision/*/N000.*",
+                "results/ada_associations_v6/pilots/*/n*.npz","results/ada_associations_v6/pilots/*/n*.json",
                 "results/ada_associations_v[1-6]/checksums.sha256","results/ada_associations_v7/observers/*.npz",
                 "results/ada_associations_v7/population/*.npz","results/ada_associations_v7/quality/*.json",
                 "results/ada_associations_v7/precision/*/U000.*","results/ada_associations_v7/core/*/U00[0-3].*"):
         selected+= [p.relative_to(ROOT).as_posix() for p in ROOT.glob(pat) if p.is_file()]
-    selected+=["results/ada_associations_v7/"+f+".json" for f in ("population","observers","design","provenance","instrument")]
+    selected+=["results/ada_associations_v7/"+f+".json" for f in ("population","observers","design","provenance","instrument","pilot_checks")]
     return sorted(set(selected))
 
 

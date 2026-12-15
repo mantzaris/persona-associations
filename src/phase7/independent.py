@@ -39,7 +39,7 @@ def direct(m):
     for label,key in design["choices"].items():
         method,mode=key.split(".")
         l,r=ref[method+"_l"],ref[method+"_r"]
-        scale=design["fits"][key]["scale"];eps=design["fits"][key]["tolerance"]
+        scale=design["fits"][key]["scale"];eps=read(OUT/"pilot_checks.json")["models"][m]["scores"][label]["tolerance"]
         views=[]
         for h,(s,t) in enumerate(ref["parts"][:8]):
             assert not torch.isin(s,t).any()

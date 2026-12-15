@@ -1,0 +1,308 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "scores": {
+        "population": {
+          "method": "learned_scaled_tied_dc_16_r4.scaled",
+          "angles": [
+            -0.12890565661606246,
+            -0.12889926601809623
+          ],
+          "absolute_error": 6.390597966227096e-06,
+          "archive_tolerance": 2.5183307317433457e-05,
+          "tolerance": 2.5562391864908385e-05,
+          "agree": true
+        },
+        "conventional": {
+          "method": "scaled_lowrank_8.scaled",
+          "angles": [
+            0.23154348872279884,
+            0.23161638720162953
+          ],
+          "absolute_error": 7.289847883068523e-05,
+          "archive_tolerance": 2.5775158858376557e-05,
+          "tolerance": 0.0002915939153227409,
+          "agree": true
+        },
+        "matched": {
+          "method": "matched.scaled",
+          "angles": [
+            0.19170641148619924,
+            0.19176835203676512
+          ],
+          "absolute_error": 6.194055056588099e-05,
+          "archive_tolerance": 9.266804111829341e-05,
+          "tolerance": 0.00024776220226352397,
+          "agree": true
+        }
+      },
+      "coverage": [
+        {
+          "partition": 0,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.0615234375
+        },
+        {
+          "partition": 1,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.234375
+        },
+        {
+          "partition": 2,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.1787109375
+        },
+        {
+          "partition": 3,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.0615234375
+        },
+        {
+          "partition": 4,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.1787109375
+        },
+        {
+          "partition": 5,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 225,
+          "unsupported_target": 29,
+          "target_cell_unsupported": 0.0615234375
+        },
+        {
+          "partition": 6,
+          "dynamic_pairs": 256,
+          "supported_source": 144,
+          "target_pairs": 196,
+          "unsupported_target": 96,
+          "target_cell_unsupported": 0.4833984375
+        },
+        {
+          "partition": 7,
+          "dynamic_pairs": 256,
+          "supported_source": 196,
+          "target_pairs": 144,
+          "unsupported_target": 44,
+          "target_cell_unsupported": 0.33984375
+        },
+        {
+          "partition": 8,
+          "dynamic_pairs": 256,
+          "supported_source": 121,
+          "target_pairs": 100,
+          "unsupported_target": 75,
+          "target_cell_unsupported": 0.859375
+        },
+        {
+          "partition": 9,
+          "dynamic_pairs": 256,
+          "supported_source": 100,
+          "target_pairs": 121,
+          "unsupported_target": 96,
+          "target_cell_unsupported": 0.8818359375
+        }
+      ],
+      "cell_checks": {
+        "model": "qwen",
+        "family": "U000",
+        "device": {
+          "device": "NVIDIA RTX 5000 Ada Generation",
+          "device_id": "02fceae24e39",
+          "bus": "00000000:2F:00.0",
+          "nvml_mib": 32760,
+          "runtime": "12.8",
+          "driver": "590.48.01",
+          "torch": "2.8.0+cu128",
+          "native_bf16": true
+        },
+        "full_packing_max": 1.649643609291651e-05,
+        "direct_max": 6.195410110279576e-07,
+        "cues": [
+          0,
+          21,
+          63
+        ],
+        "targets": [
+          0,
+          1,
+          8,
+          32,
+          63
+        ]
+      }
+    },
+    "phi": {
+      "scores": {
+        "population": {
+          "method": "learned_scaled_nested_16_r8.scaled",
+          "angles": [
+            0.046309970782447696,
+            0.0463262197995246
+          ],
+          "absolute_error": 1.6249017076905292e-05,
+          "archive_tolerance": 3.738495285054988e-05,
+          "tolerance": 6.499606830762117e-05,
+          "agree": true
+        },
+        "conventional": {
+          "method": "scaled_lowrank_16.scaled",
+          "angles": [
+            0.21275047403285402,
+            0.21275770296597085
+          ],
+          "absolute_error": 7.228933116831815e-06,
+          "archive_tolerance": 0.00016161003528880613,
+          "tolerance": 0.00016161003528880613,
+          "agree": true
+        },
+        "matched": {
+          "method": "matched.scaled",
+          "angles": [
+            0.22829572333319975,
+            0.2283075201286866
+          ],
+          "absolute_error": 1.1796795486851419e-05,
+          "archive_tolerance": 5.159179017866222e-05,
+          "tolerance": 5.159179017866222e-05,
+          "agree": true
+        }
+      },
+      "coverage": [
+        {
+          "partition": 0,
+          "dynamic_pairs": 256,
+          "supported_source": 182,
+          "target_pairs": 240,
+          "unsupported_target": 72,
+          "target_cell_unsupported": 0.2353515625
+        },
+        {
+          "partition": 1,
+          "dynamic_pairs": 256,
+          "supported_source": 240,
+          "target_pairs": 182,
+          "unsupported_target": 14,
+          "target_cell_unsupported": 0.09375
+        },
+        {
+          "partition": 2,
+          "dynamic_pairs": 256,
+          "supported_source": 225,
+          "target_pairs": 256,
+          "unsupported_target": 31,
+          "target_cell_unsupported": 0.0615234375
+        },
+        {
+          "partition": 3,
+          "dynamic_pairs": 256,
+          "supported_source": 256,
+          "target_pairs": 225,
+          "unsupported_target": 0,
+          "target_cell_unsupported": 0.0
+        },
+        {
+          "partition": 4,
+          "dynamic_pairs": 256,
+          "supported_source": 240,
+          "target_pairs": 210,
+          "unsupported_target": 15,
+          "target_cell_unsupported": 0.0625
+        },
+        {
+          "partition": 5,
+          "dynamic_pairs": 256,
+          "supported_source": 210,
+          "target_pairs": 240,
+          "unsupported_target": 45,
+          "target_cell_unsupported": 0.15234375
+        },
+        {
+          "partition": 6,
+          "dynamic_pairs": 256,
+          "supported_source": 182,
+          "target_pairs": 182,
+          "unsupported_target": 62,
+          "target_cell_unsupported": 0.484375
+        },
+        {
+          "partition": 7,
+          "dynamic_pairs": 256,
+          "supported_source": 182,
+          "target_pairs": 182,
+          "unsupported_target": 62,
+          "target_cell_unsupported": 0.263671875
+        },
+        {
+          "partition": 8,
+          "dynamic_pairs": 256,
+          "supported_source": 132,
+          "target_pairs": 144,
+          "unsupported_target": 88,
+          "target_cell_unsupported": 0.61328125
+        },
+        {
+          "partition": 9,
+          "dynamic_pairs": 256,
+          "supported_source": 144,
+          "target_pairs": 132,
+          "unsupported_target": 76,
+          "target_cell_unsupported": 0.6474609375
+        }
+      ],
+      "cell_checks": {
+        "model": "phi",
+        "family": "U000",
+        "device": {
+          "device": "NVIDIA RTX 5000 Ada Generation",
+          "device_id": "02fceae24e39",
+          "bus": "00000000:2F:00.0",
+          "nvml_mib": 32760,
+          "runtime": "12.8",
+          "driver": "590.48.01",
+          "torch": "2.8.0+cu128",
+          "native_bf16": true
+        },
+        "full_packing_max": 2.104659414681187e-05,
+        "direct_max": 4.222960503126594e-06,
+        "cues": [
+          0,
+          21,
+          63
+        ],
+        "targets": [
+          0,
+          1,
+          8,
+          32,
+          63
+        ]
+      }
+    }
+  }
+}
