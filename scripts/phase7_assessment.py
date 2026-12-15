@@ -90,11 +90,16 @@ def main():
     )
     add(
         "Do histories change roles or interactions?",
-        "The eight-role interaction-only change achieved cross-wording cosine "
-        + paired(lambda m: val(dyn(m, "A")["cos"]["mean"]))
-        + " versus "
-        + paired(lambda m: val(dyn(m, "D")["cos"]["mean"]))
-        + " for cue mass and destination propensity. The five-factor allocation leaves most reproducible absolute covariance in individual edge residuals.",
+        "Cross-wording cosine at eight roles was "
+        + "/".join(val(dyn(m, "A")["cos"]["mean"]) for m in mods)
+        + " for changing interactions, "
+        + "/".join(val(dyn(m, "B")["cos"]["mean"]) for m in mods)
+        + " for changing memberships and "
+        + "/".join(val(dyn(m, "D")["cos"]["mean"]) for m in mods)
+        + " for changing propensities (Qwen/Phi). The residual edge contribution to cross-wording covariance was "
+        + paired(lambda m: sci(change[m]["allocation"]["factors"]["edge_residual"]["covariance"]["mean"])
+                 + " of " + sci(change[m]["allocation"]["total_cross_wording"]["mean"]))
+        + ".",
     )
     add(
         "How much contextual information survives compression?",

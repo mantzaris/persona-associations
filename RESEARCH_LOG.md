@@ -444,3 +444,7 @@ The first 192 of 260 fresh Qwen core families are complete. The native vector pa
 ### Complete Qwen prospective acquisition
 
 All 260 assigned Qwen families, eight within-topic controls and twelve independent eight-concept extension measurements have completed. U004 also has the prespecified full alternate-packing repeat. Its maximum absolute probability difference was 1.8309865e-05 across the full packing comparison and 9.0046895e-07 on the direct teacher-forcing checks, within the 0.0003 limit. All registered names and paired metadata and probability files were present before this milestone. Phi acquisition follows on the same locked Ada. The four primary tests run after both subjects finish.
+
+### First two Phi acquisition blocks
+
+The first 64 assigned Phi core families have both raw probability files and protocol records. A second native render of the two archival test networks reproduced both PDF and SVG files and the import receipt byte for byte. The final assessment now reads the membership-only, interaction-only, propensity-only and residual effects directly from the measured attribution records.
