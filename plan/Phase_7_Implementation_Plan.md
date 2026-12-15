@@ -1,0 +1,12 @@
+# Phase 7 implementation
+
+The starting revision is 6f029aef1f09dab979e923550ee4b50269b3d81b on local and remote main. All six existing manifests verified. The collaborator archive and its named extracted files were absent from plan/. The supplied Phase 7 brief supplies the recommendations.
+
+1. Reuse the Phase 6 complete square, the 16 response-only words, residual bins, four neutral laws, size pilots, alternative numerical packing, paired within-topic controls and eight temporal families. Keep their scientific files and historical decisions sealed.
+2. Replay the forward operator from the original inputs on the external Ada. Separate scale fitting, direction, prediction error and the effect of averaging randomized operators. Save per-method energies, tie counts and conditional decisions.
+3. Fit row-constrained directed co-populations, tied populations, uncorrected blocks, soft mixtures and directed spectral benchmarks. Validate reconstruction on independent measurements. Carry shared learned parameters and dynamic coordinates separately. Compare both roles, reference stability and external human norms.
+4. Train all candidate masked transports using only the earlier archive. Give them identical observed and target subnetworks. Freeze their fits, labels, reference data, splits, random controls, test procedures and the new topic roster before reading a new evaluation law.
+5. Generate fresh source observations with NeMo or Qwen-1.5B and independent Qwen and Phi rewrites, all on the external GPU. Four pilot families determine run cost and new precision checks. Primary subjects use the established FP32 terminated-event engine. Retain original probabilities, complements, provenance and exact factual eligibility. Obtain the final prospective size from paired-precision and power calculations.
+6. Preserve one observation per family in hypothesis tests and uncertainty intervals. Audit test decisions with a separate calculation, reconstruct objects from compact inputs, verify native network imports, render every figure and page, and verify synchronization on main.
+
+The physical guard masks the registered device, takes the project lock, disables TF32 and starts one scientific stage per process. Plotting and rendering can use the host. Numerical results are stored in results/ada_associations_v7/. Versioned inputs and attribution belong in data/phase7/. Source, independently runnable analysis and both LaTeX documents are part of the release.

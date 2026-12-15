@@ -1,0 +1,11 @@
+# Statistical populations of conceptual associations
+
+The study asks whether probabilistic source and destination roles describe both the stable association architecture and the small contextual changes measurable after identical factual answers. Phase 5 established same-instrument recovery. Phase 6 recovered order on different cue rows that shared the response coordinates. Its confirmatory comparison did not establish an advantage over both a non-network method and a strength-preserving random graph.
+
+The new test hides both endpoints of every target edge. First estimate conditional population laws and verify their normalizations and recoverability on simulated networks. Then compare interaction-only, membership-only, joint, propensity-only and complexity-matched continuous changes across independent rewrites. Compare dynamic compression, prediction, held-out cross entropy, discrimination and cross-model alignment. Reuse the eight old trajectories to test interval-aware forecasts out of sample before deciding whether more temporal inference is warranted.
+
+The existing 64 shared concepts, 16 extra response words, four neutral laws and linked size pilots permit a finite-network analysis. The probability outside the square remains measured as a complement. A null that preserves only in- and out-degree has little meaning when all named probabilities are positive. References include raked weighted graphs, strength-stratified partitions, semantic groups and independently fitted non-network subspaces. Human association norms characterize static structure and differences in the measurement protocols.
+
+The methodological audit starts with the Phase 6 forward one-hop comparison. Its fitted nonnegative least-squares coefficient is zero for two Qwen controls. Unit scaling, a common positive coefficient, independently constrained positive scaling, direct normalized inner products, continuous prediction error and separate scoring of the randomized realizations test distinct properties. No historical confirmatory result is recomputed as a new finding. The final report will distinguish association strengths, distributional similarity and inferred functional roles.
+
+The principal contrasts and mathematical assumptions are in the companion theory and prospective protocol. A verified literature comparison accompanies this plan in data/phase7/.
