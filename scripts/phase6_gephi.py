@@ -54,7 +54,7 @@ for graph in json.loads((out / "index.json").read_text()):
         check=True,
     )
     entry = {**graph, "native_directed_import": True}
-    if "_neutral_" in doc.stem:
+    if "_neutral_" in doc.stem or doc.stem.endswith("_full"):
         detail = doc.stem.split("_")[-1]
         xml = ET.parse(doc)
         ns = "http://www.gexf.net/1.2draft"
@@ -73,6 +73,8 @@ for graph in json.loads((out / "index.json").read_text()):
         svg = fig / (
             "gephi_" + doc.stem.split("_")[0] + ("_dense" if detail == "full" else "") + ".svg"
         )
+        if "_neutral_" not in doc.stem:
+            svg = fig / ("gephi_" + doc.stem.removesuffix("_full") + "_dense.svg")
         job = subprocess.run(
             [
                 *java,

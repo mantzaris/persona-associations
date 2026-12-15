@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
 
@@ -25,8 +27,12 @@ def sha(p):
 
 def render(p, dest, dpi):
     dest.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["pdftoppm", "-r", str(dpi), "-png", str(p), str(dest / "page")], check=True)
-    return sorted(dest.glob("page-*.png"), key=lambda p: int(p.stem.split("-")[-1]))
+    with tempfile.TemporaryDirectory(dir=dest, prefix="render-") as fresh:
+        subprocess.run(
+            ["pdftoppm", "-r", str(dpi), "-png", str(p), str(Path(fresh) / "page")], check=True
+        )
+        pages = sorted(Path(fresh).glob("page-*.png"), key=lambda p: int(p.stem.split("-")[-1]))
+        return [page.replace(dest / page.name) for page in pages]
 
 
 def contact(pages, label, size, columns=2, batch=4):
@@ -66,8 +72,19 @@ def bounds(p):
     return info
 
 
+def canonical(text):
+    text = unicodedata.normalize("NFKC", text)
+    text = text.translate(str.maketrans({"−": "-", "–": "-", "‑": "-", " ": " "}))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def probability_text(value):
+    return f"{value:.2g}" if value < 0.0001 else f"{value:.4f}"
+
+
 records = {}
 texts = {}
+page_texts = {}
 for pdf in sorted(folder.glob("Phase_6*.pdf")):
     name = pdf.stem
     pages = render(pdf, qa / name, 118)
@@ -76,7 +93,8 @@ for pdf in sorted(folder.glob("Phase_6*.pdf")):
     docs = [(f"{name}  {i}", p) for i, p in enumerate(pages, 1)]
     contact(docs, name, (640, 822))
     text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
-    texts[name] = re.sub(r"\s+", " ", text)
+    texts[name] = canonical(text)
+    page_texts[name] = [canonical(chunk) for chunk in text.split("\f") if chunk.strip()]
     assert "??" not in text
     records[name] = dict(
         pdf_sha256=sha(pdf),
@@ -96,10 +114,57 @@ for m, obj in main.items():
         str(r["n"]),
     ):
         assert target in reported, target
+    for hyp in ("h1", "h2"):
+        result = r[hyp]
+        cells = [
+            {"qwen": "Qwen", "phi": "Phi"}[m],
+            hyp.upper(),
+            probability_text(result["p"]),
+            probability_text(result["adjusted_p"]),
+            "Supported" if result["supported"] else "Unsupported",
+        ]
+        assert " ".join(cells) in reported, cells
 for section in ("Withheld", "community", "Reproducibility", "References", "H2", "Phase 5"):
     assert section.lower() in reported.lower(), section
+references = [r["url"] for r in json.loads((root / "data/phase6/literature.json").read_text())]
+urls = subprocess.check_output(["pdfinfo", "-url", str(folder / "Phase_6_Experimental_Report.pdf")], text=True)
+assert len(references) == len(set(references)) and all(url in urls for url in references), [u for u in references if u not in urls]
 atlas = texts["Phase_6_Network_Atlas"]
 assert all(s in atlas.lower() for s in ("banana", "memory", "river", "chef", "piano", "gephi"))
+case_count = 0
+cases = json.loads((release / "networks/cases.json").read_text())
+for m, selections in cases.items():
+    subject = {"qwen": "Qwen", "phi": "Phi"}[m]
+    for entry in selections:
+        candidates = [
+            page
+            for page in page_texts["Phase_6_Network_Atlas"]
+            if entry["family"] in page and subject in page and "W2 AB" in page
+        ]
+        assert candidates, (m, entry["family"])
+        for edge in entry["predictions"]:
+            numbers = " ".join(
+                (
+                    f"{edge['predicted']:.4f}",
+                    f"{edge['actual']:.4f}",
+                    f"{100 * edge['p'][2]:.2f}",
+                    f"{100 * edge['p'][3]:.2f}",
+                )
+            )
+            matches = [
+                page
+                for page in candidates
+                if re.search(
+                    re.escape(edge["cue"])
+                    + r"\s*.{0,4}\s*"
+                    + re.escape(edge["response"])
+                    + r"\s+"
+                    + re.escape(numbers),
+                    page,
+                )
+            ]
+            assert matches, (subject, entry["family"], edge["cue"], edge["response"], numbers)
+            case_count += 1
 plots = []
 figures = {}
 for pdf in sorted((root / "figures/phase6").glob("*.pdf")):
@@ -113,6 +178,9 @@ contact(plots, "figures", (660, 415), columns=2, batch=6)
 receipt = dict(
     documents=records,
     vector_pairs=figures,
+    checked_original_publication_links=len(references),
+    verified_printed_hypotheses=4,
+    verified_printed_edge_rows=case_count,
     procedure="Rendered each PDF page at 118 dpi and every figure at 108 dpi. Verified word bounds, numeric primary values, section headings, matched SVG/PDF pairs and native files.",
 )
 (qa / "render_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

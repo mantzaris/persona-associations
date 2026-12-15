@@ -65,6 +65,15 @@ def atlas(d):
                 "Dark bundles of arrows can reflect many small probabilities or a few strong connections. The next page fixes the same top-four neutral links in every conversation.",
             ),
         )
+        for w in (1, 2):
+            plates += page("A / All directed concept links", name + f" · full wording {w} networks")
+            for arm in ("AB", "BA"):
+                plates += caption(f"Wording {w} · {arm}") + plate(
+                    f"gephi_{m}_w{w}_{arm}_dense", ".32"
+                )
+            plates += caption(
+                "All 4,032 directed nonself links are visible. Native Gephi uses identical coordinates, display communities, label placement and stroke scaling for the two orders. The absolute probabilities and incoming strengths can change. Individual small differences are resolved on the signed and local plates."
+            )
         plates += add(
             "A / Four histories",
             name + " after two independent wordings",

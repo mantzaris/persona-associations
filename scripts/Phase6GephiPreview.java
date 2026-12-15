@@ -43,6 +43,7 @@ class Phase6GephiPreview {
         var columns = graphModel.getNodeTable();
         Column xc = byTitle(columns, "x"), yc = byTitle(columns, "y");
         Column incoming = byTitle(columns, "incoming");
+        Column referenceIncoming = byTitle(columns, "neutral_incoming");
         var nodes = new ArrayList<Node>();
         for (var node : graph.getNodes()) {
             node.setX((float) (565 * value(node, xc)));
@@ -52,7 +53,7 @@ class Phase6GephiPreview {
         }
         var core = Set.of("banana", "fruit", "key", "lock", "chef", "kitchen", "piano", "music", "river", "trust", "memory", "uncertainty");
         nodes.sort(Comparator.comparing((Node n) -> !core.contains(n.getLabel()))
-                .thenComparing((Node n) -> -value(n, incoming)).thenComparing(Node::getLabel));
+                .thenComparing((Node n) -> -value(n, referenceIncoming)).thenComparing(Node::getLabel));
         Font font = new Font("SansSerif", Font.BOLD, 22);
         var fontContext = new java.awt.font.FontRenderContext(null, true, true);
         var occupied = new ArrayList<Rectangle2D>();

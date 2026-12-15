@@ -17,6 +17,7 @@ def populate(d):
         )
     )
     comp = []
+    additive = []
     com = []
     ro = []
     rr = []
@@ -43,6 +44,14 @@ def populate(d):
                     pct(r["magnitude_share"]),
                 ]
             )
+        additive.append(
+            name
+            + " "
+            + ", ".join(
+                k + " " + mean(v["additive_detail"][k], 2, 1e6)
+                for k in ("grand", "source", "destination")
+            )
+        )
         c = v["communities"]
         q = x["partition_observers"]
         com.append(
@@ -210,6 +219,11 @@ def populate(d):
             ],
             comp,
             "llYrr",
+        )
+        + caption(
+            "The additive node margin splits exactly into three signed contributions in the same units. "
+            + ". ".join(additive)
+            + "."
         ),
     )
     emit(

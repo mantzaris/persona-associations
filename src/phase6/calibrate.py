@@ -113,6 +113,9 @@ def build(model):
 
 
 def run(args, device):
-    for m in CFG["models"]:
+    models = args or CFG["models"]
+    assert all(m in CFG["models"] for m in models)
+    for m in models:
         build(m)
-    put(OUT / "calibration" / "power.json", power())
+    if not args:
+        put(OUT / "calibration" / "power.json", power())

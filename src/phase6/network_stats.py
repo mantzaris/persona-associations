@@ -2,7 +2,7 @@
 
 from .graph import *
 from .statistics import estimate
-from .theory import parts_complete, project_mask
+from .theory import node_agreement, parts_complete, project_mask
 from persona_associations.io import write_rows
 
 
@@ -121,6 +121,11 @@ def structure(model):
                 26 + i,
             ),
         )
+    node_terms = node_agreement(D)
+    assert (sum(node_terms.values()) - comp[:, 0]).abs().max() < 1e-12
+    snapshot["additive_detail"] = {
+        k: estimate(v, 35 + j) for j, (k, v) in enumerate(node_terms.items())
+    }
     mask = ~torch.eye(n, device=GPU, dtype=torch.bool)
     weight = (a + 1e-4).sqrt()
     alt, ranks = project_mask(D, groups, mask, weight)
@@ -241,6 +246,7 @@ def structure(model):
                 random_community_cos=float(rand[i]),
                 matched_community_cos=float(matched[i]),
                 total=float(totals[i]),
+                **{k: float(v[i]) for k, v in node_terms.items()},
                 **{k: float(comp[i, j]) for j, k in enumerate(("node", "community", "edge"))},
             )
             for i, f in enumerate(fs_nat)

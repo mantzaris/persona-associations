@@ -134,6 +134,11 @@ def run_one(model):
         results[str(b)] = {}
         for (name, k), reps in collect.items():
             results[str(b)].setdefault(name, {})[k] = estimate(torch.stack(reps).mean(0), b)
+        regularized = torch.stack(collect["neighbor_regularized", "graph_accuracy"]).mean(0)
+        neutral_only = torch.stack(collect["neutral_prior", "graph_accuracy"]).mean(0)
+        results[str(b)]["neighbor_regularized"]["gain_vs_neutral_smoothing"] = estimate(
+            regularized - neutral_only, b
+        )
     return dict(
         complete_observer=direct,
         assigned_sampling_families=32,

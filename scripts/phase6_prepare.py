@@ -20,9 +20,12 @@ if __name__ == "__main__":
     ]
     assert all(p.is_file() for p in required)
     subprocess.run([sys.executable, "scripts/phase6_provenance.py"], cwd=root, check=True)
+    run("covariates", "lexical")
+    run("theory")
     run("text_features")
     for m in ("qwen", "phi"):
         run("screen", m)
+    run("observer_checks")
     for m in ("qwen", "phi"):
         for split in ("development", "validation"):
             run("assay", m, "core", split)

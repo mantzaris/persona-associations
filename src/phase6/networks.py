@@ -73,7 +73,9 @@ def selections(m, fs, margin, community, edge, eligible):
     return [dict(role=k, family=fs[i]["id"], index=i) for k, i in ids]
 
 
-def export_graph(folder, name, a, words, pos, groups, role, rowtail, diff, selection):
+def export_graph(
+    folder, name, a, words, pos, groups, role, rowtail, diff, selection, reference_groups
+):
     mask = ~torch.eye(len(a), device=GPU, dtype=torch.bool)
     i, j = torch.where(mask)
     if selection is not None:
@@ -87,9 +89,11 @@ def export_graph(folder, name, a, words, pos, groups, role, rowtail, diff, selec
                 id=k,
                 concept=word,
                 community=int(groups[k]),
+                reference_community=int(reference_groups[k]),
                 x=float(pos[k, 0]),
                 y=float(pos[k, 1]),
                 incoming=float(a[:, k].sum() - a[k, k]),
+                neutral_incoming=float(role["in_strength"][k]),
                 outgoing=float(a[k].sum() - a[k, k]),
                 participation=float(role["participation"][k]),
                 self_probability=float(a[k, k]),
@@ -101,16 +105,24 @@ def export_graph(folder, name, a, words, pos, groups, role, rowtail, diff, selec
     att = el(graph, "attributes", **{"class": "node"})
     fields = (
         "community",
+        "reference_community",
         "x",
         "y",
         "incoming",
+        "neutral_incoming",
         "outgoing",
         "participation",
         "self_probability",
         "residual",
     )
     for key in fields:
-        el(att, "attribute", id=key, title=key, type="integer" if key == "community" else "double")
+        el(
+            att,
+            "attribute",
+            id=key,
+            title=key,
+            type="integer" if key in ("community", "reference_community") else "double",
+        )
     att = el(graph, "attributes", **{"class": "edge"})
     el(att, "attribute", id="delta", title="AB minus BA", type="double")
     nodes = el(graph, "nodes")
@@ -221,6 +233,7 @@ def run(args, device):
                         1 - mat.sum(1),
                         delta,
                         mask,
+                        groups,
                     )
                 )
             ix = torch.cartesian_prod(torch.arange(n, device=GPU), torch.arange(n, device=GPU))
@@ -237,6 +250,32 @@ def run(args, device):
                 for (i, j), nu in zip(ix.tolist(), numbers)
             )
         dump_gz(folder / (m + "_directed_edges.csv.gz"), ledgers)
+        outside_words = read(OUT / "instrument.json")["words"][n:]
+        outside_neutral = torch.stack(
+            [load_arrays(OUT / "reference" / m / f"neutral_{j}.npz")["p"][:, n:] for j in range(4)]
+        ).mean(0)
+        outside_example = p[0, ..., n:].reshape(2, 2, n, len(outside_words))
+        external_edges = []
+        external_histories = [outside_neutral, *outside_example.flatten(0, 1)]
+        for z, ((condition, _), law) in enumerate(zip(matrices, external_histories)):
+            delta = (
+                torch.zeros_like(law)
+                if z == 0
+                else outside_example[(z - 1) // 2, 0] - outside_example[(z - 1) // 2, 1]
+            )
+            values = torch.stack((law, delta), -1).tolist()
+            for source, row in zip(words, values):
+                external_edges.extend(
+                    dict(
+                        condition=condition,
+                        source=source,
+                        destination=target,
+                        absolute=cell[0],
+                        AB_minus_BA=cell[1],
+                    )
+                    for target, cell in zip(outside_words, row)
+                )
+        dump_gz(folder / (m + "_external_edges.csv.gz"), external_edges)
         picture_cases = []
         for case in cases:
             i = case["index"]
@@ -326,6 +365,8 @@ def run(args, device):
         checkpoint(
             folder / (m + "_panels.npz"),
             neutral=neutral,
+            external_neutral=outside_neutral,
+            external_example=outside_example,
             example=sh[0],
             difference=dif[0],
             contribution=sd[0, 0] * sd[0, 1] / n,

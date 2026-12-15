@@ -38,6 +38,20 @@ def parts_complete(d, groups):
     return node, block, centered - block
 
 
+def node_agreement(d):
+    """Orthogonal grand, centered-source and centered-destination margins per cue on a full square."""
+    n = d.shape[-1]
+    assert d.shape[1] == 2 and d.shape[-2] == n
+    grand = d.mean((-2, -1))
+    rows = d.mean(-1) - grand[..., None]
+    columns = d.mean(-2) - grand[..., None]
+    return {
+        "grand": n * grand[:, 0] * grand[:, 1],
+        "source": (rows[:, 0] * rows[:, 1]).sum(-1),
+        "destination": (columns[:, 0] * columns[:, 1]).sum(-1),
+    }
+
+
 def run(args, device):
     g = generator(11)
     n = 12
@@ -57,6 +71,14 @@ def run(args, device):
     analytical = float(
         torch.stack([(x - y.flatten(-2)).abs().max() for x, y in zip(ortho, simple)]).max()
     )
+    detailed = node_agreement(v)
+    node_error = float(
+        (sum(detailed.values()) - (simple[0][:, 0] * simple[0][:, 1]).sum((-2, -1)) / n).abs().max()
+    )
+    pure_destination = v.mean(-2, keepdim=True).expand_as(v)
+    column_only = node_agreement(pure_destination)
+    assert node_error < 1e-12 and column_only["source"].abs().max() < 1e-20
+
     additive = v.mean(-1, keepdim=True) + v.mean(-2, keepdim=True)
     _, middle, remain = parts_complete(additive, group)
     assert (
@@ -142,6 +164,7 @@ def run(args, device):
             masked_ranks=ranks,
             masked_projection_error=err,
             complete_projection_error=analytical,
+            additive_submargin_error=node_error,
             max_triple_identity_error=float((dot - expanded).abs().max()),
             missing_completion_bounds=len(missing),
             harmonic_closed_form=True,

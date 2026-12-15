@@ -51,6 +51,20 @@ def one_model(model):
                     **{k: float(x[j]) for k, x in values.items()},
                 )
             )
+    matched_graphs = {}
+    for index, method in enumerate(GRAPH):
+        candidates = [r for r in fit["rows"] if r["key"].split(".")[0] == method]
+        selected = min(
+            candidates, key=lambda r: (-r["validation_accuracy"], r["validation_mse"], r["key"])
+        )["key"]
+        genuine = res[selected]["accuracy"][eligible]
+        matched_graphs[selected] = {
+            control: estimate(genuine - res[prefix + selected]["accuracy"][eligible], 930 + index)
+            for control, prefix in (
+                ("strength_null_gain", "null_"),
+                ("label_shuffle_gain", "label_"),
+            )
+        }
     out = {}
     for ending, mask in (("natural", eligible), ("supplied", torch.ones_like(eligible))):
         a, b, c = [res[choice[k]]["accuracy"][mask] for k in ("graph", "baseline", "null")]
@@ -86,7 +100,7 @@ def one_model(model):
             },
         )
     write_rows(OUT / "tables" / (model + "_primary.csv"), tables)
-    return dict(choices=choice, populations=out, methods=summaries)
+    return dict(choices=choice, populations=out, methods=summaries, matched_graphs=matched_graphs)
 
 
 def run(args, device):

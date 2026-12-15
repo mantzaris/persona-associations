@@ -142,7 +142,14 @@ def development(d):
             ["Model", "Square mass", "Rectangle mass", "Self probability", "Stable top named word"],
             coverage,
         )
-        + caption(observed + " The named score itself is directly measured."),
+        + caption(
+            observed
+            + " A same-cue vector comparison had rewrite order accuracy of "
+            + " and ".join(
+                SHORT[m] + " " + pct(bounds[m]["same_cue_vector"]["accuracy"]) for m in MODELS
+            )
+            + ". It pairs the same named rows across writers and therefore answers a different prediction question."
+        ),
     )
     emit("screens", table(["Reviewer", "Task", "Sensitivity %", "Specificity %", "Use"], screens))
     emit(
@@ -171,6 +178,7 @@ def primary(d):
     err = []
     summary = []
     detail = []
+    matched = []
     for m in MODELS:
         v = main[m]
         nat = v["populations"]["natural"]
@@ -188,6 +196,16 @@ def primary(d):
                     mean(item["margin"], 3, 1e6),
                     mean(item["cosine"]),
                     pct(item["direction"]),
+                ]
+            )
+        for candidate, controls in v["matched_graphs"].items():
+            matched.append(
+                [
+                    SHORT[m],
+                    lab(candidate),
+                    pct(v["methods"][candidate]["accuracy"]),
+                    effect(controls["strength_null_gain"]),
+                    effect(controls["label_shuffle_gain"]),
                 ]
             )
         summary.append(
@@ -250,6 +268,20 @@ def primary(d):
         ),
     )
     emit(
+        "operator_controls",
+        table(
+            [
+                "Model",
+                "Transport rule",
+                "Accuracy",
+                "Gain vs. same rule on strength null (pp)",
+                "Gain vs. shuffled concepts (pp)",
+            ],
+            matched,
+            "lYlYY",
+        ),
+    )
+    emit(
         "magnitude",
         table(["Model", "Observer", "MSE ×10⁶", "Margin ×10⁶", "Cosine", "Direction correct"], err)
         + para(
@@ -265,6 +297,11 @@ def primary(d):
         c = n["accuracy_counts"]
         txt += para(
             f"{SHORT[m]} had {c['correct']} correct, {c['reversed']} reversed and {c['tie']} tied. Supplied-anchor accuracy was {pct(s['graph'])} on all {s['n']}. Independently expanded scores agreed within {max(errs.values()):.2g}."
+        )
+    for m in MODELS:
+        gains = main[m]["populations"]["natural"]["paired_other_metrics"]
+        txt += para(
+            f"{SHORT[m]} paired baseline-minus-graph squared error ×10⁶ was {ci(gains['baseline']['mse'], 3, 1e6)}. A positive value favors the graph."
         )
     emit("independent", txt)
     return conclusion

@@ -23,6 +23,11 @@ def complete(d, incremental):
     def role(m):
         return cov[m]["partial_role"]["participation"]["signed_contribution"]
 
+    def bridge(m):
+        return next(
+            row for row in rob[m] if row["policy"] == "bridge_probes" and row["budget"] == 16
+        )
+
     h1 = [m for m in MODELS if nat[m]["h1"]["supported"]]
     h2 = [m for m in MODELS if nat[m]["h2"]["supported"]]
     affirmative = ", ".join(SHORT[m] for m in h1) if h1 else "neither checkpoint"
@@ -80,7 +85,11 @@ def complete(d, incremental):
             "5 · Bridge information",
             "Adjusted association of participation with a cue's signed contribution was "
             + " and ".join(SHORT[m] + " " + ci(role(m)) for m in MODELS)
-            + ". The adjustment uses neutral probability, frequency and semantic covariates. High participation alone gives a limited basis for choosing probes.",
+            + ". The adjustment uses neutral probability, frequency and semantic covariates. Offering the 16 highest-participation probes changed accuracy relative to 16 random probes by "
+            + " and ".join(
+                SHORT[m] + " " + effect(bridge(m)["paired_vs_random"]) + " pp" for m in MODELS
+            )
+            + ".",
         )
     )
     answers.append(
@@ -114,18 +123,15 @@ def complete(d, incremental):
             "8 · Probe and sample efficiency",
             duo(
                 lambda m: "recovered "
-                + pct(
-                    next(
-                        row
-                        for row in rob[m]
-                        if row["policy"] == "bridge_probes" and row["budget"] == 16
-                    )["accuracy"]
-                )
+                + pct(bridge(m)["accuracy"])
                 + " with 16 offered bridge probes and "
                 + pct(fin[m]["budgets"]["256"]["neighbor_regularized"]["graph_accuracy"])
-                + " with 256 smoothed sampled responses per cue"
-            )
-            + " Sampling in these experiments is independent per cue and history. Benefits of topology require an advantage over the matched random or non-network policy at the same budget.",
+                + " with 256 smoothed draws per cue and history; the paired gain from neighbor smoothing over neutral smoothing was "
+                + effect(
+                    fin[m]["budgets"]["256"]["neighbor_regularized"]["gain_vs_neutral_smoothing"]
+                )
+                + " pp"
+            ),
         )
     )
     answers.append(
@@ -228,7 +234,11 @@ def complete(d, incremental):
         audit = integ["models"][m]
         pr = read(OUT / "precision" / m / "N032.json")
         eng = audit["eligible_strata"]["all_english"]
+        comparisons = d["independent_audit"]["models"][m]["repeat_scores"]
+        preserved = sum(
+            z["original_orientation"] == z["repeat_orientation"] for z in comparisons.values()
+        )
         text += para(
-            f"{SHORT[m]} held repeat-packing maximum absolute difference {pr['full_group_error']:.2g}, independent direct error {pr['direct_error']:.2g}. All acquired rows conserved probability within {audit['maximum_conservation_error']:.2g}. The preregistered all-English sensitivity retained {eng['n']} eligible families and scored {pct(eng)}."
+            f"{SHORT[m]} held repeat-packing maximum absolute difference {pr['full_group_error']:.2g}, independent direct error {pr['direct_error']:.2g}. Repacking preserved {preserved}/{len(comparisons)} selected observer orientations on the preassigned N032 replicate. All acquired rows conserved probability within {audit['maximum_conservation_error']:.2g}. The preregistered all-English sensitivity retained {eng['n']} eligible families and scored {pct(eng)}."
         )
     emit("release", text)

@@ -40,6 +40,7 @@ class Phase6GephiAudit {
         var graph = model.getDirectedGraph();
         var delta = column(model.getEdgeTable(), "AB minus BA");
         var term = column(model.getNodeTable(), "community");
+        var reference = column(model.getNodeTable(), "reference_community");
         if (graph.getNodeCount()!=Integer.parseInt(args[1]) || graph.getEdgeCount()!=Integer.parseInt(args[2]))
             throw new IllegalStateException("Different native counts");
         for (var edge : graph.getEdges()) {
@@ -50,7 +51,7 @@ class Phase6GephiAudit {
                     || Math.abs(((Number)edge.getAttribute(delta)).doubleValue()-orig[1])>1e-13)
                 throw new IllegalStateException("Native weight, sign or direction differs at " + key);
         }
-        for (var n : graph.getNodes()) if (n.getLabel().isEmpty() || n.getAttribute(term)==null)
+        for (var n : graph.getNodes()) if (n.getLabel().isEmpty() || n.getAttribute(term)==null || n.getAttribute(reference)==null)
             throw new IllegalStateException("Lost concept or community");
         if (!scientific.isEmpty()) throw new IllegalStateException("Unimported links");
         System.out.println("Imported and verified " + graph.getNodeCount() + " concepts, " + graph.getEdgeCount() + " directed weights and signed changes.");

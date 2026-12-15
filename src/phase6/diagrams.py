@@ -352,6 +352,65 @@ def ego(m, c, case_tag):
         save(f, f"ego_{m}_{case_tag}_{ix // 4 + 1}")
 
 
+def external_responses(panels, words):
+    outside = read(OUT / "instrument.json")["words"][len(words) :]
+    neutral = torch.stack([d["external_neutral"] for d in panels.values()]).mean(0)
+    destinations = neutral.sum(0).argsort(descending=True, stable=True)[:6]
+    neighbors = neutral[:, destinations].T.argsort(descending=True, stable=True)[:, :2]
+    ordered_sources = list(dict.fromkeys(neighbors.flatten().tolist()))
+    f, axes = page(2, 2, 11.5, 8.0)
+    ax_limit = 0.02
+    for j, (m, d) in enumerate(panels.items()):
+        ax, bar = axes[:, j]
+        base = d["external_neutral"]
+        history = d["external_example"]
+        change = history[:, 0] - history[:, 1]
+        for row_index, source in enumerate(ordered_sources):
+            y = 1 - (row_index + 0.5) / len(ordered_sources)
+            ax.scatter(0.22, y, s=30, color=INK)
+            ax.text(0.195, y, words[source], ha="right", va="center")
+        for row_index, target in enumerate(destinations.tolist()):
+            y = 1 - (row_index + 0.5) / len(destinations)
+            ax.scatter(0.78, y, s=36, marker="s", color=PURPLE, zorder=3)
+            ax.text(0.80, y, outside[target], ha="left", va="center")
+            for source in neighbors[row_index].tolist():
+                source_y = 1 - (ordered_sources.index(source) + 0.5) / len(ordered_sources)
+                avg_delta = float(change[:, source, target].mean())
+                color = TEAL if avg_delta >= 0.0001 else RUST if avg_delta <= -0.0001 else GRAY
+                ax.add_patch(
+                    FancyArrowPatch(
+                        (0.23, source_y),
+                        (0.77, y),
+                        arrowstyle="-|>",
+                        mutation_scale=10,
+                        linewidth=0.45 + 4 * math.sqrt(float(base[source, target])),
+                        color=color,
+                        alpha=0.84,
+                        connectionstyle="arc3,rad=.04",
+                    )
+                )
+        ax.set(xlim=(-0.05, 1.05), ylim=(0, 1))
+        ax.axis("off")
+        story(ax, SUBJECT[m] + " · cue to response-only word")
+        y = list(range(len(destinations)))
+        shift = (100 * change[:, :, destinations].mean(1)).tolist()
+        for r, dye, mark in ((0, TEAL, "o"), (1, RUST, "s")):
+            bar.scatter(shift[r], y, s=30, color=dye, marker=mark, label=f"Wording {r + 1}")
+        for k in y:
+            bar.plot([shift[0][k], shift[1][k]], [k, k], color=GRAY, linewidth=0.8, zorder=0)
+        ax_limit = max(
+            ax_limit, float((100 * change[:, :, destinations].mean(1)).abs().max()) * 1.10
+        )
+        bar.set_yticks(y, [outside[k] for k in destinations.tolist()])
+        bar.invert_yaxis()
+        bar.axvline(0, color=INK, lw=0.7)
+        bar.set_xlabel("Mean AB − BA over all 64 cues (percentage points)")
+        bar.legend(loc="best", frameon=False)
+    for ax in axes[1]:
+        ax.set_xlim(-ax_limit, ax_limit)
+    save(f, "external_responses")
+
+
 def run(args, device):
     init()
     words = read(OUT / "instrument.json")["cues"]
@@ -361,6 +420,7 @@ def run(args, device):
     vmax = max(
         float(v["community_delta"].abs().max().clamp_min(1e-12)) * 100 for v in panels.values()
     )
+    external_responses(panels, words)
     for m, d in panels.items():
         fingerprint(m, d, words)
         matrices(m, d, words, amp, vmax)

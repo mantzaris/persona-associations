@@ -36,6 +36,7 @@ def run(args, device):
                     1 - net.sum(1),
                     torch.zeros_like(net),
                     mask,
+                    groups,
                 )
             )
     put(folder / "index.json", entries)

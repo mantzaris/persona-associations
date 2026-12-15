@@ -69,10 +69,12 @@ def run_model(m):
         "development_contribution": importance.argsort(descending=True),
     }
     rows = []
+    family_accuracies = {}
     full, _ = reduced(d, ref, ref["parts"], key, scale, keep_all)
 
     def record(name, fraction, ms, es, **extra):
         vals = torch.stack([accuracy(x, eps) for x in ms]).mean(0)
+        family_accuracies[name, fraction] = vals
         errors = torch.stack(es).mean(0)
         rec = dict(
             policy=name,
@@ -140,6 +142,21 @@ def run_model(m):
                 ms.append(a)
                 es.append(b)
             record(name, budget / n, ms, es, budget=budget)
+    for record in rows:
+        name, fraction = record["policy"], record["fraction"]
+        control = (
+            "random_nodes"
+            if name in orderings
+            else "random_probes"
+            if name in ("bridge_probes", "development_probes")
+            else "random_edges"
+            if name == "strong_edges"
+            else None
+        )
+        if control is not None:
+            record["paired_vs_random"] = estimate(
+                family_accuracies[name, fraction] - family_accuracies[control, fraction]
+            )
     return rows
 
 
