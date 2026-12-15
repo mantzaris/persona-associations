@@ -247,7 +247,7 @@ def report():
                 desrows,
                 "Yrrrrr",
             ),
-            r"Planning assumed 62\% H1 accuracy and both H2 mean angular gains of 0.025. First-step Holm at 0.0125, archived paired dependence, eligibility and practical gates enter 4,096 roster simulations. Qwen's power for that H2 scenario fell below the 80\% target at the maximum prepared roster. At gains of 0.040 estimated joint H2 power was 89.7\% and over 99.9\%.",
+            r"Planning assumed 62\% H1 accuracy and both H2 mean cosine gains of 0.025. First-step Holm at 0.0125, archived paired dependence, eligibility and practical gates enter 4,096 roster simulations. Qwen's power for that H2 scenario fell below the 80\% target at the maximum prepared roster. At gains of 0.040 estimated joint H2 power was 89.7\% and over 99.9\%.",
         ),
     )
     ar = []
@@ -779,7 +779,7 @@ def report():
             + pct(raw["mean"])
             + ". In "
             + str(within["matched_control_n"])
-            + " jointly eligible matched controls, block-order minus within-topic mean angle was "
+            + " jointly eligible matched controls, block-order minus within-topic mean cosine was "
             + ci(within["block_minus_within"])
             + "."
         )
@@ -823,7 +823,7 @@ def report():
     put(
         "transfer",
         table(
-            ["Direction", "Regime", "Joint $n$", "Accuracy [95\\% CI]", "Mean angle"],
+            ["Direction", "Regime", "Joint $n$", "Accuracy [95\\% CI]", "Mean cosine"],
             xx,
             "lYrlr",
         ),
@@ -878,7 +878,7 @@ def report():
                 "Fresh eight words",
                 "Eligible",
                 "Accuracy [95\\% CI]",
-                "Angle",
+                "Cosine",
                 "MSE",
             ],
             ex,
@@ -897,7 +897,7 @@ def report():
                     "Max mass error",
                     "Core hours",
                     "Peak MiB",
-                    "Verifier angle error",
+                    "Verifier cosine error",
                 ],
                 [
                     [
@@ -929,7 +929,7 @@ def report():
             )
             + " For H2, "
             + ", ".join(names[m] + " " + adv(m) + " its criteria" for m in mods)
-            + ". The paired angular estimates and their direction show how much predictive information the competitors could recover from the same words.",
+            + ". The paired cosine differences and their direction show how much predictive information the competitors could recover from the same words.",
             "In the shared-response, transfer and vocabulary analyses the eligible sets and information available differ. Their outcomes remain separately labeled. The external human comparisons address static structure. The temporal evidence comes from at most eight independent conversational families per model.",
         ),
     )

@@ -2,6 +2,14 @@
 
 This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. Phase 1 used Qwen2.5-7B-Instruct as its primary model and Qwen2.5-1.5B-Instruct for the locked replication. Phase 2 introduced controlled rosters and visible-history forecasts. Phase 3 tests organically elicited vocabularies, implicit decision priorities and longer histories on three architectures. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
+## Phase 7
+
+Phase 7 asks whether conversation order can be recovered from association changes among entirely different words. Each observer sees one rewriting and 32 cue and response words. It forecasts changes measured in a second rewriting on the other 32 words. Four alternative word splits, both directions of prediction and both wordings contribute one score per topic family. The prospective registration assigned 260 fresh families to each checkpoint. The masked predictors, block assignments, competitors, tests, practical thresholds and numerical tolerances were published before acquisition. [Registration](https://github.com/mantzaris/persona-associations/commit/f0858875dbc1f3c77c23c5035ba02ada7f334fcc) · [Opening receipt](results/ada_associations_v7/opening.json) · [Protocol](plan/Phase_7_Protocol.md)
+
+A replay of the Phase 6 secondary forward one-hop comparison found that Qwen’s fitted strength-null multiplier was zero. All 158 naturally eligible families tied. With a common positive multiplier, genuine topology recovered 64.6% and the averaged strength-null operator recovered 64.9%. The paired difference was −0.3 percentage points, with a 95% family interval of −7.3 to +6.6. These estimates concern the secondary comparison. The original Phase 6 registered decisions appear below. [Calibration audit](results/ada_associations_v7/phase6_audit.json)
+
+The archived 64-word squares captured 39.0% of Qwen’s and 36.4% of Phi’s probability mass. The five strongest named responses accounted for 98.8% and 99.4% of that captured mass. Separate cue and destination roles partly reproduced the eight semantic themes used to construct the vocabulary. Static edge ranks correlated with the Edinburgh Association Thesaurus at 0.320 and 0.353 across 63 overlapping cues. [Research plan and literature](plan/Phase_7_Research_Plan.md) · [Network theory](plan/Phase_7_Network_Theory.md) · [Structural results](results/ada_associations_v7/structure.json) · [Semantic and human comparisons](results/ada_associations_v7/semantics.json)
+
 ## Phase 6
 
 Phase 6 measured a directed 64-concept association network and 16 additional response-only words in 160 new topic families per model. A labeled wording supplied changes on 32 cues. A frozen observer used those changes to distinguish AB from BA on 32 different cues in an independent rewrite. Each family contributed one decision. Four neutral histories supplied the reference for each checkpoint. [Research plan](plan/Phase_6_Research_Plan.md) · [Network theory](plan/Phase_6_Network_Theory.md) · [Prospective protocol](plan/Phase_6_Protocol.md) · [368-input registration](https://github.com/mantzaris/persona-associations/commit/1a6bb459c64fc6cdf957fce61b47a36433b123bc)
@@ -65,7 +73,7 @@ Read the [internal experimental report](report/Persona_Associations_Experimental
 
 ## Environment
 
-Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The original Phase 1 subject models and both automated reviewers use unquantized BF16 weights. The Phase 4, Phase 5 and Phase 6 primary evaluations use FP32 with TF32 disabled. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
+Use Python 3.10, a CUDA 12.8-compatible NVIDIA driver and the external RTX 5000 Ada Generation with 32 GB. The worker masks the single matching device by its full physical UUID before importing PyTorch. The original Phase 1 subject models and both automated reviewers use unquantized BF16 weights. The primary evaluations in Phases 4 through 7 use FP32 with TF32 disabled. All model calls, neural embedding reads, numerical theory checks, fitting and resampling run on the external card. Tokenization, plotting, storage and LaTeX compilation use the host.
 
 ~~~sh
 python3.10 -m venv .venv

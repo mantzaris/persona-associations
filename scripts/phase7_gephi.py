@@ -57,6 +57,28 @@ invoke([
 java[-1] = os.pathsep.join((str(classes), str(jar)))
 
 
+def verify_node_symbols(scientific, svg):
+    """Compare every vector symbol to the registered layout and scientific role color."""
+    expected = {}
+    for node in scientific.findall(".//{*}node"):
+        position = node.find("{*}position")
+        color = node.find("{*}color")
+        expected["id_" + node.get("id")] = (
+            float(position.get("x")), -float(position.get("y")),
+            "#" + "".join(f"{int(color.get(c)):02x}" for c in "rgb"),
+        )
+    symbols = ET.parse(svg).find(".//*[@id='nodes']")
+    count = 0
+    for symbol in symbols:
+        x, y, color = expected.pop(symbol.get("class"))
+        assert abs(float(symbol.get("cx")) - x) < 0.0002
+        assert abs(float(symbol.get("cy")) - y) < 0.0002
+        assert symbol.get("fill").lower() == color, symbol.get("class")
+        count += 1
+    assert not expected, "Native vector preview omitted a node"
+    return count
+
+
 def verify_signed_strokes(scientific, svg):
     expected = {}
     for edge in scientific.findall(".//{*}edge"):
@@ -116,6 +138,7 @@ for r in json.loads((out / "index.json").read_text()):
         ]
     )
     entry["native_preview_summary"] = note
+    entry["verified_native_node_positions_and_colors"] = verify_node_symbols(tree, svg)
     if is_signed:
         entry["verified_native_sign_colors"] = verify_signed_strokes(tree, svg)
     bounds = list(map(float, ET.parse(svg).getroot().attrib["viewBox"].split()))

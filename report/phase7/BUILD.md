@@ -51,6 +51,8 @@ make -C report/phase7
 .venv/bin/python scripts/phase7_pdf_audit.py
 ~~~
 
+For independent visual inspection in Gephi, import a decompressed GEXF as a directed graph with self-loops. Disable automatic coordinate rescaling to read the supplied visual positions in their original units. The native audit compares every imported concept label, numeric node attribute, visual position, role color, directed edge and signed scientific weight against the file. The vector audit also checks every plotted node center and fill, the sign colors of all signed strokes and a common frame across matched panels.
+
 ## Repeating subject acquisition
 
 The local subject revisions, exact factual questions, model-native templates and device guard are inherited from the Phase 4 and Phase 6 records. Study materials use NeMo and Qwen2.5-1.5B for source observations, independent Qwen2.5-7B and Phi-4-mini versions of every dialogue, Qwen3 and Phi for outcome-blind review, and all-MiniLM-L6-v2 at revision `c9745ed1d9f207416be6d2e6f8de32d1f16199bf` for independent semantic coordinates. Work from a separate study copy for a replication. The original released measurement of each family can be audited by its signature, matched token and exchange digests, and native complete-event direct checks. The normal runner resumes completed families and stores elapsed time and temperature from the original hardware run.

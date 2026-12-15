@@ -1,6 +1,42 @@
 """Report the observed throughput, logical storage and training-size comparisons."""
+import csv
+
 from phase7_report import *
+
+
+def transfer_scales(cohort):
+    """Expose calibration applied inside target-model maps as well as the outer score multiplier."""
+    books = read("observers")["models"]
+    diagnostics = []
+    for result in read("transfer_" + cohort)["rows"]:
+        target = result["target"]
+        regime = result["regime"]
+        method = result["method"]
+        internal_scale = 1.0
+        if regime in ("target_trained_cross_model", "target_trained_within_model"):
+            group = method.removesuffix("_endpoint_disjoint")
+            spec = books[target]
+            internal_scale = spec["fits"][spec["choices"][group]]["scale"]
+        diagnostics.append(dict(
+            cohort=cohort, direction_source=result["source"],
+            observed_subject=target if regime in ("target_model", "target_model_fit", "target_trained_within_model") else result["source"],
+            scored_subject=target, regime=regime, method=method, n=result["n"],
+            fitted_operator_scale=internal_scale, additional_scoring_scale=result["scale"],
+            effective_scale=internal_scale * result["scale"], prediction_energy=result["energy"],
+            tie_tolerance=result["tolerance"], numerical_ties=result["ties"],
+            conditional_accuracy=result["conditional"], unconditional_accuracy=result["accuracy"]["mean"],
+            mean_cosine=result["cosine"]["mean"], mean_squared_error=result["mse"],
+        ))
+    path = out / "tables" / ("transfer_diagnostics_" + cohort + ".csv")
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(diagnostics[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(diagnostics)
+
+
 def run():
+    for cohort in ("archive", "fresh"):
+        transfer_scales(cohort)
     costs=read("storage");rows=[]
     labels={"full_sqrt":"Full square","co_dc":"Co-block","propensity_block":"Propensity block","mixed":"Mixed","pca":"PCA","nmf":"NMF","random_projection":"Random projection"}
     for k,l in labels.items():

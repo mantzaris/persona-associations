@@ -42,7 +42,7 @@ def main():
     )
     h2 = paired(
         lambda m: ("supported" if p[m]["natural"]["h2"]["supported"] else "unconfirmed")
-        + ", paired angle versus matched "
+        + ", paired cosine gain over matched "
         + f"{p[m]['natural']['h2']['components']['matched']['angular_gain']['mean']:+.3f}"
     )
     typed = []

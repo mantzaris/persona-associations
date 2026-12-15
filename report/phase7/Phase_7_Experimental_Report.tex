@@ -32,7 +32,7 @@ A population gives different cues or responses similar interaction profiles. The
 \subsection*{What the observer sees}
 Let $S$ and $T$ partition the 64 words. From one rewriting the observer receives $D_1[S,S]$, where $D_r=\sqrt{A_{r,\mathrm{AB}}}-\sqrt{A_{r,\mathrm{BA}}}$. The scorer alone holds $D_2[T,T]$ in an anonymous orientation. A source-by-target cross edge, a history-specific total, an unnamed bin or a complementary tile could reveal withheld information. The implementation extracts only the allowed square. Replacing all inaccessible entries by NaNs leaves every frozen prediction unchanged.
 \subsection*{What counts as an observation}
-Each of two semantic-balanced and two unrestricted 32/32 splits is evaluated in reciprocal concept and wording directions. Average the 16 normalized angles within family. Whole-family bootstrap intervals preserve this dependence. The primary panel requires the greedily generated factual answer and its native terminator to match in all four histories. The supplied-answer analysis includes every assigned family. The independently selected vocabulary extension and matched within-topic pair have separate denominators.
+Each of two semantic-balanced and two unrestricted 32/32 splits is evaluated in reciprocal concept and wording directions. The family score is the mean of the 16 cosines between the prediction and its measured target. Whole-family bootstrap intervals preserve this dependence. The primary panel requires the greedily generated factual answer and its native terminator to match in all four histories. The supplied-answer analysis includes every assigned family. The independently selected vocabulary extension and matched within-topic pair have separate denominators.
 \subsection*{Independent construction}
 A new WordNet-based roster provides 528 distinct labels for 264 pairs. Two local source checkpoints generate observations and two local rewriting checkpoints produce the dialogue versions. New topics lack exact matches to 1,117 earlier labels. No complete exchange string is shared by different new families or matched among 6,705 earlier exchange strings. Four families repeat an exchange internally. Two records use mechanical transcription. The roster, scripts, outcomes and flags are public.
 
@@ -149,16 +149,16 @@ For a fixed decoder with error $e$ and a balanced randomized label, Fano gives $
 \plate{F_prospective_outcomes}{.34}
 \captext{Left, family-level order assignment after anonymizing the withheld network. Right, prospective mean directional agreement across the 16 views per family. The brackets are pointwise 95\% whole-family bootstrap intervals.}
 \subsection*{Four tests}
-H1 uses the exact one-sided family sign tail and also requires accuracy of at least 55\%. H2 compares continuous paired angular differences with the word-space ridge and the strength-matched randomized map, requiring both mean gains to reach 0.01. Its conjunction takes the larger of two one-sided randomization $p$ values. Four-way Holm correction controls the decision family at 0.05 under the stated exchangeability assumptions.
+H1 uses the exact one-sided family sign tail and also requires accuracy of at least 55\%. H2 compares paired differences in mean cosine with the word-space ridge and the strength-matched randomized map, requiring both mean gains to reach 0.01. Its conjunction takes the larger of two one-sided randomization $p$ values. Four-way Holm correction controls the decision family at 0.05 under the stated exchangeability assumptions.
 
 \page{Predictor diagnostics}{A family decision aggregates many edges}
 \result{directional_diagnostics}
-\captext{Active accuracy conditions on exceeding the frozen angular tolerance. All accuracy gives a numerical tie half credit. MSE compares the scaled forecast with the measured square-root perturbation. Edge sign describes exact componentwise directional agreement, averaged inside each eligible family. Supplied accuracy includes all 260 assigned families. The previous page gives each fitted scale and its mean prediction energy.}
+\captext{Active accuracy conditions on exceeding the frozen cosine tolerance. All accuracy gives a numerical tie half credit. MSE compares the scaled forecast with the measured square-root perturbation. Edge sign describes exact componentwise directional agreement, averaged inside each eligible family. Supplied accuracy includes all 260 assigned families. The previous page gives each fitted scale and its mean prediction energy.}
 \subsection*{From a population code to individual words}
 \plate{F_population_path_qwen}{.33}
 \captext{The first assigned Qwen family supplies these examples. The left side shows the observed dyad with the largest contribution to the frozen linear forecast of the target edge. The right side reports the predicted and measured square-root changes of a completely different word pair. The upper example agrees in sign and the lower example reverses. The full matrix and counterpart Phi result appear in the atlas.}
 \subsection*{How to read a zero forecast}
-A zero output has zero energy and supplies no active directions. Its unconditional order accuracy is one half. A positive-energy method can also have tied families if its angle lies inside the independent numerical floor. A positive scale changes the MSE and energy while preserving normalized angles.
+A zero output has zero energy and supplies no active directions. Its unconditional order accuracy is one half. A positive-energy method can also have tied families when the absolute family cosine falls within the independent numerical tolerance. A positive scale changes the MSE and energy while preserving cosines.
 
 \page{Controls}{Which part of disjoint recovery survives?}
 \result{sensitivity}
