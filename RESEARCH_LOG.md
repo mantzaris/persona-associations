@@ -440,3 +440,7 @@ Completed four 32-family Qwen acquisition blocks through U131. The publication f
 ### Network scale keys and six acquisition blocks
 
 The first 192 of 260 fresh Qwen core families are complete. The native vector panels now carry their own role and quantitative line-width keys. The archived fixtures reproduced all 8,192 directed stroke widths after the square-root display transform, in addition to the original colors and positions. A print proof also exercised twelve frozen transcript wordings chosen for long passages, accents and non-Latin characters. They compiled without an overfull line. The prospective coefficients, roster and scoring code remain at the registered versions.
+
+### Complete Qwen prospective acquisition
+
+All 260 assigned Qwen families, eight within-topic controls and twelve independent eight-concept extension measurements have completed. U004 also has the prespecified full alternate-packing repeat. Its maximum absolute probability difference was 1.8309865e-05 across the full packing comparison and 9.0046895e-07 on the direct teacher-forcing checks, within the 0.0003 limit. All registered names and paired metadata and probability files were present before this milestone. Phi acquisition follows on the same locked Ada. The four primary tests run after both subjects finish.
