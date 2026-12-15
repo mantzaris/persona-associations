@@ -1,0 +1,17 @@
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+\textbf{Model} & \textbf{EAT cues} & \textbf{Positive arcs} & \textbf{Edge $\rho$} & \textbf{Theme-null mean} & \textbf{Theme-null $p$}\\\midrule
+Qwen & 63 & 290 & 0.320 & 0.170 & 0.00065\\
+Phi & 63 & 290 & 0.353 & 0.196 & 0.00065\\
+\bottomrule\end{tabularx}}\par
+
+{\small\begin{tabularx}{\linewidth}{@{}lYrrr@{}}\toprule
+\textbf{Model} & \textbf{SWOW aggregate} & \textbf{Overlap} & \textbf{Spearman $\rho$} & \textbf{Theme-null $p$}\\\midrule
+Qwen & cue entropy & 64 & 0.371 & 0.007\\
+Qwen & incoming frequency & 64 & 0.008 & 0.797\\
+Qwen & incoming types & 64 & 0.013 & 0.831\\
+Phi & cue entropy & 64 & 0.064 & 0.642\\
+Phi & incoming frequency & 64 & 0.063 & 0.515\\
+Phi & incoming types & 64 & 0.055 & 0.579\\
+\bottomrule\end{tabularx}}\par
+
+Edinburgh cue coverage was 63/64. The model--human directed edge-rank correlations were 0.320 and 0.353.

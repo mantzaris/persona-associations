@@ -1,0 +1,13 @@
+Qwen's archived one-hop scale was 0.0047301867. Both randomized scales were zero and all 158 randomized-family decisions tied. Scoring the same measured laws at positive scale changes the interpretation of the original 14.6-point difference.
+
+{\small\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}\toprule
+\textbf{Model} & \textbf{Predictor} & \textbf{Frozen scale} & \textbf{Ties} & \textbf{Frozen acc.} & \textbf{Unit acc.} & \textbf{Unit MSE}\\\midrule
+Qwen & One hop & 0.00473 & 0 & 64.6\% & 64.6\% & 5.75e-05\\
+Qwen & Mean strength null & 0 & 158 & 50.0\% & 64.9\% & 3.44e-05\\
+Qwen & Word shuffle & 0 & 158 & 50.0\% & 53.2\% & 5.65e-05\\
+Phi & One hop & 0.0298 & 0 & 73.0\% & 73.0\% & 2.35e-05\\
+Phi & Mean strength null & 0.0234 & 0 & 67.6\% & 67.6\% & 1.5e-05\\
+Phi & Word shuffle & 0.0084 & 0 & 56.8\% & 56.8\% & 2.31e-05\\
+\bottomrule\end{tabularx}}\par
+
+Positive-scale genuine minus mean strength-null recovery was -0.3 [-7.3, +6.6] percentage points on Qwen and +5.4 [-1.4, +12.2] on Phi. Individually scored strength nulls averaged 55.6\% and 61.9\%.

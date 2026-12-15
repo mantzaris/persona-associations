@@ -145,19 +145,27 @@ def report():
     pword = "one decision met" if hcount == 1 else str(hcount) + " decisions met"
     executive = para(
         "The study measured both orders and both rewrites in 260 fresh families on each checkpoint. The prior topic order was recovered from two word-disjoint networks in "
-        + pct(chosen("qwen", "population")["accuracy"]["mean"])
+        + pct(chosen("qwen", "population")["accuracy"]["mean"], 2)
         + " of eligible Qwen families and "
-        + pct(chosen("phi", "population")["accuracy"]["mean"])
+        + pct(chosen("phi", "population")["accuracy"]["mean"], 2)
         + " of eligible Phi families. On exactly those families the word-level ridge recovered "
         + pct(chosen("qwen", "conventional")["accuracy"]["mean"])
         + " and "
         + pct(chosen("phi", "conventional")["accuracy"]["mean"])
-        + ".",
+        + ". Averaging 24 strength-matched randomized maps gave "
+        + pct(chosen("qwen", "matched")["accuracy"]["mean"])
+        + " and " + pct(chosen("phi", "matched")["accuracy"]["mean"])
+        + ". The population predictor passed the registered above-chance test on both subjects. Both competitors had higher mean predictive cosine.",
         "An eight-by-eight directed code retained same-cue recovery of "
         + pct(cr("qwen")["accuracy"])
         + " and "
         + pct(cr("phi")["accuracy"])
-        + ". Shrinking an observed law and forecasting unseen words ask different questions. The four registered comparisons below distinguish above-chance population decoding from improvement over both controls.",
+        + " compared with "
+        + pct(cr("qwen", "full_sqrt", 64)["accuracy"]) + " and "
+        + pct(cr("phi", "full_sqrt", 64)["accuracy"])
+        + " for the full square. At the same 64 dynamic coordinates, PCA recovered "
+        + pct(cr("qwen", "pca")["accuracy"]) + " and " + pct(cr("phi", "pca")["accuracy"])
+        + ". The role code missed its five-percentage-point noninferiority margin on both models.",
     )
     put("executive", executive)
     n133 = [r for r in read("historical_N133")["rows"] if r["model"] == "qwen" and r["transform"] == "absolute"]
@@ -202,9 +210,9 @@ def report():
     put(
         "atlas_summary",
         "The population method recovered "
-        + pct(chosen("qwen", "population")["accuracy"]["mean"])
+        + pct(chosen("qwen", "population")["accuracy"]["mean"], 2)
         + " on Qwen and "
-        + pct(chosen("phi", "population")["accuracy"]["mean"])
+        + pct(chosen("phi", "population")["accuracy"]["mean"], 2)
         + " on Phi. Word-level ridge recovered "
         + pct(chosen("qwen", "conventional")["accuracy"]["mean"])
         + " and "
@@ -232,7 +240,7 @@ def report():
         para(
             "Before the first fresh evaluation observation, clean local main and live GitHub main both pointed to "
             + r"\texttt{f0858875dbc1}"
-            + ". The signed opening receipt records zero observations and hashes "
+            + ". The timestamped opening receipt records zero observations and binds the published hashes of "
             + str(qa["registered_operands"])
             + " immutable inputs. The 260 assigned families use IDs U004 through U263 after four separate pilots. There is no replacement or interim stopping.",
             table(
@@ -623,6 +631,15 @@ def report():
         )
         + "."
     )
+    fractions = []
+    for m in mods:
+        record = cr(m)
+        interval = record["retention_ci"]
+        if interval is None:
+            fractions.append(names[m] + " unresolved because full recovery includes chance")
+        else:
+            fractions.append(names[m] + " " + val(record["retained_excess"], 2)
+                             + " [" + val(interval[0], 2) + ", " + val(interval[1], 2) + "]")
     put(
         "compress",
         para(
@@ -639,7 +656,9 @@ def report():
                 compr,
                 "lYrrrrr",
             ),
-            verdict,
+            verdict + " Among the eight-role codes, the retained fractions of full-network recovery above chance were "
+            + " and ".join(fractions)
+            + " (paired 95\\% family intervals).",
         ),
     )
     bt = []

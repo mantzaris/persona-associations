@@ -21,7 +21,7 @@ def comparison_sources():
         title = esc(r["title"])
         auth = esc(r["authors"])
         url = r["url"].replace("%", r"\%")
-        outp.append("{\\small ")
+        outp.append("{\\small")
         outp.append(
             r"\textbf{"
             + auth

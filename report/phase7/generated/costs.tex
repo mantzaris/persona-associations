@@ -1,0 +1,12 @@
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\textbf{Representation} & \textbf{Bytes/history} & \textbf{Shared bytes} & \textbf{Qwen ms/history} & \textbf{Phi ms/history}\\\midrule
+Full square & 32,768 & 0 & 0.0011 & 0.0003\\
+Co-block & 512 & 48 & 0.0049 & 0.0023\\
+Propensity block & 512 & 560 & 0.0029 & 0.0027\\
+Mixed & 512 & 7,168 & 0.0023 & 0.0023\\
+PCA & 512 & 2,097,152 & 0.0014 & 0.0014\\
+NMF & 512 & 2,097,152 & 0.0570 & 0.0613\\
+Random projection & 512 & 2,097,152 & 0.0014 & 0.0014\\
+\bottomrule\end{tabularx}}\par
+
+Timing uses double-precision encoding on the external Ada, 64 already measured histories per batch, 24 timed repeats. Inference, basis training and storage I/O are excluded. Dense random and learned bases are charged at explicit storage cost. Seed-only regeneration would trade storage for compute. Packed hard labels are charged at three bits per word per axis at eight groups.

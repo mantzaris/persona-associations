@@ -1,0 +1,11 @@
+{\small\begin{tabularx}{\linewidth}{@{}lYlrrrr@{}}\toprule
+\textbf{Model} & \textbf{Method} & \textbf{Accuracy [95\% CI]} & \textbf{Cosine} & \textbf{Scale} & \textbf{Ties} & \textbf{Energy}\\\midrule
+Qwen & Population & 60.8\% [54.6\%, 66.5\%] & 0.030 & 1.05 & 0 & 1.36e-07\\
+Qwen & Matched null & 76.9\% [71.5\%, 81.9\%] & 0.161 & 9.33 & 0 & 1.73e-06\\
+Qwen & Word ridge & 78.1\% [72.7\%, 83.1\%] & 0.146 & 1.01 & 0 & 2.44e-06\\
+Phi & Population & 66.2\% [60.0\%, 72.1\%] & 0.064 & 1.94 & 0 & 3.77e-07\\
+Phi & Matched null & 82.5\% [77.5\%, 87.1\%] & 0.174 & 8.11 & 0 & 1.42e-06\\
+Phi & Word ridge & 84.2\% [79.6\%, 88.8\%] & 0.162 & 1.02 & 0 & 2.04e-06\\
+\bottomrule\end{tabularx}}\par
+
+Qwen minus word ridge -0.116 [-0.136, -0.097], minus matched null -0.131 [-0.152, -0.109]. Phi minus word ridge -0.098 [-0.113, -0.083], minus matched null -0.110 [-0.124, -0.096].

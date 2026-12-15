@@ -1,0 +1,9 @@
+A 16-component mixed-membership factorization minimized held-history reconstruction loss among the tested candidates on both checkpoints. Mixed cue memberships and response emissions need 2,208 shared continuous parameters at this resolution.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}\toprule
+\textbf{Model} & \textbf{Best $K$} & \textbf{Parameters} & \textbf{Neutral $H^2$} & \textbf{Validation $H^2$} & \textbf{8-role ARI} & \textbf{8-role AMI}\\\midrule
+Qwen & 16 & 2208 & 0.249 & 0.251 & 0.489 & 0.602\\
+Phi & 16 & 2208 & 0.216 & 0.210 & 0.853 & 0.839\\
+\bottomrule\end{tabularx}}\par
+
+The final two columns compare the eight-group source and destination assignments to one another. Independent source and destination roles can be meaningful while label identities remain arbitrary.

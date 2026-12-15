@@ -35,7 +35,7 @@ def main():
     percent = lambda a: f"{100 * a:.1f}%"
     paired = lambda func: ", ".join(names[m] + " " + func(m) for m in mods)
     h1 = paired(
-        lambda m: percent(p[m]["natural"]["methods"]["population"]["accuracy"]["mean"])
+        lambda m: f'{100 * p[m]["natural"]["methods"]["population"]["accuracy"]["mean"]:.2f}%'
         + " ("
         + ("supported" if p[m]["natural"]["h1"]["supported"] else "unconfirmed")
         + ")"
@@ -105,12 +105,9 @@ def main():
         "How much contextual information survives compression?",
         "From 4,096 to 64 dynamic coordinates, co-block same-cue recovery was "
         + paired(lambda m: percent(get(m, "co_dc", 8)["accuracy"]))
-        + ". Its prespecified five-point noninferiority test "
-        + paired(
-            lambda m: (
-                "passed" if get(m, "co_dc", 8)["lower_one_sided"] >= -0.05 else "missed"
-            )
-        )
+        + ". The prespecified five-point noninferiority margin was "
+        + ", ".join(("met" if get(m, "co_dc", 8)["lower_one_sided"] >= -0.05 else "missed")
+                    + " on " + names[m] for m in mods)
         + ". This is storage after full measurement.",
     )
     add(
@@ -239,8 +236,9 @@ def main():
                     cosine=v["cos"]["mean"],
                 )
             )
-        for k, n in (("full_sqrt", 64), ("co_dc", 8), ("pca", 8)):
-            v = get(m, k, n)
+        same_cue = {k: get(m, k, size) for k, size in (("full_sqrt", 64), ("co_dc", 8), ("pca", 8))}
+        same_cue["word_coordinate"] = budgets[m]["methods"]["word_coordinate"]
+        for k, v in same_cue.items():
             rows.append(
                 dict(
                     subject=m,

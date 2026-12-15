@@ -78,7 +78,7 @@ def clean(ax, y=True):
 
 
 def chance(ax):
-    ax.axhline(0.5, color=GREY, lw=0.9, ls="--", zorder=0)
+    ax.axhline(0.5, color=GREY, lw=0.9, ls="--", zorder=1.8)
 
 
 def save(f, name):
@@ -147,7 +147,23 @@ def top(ax, t):
     ax.set_title(t, loc="left", pad=10)
 
 
-def gridheat(f, ax, arr, title, signed=False, limit=None, units=None, labels=None):
+def heatbar(f, img, axes, signed, units=None, **options):
+    cb = f.colorbar(img, ax=axes, extend="both" if signed else "neither", **options)
+    cb.ax.tick_params(labelsize=7)
+    if signed:
+        limit = float(img.norm.vmax)
+        ticks = [q * limit for q in (-1, -.1, -.01, 0, .01, .1, 1)]
+        labels = [format(v, ".2g").replace("-", "−") if v else "0" for v in ticks]
+        cb.set_ticks(ticks, labels=labels)
+        cb.minorticks_off()
+    if cb.solids is not None:
+        cb.solids.set_rasterized(False)
+        cb.solids.set_edgecolor("face")
+    if units:
+        cb.set_label(units, fontsize=8)
+
+
+def gridheat(f, ax, arr, title, signed=False, limit=None, units=None, labels=None, colorbar=True):
     if signed:
         extent = limit or max(float(np.abs(arr).max()), 1e-12)
         norm = colors.SymLogNorm(max(extent / 120, 1e-10), vmin=-extent, vmax=extent)
@@ -175,12 +191,8 @@ def gridheat(f, ax, arr, title, signed=False, limit=None, units=None, labels=Non
     else:
         ax.set_xlabel("Response word")
         ax.set_ylabel("Cue word")
-    cb = f.colorbar(img, ax=ax, fraction=0.048, pad=0.025)
-    cb.ax.tick_params(labelsize=7)
-    if cb.solids is not None:
-        cb.solids.set_rasterized(False)
-    if units:
-        cb.set_label(units, fontsize=8)
+    if colorbar:
+        heatbar(f, img, ax, signed, units, fraction=0.048, pad=0.025)
     return img
 
 
@@ -560,7 +572,7 @@ def primary():
                     j + (i - 0.5) * 0.18,
                     v[metric],
                     MC[m],
-                    N[m] if j == 0 else None,
+                    f'{N[m]} ({a["n"]} families)' if j == 0 else None,
                     "registered-" + metric + "-" + m + "-" + key,
                 )
     for ax, t, yl in zip(
@@ -572,7 +584,9 @@ def primary():
         top(ax, t)
         ax.set_ylabel(yl)
         clean(ax)
-        legend(ax, loc="lower right")
+    handles, labels = axs[0].get_legend_handles_labels()
+    f.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False,
+             fontsize=8, title="95% family-bootstrap intervals", title_fontsize=8)
     chance(axs[0])
     axs[0].set_ylim(0.45, 1.01)
     axs[1].axhline(0, color=GREY, ls="--", lw=0.8)

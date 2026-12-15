@@ -28,6 +28,8 @@ def canon(s):
 
 def render(path, dest, dpi):
     dest.mkdir(parents=True, exist_ok=True)
+    for page in dest.glob("p-[0-9]*.png"):
+        page.unlink()
     subprocess.run(
         ["pdftoppm", "-png", "-r", str(dpi), str(path), str(dest / "p")], check=True
     )
@@ -35,6 +37,8 @@ def render(path, dest, dpi):
 
 
 def contact(pages, name, w, h, batch=4):
+    for previous in qa.glob(name + "_contact_[0-9]*.jpg"):
+        previous.unlink()
     for start in range(0, len(pages), batch):
         use = pages[start : start + batch]
         cols = 2

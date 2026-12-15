@@ -117,12 +117,15 @@ def central():
                 "3   Withheld · wording 2",
             ],
         ):
-            gridheat(f, ax, x, lab, signed=True, limit=0.10)
+            img = gridheat(f, ax, x, lab, signed=True, limit=0.10, colorbar=False)
+            ax.set_aspect("equal")
             ticks(ax, 32, [WORDS[j] for j in n], step=5)
             ticks(ax, 32, [WORDS[j] for j in n], False, step=5)
+        heatbar(f, img, axs, True, "AB − BA, square-root probability",
+                location="right", fraction=0.032, pad=0.012, shrink=0.80)
         records["case-" + m + "-family"] = dict(family=ex["id"], angle=ex["angle"])
         for j, e in enumerate(ex["examples"]):
-            ax = f.add_subplot(gs[1, j : j + 1]) if j == 0 else f.add_subplot(gs[1, 1:])
+            ax = f.add_subplot(gs[1, j])
             ax.set_xlim(0, 1)
             ax.set_ylim(0, 1)
             ax.axis("off")
@@ -153,6 +156,18 @@ def central():
                 linespacing=1.4,
                 va="top",
             )
+        spec = read("observers")["models"][m]
+        cfg = spec["methods"][spec["choices"]["population"].split(".")[0]]
+        ax = f.add_subplot(gs[1, 2])
+        ax.axis("off")
+        ax.text(0, 1, N[m] + " population map for " + ex["id"], fontsize=10,
+                fontweight="bold", va="top")
+        ax.text(0, 0.74, f'{cfg["k"]} cue and {cfg["k"]} response roles\n'
+                f'Rank {cfg["rank"]}, fitted on historical families',
+                fontsize=9, va="top", linespacing=1.45)
+        ax.text(0, 0.36, "32 observed and 32 withheld words\n"
+                f'Family cosine over 16 views   {ex["angle"]:+.3f}',
+                fontsize=9, va="top", linespacing=1.45)
         save(f, "F_disjoint_example_" + m)
         for typ in ("assigned", "most_reversed"):
             c = next(v for v in cases[m] if v["type"] == typ)

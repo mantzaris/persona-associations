@@ -1,0 +1,13 @@
+{\small\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}\toprule
+\textbf{Model} & \textbf{Representation} & \textbf{Coords.} & \textbf{Recovery} & \textbf{95\% interval} & \textbf{Diff. pts} & \textbf{Retention}\\\midrule
+Qwen & Full square & 4096 & 91.9\% & 88.5\%--95.0\% & +0.0 & 1.00\\
+Qwen & Eight-role co-block & 64 & 73.8\% & 68.5\%--79.2\% & -18.1 & 0.57\\
+Qwen & 64-coordinate PCA & 64 & 90.8\% & 86.9\%--94.2\% & -1.2 & 0.97\\
+Qwen & 64 random coordinates & 64 & 89.6\% & 85.8\%--93.1\% & -2.3 & 0.94\\
+Phi & Full square & 4096 & 88.8\% & 84.6\%--92.5\% & +0.0 & 1.00\\
+Phi & Eight-role co-block & 64 & 73.3\% & 67.5\%--78.8\% & -15.4 & 0.60\\
+Phi & 64-coordinate PCA & 64 & 87.1\% & 82.9\%--91.2\% & -1.7 & 0.96\\
+Phi & 64 random coordinates & 64 & 90.4\% & 86.7\%--94.2\% & +1.7 & 1.04\\
+\bottomrule\end{tabularx}}\par
+
+Qwen paired one-sided lower bound -23.1 points (misses the margin). Phi paired one-sided lower bound -20.0 points (misses the margin). Among the eight-role codes, the retained fractions of full-network recovery above chance were Qwen 0.57 [0.44, 0.70] and Phi 0.60 [0.46, 0.74] (paired 95\% family intervals).
