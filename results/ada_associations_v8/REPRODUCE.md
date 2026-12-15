@@ -8,7 +8,7 @@ The registration was published on main at `d067ac676e87b1e56ab53982478e8aec81e11
 
 Run commands at the repository root. The external NVIDIA RTX 5000 Ada Generation is isolated by UUID and checked against PCI address 00000000:2F:00.0 and 32,760 MiB of installed device memory. Every scientific module takes the shared `.local/ada.lock` before initializing CUDA. The working runtime used PyTorch 2.8.0+cu128, Transformers 4.57.1, NumPy 2.2.6, and a CUDA 12.8 runtime with NVIDIA driver 590.48.01. The scientific tensors used FP64. Both subject models used FP32, and TF32 was disabled.
 
-The Python runner requires the project virtual environment at `.venv` and the existing import directory `.local/python`. Plotting used Matplotlib 3.10.7 and Pillow 12.3.0. The native network preview used Java 21 and the Gephi Toolkit 0.10.1 all-in-one JAR at `.local/phase2/gephi-toolkit-0.10.1-all.jar` or the path specified by `GEPHI_TOOLKIT_JAR`. The expected JAR SHA-256 is `3e4f5fd6c7d1d75c1e0bfbeae42cc58a1d22ae7c5d793a498e6c5842f22bf027`. Rendering used Inkscape 1.2.2, pdfTeX from TeX Live 2023, Latin Modern, DejaVu Sans, and Poppler. The same library, font and rendering versions matter for byte-identical graphics.
+The Python runner requires the project virtual environment at `.venv` and the existing import directory `.local/python`. Plotting used Matplotlib 3.10.7 and Pillow 12.3.0. The native network preview used Java 21 and the Gephi Toolkit 0.10.1 all-in-one JAR at `.local/phase2/gephi-toolkit-0.10.1-all.jar` or the path specified by `GEPHI_TOOLKIT_JAR`. The expected JAR SHA-256 is `3e4f5fd6c7d1d75c1e0bfbeae42cc58a1d22ae7c5d793a498e6c5842f22bf027`. Rendering used Inkscape 1.2.2, pdfTeX from TeX Live 2023, Latin Modern, DejaVu Sans, CJKutf8 with the Arphic gbsn Chinese font, and Poppler. The same library, font and rendering versions matter for byte-identical graphics.
 
 ## Offline reconstruction
 
@@ -32,7 +32,7 @@ python3 scripts/phase8_gephi.py
 .venv/bin/python scripts/phase8_pdf_audit.py release
 ```
 
-Render outputs and contact sheets are under `.local/phase8/page_review`. The PDF audit also checks coverage of every vector plate, matching SVG files, PDF text extraction and typesetting overflow. Scientific values, source coefficients, and figure captions are reviewed against their corresponding files. The visual inspection receipt records the final review.
+Render outputs and contact sheets are under `.local/phase8/page_review`. The PDF audit checks every vector pair, PDF text bounds, and typesetting overflow. It reads the registered point and interval coordinates from the SVG using its own tick labels, checks the observed and theoretical Gaussian projection curves, compares the six familiar bar heights and their labels to raw probabilities, and verifies the printed decision rows and selected-case probabilities in the compiled PDFs. The visual inspection receipt records the final review.
 
 ## Raw inference and study materials
 

@@ -123,13 +123,13 @@ def decisions(ctx):
         "Native-eligible families  ·  horizontal segments show 95% matched-quartet bootstrap intervals  ·  formal decisions also require multiplicity and practical thresholds",11.7,6.0)
     axs=fig.subplots(1,2);fig.subplots_adjust(left=.12,right=.98,top=.75,bottom=.23,wspace=.61)
     items=[(ctx.NAMES[m],arr[m]["natural"]["matched"]["top1"],c) for m,c in zip(ctx.MOD,(ctx.TEAL,ctx.RUST))]
-    ctx.points(axs[0],items);axs[0].axvline(.25,color=ctx.GRAY,ls="--");axs[0].axvline(.30,color=ctx.GREEN,ls=":")
-    axs[0].set(xlabel="Four-way identification accuracy",title="H1   Family retrieval",ylim=(1.65,-.65));axs[0].set_xlim(0,.56)
+    ctx.points(axs[0],items,["H1-"+m for m in ctx.MOD]);axs[0].axvline(.25,color=ctx.GRAY,ls="--");axs[0].axvline(.30,color=ctx.GREEN,ls=":")
+    axs[0].set(xlabel="Four-way identification accuracy",title="H1   Family retrieval",ylim=(1.65,-.65));axs[0].set_xlim(0,max(.56,1.06*max(r["hi"] for _,r,_ in items)))
     items=[]
     for m,c in zip(ctx.MOD,(ctx.TEAL,ctx.RUST)):
         for tag,name in (("null","rewired"),("global_model","global")):
             items.append((ctx.NAMES[m]+" – "+name,arr[m]["natural"]["h2"][tag]["effect"],c))
-    ctx.points(axs[1],items);axs[1].axvline(0,color=ctx.GRAY,ls="--");axs[1].axvline(.015,color=ctx.GREEN,ls=":")
+    ctx.points(axs[1],items,["H2-"+m+"-"+key for m in ctx.MOD for key in ("null","global_model")]);axs[1].axvline(0,color=ctx.GRAY,ls="--");axs[1].axvline(.015,color=ctx.GREEN,ls=":")
     axs[1].set(xlabel="Graph-minus-control mean cosine",title="H2   Added predictive value")
     ctx.finish(fig,"I_registered_effects","Dashed lines mark chance or zero advantage. Dotted lines mark the advance requirements of 30% identification and 0.015 cosine gain against each comparator.")
 

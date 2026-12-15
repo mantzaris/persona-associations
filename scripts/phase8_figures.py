@@ -44,10 +44,14 @@ def light(ax):
 def txt(s,n=42):return "\n".join(textwrap.wrap(s,width=n,break_long_words=False))
 def letter(ax,k):
     ax.text(0,1.035,k,transform=ax.transAxes,ha="left",va="bottom",weight="bold",color=INK)
-def points(ax,seq,numeric=True):
+def points(ax,seq,identifiers=()):
     for i,(lab,r,c) in enumerate(seq):
         v,lo,hi=(r[k] for k in ("mean","lo","hi"))
-        ax.plot([lo,hi],[i,i],c=c,lw=2);ax.scatter(v,i,c=c,s=40,zorder=3,edgecolor="white",linewidth=.6)
+        line,=ax.plot([lo,hi],[i,i],c=c,lw=2)
+        point=ax.scatter(v,i,c=c,s=40,zorder=3,edgecolor="white",linewidth=.6)
+        if identifiers:
+            line.set_gid(identifiers[i]+"-interval")
+            point.set_gid(identifiers[i]+"-point")
     ax.set_yticks(range(len(seq)),[a[0] for a in seq]);ax.invert_yaxis();ax.grid(axis="x",color="#dce4e5")
 def plate_A():
     m="qwen";nodes=gz(m+"_"+PHASE+"_neutral_nodes");pos={int(r["id"]):(float(r["x"]),float(r["y"])) for r in nodes}

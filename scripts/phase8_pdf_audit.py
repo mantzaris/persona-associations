@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageStat
+from phase8_vector_checks import decision_rows, registered_intervals, gaussian, named_arrows, printed_case_probabilities
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"results/ada_associations_v8";FIG=ROOT/"figures/phase8";REP=ROOT/"report/phase8"
@@ -19,9 +20,13 @@ def doc(p):
     info=read(["pdfinfo",p]);count=int(re.search(r"^Pages:\s+(\d+)", info, re.M)[1])
     assert count>=1 and "Encrypted:       yes" not in info
     prefix=TMP/p.stem
+    for previous in TMP.glob(p.stem+"-*.png"):
+        if re.fullmatch(re.escape(p.stem)+r"-\d+\.png",previous.name):previous.unlink()
     read(["pdftoppm","-r","112","-png",p,prefix])
     items=sorted(TMP.glob(p.stem+"-*.png"),key=lambda x:int(x.stem.rsplit("-",1)[1]))
     assert len(items)==count,(p.name,len(items),count)
+    xml=ET.fromstring(read(["pdftotext","-bbox",p,"-"]))
+    bounds=xml.findall(".//{*}page");assert len(bounds)==count
     receipt=[]
     for n,img in enumerate(items,1):
         page=Image.open(img).convert("RGB");w,h=page.size
@@ -29,6 +34,10 @@ def doc(p):
         assert bbox and bbox[2]-bbox[0]>.42*w and bbox[3]-bbox[1]>.22*h,(img.name,bbox)
         words=read(["pdftotext","-f",str(n),"-l",str(n),"-layout",p,"-"])
         assert "\ufffd" not in words,(p.name,n)
+        canvas=bounds[n-1];width=float(canvas.get("width"));height=float(canvas.get("height"))
+        for token in canvas.findall(".//{*}word"):
+            assert (float(token.get("xMin"))>=-1 and float(token.get("xMax"))<=width+1
+                    and float(token.get("yMin"))>=-1 and float(token.get("yMax"))<=height+1),(p.name,n,token.text)
         if p.parent==REP:assert len(words.split())>=29,(p.name,n,len(words.split()))
         receipt.append(dict(page=n,width=w,height=h,ink_bbox=list(bbox),text_words=len(words.split()),raster_sha256=sha(img)))
     return dict(file_sha256=sha(p),pages=receipt),items
@@ -70,18 +79,17 @@ if MODE=="release":
         bad=[v for v in lines if v.startswith("Overfull") and ("hbox" not in v or float(re.search(r"\(([\d.]+)pt",v)[1])>1)]
         assert not bad,(p.name,bad)
     assert len(documents)==2
-    primary=json.loads((OUT/"primary.json").read_text());report=REP/"Phase_8_Experimental_Report.pdf"
-    front=" ".join(read(["pdftotext","-f","1","-l","1","-layout",report,"-"]).split())
-    for decision in primary["decisions"]:
-        for field in ("p","holm"):
-            token=format(decision[field],".3g")
-            assert token in front,(decision["model"],decision["hypothesis"],token)
+    report=REP/"Phase_8_Experimental_Report.pdf"
+    numeric=dict(registered_rows=decision_rows(report),registered_intervals=registered_intervals(),
+        case_probabilities=printed_case_probabilities(REP/"Phase_8_Network_Atlas.pdf"),
+        projection={phase:gaussian(phase) for phase in ("historical","fresh")},
+        first_order={phase:named_arrows(phase) for phase in ("historical","fresh")})
     for phase in ("historical","fresh"):
         ev=json.loads((OUT/("evidence_"+phase+".json")).read_text())["models"]["qwen"]["central"]["association_diagram"]
         svg=ET.parse(FIG/("C_two_levels_"+phase+".svg"));printed=" ".join(svg.getroot().itertext())
         for value in (ev["target_prediction"],ev["target"]["root_change"][1]):
             assert f"{value:+.5f}" in printed,(phase,value)
-    receipt=dict(renderer=read(["pdftoppm","-v"]).splitlines()[0],dpi=112,documents=documents,vector_pairs=len(figs),assets=records)
+    receipt=dict(renderer=read(["pdftoppm","-v"]).splitlines()[0],dpi=112,documents=documents,vector_pairs=len(figs),numerical_readback=numeric,assets=records)
     (OUT/"pdf_verification.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(documents,len(figs),"PDF/SVG pairs")
 else:
