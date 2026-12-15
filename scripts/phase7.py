@@ -16,7 +16,7 @@ if __name__ == "__main__":
     with (root / ".local/ada.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         from persona_associations.device import isolate
-        device = isolate()
+        device = {k:v for k,v in isolate().items() if k!="free_at_launch_mib"}
         assert (device["device_id"],device["bus"].lower()) == ("02fceae24e39","00000000:2f:00.0")
         import torch
         torch.set_float32_matmul_precision("highest")

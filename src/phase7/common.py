@@ -37,10 +37,21 @@ def old(model):
     fs=sum([u[0] for u in sets],[])
     p=torch.cat([u[1] for u in sets])
     ok=torch.cat([u[2] for u in sets])
-    # Spread the original source and schedule strata across all three old-data panels.
+    # Histories use index modulo 16 to set author, factual anchor, bookends and neutral suffix.
+    # Allocate six, three and three independent families within every one of these strata.
     ids=torch.arange(len(fs),device=GPU)
-    panels=torch.remainder(ids,4)
-    return fs,p,ok,{"train":panels<2,"validate":panels==2,"test":panels==3}
+    panels=torch.full_like(ids,-1)
+    for st in range(16):
+        members=ids[ids%16==st]
+        order=members[torch.randperm(len(members),device=GPU,generator=rng(3200+st))]
+        if st==0:
+            # The existing N000 independent numerical repeat belongs to the training panel.
+            order=torch.cat((order[order==0],order[order!=0]))
+        panels[order[:6]]=0
+        panels[order[6:9]]=1
+        panels[order[9:]]=2
+    assert (panels>=0).all()
+    return fs,p,ok,{"train":panels==0,"validate":panels==1,"test":panels==2}
 
 
 def contrast(laws,sqrt=True):
