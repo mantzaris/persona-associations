@@ -155,7 +155,7 @@ def main():
     for m, rows in json.loads((out / "networks/cases.json").read_text()).items():
         for row in rows:
             candidates = [
-                p for p in atlas if row["id"] in p and m.title() in p and "W1 AB" in p
+                p for p in atlas if row["id"] in p and ("I / " + m.upper()) in p and "W1 AB" in p
             ]
             assert candidates, (m, row["id"])
             for w in row["concepts"]:

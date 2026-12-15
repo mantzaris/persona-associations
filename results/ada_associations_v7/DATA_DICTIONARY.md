@@ -36,6 +36,7 @@ JSON records store the natural factual answer and native tokens, exact eligibili
 | `storage.json`, `encoding_timings.npz` | Packed learned dictionary sizes and dynamic scalar allocations, plus repeated physical Ada encoding timings per measured history |
 | `observer_sensitivities_*.json` | Residualized, nonself, strength-adjusted and distant views, separately scored randomizations, capacity-balanced ensembles and within-topic controls |
 | `transfer_*.json`, `vocabulary_*.json`, `temporal.json` | Cross-checkpoint mappings, independently assigned new-word squares and archived rolling forecasts through eight visible-context lags |
+| `historical_N133.json`, `tables/historical_N133.csv` | Retrospective calibration of the selected historical case against its original cohort, crossing absolute versus square-root changes with old and new roles and block weighting |
 | `networks/`, `figure_coordinates.json` | Lossless compressed GEXF, directed edge tables, node assignments, fixed coordinates, native import checks, complete conversation cases and plot coordinates |
 
 The suffix `archive` refers to independent historical panels used for method development and benchmarking. The suffix `fresh` denotes secondary estimates on the prospective cohort. The four confirmatory decisions are exclusively in `primary.json`. Unconditional directional accuracy gives a numerical tie half credit. Conditional accuracy excludes ties and is null when the predictor supplies no directions. An exact zero-energy predictor has zero mean angle.

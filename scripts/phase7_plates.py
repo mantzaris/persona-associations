@@ -145,9 +145,9 @@ def central():
                 0,
                 0.30,
                 "Predicted   "
-                + format(e["predicted_sqrt"], "+.4f")
+                + format(e["predicted_sqrt"], "+.4g")
                 + "\nMeasured   "
-                + format(e["actual_sqrt"], "+.4f"),
+                + format(e["actual_sqrt"], "+.4g"),
                 fontsize=9,
                 color=cc,
                 linespacing=1.4,

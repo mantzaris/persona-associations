@@ -808,39 +808,29 @@ def report():
         ),
     )
     tr = []
-    for m in mods:
-        t = tempo[m]
-        for method in (
-            "zero",
-            "persistence",
-            "exponential",
-            "nonmonotonic",
-            "state_space_4",
-        ):
-            r = t["forecast"][method]
-            tr.append(
-                [
-                    names[m],
-                    method.replace("_", " "),
-                    len(t["test"]),
-                    sci(r["mse"]["mean"]),
-                    sci(r["paired_vs_persistence"]["mean"]),
-                ]
-            )
-    put(
-        "temporal",
-        table(
-            [
-                "Model",
-                "Forecast",
-                "Held families",
-                "One-step MSE",
-                "MSE minus persistence",
-            ],
-            tr,
-            "lYrrr",
-        ),
-    )
+    for method, title in (
+        ("zero", "Zero change"),
+        ("persistence", "Persistence"),
+        ("exponential", "Exponential"),
+        ("power", "Power law"),
+        ("floor_and_decay", "Floor and decay"),
+        ("two_timescales", "Two timescales"),
+        ("nonmonotonic", "Nonmonotonic"),
+        ("state_space_4", "Four-state drift"),
+    ):
+        row = [title]
+        for m in mods:
+            fit = tempo[m]["forecast"][method]
+            row.extend((sci(fit["mse"]["mean"]), sci(fit["paired_vs_persistence"]["mean"])))
+        tr.append(row)
+    put("temporal", para(
+        table(["Forecast", "Qwen MSE", "Qwen difference", "Phi MSE", "Phi difference"],
+              tr, "Yrrrr"),
+        "The differences subtract persistence on the same held families. "
+        + "The forecast panel contains " + str(len(tempo["qwen"]["test"])) + " Qwen and "
+        + str(len(tempo["phi"]["test"])) + " Phi families. "
+        + "Zero change has zero prediction energy and makes no directional choices.",
+    ))
     ex = []
     for m in mods:
         for method in ("block", "lowrank", "global"):

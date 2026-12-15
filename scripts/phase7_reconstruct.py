@@ -125,6 +125,7 @@ stages = (
     "quality_replay",
     "mathematics",
     "semantics",
+    "historical",
     "mechanisms archive",
     "vocabulary archive",
     "temporal",

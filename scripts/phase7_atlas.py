@@ -128,7 +128,7 @@ def print_cases():
         "largest_positive": "Largest positive",
         "median": "Median eligible",
         "most_reversed": "Largest reversal",
-        "historically_selected": "Historical N133",
+        "historically_selected": "Selected in Phase 6",
     }
     for m in mods:
         for c in d[m]:
@@ -222,6 +222,24 @@ def print_cases():
             if c["type"] in ("assigned", "most_reversed"):
                 pg.append(r"\plate{I_concepts_" + m + "_" + c["type"] + "}{.24}")
             if c["type"] == "historically_selected":
+                study = [v for v in read("historical_N133")["rows"] if v["model"] == m]
+                definitions = []
+                for label, assign, weighting in (
+                    ("Full edges", "word_edges", "full"),
+                    ("Earlier communities, means", "phase6_communities", "equal_block_means"),
+                    ("Earlier communities, edge weights", "phase6_communities", "edge_weighted_projection"),
+                    ("Directed roles, means", "phase7_directed_roles", "equal_block_means"),
+                    ("Directed roles, edge weights", "phase7_directed_roles", "edge_weighted_projection"),
+                ):
+                    vv = [next(row for row in study if row["transform"] == tr and
+                               row["assignment"] == assign and row["weighting"] == weighting)
+                          for tr in ("absolute", "square_root")]
+                    definitions.append([label, *[val(row["case_cosine"]) for row in vv],
+                                        *[val(row["other_mean_cosine"]["mean"]) for row in vv]])
+                pg.append(r"\subsection*{Replaying the originally selected contrast}")
+                pg.append(table(["Coordinate weights", "N133, abs.", "N133, sqrt",
+                                 "Others, abs.", "Others, sqrt"], definitions, "Yrrrr"))
+                pg.append(r"\captext{Cosines compare the two rewrites. Other values average the remaining eligible Phase 6 evaluation families. Equal-block means weight each aggregate equally. The orthogonal projection weights each pair by the number of underlying edges. The Qwen case was selected for its extreme absolute-probability, equal-community-mean result.}")
                 pg.append(
                     r"\smaller{N133 was an earlier selected example. Its same-cue representation comparison is descriptive and does not enter the fresh cohort.}"
                 )

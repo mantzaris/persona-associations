@@ -133,7 +133,7 @@ For cue $i$, select the response $j$ with the largest training-family mean of $D
 \plate{E_information_fresh}{.31}
 \captext{The vertical coordinate is one minus held-out log loss in bits, with the logistic slope fitted on independent historical families. Negative sample estimates indicate that the chosen probabilistic decoder costs more than the balanced prior.}
 \subsection*{Binary bounds}
-For a fixed decoder with error $e$ and a balanced randomized label, Fano gives $I(Y;Z)\ge1-h_2(e)$. Conditional cross entropy gives $I(Y;Z)\ge1-E[-\log_2 q(Y|Z)]$. Each is a lower bound for history orientation under the evaluation distribution. Both estimates, paired bootstrap differences, conditional accuracies, numerical ties, continuous error, model storage and training sample sizes are available by method and dimension. The excess-accuracy ratio is released only where its full-model denominator is distinguishable from chance.
+For a fixed decoder with error $e$ and a balanced randomized label, Fano gives $I(Y;Z)\ge1-h_2(e)$. Conditional cross entropy gives $I(Y;Z)\ge1-E[-\log_2 q(Y|Z)]$. Each is a lower bound for history orientation under the evaluation distribution. Here $Z$ includes both the labeled reference representation and the anonymously oriented target pair. The units are bits per family-level matching task. The released tables give both estimates, paired bootstrap differences, conditional accuracies, numerical ties, continuous error, model storage and training sample sizes by method and dimension. The excess-accuracy ratio is released only where its full-model denominator is distinguishable from chance.
 
 \page{Confirmation}{Forecasts between completely disjoint words}\label{study-disjoint}
 \result{primary}
@@ -170,7 +170,7 @@ A shared word name aligns endpoints exactly. Role numbering does not align them.
 \plate{H_temporal_persistence}{.34}
 \captext{Complete archival families provide every lag. Curves compare each lag with the independent wording at lag zero. Intervals resample families. The original conversation remains visible at every lag.}
 \subsection*{Forecasting with irregular intervals}
-The rolling-origin held-family comparison includes zero change, persistence, exponential and power decay, regularized mixtures, an independently fitted nonmonotonic curve and a four-dimensional state-space drift with interval-dependent steps. Training families supply the parameters and held families supply only their currently observed value. The small fully measured cohort limits estimates of population-specific relaxation times and supplies no defensible basis for permanent memory.
+The rolling-origin held-family comparison includes zero change, persistence, exponential and power decay, regularized mixtures, an independently fitted nonmonotonic curve and a four-dimensional state-space drift with interval-dependent steps. Training families supply the parameters and held families supply only their currently observed value. The two-timescale fit has lower held error than zero change on Qwen, while zero change has lower error on Phi. With only four and three held families, these results gave little basis for allocating new trajectories to a specific relaxation-law comparison. The prospective GPU allocation therefore went to the disjoint-word study.
 
 \page{Size stability}{What changes with the sampled vocabulary?}
 \result{vocabulary}
