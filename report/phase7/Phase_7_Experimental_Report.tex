@@ -1,0 +1,205 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.76in,includeheadfoot]{geometry}
+\newcommand{\Doc}{Experimental report}
+\input{style}
+\hypersetup{pdftitle={Directed concept populations after a conversation},pdfauthor={Persona Associations research project}}
+\begin{document}
+\pdfbookmark[0]{Experimental report}{report-cover}
+\tagline{Internal experimental report \enspace / \enspace Phase 7}
+{\sffamily\bfseries\fontsize{30}{34}\selectfont Directed concept populations\\after a conversation\par}
+\deck{What a compressed association network remembers about the order of two topics, and how well one set of words predicts another.}
+\result{executive}
+\subsection*{Four registered decisions}
+\result{decisions}
+\captext{Each topic family contributes one score per method and architecture. The four decisions use Holm familywise correction. The randomized comparator matches strength and supervised fitting. The word-space comparator uses the same observed words.}
+\subsection*{Read by question}
+\smaller{\goto{study-design}{Design and registration}\quad \goto{study-audit}{Calibration audit}\quad
+\goto{study-population}{Concept populations}\quad \goto{study-changes}{What changes}\quad
+\goto{study-compression}{Compression}\quad \goto{study-disjoint}{Disjoint words}\quad
+\goto{study-assessment}{Scientific assessment}\quad \goto{study-rebuild}{Reproduction}.}
+
+\page{Motivation}{From repeated words to disjoint concepts}
+Changing the order of two conversational topics can change the distribution of the next words a model associates with a cue. The intervention keeps the utterances, their first and last positions, eight intervening exchanges and a final factual answer matched. The difference concerns a visible context. These experiments measure model output probabilities and the recoverability of a randomized order.
+\subsection*{What changed across phases}
+Phase 5 matched independent rewrites and recovered order at 81.9\% on Qwen and 89.9\% on Phi. Phase 6 used disjoint cue rows and common response words. Its registered graph observer recovered 63.9\% and 69.6\%. Edge signs were about 52\% predictable, and the most probable named response usually remained the same. Community averaging had generally reduced reproducibility. The previous comparisons left open whether learned populations encode information collectively across entirely different words.
+\subsection*{Four distinct observations}
+The Phase 6 archive contains 192 independent families per model, of which 160 belonged to its original evaluation. Each primary law measures a $64\times64$ square, an additional 16 response columns and complement bins. Four independent neutral networks and nested 64-, 128- and 256-word neutral pilots characterize the instrument. Eight families supply the temporal series. The newly measured square uses the same 64 words as cues and responses. Thirty-two residual probability bins conserve total mass. Extra words in earlier rectangular measurements are never inserted as zeros.
+\subsection*{Question addressed by this phase}
+A population gives different cues or responses similar interaction profiles. The study tests whether two independently learned partitions, or distributions over roles, can describe absolute networks, compress changes and transfer order information to previously withheld word pairs. The conventional comparison measures what a regularized linear predictor can learn directly from the same word probabilities.
+
+\page{Design}{The prospective experiment}\label{study-design}
+\result{design}
+\subsection*{What the observer sees}
+Let $S$ and $T$ partition the 64 words. From one rewriting the observer receives $D_1[S,S]$, where $D_r=\sqrt{A_{r,\mathrm{AB}}}-\sqrt{A_{r,\mathrm{BA}}}$. The scorer alone holds $D_2[T,T]$ in an anonymous orientation. A source-by-target cross edge, a history-specific total, an unnamed bin or a complementary tile could reveal withheld information. The implementation extracts only the allowed square. Replacing all inaccessible entries by NaNs leaves every frozen prediction unchanged.
+\subsection*{What counts as an observation}
+Each of two semantic-balanced and two unrestricted 32/32 splits is evaluated in reciprocal concept and wording directions. Average the 16 normalized angles within family. Whole-family bootstrap intervals preserve this dependence. The primary panel requires the greedily generated factual answer and its native terminator to match in all four histories. The supplied-answer analysis includes every assigned family. The independently selected vocabulary extension and matched within-topic pair have separate denominators.
+\subsection*{Independent construction}
+A new WordNet-based roster provides 528 distinct labels for 264 pairs. Two local source checkpoints generate observations and two local rewriting checkpoints produce the dialogue versions. New topics lack exact matches to 1,117 earlier labels. No complete exchange string is shared by different new families or matched among 6,705 earlier exchange strings. Four families repeat an exchange internally. Two records use mechanical transcription. The roster, scripts, outcomes and flags are public.
+
+\page{Calibration}{A zero output created the Qwen gap}\label{study-audit}
+\result{audit}
+\plate{audit_positive_scale}{.38}
+\captext{Each gold point classifies families with one randomized graph. The large colored strength-null point first averages the 24 operators and then classifies the resulting direction. These procedures yield different quantities. A fitted zero appears at half credit and has undefined conditional accuracy.}
+\subsection*{Scale-invariant evaluation}
+Positive scaling leaves a cosine unchanged. The available direction disappears at zero scale. Applying an absolute tolerance without scaling it can also change the number of ties. The archival audit compares frozen calibration, unit and common positive scalings, independently constrained least squares, unscaled normalized inner products and continuous prediction error. All original Phase 6 files and original confirmatory decisions remain historically intact.
+
+\page{Theory}{Fitting a directed population law}
+For cue $i$, $m_i=\sum_j A_{ij}$ is its captured mass and $q_{ij}=A_{ij}/m_i$. With the cue sampled uniformly, $P_{ij}=q_{ij}/n$. Separate labels $c_i,d_j$ describe source and destination roles. Write $M_{ab}=\sum_{c_i=a,d_j=b}P_{ij}$ and $p_j=\sum_i P_{ij}$. A row-constrained degree-corrected co-block law has the form
+\[
+ \widehat A_{ij}=m_i B_{c_i d_j}\theta_j,\qquad
+ B_{ab}=\frac{M_{ab}}{M_{a+}},\qquad
+ \theta_j=\frac{p_j}{M_{+d_j}}.
+\]
+Rows of $B$ sum to one. Propensities sum to one within each destination role. Differentiating cross entropy under these constraints gives the displayed fits whenever the relevant masses are positive. The full probability left outside the named vocabulary is $1-m_i$. The measured entries are exact event probabilities conditional on the checkpoint and prompt. Sampling variation in this study comes from independent topic families.
+\subsection*{A finite information identity}
+Substituting the fitted law gives $\widehat P_{ij}=n^{-1}p_j M_{c_i d_j}/(M_{c_i+}M_{+d_j})$. Expanding the logarithm yields
+\[
+  \mathrm{KL}(P\Vert \widehat P)=I(i;j)-I(c;d).
+\]
+This is the information-theoretic co-clustering objective of Dhillon, Mallela and Modha. It measures information about a response under a cue. A different quantity, evaluated on independent conversations, measures information about topic order. The measurable extension here is the test linking these two problems under a finite, row-constrained instrument.
+\subsection*{Observation and identifiability}
+The same label permutation on coefficients and roles leaves predictions unchanged. Equal source profiles and proportional destination profiles defeat stronger identification. If $X_S$ and $X_T$ map block coefficients to observed and withheld edges, all compatible unpenalized target predictions are equal exactly when $\ker X_S\subseteq\ker X_T$. The implication follows by subtracting two coefficient solutions. Ridge regularization and supervised maps can supply a prediction for a source-unsupported pair. Its source value comes from assumptions and prior families.
+
+\page{Structure}{Dense probability laws with short effective neighborhoods}
+\result{structure}
+\plate{B_concentration}{.33}
+\captext{Each curve accumulates weights from largest to smallest within the appropriate cue or history. The middle panel sorts squared entries of the order contrast. The right panel sorts squared singular values.}
+\subsection*{Does a large change reproduce?}
+\result{energy}
+\smaller{Positive cross-wording products and sign reversals are tabulated separately at 50, 75, 90 and 95\% of energy. The absolute network contains self-associations. Off-diagonal reciprocity, clustering, strength assortativity and conductance use the declared diagonal convention. The full structural and weighted-null statistics accompany the numerical release.}
+
+\page{Population fits}{Learning different source and destination roles}\label{study-population}
+\result{popfit}
+\plate{C_population_fit}{.35}
+\captext{Three neutral references fit the roles. A fourth neutral and separate family panels measure reconstruction. KL and squared Hellinger are computed over normalized named responses. Absolute coverage is reported separately.}
+\subsection*{Competing descriptions}
+A uniform-propensity block map, a tied degree-corrected map, independent source and destination co-blocks, directed spectral groups, the earlier Phase 6 labels, an agglomerated hierarchy and a nonnegative mixed-membership factorization were fitted. Independent starts, neutral resampling, squared Hellinger and shared storage are released for all seven counts. Selecting high resolution at the upper boundary leaves the optimal population count beyond this grid undetermined. Synthetic directed populations recover their distinct source and destination assignments exactly. Independent rank-one laws carry no block information.
+
+\page{Interpretation}{Semantic neighborhoods and structural roles}
+\result{roles}
+\plate{C_semantics_roles}{.34}
+\captext{Hard eight-group role labels are compared with four independent or previously defined partitions. Adjusted mutual information uses the exact fixed-margin hypergeometric expectation. Roles are refitted after a shuffled word listing and mapped back to word identities.}
+\subsection*{What defines similarity}
+Similar outgoing profiles can place two cues in the same role even if their direct tie is weak. The analogous incoming profile describes a destination. Independent MiniLM embeddings, first WordNet noun senses and hypernym relationships, the eight deliberately constructed vocabulary themes and Phase 6 communities provide distinct checks. Held-neutral profile cosine, direct probabilities and enrichment with within-partition false-discovery adjustment are recorded per population. The atlas gives all members and representative words.
+
+\page{External validity}{Comparison with human free association}
+\result{human}
+\plate{C_human_norms}{.35}
+\captext{In the EAT panels the vertical spans are 95\% ranges from label permutations, and points are the actual correlations. In the SWOW panels the spans bootstrap the fixed cue or response ranks. EAT probabilities use all recorded responses in each available human row as denominator.}
+\subsection*{What the comparison measures}
+Edinburgh Associative Thesaurus gives directed response counts. The rank comparison uses 3,969 directed nonself cells from 63 observed cues and includes recorded zeros. The full named response vocabulary has 64 words. SWOW-EN18 provides published first-response cue entropy and response frequency and type counts. The released SWOW results are study-level aggregates. Purposeful vocabulary construction, unequal coverage, one historical language community and prompting differences limit generalization from either resource. These static norms do not observe the conversational-order intervention.
+
+\page{History models}{Which parts of the network change?}\label{study-changes}
+\result{mechanisms}
+\plate{D_change_models_fresh}{.32}
+\captext{Each model's independently fitted AB-minus-BA change is compared with the other rewriting. The plotted quantity is a signed cosine at eight populations. Pointwise family-bootstrap intervals describe uncertainty across topics.}
+\subsection*{Source of explanatory leverage}
+A varies interactions with fixed roles and propensities. B changes anchored roles with fixed interaction probabilities. C changes both. D changes cue mass and within-role response propensity. E projects histories onto a training-only PCA basis with $K(K-1)$ coordinates. F varies all factors. Moving-label models pay an assignment penalty selected on independent archival validation families. An absolute Hellinger fit can improve in sample even when its order change generalizes poorly.
+
+\page{Attribution}{The reproducible part left at individual edges}
+\result{attribution}
+\plate{D_decomposition_fresh}{.35}
+\captext{Each quantity is a signed inner-product contribution from a finite multiplicative fit. The word-level residual is observed minus fitted change. Covariance can cancel.}
+\subsection*{Cross terms}
+For five factors, let $g(S)$ evaluate the fitted probability using AB factors in $S$ and BA factors outside it. The allocation to factor $i$ is
+\[
+ \sum_{S\subseteq[5]\setminus\{i\}}
+ { |S|!\,(4-|S|)!\over 5!}\,[g(S\cup\{i\})-g(S)].
+\]
+Averaging telescoping sums over the 120 permutations proves conservation. The residual makes this identity exact for every measured edge. Averaging each contribution's inner product with the other wording's full change yields the displayed decomposition, including every interaction term. The attribution depends on which fitted model and neutral anchor convention were chosen.
+
+\page{Compression}{How many coordinates retain order?}\label{study-compression}
+\result{compress}
+\plate{E_compression_same_fresh}{.33}
+\captext{Real and randomized population maps, PCA, NMF and fixed random projections use the same four measured histories. Each representation is evaluated after training-only calibration. A fixed $8\times 8$ fine-to-coarse representation has 64 possible interaction coordinates.}
+\subsection*{Costs and noninferiority}
+Shared assignments, neutral propensities or dense bases accompany each dynamic code. Reconstructing absolute probabilities also needs the cue masses. No method reduces the 64 acquired cue probes simply by compressing their outputs. The prespecified secondary noninferiority criterion uses the one-sided paired 95\% lower bound at $K=8$ and tolerates a five-point absolute loss in order accuracy.
+
+\page{Representation costs}{Shared roles, dynamic storage and measured time}
+\result{costs}
+\subsection*{Per-history singular vectors}
+\result{dynamic_svd}
+\captext{A per-history low-rank SVD stores both singular-vector matrices and the singular values. Its dimensional cost differs from the coefficient count of a shared PCA or population basis. Each estimate uses the same four measured histories.}
+\page{Matched storage}{One measured response per cue}
+\result{bitmatched}
+\subsection*{How the conventional encoder works}
+For cue $i$, select the response $j$ with the largest training-family mean of $D_{1,ij}D_{2,ij}$. Store that one six-bit response index per cue. The population code stores two three-bit role labels per word. Both dictionaries cost 384 bits, both store 64 numbers per new history and both use the same 64 cue probes. A separate calibrated probabilistic slope costs one scalar in either decoder. The conventional code predicts zero change on coordinates it discards and is scored against the full measured target, exactly as the population projection is.
+\subsection*{Training families and held-family accuracy}
+\plate{E_sample_efficiency}{.33}
+\captext{Training-size curves keep eligible held families fixed and average eight training-only subsamples at each smaller size. The complete development panel enters once.}
+
+\page{Information}{Decoder bounds and a shared-response test}
+\result{bits}
+\plate{E_information_fresh}{.31}
+\captext{The vertical coordinate is one minus held-out log loss in bits, with the logistic slope fitted on independent historical families. Negative sample estimates indicate that the chosen probabilistic decoder costs more than the balanced prior.}
+\subsection*{Binary bounds}
+For a fixed decoder with error $e$ and a balanced randomized label, Fano gives $I(Y;Z)\ge1-h_2(e)$. Conditional cross entropy gives $I(Y;Z)\ge1-E[-\log_2 q(Y|Z)]$. Each is a lower bound for history orientation under the evaluation distribution. Both estimates, paired bootstrap differences, conditional accuracies, numerical ties, continuous error, model storage and training sample sizes are available by method and dimension. The excess-accuracy ratio is released only where its full-model denominator is distinguishable from chance.
+
+\page{Confirmation}{Forecasts between completely disjoint words}\label{study-disjoint}
+\result{primary}
+\plate{F_prospective_outcomes}{.34}
+\captext{Left, family-level order assignment after anonymizing the withheld network. Right, prospective mean directional agreement across the 16 views per family. The brackets are pointwise 95\% whole-family bootstrap intervals.}
+\subsection*{Four tests}
+H1 uses the exact one-sided family sign tail and also requires accuracy of at least 55\%. H2 compares continuous paired angular differences with the word-space ridge and the strength-matched randomized map, requiring both mean gains to reach 0.01. Its conjunction takes the larger of two one-sided randomization $p$ values. Four-way Holm correction controls the decision family at 0.05 under the stated exchangeability assumptions.
+
+\page{Predictor diagnostics}{A family decision aggregates many edges}
+\result{directional_diagnostics}
+\captext{Active accuracy conditions on exceeding the frozen angular tolerance. All accuracy gives a numerical tie half credit. MSE compares the scaled forecast with the measured square-root perturbation. Edge sign describes exact componentwise directional agreement, averaged inside each eligible family. Supplied accuracy includes all 260 assigned families. The previous page gives each fitted scale and its mean prediction energy.}
+\subsection*{From a population code to individual words}
+\plate{F_population_path_qwen}{.33}
+\captext{The first assigned Qwen family supplies these examples. The left side shows the observed dyad with the largest contribution to the frozen linear forecast of the target edge. The right side reports the predicted and measured square-root changes of a completely different word pair. The upper example agrees in sign and the lower example reverses. The full matrix and counterpart Phi result appear in the atlas.}
+\subsection*{How to read a zero forecast}
+A zero output has zero energy and supplies no active directions. Its unconditional order accuracy is one half. A positive-energy method can also have tied families if its angle lies inside the independent numerical floor. A positive scale changes the MSE and energy while preserving normalized angles.
+
+\page{Controls}{Which part of disjoint recovery survives?}
+\result{sensitivity}
+\plate{F_residual_controls}{.31}
+\captext{The centered variant removes row and column effects inside each accessible square independently. The neutral-relative comparison rescales edges by independently measured neutral amplitudes. Excluding self-associations retains the same words and family grouping.}
+\subsection*{Capacity and randomization}
+Averaging 24 refitted randomized operators can stabilize a prediction. Scoring those 24 maps individually and using 24 independently initialized genuine maps clarify this difference. A further randomized control preserves joint source and destination assignments within two-dimensional strength strata. Results across balanced, unrestricted and semantically separated halves, global and profile predictors, and the matched within-topic schedules are separate sensitivity analyses.
+
+\page{Transfer}{Do populations align across architectures?}
+\result{transfer}
+\plate{G_transfer_fresh}{.35}
+\captext{Zero-shot maps decode through the source roles using common word identities. Neutral alignment projects into the other checkpoint's independently learned subspace. Paired mappings use previously measured jointly eligible training families. Each direction also has a target-trained reference.}
+\subsection*{Interpretation}
+A shared word name aligns endpoints exactly. Role numbering does not align them. The experiments compare neutral overlaps, independent and shared semantic bases, regularized development mappings, source-only direct transfer and within-model retraining. Improvements after paired supervision are conditional on access to both models' paired prior outcomes.
+
+\page{Dynamics}{Following the same populations across eight lags}
+\result{temporal}
+\plate{H_temporal_persistence}{.34}
+\captext{Complete archival families provide every lag. Curves compare each lag with the independent wording at lag zero. Intervals resample families. The original conversation remains visible at every lag.}
+\subsection*{Forecasting with irregular intervals}
+The rolling-origin held-family comparison includes zero change, persistence, exponential and power decay, regularized mixtures, an independently fitted nonmonotonic curve and a four-dimensional state-space drift with interval-dependent steps. Training families supply the parameters and held families supply only their currently observed value. The small fully measured cohort limits estimates of population-specific relaxation times and supplies no defensible basis for permanent memory.
+
+\page{Size stability}{What changes with the sampled vocabulary?}
+\result{vocabulary}
+\plate{C_vocabulary_expansion}{.31}
+\captext{Only new-to-old and old-to-new neutral links enter assignment of added words. Performance is measured on the new-to-new square. Source and response propensity and regularized CUR use the same observed boundary.}
+\subsection*{A graphon limitation}
+On $n^2$ equal cells the unnormalized step function has integral $\sum A_{ij}/n^2\le 1/n$ and converges to zero in $L^1$. The scaled function $W_n=nA_{ij}$ integrates to mean captured row mass. For $A=I_n$, all mass lies on a diagonal strip of area $1/n$ and height $n$, violating uniform integrability. A finite step representation alone supplies no convergence theorem. The measured vocabularies are selected and nested, with one common neutral context per model. The fresh eight-word extension tests separate contextual generalization at a modest scale.
+
+\page{Assessment}{What the evidence supports}\label{study-assessment}
+\result{assessment}
+\subsection*{Limits of the instrument}
+Two English instruction-tuned checkpoints, a grouped 64-word vocabulary, one topic pair expressed in two independently rewritten six-exchange dialogues per family and a fixed visible prompt structure restrict external inference. The four cells of a family are dependent. Native terminated single-word events capture part of the open-vocabulary distribution. These data provide no observation of biological cognition, private mental states or persistent model memory outside the visible conversation. Neural source authors and reviewers provide reproducible stimulus construction, with measured disagreement about linguistic quality.
+\subsection*{Publication direction}
+\result{publication}
+
+\result{scientific_questions}
+
+\page{Reproduction}{From compact probabilities to the reported decisions}\label{study-rebuild}
+\result{integrity}
+\subsection*{Computational record}
+Scientific calculations run under an exclusive device lock on the external NVIDIA RTX 5000 Ada at PCI 2f:00.0, fingerprint 02fceae24e39. The primary subject uses FP32 and TF32 is disabled. The subject checkpoints load one at a time. Arrays store double-precision probabilities and complement bins. CPU work reads files, renders figures and native Gephi files, and compiles these reports.
+\subsection*{Reconstructing the release}
+The repository build guide identifies the pinned references, externally licensed human norm tables and exact commands. A clean Git archive rebuilds fitted roles, predictions, statistics, vector figures and both PDFs from compact observations, without loading neural weights. The reconstruction receipt gives the byte comparisons and rendered page hashes. The final manifest covers the separately published receipts, sources, scientific tables and numerical data. The original six release manifests remain independently verifiable.
+\smaller{\studyref{https://github.com/mantzaris/persona-associations}{Project repository}\quad
+\studyref{https://github.com/mantzaris/persona-associations/commit/f0858875dbc1f3c77c23c5035ba02ada7f334fcc}{Pre-observation registration}.}
+
+\page{Literature}{How the network questions relate to previous research}
+\result{position}
+\subsection*{Reading the comparative record}
+The research plan provides a seven-field comparison for each publication, including its representation, research question, framework, assumptions, findings, limitations and the measured extension here. Each entry links to the primary publication. This report distinguishes established mathematics from what the current experiments add.
+\result{references}
+\end{document}

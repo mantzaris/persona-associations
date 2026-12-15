@@ -1,0 +1,40 @@
+\usepackage[T1]{fontenc}
+\usepackage{CJKutf8}
+\usepackage{newtxtext}
+\usepackage[scale=.95]{sourcesanspro}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,fancyhdr,xcolor,microtype,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{223B46}
+\definecolor{aqua}{HTML}{126F7D}
+\definecolor{copper}{HTML}{AD5233}
+\definecolor{quiet}{HTML}{4D666B}
+\color{ink}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.44em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\titleformat{\section}{\sffamily\bfseries\LARGE}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{aqua}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{.3em}
+\titlespacing*{\subsection}{0pt}{.45em}{.03em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Persona Associations}
+\fancyhead[R]{\sffamily\small\Doc}
+\fancyfoot[L]{\sffamily\small\color{quiet}Phase 7\enspace\textbullet\enspace Internal research series}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{aqua}\MakeUppercase{#1}}\par}
+\newcommand{\deck}[1]{{\large #1}\par}
+\newcommand{\captext}[1]{{\small\sffamily\color{quiet}#1}\par}
+\newcommand{\plate}[2]{\begin{center}\includegraphics[width=.99\linewidth,height=#2\textheight,keepaspectratio]{../../figures/phase7/#1.pdf}\end{center}}
+\newcommand{\result}[1]{\input{generated/#1.tex}\par}
+\newcommand{\studyref}[2]{\href{#1}{\textcolor{aqua}{#2}}}
+\newcounter{pseven}
+\newcommand{\page}[2]{\clearpage\refstepcounter{pseven}\pdfbookmark[1]{#2}{p7-section-\arabic{pseven}}\tagline{#1}\section*{#2}}
+\newcommand{\goto}[2]{\hyperref[#1]{\textcolor{aqua}{#2, p.~\pageref*{#1}}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\smaller}[1]{{\small #1}\par}
+\setlist[itemize]{leftmargin=1.3em,itemsep=.13em,topsep=.14em}
+\pdftrailerid{}

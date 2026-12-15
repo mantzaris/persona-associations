@@ -1,0 +1,181 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.67in,includeheadfoot]{geometry}
+\newcommand{\Doc}{Network atlas}
+\input{style}
+\hypersetup{pdftitle={An atlas of directed conceptual populations},pdfauthor={Persona Associations research project}}
+\begin{document}
+\pdfbookmark[0]{Network atlas}{atlas-cover}
+\tagline{Phase 7 \enspace / \enspace Network atlas}
+{\sffamily\bfseries\fontsize{32}{36}\selectfont An atlas of directed\\conceptual populations\par}
+\deck{Following a conversation from measured word probabilities to population interactions and withheld-word predictions.}
+\plate{gephi_qwen_neutral_backbone}{.45}
+\captext{Qwen's neutral reference. Each cue contributes its three strongest nonself outgoing links for this display. Positions are frozen across histories and architectures. Color denotes an eight-group cue role. The dense graphs include all measured self-associations.}
+\result{atlas_summary}
+\smaller{\goto{atlas-guide}{Index and conventions}\quad
+\goto{atlas-center}{Central disjoint-word experiment}\quad
+\goto{atlas-cases}{Conversations and word-level evidence}.}
+
+\page{Reading the atlas}{A guide to the measured objects}\label{atlas-guide}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Plates}&\textbf{What can be read from them}\\\midrule
+A \quad \goto{atlas-raw}{Raw networks}&Complete directed square and fixed neutral display edges. Colors can indicate either cue or response roles.\\
+B \quad \goto{atlas-sparse}{Effective sparsity}&Named probability, measured coverage, and the concentration of perturbation energy.\\
+C \quad \goto{atlas-pop}{Population fits}&Raw, reordered, fitted and residual matrices, both role dictionaries and their hierarchical refinements.\\
+D \quad \goto{atlas-change}{Context changes}&Two reordered histories, their sign agreement, explicit changes in roles, fitted propensities, and remaining edge terms.\\
+E \quad \goto{atlas-compress}{Compression}&Accuracy, reconstruction, lower bounds, and matched-cost conventional methods.\\
+F \quad \goto{atlas-center}{Withheld words}&Observed and withheld tiles, the contribution of a concrete source edge and examples with both signs.\\
+G \quad \goto{atlas-transfer}{Cross-model transfer}&Role overlaps and distinctions among direct, neutral-aligned and supervised transfer.\\
+H \quad \goto{atlas-lags}{Temporal panels}&The same archived families and fixed coordinates through eight irregular lags.\\
+I \quad \goto{atlas-cases}{Word-level examples}&The prospectively assigned example, ordinary and selected extreme families, and previously selected N133.\\\bottomrule
+\end{tabularx}
+\subsection*{Arrow direction, units and labels}
+An arrow points from the queried cue to the named response. A weight is the model-native probability of that entire terminated word, including the registered spelling alternatives. A signed change of 0.01 is one absolute probability point. A signed square-root change has a different unit. Matrix rows are cues and columns are responses. The scientific files retain all entries with self-loops, numeric zeroes and signs intact. An unnamed response belongs to the complement outside the displayed square.
+\subsection*{Which comparisons share a scale?}
+Visible native network panels use one frame, node positions and weight-to-width transform per type of displayed quantity. The neutral three-edge-per-cue selection is fixed before any evaluated history. Signed and absolute plots label their own scales. Role labels start at one in printed examples and at zero in the machine-readable files.
+
+\page{A \enspace / \enspace Raw networks}{Qwen in the common coordinate system}\label{atlas-raw}
+\plate{gephi_qwen_neutral}{.42}
+\captext{Complete neutral reference with all 4,096 directed weights. The 64 self-loops preserve the model's measured tendency to return the cue. Line width uses a square-root display transform and edge opacity is fixed.}
+\plate{gephi_qwen_neutral_incoming_roles}{.34}
+\captext{Identical graph, positions and scale, now colored by each word's independent response role. A word can play a different role when generated as an answer.}
+
+\page{A \enspace / \enspace Raw networks}{Phi in the common coordinate system}
+\plate{gephi_phi_neutral}{.42}
+\captext{Complete Phi neutral reference, colored by independently fitted cue roles. Color numbers are local to a model and role fit.}
+\plate{gephi_phi_neutral_incoming_roles}{.34}
+\captext{All weights as above, now colored by independently learned response role. The separately released Gephi file exposes both assignments at every node, along with its strengths, coordinates and self-probability.}
+
+\page{A \enspace / \enspace Readable neutral routes}{Strongest measured destinations at each cue}
+\plate{gephi_qwen_neutral_backbone}{.36}
+\captext{Qwen. Exactly three nonself responses per cue enter this independently specified display. The full conditional concentrations include the self response.}
+\plate{gephi_phi_neutral_backbone}{.36}
+\captext{Phi. Common word coordinates permit direct comparison even when the learned populations or most probable neighbors differ. Arrowheads give direction.}
+
+\page{B \enspace / \enspace Effective sparsity}{Where the probability and change energy reside}\label{atlas-sparse}
+\plate{B_concentration}{.37}
+\result{structure}
+\plate{B_probabilities_coverage}{.32}
+\captext{A single prominent named response can coexist with low named probability coverage. The right scatter plots all 64 cues in each model.}
+
+\page{B \enspace / \enspace Perturbations}{Large shifts, repeated shifts and reversals}
+\plate{B_rewrite_energy}{.38}
+\result{energy}
+\captext{Here a positive product is a sign shared across rewrites, and a negative product is a reversal. The numerical mask uses an independently packed archived repeat. Counts are computed within each family and then averaged. Scientific conclusions use the dense recorded support.}
+
+\page{C \enspace / \enspace Statistical populations}{How population count changes reconstruction}\label{atlas-pop}
+\plate{C_population_fit}{.36}
+\plate{C_role_stability}{.34}
+\captext{Above, history-validation squared Hellinger loss conditional on named mass. Below, the six pairwise adjusted Rand values among four neutral fits at each count. The reference histories are repeated prompts. They supply descriptive stability comparisons.}
+
+\page{C \enspace / \enspace Qwen}{Measured, reordered, reconstructed and residual edges}
+\plate{C_matrix_qwen}{.68}
+\captext{The first matrix preserves word order. The remaining panels use independent source and response orderings from the hard eight-population co-block model. Thin rules mark group boundaries. A centered signed scale shows where measured absolute weight exceeds or falls below reconstructed probability.}
+
+\page{C \enspace / \enspace Phi}{Measured, reordered, reconstructed and residual edges}
+\plate{C_matrix_phi}{.68}
+\captext{The same units and scales apply as on the preceding page. Destination propensity corrects the uneven popularity of response words inside a group. Every row of the fitted absolute square sums to its observed named mass.}
+
+\page{C \enspace / \enspace Structural roles}{Directed interactions labeled by representative words}
+\plate{C_block_laws_qwen}{.34}
+\captext{Qwen. The left panel gives the neutral conditional interaction probability. The right gives a signed square-root order-change coefficient for U004. A representative word labels each row and column.}
+\plate{C_block_laws_phi}{.34}
+\captext{Phi. Role definitions and representative words are local to the checkpoint. The separate 16-node Gephi export represents each of the eight cue roles and eight response roles as distinct nodes joined by 64 directed interactions.}
+
+\result{role_dictionary}
+
+\page{C \enspace / \enspace Nested populations}{Successive refinement of a directed partition}
+\plate{C_hierarchy_qwen}{.32}
+\captext{Qwen. Each connection carries the actual number of words shared by a parent group and a child group. Vertical role numbers are arbitrary at a single resolution.}
+\plate{C_hierarchy_phi}{.32}
+\captext{Phi. The hierarchy merges directed groups to minimize conditional information loss. A path shows membership in this particular fitted hierarchy.}
+
+\page{C \enspace / \enspace External reference}{Semantics, network position and human association norms}
+\plate{C_semantics_roles}{.32}
+\plate{C_human_norms}{.32}
+\result{human_short}
+\captext{The EAT spans are randomized-label ranges. SWOW spans resample overlapping word ranks. The human vocabulary and model response distributions have different sampling and measurement mechanisms.}
+
+\page{D \enspace / \enspace Changed histories}{Qwen after the same exchanges in two orders}\label{atlas-change}
+\plate{gephi_qwen_w1_AB}{.34}
+\captext{U004, first wording in AB order. Colors and positions are the neutral cue roles. All 4,096 probabilities are preserved.}
+\plate{gephi_qwen_w1_BA}{.34}
+\captext{U004, same wording in BA order. The middle four topical exchanges move, while bookends, neutral suffix and factual answer remain matched.}
+
+\page{D \enspace / \enspace Changed histories}{Phi after the same exchanges in two orders}
+\plate{gephi_phi_w1_AB}{.34}
+\captext{U004, first wording in AB order.}
+\plate{gephi_phi_w1_BA}{.34}
+\captext{U004, first wording in BA order. Subtle changes are easier to measure in the signed and difference panels that follow.}
+
+\page{D \enspace / \enspace Signed network change}{Which directed changes agree across both wordings?}
+\plate{gephi_qwen_signed_backbone}{.34}
+\captext{Qwen, assigned family U004. Teal edges increase from BA to AB in both rewrites, and copper edges decrease in both. Gray edges have zero reproducible change under the two-wording sign rule.}
+\plate{gephi_phi_signed_backbone}{.34}
+\captext{Phi, same family and fixed word coordinates. Each cue displays its three strongest nonself neutral targets. Width follows the geometric mean magnitude of agreeing absolute-probability changes. All 4,096 scientific edges per model are available in the full directed export.}
+
+\page{D \enspace / \enspace Signed network change}{Increases, decreases and reproducible changes}
+\plate{D_reorganization_qwen}{.67}
+\captext{Qwen. Top row uses the same absolute scale. Bottom row uses the same signed scale. A cell in the bottom-right panel has the sign of both probability changes and their geometric mean magnitude. Opposite signs receive zero in that descriptive visualization.}
+
+\page{D \enspace / \enspace Signed network change}{Where the two Phi rewrites agree}
+\plate{D_reorganization_phi}{.67}
+\captext{Phi. Both wordings and both orders are available as complete matrices. The separately archived GEXF includes the continuous signed magnitude and the underlying absolute reference field.}
+
+\page{D \enspace / \enspace Attribution}{Changing memberships and changing interactions}
+\plate{D_change_models_fresh}{.34}
+\plate{D_decomposition_fresh}{.34}
+\result{switches}
+\captext{Five factors and an explicit edge term conserve absolute change. Cross-wording comparison is necessary to interpret any individually fitted role movement.}
+
+\page{E \enspace / \enspace Compression}{What survives at 64 interaction coordinates?}\label{atlas-compress}
+\plate{E_compression_same_fresh}{.36}
+\result{compress}
+\captext{Same-cue matching uses independent wordings of the same four measured histories for every representation. The dense point of reference retains all 4,096 square-root coordinates.}
+
+\page{E \enspace / \enspace Compression}{Shared responses and calibrated information}
+\plate{E_compression_disjoint_cues_fresh}{.34}
+\captext{The cue rows change between observation and target. All response names are shared. This analysis follows the Phase 6 boundary.}
+\plate{E_information_fresh}{.34}
+\captext{The order-label lower bound uses a separately trained decoder. Dynamic storage, shared bases, cue probes and actual acquisition time are distinct costs.}
+
+\page{F \enspace / \enspace Endpoint-disjoint prediction}{Qwen transfers a forecast to different words}\label{atlas-center}
+\plate{F_disjoint_example_qwen}{.51}
+\plate{F_population_path_qwen}{.24}
+\captext{U004 was fixed before evaluation. The two named source and target dyads illustrate local agreement and reversal in the first partition and wording orientation. Every displayed source contribution uses the frozen linear operator. The family decision averages 16 views.}
+
+\page{F \enspace / \enspace Endpoint-disjoint prediction}{Phi transfers a forecast to different words}
+\plate{F_disjoint_example_phi}{.51}
+\plate{F_population_path_phi}{.24}
+\captext{The observer sees only the left word set and independent neutral data. The evaluator supplies the right-hand measured values after prediction. Square-root units apply to predicted and measured changes, while AB and BA source labels give absolute probabilities.}
+
+\page{F \enspace / \enspace Primary and sensitivity results}{Separating order recovery from population advantage}
+\plate{F_prospective_outcomes}{.34}
+\plate{F_residual_controls}{.34}
+\result{atlas_summary}
+\captext{The zero-output convention awards half credit when no directional prediction is available. Each held family enters each reported aggregate once.}
+
+\page{G \enspace / \enspace Cross-architecture transfer}{Shared words and different role partitions}\label{atlas-transfer}
+\plate{G_role_overlap}{.30}
+\plate{G_transfer_fresh}{.34}
+\captext{The upper matrices count common words in the two hard eight-role partitions. The lower panels compare transfer on jointly eligible families. Color coding distinguishes direct, neutral-aligned and paired-development forecasts.}
+
+\page{H \enspace / \enspace Temporal dynamics}{Fixed positions from lag zero through 64}\label{atlas-lags}
+\plate{H_lag_networks_qwen}{.34}
+\captext{Qwen. Archived N032. Teal arrows show positive AB-minus-BA square-root change, and copper arrows show negative change on the fixed neutral display edges.}
+\plate{H_lag_networks_phi}{.34}
+\captext{Phi. Word positions and the sign palette remain fixed. The eight-lag cohort is exploratory.}
+
+\page{H \enspace / \enspace Temporal dynamics}{Population and edge persistence}
+\plate{H_temporal_persistence}{.34}
+\plate{H_interaction_trajectories}{.34}
+\captext{Above, all complete families. Below, four fixed source and destination population pairs from the first archived temporal family and first wording. Individual trajectories illustrate the irregular spacing and variability.}
+
+\page{I \enspace / \enspace Case guide}{Conversations behind the numbers}\label{atlas-cases}
+\result{case_index}
+\captext{U004 was assigned as the example at registration. Positive, middle and reversed families were selected after observing scores and describe the range. N133 was selected in the preceding phase for a population-over-edge contrast. Its current replay is exploratory. Detailed records include both full rewrites, exact order schedules, the neutral suffix, factual ending and all edge probabilities.}
+\result{case_pages}
+
+\page{Exports}{Using the full networks and numerical tables}
+\result{atlas_exports}
+\smaller{The extraction script derives node attributes, edge tables and the fixed-layout GEXF files directly from recorded laws. The native toolkit imports every listed graph and reads each weight, sign, direction, self-loop and role attribute back from its graph model. Each scientific vector plate has a PDF and an SVG. The atlas is a view onto the accompanying records.}
+\end{document}
