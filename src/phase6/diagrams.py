@@ -300,8 +300,8 @@ def path_panel(ax, record, title, good):
                 xy[j],
                 arrowstyle="-|>",
                 mutation_scale=12,
-                shrinkA=14,
-                shrinkB=16,
+                shrinkA=8 + 2 * len(names[i]),
+                shrinkB=10 + 3 * len(names[j]),
                 lw=1.8,
                 color=color,
                 zorder=1,
@@ -357,7 +357,7 @@ def path_panel(ax, record, title, good):
     ax.set_title(title, loc="left", color=TEAL if good else RUST, fontweight="bold", pad=6)
 
 
-def predict_case(m, c):
+def predict_case(m, c, xlim):
     f = plt.figure(figsize=(12.4, 5.9), layout="constrained")
     grid = f.add_gridspec(2, 2, width_ratios=(1.0, 1.02), hspace=0.14, wspace=0.11)
     for row, (kind, title) in enumerate(
@@ -386,12 +386,12 @@ def predict_case(m, c):
         [v["actual"] for v in rows], y, color=RUST, marker="o", s=38, label="measured", zorder=3
     )
     a.set_yticks(y, [v["cue"] + " → " + v["response"] for v in rows], fontsize=9)
-    a.set_ylim(6.15, -0.55)
+    a.set(xlim=xlim, ylim=(6.15, -0.95))
     a.legend(
-        frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.985), ncol=2, handletextpad=0.3
+        frameon=False, loc="upper center", bbox_to_anchor=(0.5, 0.992), ncol=2, handletextpad=0.3
     )
     a.set_xlabel("Signed square-root probability change, AB − BA")
-    story(a, "Six withheld edges in the same conversation")
+    story(a, f"{SUBJECT[m]} · six withheld edges in {c['family']}")
     save(f, "prediction_" + m)
 
 
@@ -619,10 +619,21 @@ def run(args, device):
         float(no_self(block_mean(d["neutral"], d["communities"])).max()) for d in panels.values()
     )
     change_limit = max(float(no_self(d["difference"].abs().mean(0)).max()) for d in panels.values())
+    values = tensor(
+        [
+            edge[key]
+            for selections in cases.values()
+            for edge in selections[0]["predictions"]
+            for key in ("predicted", "actual")
+        ]
+    )
+    low, high = torch.aminmax(values)
+    pad = (high - low).clamp_min(1e-6) * 0.06
+    prediction_range = (float(low - pad), float(high + pad))
     external_responses(panels, words)
     for m, d in panels.items():
         fingerprint(m, d, words, change_limit)
         matrices(m, d, words, amp, vmax, block_limit)
-        predict_case(m, cases[m][0])
+        predict_case(m, cases[m][0], prediction_range)
         for case in (cases[m][0], cases[m][2]):
             ego(m, case, case["role"])

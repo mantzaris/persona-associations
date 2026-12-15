@@ -410,10 +410,9 @@ def populate(d):
     for m in MODELS:
         ctl = ctrl[m]["controls"]
         f = ctl["text"]
-        q = ctl["within"]
         mat = ctl["material"]["phi"]
         text_stuff += para(
-            f"{SHORT[m]} retained {mean(f['distant_remaining'], 1)} nonliteral, distant cues on average. Excluding Phi-judged related cues among the four screened probes gave {pct(mat['qualified_relation']['exclude_judged_related'])}. The matched within-topic order contrast scored {pct(q['graph'])} on {q['eligible']}/{q['n']} families. A response-only perturbation gave {pct(ctl['marginals']['response_only'])}."
+            f"{SHORT[m]} retained {mean(f['distant_remaining'], 1)} nonliteral, distant cues on average. Excluding Phi-judged related cues among the four screened probes gave {pct(mat['qualified_relation']['exclude_judged_related'])}. Subtracting the text model's fitted change from both wordings gave {pct(f['residual_recovery'])} recovery. A response-popularity-only perturbation gave {pct(ctl['marginals']['response_only'])}."
         )
     emit(
         "text_controls",
