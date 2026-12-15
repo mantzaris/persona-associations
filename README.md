@@ -2,6 +2,17 @@
 
 This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. Phase 1 used Qwen2.5-7B-Instruct as its primary model and Qwen2.5-1.5B-Instruct for the locked replication. Phase 2 introduced controlled rosters and visible-history forecasts. Phase 3 tests organically elicited vocabularies, implicit decision priorities and longer histories on three architectures. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
+## Phase 6
+
+Phase 6 measured a directed 64-concept association network and 16 additional response-only words in 160 new topic families per model. A labeled wording supplied changes on 32 cues. A frozen observer used those changes to distinguish AB from BA on 32 different cues in an independent rewrite. Each family contributed one decision. Four neutral histories supplied the reference for each checkpoint. [Research plan](plan/Phase_6_Research_Plan.md) · [Network theory](plan/Phase_6_Network_Theory.md) · [Prospective protocol](plan/Phase_6_Protocol.md) · [368-input registration](https://github.com/mantzaris/persona-associations/commit/1a6bb459c64fc6cdf957fce61b47a36433b123bc)
+
+| Model | Graph recovery, 95% family interval | Non-network | Strength-matched null | Holm p, above chance | Holm p, superior to both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-7B-Instruct | 101/158, 63.9% [56.3, 71.5] | 62.7% | 62.7% | 0.000870 | 0.754 |
+| Phi-4-mini-instruct | 103/148, 69.6% [62.2, 77.0] | 68.2% | 67.6% | 0.00000419 | 0.754 |
+
+Both checkpoints recovered order above chance after exact factual matching and Holm correction. The genuine graph improved accuracy by 1.3 percentage points over each Qwen control and by 1.4 and 2.0 points over the Phi controls. Every paired interval included zero, and each observed gain fell below the registered three-point threshold. These findings establish transferable order information on the measured words. The data leave a smaller or imprecisely estimated benefit of genuine connectivity unresolved. [Primary results](results/ada_associations_v6/primary.json) · [Independent test replay](results/ada_associations_v6/independent_audit.json)
+
 ## Phase 5
 
 Phase 5 tests whether the order of earlier conversational turns can be identified from subsequent association probabilities after independent rewriting and an identical factual ending. A separate test asks whether four-condition distance geometry is more reproducible within its own topic family than in other families with the same schedule. The prospective release fixed 160 new evaluation families, the two FP32 primary checkpoints, two hypotheses per checkpoint, and a 279-input hash register before any evaluation response. [Research plan](plan/Phase_5_Research_Plan.md) · [Measurement theory](plan/Phase_5_Measurement_Theory.md) · [Statistical protocol](plan/Phase_5_Protocol.md) · [Prospective registration](https://github.com/mantzaris/persona-associations/commit/c7513f5f121dada7a4eb81ceecbfb8106d764411)

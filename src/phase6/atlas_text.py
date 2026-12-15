@@ -2,6 +2,7 @@
 
 from .print_support import *
 from .common import INSTRUMENT
+from persona_associations.io import read_rows
 from phase4.design import NEUTRAL
 
 
@@ -98,7 +99,7 @@ def atlas(d):
             "B / Signed changes",
             name + " changes that repeat or reverse",
             "signed_" + m,
-            "The map ranks the 62 strongest nonself differences by mean absolute probability change across writers and adds stable neutral links above 0.10 when both absolute changes are below 0.002. Teal and orange denote shared increases and decreases, purple a reversal, gray a stable strong link. Bars rank signed products of square-root changes per cue. These are two distinct quantities.",
+            "The map ranks the 62 strongest nonself differences by mean absolute probability change across writers and adds stable neutral links above 0.10 when both absolute changes are below 0.002. Teal and orange denote shared increases and decreases, purple a reversal, gray a stable strong link. Line width uses a common square-root scale for change magnitude across the models. Bars rank signed products of square-root changes per cue.",
         )
         plates += add(
             "B / Named square",
@@ -106,11 +107,15 @@ def atlas(d):
             "square_" + m,
             "Rows identify cues and columns identify responses. Both signed panels show AB minus BA in absolute probability units. Within a figure the cue and response orders are identical, grouped by the model's neutral partition. Change maps have a shared limit across models based on the larger 99th percentile of absolute changes. Larger changes saturate. Numerical analyses retain every cell including the diagonal.",
         )
+        node_rows = read_rows(OUT / "tables" / (m + "_nodes.csv"))
+        members = {}
+        for node in node_rows:
+            members.setdefault(int(node["community"]) + 1, []).append(node["concept"])
         plates += add(
             "C / Mesoscopic changes",
             name + " community-to-community flow",
             "community_" + m,
-            "Directed lines show the two largest off-diagonal mean edge weights per source community. The matrices also retain diagonal blocks. Changes are the mean signed probability change per possible pair in each ordered block, in percentage points. Both models share the absolute color limit.",
+            "Each community points to its two strongest other communities by neutral mean edge probability. Arrow width grows with the square root of this mean on one scale for both models. Beside each community number is the member with the highest neutral incoming strength excluding self-links. The two matrices show mean signed change per possible directed pair in percentage points, including within-community pairs. Both use the same color limits across models.",
             table(
                 ["Mean absolute edge change", "Within communities", "Between communities"],
                 [
@@ -120,6 +125,11 @@ def atlas(d):
                         num(loc["communities"]["between_absolute"]["mean"], 4),
                     ]
                 ],
+            )
+            + table(
+                ["Community", "Concepts in the neutral partition"],
+                [[f"C{index}", ", ".join(words)] for index, words in sorted(members.items())],
+                "lY",
             ),
         )
         plates += add(
@@ -139,7 +149,7 @@ def atlas(d):
             "D / Predicting hidden changes",
             name + " predicts a different cue",
             "prediction_" + m,
-            "N032 and the first fixed partition were chosen prospectively. Within this example, the displayed triple is selected by absolute contribution, and plotted target cells are selected for high agreement and reversal. A printed weight is the model's fitted transport operator, which can pool paths. The raw neutral association for the two cue nodes is "
+            "N032 and the first fixed partition were chosen prospectively. Within this example, the displayed triple is selected by absolute contribution, and plotted target cells are selected for high agreement and reversal. The fitted cue weight and raw neutral cue-to-cue edge are printed separately. The forecast combines all observed cues. The raw neutral probability for the displayed cue-to-cue edge is "
             + num(t["neutral_edge"], 5)
             + ".",
             panel(
@@ -252,24 +262,44 @@ def atlas(d):
                     if case["role"] == "prospective"
                     else "Selected after observation by the rule in the title."
                 )
-                + f" Graph margin {case['margin'] * 1e6:+.3f} ×10⁻⁶. Cross-wording edge cosine {case['edge_r']:+.3f}, community cosine {case['community_r']:+.3f}."
+                + f" Graph margin {case['margin'] * 1e6:+.6f} ×10⁻⁶. Cross-wording edge cosine {case['edge_r']:+.3f}, community cosine {case['community_r']:+.3f}."
             )
             casepages += table(
-                ["Withheld edge", "Predicted Δ√p", "Observed Δ√p", "W2 AB (%)", "W2 BA (%)"],
+                [
+                    "Withheld edge",
+                    "Predicted Δ√p",
+                    "Observed Δ√p",
+                    "W2 AB (%)",
+                    "W2 BA (%)",
+                    "Sign",
+                ],
                 [
                     [
                         p["cue"] + " → " + p["response"],
-                        num(p["predicted"], 4),
-                        num(p["actual"], 4),
+                        num(p["predicted"], 5),
+                        num(p["actual"], 5),
                         num(p["p"][2], 2, 100),
                         num(p["p"][3], 2, 100),
+                        p["kind"].capitalize(),
                     ]
                     for p in case["predictions"]
                 ],
-                "Yrrrr",
+                "Yrrrrl",
             )
             casepages += caption(
                 "Top three agreement and top three reversal contributions in the first fixed partition. The family score additionally includes the other partitions and reciprocal wording direction."
+            )
+            leaders = case["named_leaders"]
+            first, second = leaders["same_leader_per_wording"]
+            casepages += panel(
+                "Leading answers in the measured square",
+                f"The top named response stayed the same across AB and BA for {first}/64 cues in wording 1 "
+                f"and {second}/64 in wording 2. For the cue {leaders['cue']}, the four measured leaders were "
+                + ", ".join(
+                    f"{word} ({100 * value:.2f}%)"
+                    for word, value in zip(leaders["leading_words"], leaders["probabilities"])
+                )
+                + " in W1 AB, W1 BA, W2 AB and W2 BA order. Percentages give the absolute probability of each named word.",
             )
             if case["family"] in seen:
                 casepages += para(

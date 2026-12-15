@@ -343,6 +343,16 @@ def run(args, device):
                     )
                     for k in ix.tolist()
                 ]
+            leading = sh[i].argmax(-1)
+            probe = words.index("key")
+            probe_leaders = leading[..., probe].flatten()
+            probe_values = sh[i, :, :, probe].reshape(4, n).gather(1, probe_leaders[:, None])
+            stability = dict(
+                same_leader_per_wording=(leading[:, 0] == leading[:, 1]).sum(-1).tolist(),
+                cue=words[probe],
+                leading_words=[words[j] for j in probe_leaders.tolist()],
+                probabilities=probe_values.flatten().tolist(),
+            )
             picture_cases.append(
                 dict(
                     **case,
@@ -357,6 +367,7 @@ def run(args, device):
                     triple=triple,
                     predictions=trows,
                     ego=ego,
+                    named_leaders=stability,
                     square_residual=(1 - sh[i].sum(-1)).mean(-1).flatten().tolist(),
                     target_words=[words[k] for k in T.tolist()],
                     observed_words=[words[k] for k in S.tolist()],

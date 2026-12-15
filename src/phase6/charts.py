@@ -11,11 +11,12 @@ def interval(ax, x, row, color, scale=1.0, label=None, vertical=True, mark="o"):
     lo = row["lo"] * scale
     hi = row["hi"] * scale
     if vertical:
-        ax.plot([x, x], [lo, hi], color=color, lw=1.5)
-        ax.scatter(x, center, c=color, marker=mark, s=32, label=label, zorder=3)
+        (line,) = ax.plot([x, x], [lo, hi], color=color, lw=1.5)
+        point = ax.scatter(x, center, c=color, marker=mark, s=32, label=label, zorder=3)
     else:
-        ax.plot([lo, hi], [x, x], color=color, lw=1.6)
-        ax.scatter(center, x, c=color, marker=mark, s=32, label=label, zorder=3)
+        (line,) = ax.plot([lo, hi], [x, x], color=color, lw=1.6)
+        point = ax.scatter(center, x, c=color, marker=mark, s=32, label=label, zorder=3)
+    return line, point
 
 
 def names(key):
@@ -102,7 +103,9 @@ def primary_charts():
                 if k == choice["null"]
                 else GRAY
             )
-            interval(ax, i, v["methods"][k]["accuracy"], col, 100, vertical=False)
+            line, point = interval(ax, i, v["methods"][k]["accuracy"], col, 100, vertical=False)
+            line.set_gid(f"accuracy-{m}-{k}-interval")
+            point.set_gid(f"accuracy-{m}-{k}-point")
         ax.axvline(50, c="#6F7C80", ls="--", lw=0.85)
         ax.set_yticks(range(len(keys)), [names(k) for k in keys], fontsize=8)
         ax.set(
@@ -143,7 +146,9 @@ def primary_charts():
         b = axes[1, j]
         nat = v["populations"]["natural"]
         for i, k in enumerate(("baseline_gain", "null_gain")):
-            interval(b, i, nat[k], (RUST, PURPLE)[i], 100, vertical=False)
+            line, point = interval(b, i, nat[k], (RUST, PURPLE)[i], 100, vertical=False)
+            line.set_gid(f"gain-{m}-{k}-interval")
+            point.set_gid(f"gain-{m}-{k}-point")
         b.set_yticks([0, 1], ["Graph − non-network", "Graph − strength null"])
         b.set_ylim(1.8, -0.8)
         b.axvline(0, lw=0.8, color=INK)
@@ -339,8 +344,12 @@ def temporal_charts():
 
 
 def run(args, device):
+    if args not in ([], ["primary"]):
+        raise ValueError(args)
     init()
     primary_charts()
+    if args == ["primary"]:
+        return
     structural()
     curves()
     temporal_charts()

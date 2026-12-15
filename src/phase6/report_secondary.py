@@ -43,6 +43,7 @@ def populate(d):
                     name,
                     k,
                     ci(r["signed"], 2, 1e6),
+                    mean(x["dimension_adjustment"]["signed_margin_per_dimension"][k], 3, 1e6),
                     pct(r["energy_share"]),
                     pct(r["magnitude_share"]),
                 ]
@@ -245,13 +246,15 @@ def populate(d):
                 "Model",
                 "Component",
                 "Signed margin ×10⁶ [95% CI]",
+                "Per degree ×10⁶",
                 "Energy share",
                 "Absolute-term share",
             ],
             comp,
-            "llYrr",
+            "llYcrr",
         )
         + caption(
+            "The source/destination, ordered-block and remaining edge spaces have 127, 49 and 3,920 dimensions. The final space has 95.7% of all dimensions. The exploratory per-degree column divides the signed total by the numerical rank of its component. "
             "The additive node margin splits exactly into three signed contributions in the same units. "
             + ". ".join(additive)
             + "."

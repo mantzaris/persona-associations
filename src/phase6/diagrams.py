@@ -69,28 +69,46 @@ def story(ax, title):
     ax.set_title(title, loc="left", fontweight="bold", pad=7)
 
 
-def graph(ax, data, words, a, mask, labels, edge_values=None, edge_colors=None, size=13):
+def graph(
+    ax,
+    data,
+    words,
+    a,
+    mask,
+    labels,
+    edge_values=None,
+    edge_colors=None,
+    size=13,
+    scale=1.0,
+    community_view=False,
+):
     xy = data["pos"].tolist()
     groups = data["display_groups"].tolist()
     ix = torch.where(mask)
     ii, jj = ix[0].tolist(), ix[1].tolist()
     intensity = (a[ix] if edge_values is None else edge_values[ix]).abs().clamp_min(0)
-    widths = (
-        (0.2 + 2.0 * intensity.sqrt()).tolist()
-        if edge_values is None
-        else (0.4 + 1.7 * (intensity / intensity.max().clamp_min(1e-20)).sqrt()).tolist()
-    )
+    relative = (intensity / max(scale, 1e-20)).clamp(0, 1).sqrt()
+    if community_view:
+        widths = (0.65 + 2.7 * relative).tolist()
+    elif edge_values is None:
+        widths = (0.28 + 2.1 * relative).tolist()
+    else:
+        widths = (0.45 + 1.85 * relative).tolist()
     for k, (s, t) in enumerate(zip(ii, jj)):
-        color = edge_colors[k] if edge_colors is not None else "#73898C"
-        alpha = 0.77 if edge_colors is not None else min(0.68, 0.10 + 0.42 * min(widths[k], 1.3))
+        color = edge_colors[k] if edge_colors is not None else "#526D78"
+        alpha = (
+            0.80
+            if community_view or edge_colors is not None
+            else min(0.77, 0.24 + 0.37 * widths[k])
+        )
         ax.add_patch(
             FancyArrowPatch(
                 xy[s],
                 xy[t],
                 arrowstyle="-|>",
-                mutation_scale=4.1 + widths[k],
-                shrinkA=2.6,
-                shrinkB=3.2,
+                mutation_scale=(10.0 if community_view else 5.2) + widths[k],
+                shrinkA=5.0 if community_view else 2.6,
+                shrinkB=6.0 if community_view else 3.2,
                 linewidth=widths[k],
                 color=color,
                 alpha=alpha,
@@ -144,7 +162,7 @@ def label_ids(words):
     ]
 
 
-def fingerprint(m, d, words):
+def fingerprint(m, d, words, change_limit):
     f, axes = page(2, 2, 13, 8)
     labels = label_ids(words)
     for r in (0, 1):
@@ -171,7 +189,18 @@ def fingerprint(m, d, words):
     for i in range(len(pal)):
         if max(abs(float(d1[i])), abs(float(d2[i]))) < 0.002:
             pal[i] = GRAY
-    graph(ax[0, 0], d, words, d["neutral"], mask, labels, delta.abs().mean(0), pal, size=23)
+    graph(
+        ax[0, 0],
+        d,
+        words,
+        d["neutral"],
+        mask,
+        labels,
+        delta.abs().mean(0),
+        pal,
+        size=23,
+        scale=change_limit,
+    )
     story(ax[0, 0], "Directed changes across the two wordings")
     a = ax[0, 1]
     sort = prod.abs().flatten().argsort(descending=True)[:9]
@@ -194,7 +223,7 @@ def fingerprint(m, d, words):
     save(f, "signed_" + m)
 
 
-def matrices(m, d, words, amp, vmax):
+def matrices(m, d, words, amp, vmax, block_limit):
     f, axes = page(1, 3, 12.5, 4.1)
     order = d["communities"].argsort(stable=True)
     dd = d["difference"]
@@ -234,14 +263,18 @@ def matrices(m, d, words, amp, vmax):
     cm = net.clone()
     cm.fill_diagonal_(0)
     mask = torch.zeros_like(cm, dtype=torch.bool).scatter_(1, cm.topk(2).indices, True)
+    incoming = no_self(d["neutral"]).sum(0)
+    leaders = [int(incoming.masked_fill(groups != i, -1).argmax()) for i in range(k)]
     graph(
         axes[0, 0],
         {"pos": cpos, "display_groups": torch.arange(k, device=GPU)},
-        [f"C{i + 1}" for i in range(k)],
+        [f"C{i + 1} · {words[leader]}" for i, leader in enumerate(leaders)],
         cm,
         mask,
         list(range(k)),
         size=75,
+        scale=block_limit,
+        community_view=True,
     )
     story(axes[0, 0], "Neutral flow between communities")
     block = d["community_delta"]
@@ -262,7 +295,9 @@ def predict_case(m, c):
     tri = c["triple"]
     xy = [(0.10, 0.33), (0.56, 0.82), (0.89, 0.25)]
     names = [tri["target"], tri["source"], tri["response"]]
+    roles = ["withheld cue", "observed cue", "response word"]
     for i, (x, y) in enumerate(xy):
+        a.text(x, y + (0.10 if i == 1 else -0.115), roles[i], ha="center", fontsize=8, color=INK)
         a.scatter(x, y, s=730, color=[RUST, TEAL, "#708392"][i], edgecolor="white", zorder=3)
         a.text(
             x,
@@ -290,9 +325,17 @@ def predict_case(m, c):
             )
         )
     for x, y, s in [
-        (0.24, 0.72, f"reference weight {tri['weight']:.3f}"),
+        (
+            0.22,
+            0.72,
+            f"fitted cue weight {tri['weight']:.3f}\nneutral edge {100 * tri['neutral_edge']:.2f}%",
+        ),
         (0.84, 0.66, f"observed Δ√p {tri['source_change']:+.3f}"),
-        (0.49, 0.18, f"withheld Δ√p {tri['target_change']:+.3f}"),
+        (
+            0.48,
+            0.11,
+            f"predicted Δ√p {tri['predicted']:+.5f}\nmeasured Δ√p {tri['target_change']:+.5f}",
+        ),
     ]:
         a.text(
             x, y, s, ha="center", fontsize=9, bbox=dict(facecolor="white", edgecolor="none", pad=1)
@@ -536,10 +579,14 @@ def run(args, device):
     vmax = max(
         float(v["community_delta"].abs().max().clamp_min(1e-12)) * 100 for v in panels.values()
     )
+    block_limit = max(
+        float(no_self(block_mean(d["neutral"], d["communities"])).max()) for d in panels.values()
+    )
+    change_limit = max(float(no_self(d["difference"].abs().mean(0)).max()) for d in panels.values())
     external_responses(panels, words)
     for m, d in panels.items():
-        fingerprint(m, d, words)
-        matrices(m, d, words, amp, vmax)
+        fingerprint(m, d, words, change_limit)
+        matrices(m, d, words, amp, vmax, block_limit)
         predict_case(m, cases[m][0])
         for case in (cases[m][0], cases[m][2]):
             ego(m, case, case["role"])

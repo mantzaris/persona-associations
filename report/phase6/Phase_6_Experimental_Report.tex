@@ -70,7 +70,7 @@ With disjoint observed \(S\) and target \(T\), take a frozen operator \(K_{TS}\)
 \]
 Each triple connects an independently known reference weight, a measured change at an observed cue and a withheld change at another cue. A neutral-gain variant divides each source coordinate by \((A_{0,jk}+10^{-4})^{1/4}\) and restores the corresponding target scale after propagation. This multiplies each triple by a known target/source gain ratio. All orders and signs follow the first index as cue.
 \subsection*{Connection to the earlier matching margin}
-The identity operator with coincident source and target sets gives the earlier same-cue inner product. With disjoint sets it has no cross-block links. If all rows of \(K_{TS}\) are equal, extrapolation reduces to one shared destination profile for every target. Positive scaling changes squared error, while a nonzero score's orientation is invariant away from the numerical tie limit.
+The identity operator with coincident source and target sets gives the earlier same-cue inner product. With disjoint sets it has no cross-block links. On raw coordinates, equal rows of \(K_{TS}\) give every target the same predicted destination profile. With neutral gain, the pooled standardized profile is shared, then each target's independent neutral row restores a target-specific amplitude. Qwen's selected uniform comparator uses precisely this construction. Positive scaling changes squared error, while a nonzero score's orientation is invariant away from the numerical tie limit.
 \subsection*{Identifiability and a graph smoother}
 Without restrictions on unobserved rows, arbitrary completions agree on the observations. If the true row signal lies in a known basis \(U\), unique noiseless reconstruction requires and suffices that \(U_S\) have full column rank. A kernel vector constructs two indistinguishable completions. Full rank gives a left inverse. On a symmetric nonnegative reference with Laplacian \(L\), a penalized Dirichlet objective yields \((L_{TT}+\lambda I)^{-1}(-L_{TS})D_S\) by differentiation. A positive ridge stabilizes disconnected components.
 \subsection*{Sensitivity}
@@ -99,27 +99,27 @@ Expansion and Cauchy--Schwarz prove the bound. An unknown completion of two row 
 \page{Primary results}{Extrapolation to different concepts}
 \result{primary_detail}
 \plate{competing_methods}{.45}
-\captext{Points are mean accuracy and bars are 95\% whole-family percentile intervals. Competitors outside the three primary choices use the best validation-selected scale for that method. The zero method always ties. Repeated views of a family contribute to one score.}
+\captext{Points are mean accuracy and bars are 95\% whole-family percentile intervals. Competitors outside the three primary choices use the best validation-selected scale for that method. Repeated views of a family contribute to one score.}
+\smalltext{On Qwen the prespecified nonnegative development fit set the multiplier to zero for the selected semantic-neighbor, response-profile, community and random-neighbor variants. Each credited 158 ties at 50\%. On Phi, semantic neighbors recovered 104/148, response-profile neighbors 105/148, uniform raw averaging 107/148, and the joint lexical/profile control 110/148. These descriptive comparisons help explain why success on withheld cues alone cannot establish a distinctive advantage of genuine connections. The tested competitors were selected on validation.}
 
 \page{Topology controls}{Which links carried the forecast?}
 \result{operator_controls}
 \captext{Each transport rule uses the coordinate system selected on validation. Its two controls use that same rule and coordinate system with their own development-fitted multiplier and numerical floor. Positive paired differences favor the genuine concept positions. Brackets give descriptive 95\% whole-family intervals.}
 \subsection*{Direction, aggregation and topology}
 Forward propagation weights an observed cue by the probability that the target cue names it. Reverse propagation follows the opposite directed association. The two-hop and diffusion operators retain direction through intermediate nodes. Harmonic interpolation symmetrizes the two directions before solving its regularized boundary problem. The within-community observer averages available sources from the same neutral community. The local/global mixture gives equal weight to a forward neighborhood and the global mean. The graph-prior ridge rule shrinks independently fitted cross-wording coefficients toward the genuine forward links using the same penalty as ordinary cross-wording ridge. It also competes with equally supervised uniform, semantic and response-profile priors.
-\smalltext{The H2 decision uses the strongest separately selected null and strongest non-network comparator. These additional matched comparisons distinguish changes associated with a particular transport rule, including effects lost when concept names are permuted.}
+\smalltext{For Qwen's selected harmonic rule, permuting concept labels cost 13.9 percentage points of recovery [6.3, 20.9], while randomizing weights subject to the original strengths cost 1.9 points [-4.4, 8.2]. A label permutation also moves the strengths attached to each named concept. For Phi's graph-prior rule, both point differences were 2.0 points and their intervals included zero. H2 compares against the independently selected strongest strength-null and non-network observers.}
 
 \page{Primary results}{Magnitude, orientation and uncertainty}
-\plate{family_distributions}{.47}
+\plate{family_distributions}{.36}
 \result{magnitude}
 \result{independent}
 \smalltext{The raw direction statistic weights all named cells equally. The additional measurement-resolution diagnostic on page~\pageref{p6edgeprecision} repeats this comparison for changes that exceed an empirically measured packing difference.}
-\captext{A very small positive margin changes the orientation decision only when it exceeds the independently set tolerance. Recovery and squared error need not favor the same observer.}
 
 \page{Structure}{How much of the rewrite signal is shared?}
 \plate{decomposition_roles}{.31}
 \result{decomposition}
 \result{communities}
-\captext{The remaining edge term is an orthogonal contrast after removing node and community effects. The rewrite-agreement comparison uses a cosine of the full absolute-probability change matrix. Genuine, shuffled and strength-stratified groups use the same family observations.}
+\captext{For \(n\) concepts and \(k\) nonempty communities on the full square, source/destination indicators span \(2n-1\) dimensions. Of \(k^2\) block parameters, \(2k-1\) can already be represented by additive source- and destination-community effects. This leaves \((k-1)^2\) new block dimensions. Singular-value ranks verify the counts. Large total agreement in the residual can coexist with comparable per-degree contributions elsewhere. The rewrite-agreement comparison uses a cosine of the full absolute-probability change matrix. Genuine, shuffled and strength-stratified groups use the same family observations.}
 
 \page{Network organization}{Paths, communities and probability concentration}
 For directed nonself weights \(a_{ij}\), out-strength is \(\sum_{j\ne i}a_{ij}\) and in-strength is \(\sum_{j\ne i}a_{ji}\). PageRank uses the row-normalized nonself matrix with damping 0.85. Row entropy and concentration include the missing mass once. For a genuine association \(0<a_{ij}\le 1\), lengths \(\ell_{ij}=-\log a_{ij}\) turn the product of edge weights along a path into an additive cost. Minimum cost selects the largest product. An absent link has infinite length. These products define a path statistic on the external graph. A model would need an additional transition assumption to generate those same path probabilities in conversation.

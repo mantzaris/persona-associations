@@ -106,6 +106,15 @@ def check_cases(model, cases, ref, vocab):
     rows = 0
     for case in cases:
         p = load_arrays(OUT / "core" / model / (case["family"] + ".npz"))["p"][..., : len(vocab)]
+        top_p, top_word = p.max(-1)
+        leaders = case["named_leaders"]
+        assert leaders["cue"] == "key"
+        j = idx[leaders["cue"]]
+        assert leaders["leading_words"] == [vocab[k] for k in top_word[:, j].tolist()]
+        assert torch.equal(tensor(leaders["probabilities"]), top_p[:, j])
+        assert leaders["same_leader_per_wording"] == [
+            int((top_word[lo] == top_word[lo + 1]).sum()) for lo in (0, 2)
+        ]
         q = p.sqrt()
         dx, dy = q[0] - q[1], q[2] - q[3]
         forecast = (
@@ -147,7 +156,10 @@ def check_cases(model, cases, ref, vocab):
     largest = float(torch.stack(errors).max())
     assert largest < 2e-13, (model, largest)
     return dict(
-        case_selections=len(cases), printed_edge_rows=rows, max_case_coordinate_error=largest
+        case_selections=len(cases),
+        printed_edge_rows=rows,
+        verified_key_leaders=4 * len(cases),
+        max_case_coordinate_error=largest,
     )
 
 

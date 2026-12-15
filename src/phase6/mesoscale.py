@@ -4,6 +4,7 @@ from .graph import *
 from .network_stats import roles, correlation, cosine_rows, block_mean, flow
 from .robustness import reduced
 from .statistics import estimate
+from .theory import parts_complete
 
 
 def participation(a, groups):
@@ -34,6 +35,36 @@ def flow_change(p, g):
             ("fraction_of_named_source_flow", relative),
         )
     }
+
+
+def dimension_adjustment(delta, groups):
+    """Compare total agreement with agreement per degree of freedom on the complete square."""
+    n = len(groups)
+    k = int(groups.max()) + 1
+    node = torch.arange(n, device=GPU)
+    source, destination = torch.cartesian_prod(node, node).T
+    design = torch.cat(
+        [torch.nn.functional.one_hot(x, n) for x in (source, destination)], 1
+    ).double()
+    blocks = torch.nn.functional.one_hot(groups[source] * k + groups[destination], k**2).double()
+    rank_node = int(torch.linalg.matrix_rank(design))
+    rank_both = int(torch.linalg.matrix_rank(torch.cat((design, blocks), 1)))
+    ranks = dict(node=rank_node, community=rank_both - rank_node, edge=n * n - rank_both)
+    assert ranks["node"] == 2 * n - 1 and ranks["community"] == (k - 1) ** 2
+    scores = {}
+    for (name, rank), component in zip(ranks.items(), parts_complete(delta, groups)):
+        if rank:
+            scores[name] = (component[:, 0] * component[:, 1]).sum((-2, -1)) / (n * rank)
+    return dict(
+        ranks=ranks,
+        signed_margin_per_dimension={name: estimate(score) for name, score in scores.items()},
+        edge_minus_other_per_dimension={
+            name: estimate(scores["edge"] - scores[name])
+            for name in ("node", "community")
+            if name in scores and "edge" in scores
+        },
+        scope="Exploratory dimension adjustment on the equally weighted full square including self-loops. Resampling is over families.",
+    )
 
 
 def analyze(m):
@@ -100,6 +131,7 @@ def analyze(m):
         peripheral_perturbation=estimate(delta[:, :, periph].abs().mean((1, 2, 3))),
     )
     D = p[:, :, 0].sqrt() - p[:, :, 1].sqrt()
+    result["dimension_adjustment"] = dimension_adjustment(D, groups)
     key = fit["choices"]["graph"]
     mode = key.split(".")[1]
     eps = fit["floors"][key]

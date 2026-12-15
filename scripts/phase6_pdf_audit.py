@@ -10,6 +10,7 @@ import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
+from phase6_vector_audit import verify as verify_primary_vectors
 
 root = Path(__file__).resolve().parents[1]
 release = root / "results/ada_associations_v6"
@@ -136,6 +137,7 @@ assert len(references) == len(set(references)) and all(url in urls for url in re
 atlas = texts["Phase_6_Network_Atlas"]
 assert all(s in atlas.lower() for s in ("banana", "memory", "river", "chef", "piano", "gephi"))
 case_count = 0
+leader_count = 0
 cases = json.loads((release / "networks/cases.json").read_text())
 for m, selections in cases.items():
     subject = {"qwen": "Qwen", "phi": "Phi"}[m]
@@ -146,13 +148,21 @@ for m, selections in cases.items():
             if entry["family"] in page and subject in page and "W2 AB" in page
         ]
         assert candidates, (m, entry["family"])
+        leaders = entry["named_leaders"]
+        printed = ", ".join(
+            f"{word} ({100 * value:.2f}%)"
+            for word, value in zip(leaders["leading_words"], leaders["probabilities"])
+        )
+        assert any(printed in page for page in candidates), (m, entry["family"], printed)
+        leader_count += len(leaders["leading_words"])
         for edge in entry["predictions"]:
             numbers = " ".join(
                 (
-                    f"{edge['predicted']:.4f}",
-                    f"{edge['actual']:.4f}",
+                    f"{edge['predicted']:.5f}",
+                    f"{edge['actual']:.5f}",
                     f"{100 * edge['p'][2]:.2f}",
                     f"{100 * edge['p'][3]:.2f}",
+                    edge["kind"].capitalize(),
                 )
             )
             matches = [
@@ -184,7 +194,9 @@ receipt = dict(
     vector_pairs=figures,
     checked_original_publication_links=len(references),
     verified_printed_hypotheses=4,
+    primary_vector_coordinates=verify_primary_vectors(root, main),
     verified_printed_edge_rows=case_count,
+    verified_printed_leading_words=leader_count,
     procedure="Rendered each PDF page at 118 dpi and every figure at 108 dpi. Verified word bounds, numeric primary values, section headings, matched SVG/PDF pairs and native files.",
 )
 (qa / "render_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

@@ -206,7 +206,7 @@ def primary(d):
         h2 = nat["h2"]
         decisions = ["Supported" if h["supported"] else "Unsupported" for h in (h1, h2)]
         heads.append([SHORT[m], nat["n"], effect(nat["graph"]), decisions[0], decisions[1]])
-        for k, method in v["choices"].items():
+        for k, method in [*v["choices"].items(), ("zero", "zero.raw")]:
             item = v["methods"][method]
             err.append(
                 [
@@ -214,8 +214,8 @@ def primary(d):
                     k,
                     mean(item["mse"], 3, 1e6),
                     mean(item["margin"], 3, 1e6),
-                    mean(item["cosine"]),
-                    pct(item["direction"]),
+                    mean(item["cosine"]) if k != "zero" else "—",
+                    pct(item["direction"]) if k != "zero" else "—",
                 ]
             )
         for candidate, controls in v["matched_graphs"].items():
@@ -262,7 +262,15 @@ def primary(d):
             "Each reference graph was built from independently measured neutral histories. We hid half the cue nodes and used observed changes in a different wording to predict the missing rows. The unit of inference was a new conversation topic family."
         )
         + para(" ".join(summary))
-        + panel("Incremental contribution", conclusion),
+        + panel("Incremental contribution", conclusion)
+        + para(
+            "The direction of an individual withheld edge change was predicted correctly on "
+            + " and ".join(
+                SHORT[m] + " " + pct(main[m]["methods"][main[m]["choices"]["graph"]]["direction"])
+                for m in MODELS
+            )
+            + " of coordinates. Many weak forecasts can support the aggregate order decision."
+        ),
     )
     emit(
         "decisions",
@@ -305,26 +313,22 @@ def primary(d):
         "magnitude",
         table(["Model", "Observer", "MSE ×10⁶", "Margin ×10⁶", "Cosine", "Direction correct"], err)
         + para(
-            "Direction correct is coordinate sign agreement. It includes cells with zero predicted changes under the declared sign convention. A sign orientation over the full withheld square answers a different decision question."
+            "Direction correct requires a matching coordinate sign. The zero forecast supplies a squared-error reference and makes no directional prediction. Qwen's fitted graph modestly lowered error relative to zero change. On Phi the graph often recovered orientation while producing larger squared error than a zero forecast."
         ),
     )
     txt = ""
     for m in MODELS:
-        v = main[m]["populations"]
-        n = v["natural"]
-        s = v["supplied"]
-        errs = aud["models"][m]["max_margin_error"]
-        c = n["accuracy_counts"]
+        natural, supplied = (main[m]["populations"][k] for k in ("natural", "supplied"))
+        counts = natural["accuracy_counts"]
+        loo = natural["graph"]["loo"]
+        errors = aud["models"][m]["max_margin_error"]
+        gain = natural["paired_other_metrics"]["baseline"]["mse"]
         txt += para(
-            f"{SHORT[m]} had {c['correct']} correct, {c['reversed']} reversed and {c['tie']} tied. Supplied-anchor accuracy was {pct(s['graph'])} on all {s['n']}. Independently expanded scores agreed within {max(errs.values()):.2g}."
-        )
-    for m in MODELS:
-        gains = main[m]["populations"]["natural"]["paired_other_metrics"]
-        nat = main[m]["populations"]["natural"]
-        loo = nat["graph"]["loo"]
-        halves = [nat["h2"][k]["half_discordance"] for k in ("baseline", "null")]
-        txt += para(
-            f"{SHORT[m]} paired baseline-minus-graph squared error ×10⁶ was {ci(gains['baseline']['mse'], 3, 1e6)}. A positive value favors the graph. Leaving out one family at a time gave graph accuracy from {100 * loo[0]:.1f}% to {100 * loo[1]:.1f}%. The baseline and null comparisons had {halves[0]} and {halves[1]} half-credit discordances."
+            f"{SHORT[m]} recovered {counts['correct']} families, reversed {counts['reversed']} and tied {counts['tie']}. "
+            f"Accuracy was {pct(supplied['graph'])} on all {supplied['n']} families with the anchor supplied, "
+            f"and ranged from {100 * loo[0]:.1f}% to {100 * loo[1]:.1f}% when each eligible family was omitted in turn. "
+            f"Baseline minus graph squared error ×10⁶ was {ci(gain, 4, 1e6)}. "
+            f"Independent margin calculations agreed within {max(errors.values()):.2g}."
         )
     emit("independent", txt)
     return conclusion

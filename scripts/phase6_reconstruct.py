@@ -92,6 +92,7 @@ targets.update(
         "coverage",
         "integrity",
         "export_verification",
+        "pdf_verification",
     )
 )
 assert len(targets) > 30
@@ -136,6 +137,7 @@ for stage in (
 execute(["python3", "scripts/phase6_gephi.py"], work, env)
 execute([root / ".venv/bin/python", "scripts/phase6.py", "reporting"], work, env)
 execute(["make", "-C", "report/phase6"], work, env)
+execute([root / ".venv/bin/python", "scripts/phase6_pdf_audit.py", "--record"], work, env)
 after = {name: sha(work / name) for name in before}
 changed = {p: (before[p], after[p]) for p in before if after[p] != before[p]}
 # Initially require bit-identical derived files. Report any discrepancy for source-specific investigation.

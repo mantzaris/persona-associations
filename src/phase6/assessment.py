@@ -67,17 +67,11 @@ def complete(d, incremental):
     answers.append(
         (
             "4 · Localization",
-            "The largest mean absolute share of the three signed components was "
+            "After removing source, destination and ordered community effects, the edge residual accounted for "
             + " and ".join(
-                SHORT[m]
-                + " "
-                + max(
-                    s[m]["components"],
-                    key=lambda k: s[m]["components"][k]["magnitude_share"]["mean"],
-                )
-                for m in MODELS
+                SHORT[m] + " " + pct(s[m]["components"]["edge"]["magnitude_share"]) for m in MODELS
             )
-            + ". Individual perturbations can include positive and negative components. The decomposition localizes reproducible variation. The disjoint-cue comparison tests transferable variation.",
+            + " of mean within-family absolute-term share. This residual spans 3,920 of 4,096 dimensions. The positive signed agreement across writers localizes reproducible variation outside the additive and block spaces. A large total leaves the per-degree comparison and the role of graph propagation as separate questions.",
         )
     )
     answers.append(
@@ -213,7 +207,7 @@ def complete(d, incremental):
             + v["source"]
             + ", and response "
             + v["response"]
-            + f". Its fitted link weight was {v['weight']:.3f}. The source change was {v['source_change']:+.4f}, the withheld change {v['target_change']:+.4f} in square-root coordinates."
+            + f". The fitted weight was {v['weight']:.3f} and the neutral probability from {v['target']} to {v['source']} was {100 * v['neutral_edge']:.1f}%. The observed change was {v['source_change']:+.4f}. Combining all observed cues predicted {v['predicted']:+.5f} for the withheld edge, which measured {v['target_change']:+.5f} in square-root coordinates. Qwen reversed the family decision. Phi recovered the same family's order even though its largest individual triple also had the wrong sign."
         ),
     )
     bad = ""
