@@ -32,6 +32,8 @@ In every interval record, **n** counts families, **mean** is its central estimat
 
 The export_verification.json receipt compares both compressed edge tables and all twenty GEXF files with the original neutral and historical probabilities. It also independently computes the displayed withheld forecasts and triple coordinates from the labeled source changes and registered operators. The native_imports file separately records Gephi's interpretation and common print frame.
 
+Within integrity.json, edge_sign_precision reports the N000-derived per-cell packing floors, N032 repeat agreement, and held directional accuracy among AB-minus-BA changes above those floors. Its intervals resample complete topic families. The unfiltered direction accuracy and preregistered decisions are in primary.json.
+
 The person-facing reports use rounded presentations. The compact numerical objects retain their original scale and precision.
 
 In each GEXF, **community** is the shared display partition. **reference_community** and participation refer to the model-specific neutral network. **residual** is the mass outside the named square. For the neutral reference and four illustrated histories, the directed edge tables retain the square (including its diagonal) and the external edge tables retain the 64 × 16 response-only extension. Together they reproduce the named 64 × 80 rectangle. The family bundles retain the same rectangle throughout the study.

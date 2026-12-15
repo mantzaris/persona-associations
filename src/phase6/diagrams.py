@@ -411,9 +411,111 @@ def external_responses(panels, words):
     save(f, "external_responses")
 
 
+def object_guide(words):
+    """Show how four different scientific objects arise from one development family."""
+    n = len(words)
+    p = load_arrays(OUT / "core/qwen/N000.npz")["p"][..., :n]
+    neutral = load_arrays(OUT / "calibration/qwen.npz")["a"]
+    query = words.index("key")
+    chosen = neutral[query].argsort(stable=True, descending=True)[:3]
+    rest = 1 - p.sum(-1)
+    assert (rest >= 0).all()
+    root_law = torch.cat((p, rest[..., None]), -1).sqrt()
+    distance = ((root_law[:, None] - root_law[None]).square().sum(-1).mean(-1) / 2).sqrt()
+
+    f, axes = page(2, 2, 9.5, 7.2)
+    row = p[0, query]
+    bar_values = (
+        torch.cat(
+            (
+                row[chosen],
+                (row.sum() - row[chosen].sum()).reshape(1),
+                rest[0, query].reshape(1),
+            )
+        )
+        * 100
+    )
+    names = [words[j] for j in chosen.tolist()] + ["Other named", "Outside square"]
+    ax = axes[0, 0]
+    bars = ax.barh(names, bar_values.tolist(), color=[TEAL, TEAL, TEAL, "#728B94", GRAY])
+    ax.invert_yaxis()
+    ax.bar_label(bars, fmt="%.2f%%", padding=3, fontsize=8.5)
+    ax.set_xlim(0, float(bar_values.max()) * 1.27)
+    ax.set_xlabel("Absolute probability after wording 1 AB (%)")
+    story(ax, "One cue · the response profile for key")
+
+    neighbor = neutral[query].clone()
+    neighbor[query] = -1
+    ids = [query, *neighbor.argsort(stable=True, descending=True)[:2].tolist()]
+    selected = [words[j] for j in ids]
+    condition = ["W1 AB", "W1 BA", "W2 AB", "W2 BA"]
+    absolute = 100 * p[0][ids][:, ids]
+    delta = 100 * (p[0] - p[1])[ids][:, ids]
+    limit = float(delta.abs().max().clamp_min(1e-10))
+    palette = matplotlib.colors.LinearSegmentedColormap.from_list(
+        "association-change", [RUST, "#FFFFFF", TEAL]
+    )
+    panels = (
+        (
+            axes[0, 1],
+            absolute,
+            selected,
+            "Several cues · the directed network",
+            "Response concept · absolute probability (%)",
+            "Cue concept",
+            "Blues",
+            0,
+            float(absolute.max()),
+            ".2f",
+        ),
+        (
+            axes[1, 0],
+            1000 * distance,
+            condition,
+            "Four histories · distance between conditions",
+            "Conversation · Hellinger distance × 1,000",
+            "Conversation",
+            "Purples",
+            0,
+            float(1000 * distance.max()),
+            ".2f",
+        ),
+        (
+            axes[1, 1],
+            delta,
+            selected,
+            "Two orders · change on each directed edge",
+            "Response concept · AB − BA (percentage points)",
+            "Cue concept",
+            palette,
+            -limit,
+            limit,
+            "+.3f",
+        ),
+    )
+    for ax, matrix, labels, title, xname, yname, colors, low, high, fmt in panels:
+        tile = ax.imshow(matrix.cpu().numpy(), cmap=colors, vmin=low, vmax=high, aspect="auto")
+        for i, values in enumerate(matrix.tolist()):
+            for j, value in enumerate(values):
+                red, green, blue, _ = tile.cmap(tile.norm(value))
+                ink = "white" if 0.2126 * red + 0.7152 * green + 0.0722 * blue < 0.53 else INK
+                ax.text(j, i, format(value, fmt), ha="center", va="center", color=ink, fontsize=10)
+        ax.set_xticks(range(len(labels)), labels)
+        ax.set_yticks(range(len(labels)), labels)
+        ax.tick_params(length=0)
+        ax.set(xlabel=xname, ylabel=yname)
+        story(ax, title)
+    save(f, "four_network_objects")
+
+
 def run(args, device):
     init()
     words = read(OUT / "instrument.json")["cues"]
+    object_guide(words)
+    if args == ["objects"]:
+        return
+    if args:
+        raise ValueError(args)
     cases = read(OUT / "networks/cases.json")
     panels = {m: load_arrays(OUT / "networks" / (m + "_panels.npz")) for m in CFG["models"]}
     amp = max(0.005, max(float(v["difference"].abs().quantile(0.99)) for v in panels.values()))

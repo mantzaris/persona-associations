@@ -3,6 +3,7 @@
 from .common import *
 from .graph import boundary, gains, source_prediction
 from .statistics import estimate
+from .edge_resolution import examine as edge_sign_precision
 
 
 def target_mask_audit(model):
@@ -177,6 +178,7 @@ def run(args, device):
         records[m] = dict(
             lanes=counts,
             complete_target_mask_audit=target_mask_audit(m),
+            edge_sign_precision=edge_sign_precision(m, pri),
             maximum_conservation_error=float(torch.stack(errors).max()),
             minimum_named_event=float(torch.stack(minimum).min()),
             maximum_rectangle_mass=float(torch.stack(largest).max()),

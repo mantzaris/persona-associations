@@ -243,6 +243,49 @@ def complete(d, incremental):
             f"{SHORT[m]} held repeat-packing maximum absolute difference {pr['full_group_error']:.2g}, independent direct error {pr['direct_error']:.2g}. Repacking preserved {preserved}/{len(comparisons)} selected observer orientations on the preassigned N032 replicate. All acquired rows conserved probability within {audit['maximum_conservation_error']:.2g}. All {masks['comparisons']} candidate-by-partition forecasts survived replacement of both writers' target rows with invalid values in a separate development check. The preregistered all-English sensitivity retained {eng['n']} eligible families and scored {pct(eng)}."
         )
     emit("release", text)
+    edge_rows = []
+    repack = []
+    for m in MODELS:
+        sensitivity = integ["models"][m]["edge_sign_precision"]
+        scores = sensitivity["direction_above_floor"]
+        edge_rows.append(
+            [
+                SHORT[m],
+                str(sensitivity["families_with_resolved_edges"]),
+                pct(sensitivity["fraction_above_floor"]),
+                pct(sensitivity["strengthening_fraction"]),
+                *[effect(scores[k]) for k in ("graph", "baseline", "null")],
+            ]
+        )
+        repeat = sensitivity["evaluation_repack"]
+        repack.append(
+            f"{SHORT[m]} repeated {100 * repeat['agreement_all']:.2f}% of all measured edge signs and "
+            f"{num(repeat['agreement_above_floor'], 2, 100)}% of those above the floor"
+        )
+    emit(
+        "edge_precision",
+        table(
+            [
+                "Model",
+                "Families",
+                "Retained",
+                "Increasing",
+                "Graph % [CI]",
+                "Baseline % [CI]",
+                "Null % [CI]",
+            ],
+            edge_rows,
+            "lrccYYY",
+        )
+        + caption(
+            "Retained and increasing percentages average within each eligible family. The latter is conditional on exceeding the floor. Forecast accuracy counts strict directional agreement. Brackets are 95% whole-family bootstrap intervals."
+        )
+        + para(
+            "On the independent second packing of the assigned N032 example, "
+            + ". ".join(repack)
+            + "."
+        ),
+    )
     resources = []
     for m in MODELS:
         audit = integ["models"][m]

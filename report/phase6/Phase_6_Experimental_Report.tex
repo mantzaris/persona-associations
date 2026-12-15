@@ -23,6 +23,12 @@ Early phases measured consequences of matched conversational endings, controlled
 \subsection*{Question in this phase}
 A labeled reference tells us how some cue rows changed in one wording. Can those rows predict hidden rows from an independent rewrite? Can the genuine network outperform a flexible regression trained on independent families, ordinary destination shifts and a randomized graph preserving strengths? These comparisons define incremental information provided by topology. A persona remains one possible behavioral interpretation. The task measures conditional distributions from a visible conversation.
 
+\page{Measurement guide}{Four views of one development family}
+\plate{four_network_objects}{.59}
+\captext{All panels use the same Qwen development family, N000. The upper-left panel accounts for the entire response probability of the cue \emph{key}. Its three named examples follow the independent neutral ranking. The two concept matrices use \emph{key} and its two strongest nonself neutral destinations. Read the cue down the left and the response across the top. Asking the reverse question yields a separately measured probability.}
+\captext{The lower-left matrix compares four conversations using all 64 cue rows. Each row law contains the 64 named responses and one outside category. Its entries are 1,000 times the root mean squared row Hellinger distance. The lower-right matrix preserves the individual concept labels and reports signed changes in percentage points for wording 1. W1 and W2 denote the independently written versions.}
+\panel{Why the hidden-cue experiment matters}{The distance between two conditions summarizes the size of their difference. It cannot say which particular cue will change in a second wording. Predicting that change requires information at the response level and an explicit rule for moving between cues.}
+
 \result{literature}
 
 \page{Measurement}{An absolute directed probability}
@@ -106,6 +112,7 @@ Forward propagation weights an observed cue by the probability that the target c
 \plate{family_distributions}{.47}
 \result{magnitude}
 \result{independent}
+\smalltext{The raw direction statistic weights all named cells equally. The additional measurement-resolution diagnostic on page~\pageref{p6edgeprecision} repeats this comparison for changes that exceed an empirically measured packing difference.}
 \captext{A very small positive margin changes the orientation decision only when it exceeds the independently set tolerance. Recovery and squared error need not favor the same observer.}
 
 \page{Structure}{How much of the rewrite signal is shared?}
@@ -183,7 +190,12 @@ At four depths we record the last token at the cue-probe boundary, the factual a
 \subsection*{Precision, eligibility and masking checks}
 \result{release}
 
-\page{Reproducibility}{From compact observations to the published tests}
+\page{Reproducibility}{Edge precision and independent reconstruction}
+\label{p6edgeprecision}
+\subsection*{Forecasting an individual edge's direction}
+Two independent execution packings of development family N000 provide an empirical scale for each directed cell. The diagnostic retains target changes larger in absolute probability than the greater of \(10^{-12}\) and four times that cell's largest between-packing difference in AB-minus-BA change across the two wordings. The observer makes its forecast from observed cues before the evaluator applies this target-magnitude filter. This descriptive calculation was specified after registration and before the primary scores were computed. The comparison addresses one source of numerical variation on this device.
+\result{edge_precision}
+\subsection*{Rebuilding from the archive}
 \panel{Offline scientific rebuild}{Run \texttt{python3 scripts/phase6\_reconstruct.py} on the registered device. It creates a fresh archive of committed source, checks every frozen operand against the registration commit, removes each derived target from the temporary tree, and reconstructs calibration, tests, graphs, tables, plots and both documents. The committed reference matrices, dev/validation measurements, evaluation laws and compact sketches are sufficient.}
 \panel{Artifact verification}{Run \texttt{python3 scripts/phase6\_seal.py verify} for all six manifests. The release has native Gephi import checks, weighted-strength tolerances, direct terminated-event checks, independent test tails, and fixtures for directionality and target-row poisoning. The reconstruction receipt records any numerical or metadata differences and report-page comparisons.}
 \panel{Obtaining excluded resources}{Model IDs and immutable revisions are in \texttt{configs/phase4.json} and the Phase 6 material and feature sources. The local Gephi Toolkit version is 0.10.1 with a verified archive digest. The build guide specifies offline paths, the Python environment and LaTeX requirements. Model weights, caches and full hidden states remain outside the compact release.}
