@@ -31,7 +31,7 @@ env={**os.environ,"GEPHI_TOOLKIT_JAR":str(root/".local/phase2/gephi-toolkit-0.10
 run(["python3","scripts/phase7_seal.py","verify"],work,env)
 # Inputs include original packed measurements, pilot precision repeats and all unrestricted response samples.
 keep_dirs={"core","within","different","precision","generated"}
-keep_files={"freeze.json","opening.json","DICTIONARY.md","provenance.json","checksums.sha256","reconstruction.json","pdf_verification.json","visual_review.json"}
+keep_files={"freeze.json","opening.json","DICTIONARY.md","REPRODUCE.md","provenance.json","checksums.sha256","reconstruction.json","pdf_verification.json","visual_review.json"}
 expected=[]
 for p in sorted(out.rglob("*")):
     if not p.is_file():continue
@@ -40,7 +40,7 @@ for p in sorted(out.rglob("*")):
     expected.append(p.relative_to(work));p.unlink()
 for folder in (work/"figures/phase8",work/"report/phase8"):
     for p in folder.rglob("*"):
-        if p.is_file():
+        if p.is_file() and p.name not in {"style.tex", "theory.tex"}:
             expected.append(p.relative_to(work));p.unlink()
 # Put the clean runner on the immutable compact family and author records only.
 invoke=lambda module,*args:run([root/".venv/bin/python","scripts/phase8.py",module,*args],work,env)
@@ -49,8 +49,10 @@ for mod in ("replay","development","coupling","aggregate","representations","inv
 for phase in ("historical","fresh"):
     if phase=="fresh":
         invoke("pilot_score");invoke("statistics");invoke("inference");invoke("independent")
-    for mod in ("geometry","alignment","secondary","comparators","networks","evidence"):invoke(mod,phase)
+    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization"):invoke(mod,phase)
 for m in ("qwen","phi"):invoke("generated","analyze",m)
+invoke("sampled_forecast")
+invoke("synthesis")
 run(["python3","scripts/phase8_gephi.py"],work,env)
 for phase in ("historical","fresh"):run([root/".venv/bin/python","scripts/phase8_figures.py",phase],work,env)
 run([root/".venv/bin/python","scripts/phase8_reports.py"],work,env)

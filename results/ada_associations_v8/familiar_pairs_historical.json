@@ -1,0 +1,5199 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "cases": [
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.7321223295888999,
+          0.6385920604800228,
+          0.5442502311314146,
+          0.4664049517555604
+        ],
+        "signed_change": [
+          0.09353026910887707,
+          0.07784527937585417
+        ],
+        "absolute_change": [
+          0.09353026910887707,
+          0.07784527937585417
+        ],
+        "root_change": [
+          0.05652191926564443,
+          0.054794702187820676
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.03412077328592012,
+          0.02961855153877251,
+          0.018544475791881114,
+          0.012577790810516767
+        ],
+        "signed_change": [
+          0.004502221747147612,
+          0.005966684981364347
+        ],
+        "absolute_change": [
+          0.004502221747147612,
+          0.005966684981364347
+        ],
+        "root_change": [
+          0.01261768017736195,
+          0.024027352823934617
+        ]
+      },
+      "prediction": 0.0005557038894544478,
+      "observed": 0.024027352823934617,
+      "single_source_contribution": -0.0011533713403350898,
+      "margin_contribution": -2.7712460131245573e-05,
+      "scalar_margin": 1.3352093417554776e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U127",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.7730577193021665,
+          0.7650141909706443,
+          0.7547106863591587,
+          0.7869519689384149
+        ],
+        "signed_change": [
+          0.00804352833152222,
+          -0.03224128257925618
+        ],
+        "absolute_change": [
+          0.00804352833152222,
+          0.03224128257925618
+        ],
+        "root_change": [
+          0.004586113116070378,
+          -0.018362270598206942
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.007605079278719669,
+          0.008127802675738751,
+          0.015730105432819424,
+          0.022503488342598653
+        ],
+        "signed_change": [
+          -0.0005227233970190827,
+          -0.006773382909779229
+        ],
+        "absolute_change": [
+          0.0005227233970190827,
+          0.006773382909779229
+        ],
+        "root_change": [
+          -0.002947221327535429,
+          -0.024591910276447193
+        ]
+      },
+      "prediction": -0.0019674915392749667,
+      "observed": -0.024591910276447193,
+      "single_source_contribution": -9.358301169411147e-05,
+      "margin_contribution": 2.3013850269812976e-06,
+      "scalar_margin": 4.838437540351896e-05,
+      "topics": [
+        "molasses taffy",
+        "butterfly weed"
+      ],
+      "wording_1": [
+        [
+          "How is molasses taffy typically displayed after preparation?",
+          "Neatly coiled, glossy surface reflecting light."
+        ],
+        [
+          "How does the molasses taffy look in the sun?",
+          "It shines with a glossy surface."
+        ],
+        [
+          "Who's stretching the warm, golden taffy?",
+          "A lady in a checkered apron."
+        ],
+        [
+          "What butterfly is drinking from the top of the butterfly weed?",
+          "A single one sipping nectar among the orange blooms."
+        ],
+        [
+          "What scent does the butterfly weed emit?",
+          "A subtle, citrusy fragrance when brushed."
+        ],
+        [
+          "What draws bees to this tall plant?",
+          "Its bright orange flowers shine."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does the counter look like?",
+          "A strip of molasses taffy, pulled and twisted, lies in a neat coil."
+        ],
+        [
+          "What does the woman do with the molasses taffy?",
+          "She unwraps it, its glossy surface glistening under the sunlight."
+        ],
+        [
+          "What does the woman in the striped apron do with the molasses taffy?",
+          "She stretches a glowing, amber ribbon on a cool marble counter."
+        ],
+        [
+          "What does butterfly weed look like?",
+          "Tall, orange blooms clustered at the top."
+        ],
+        [
+          "What does the woman do in the sunlit garden?",
+          "She brushes her fingers against the butterfly weed's velvety leaves."
+        ],
+        [
+          "Can you describe the butterfly weed plant you saw?",
+          "Tall, vibrant orange flowers attract bees."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U108",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.1140589690763217,
+          0.10329482204415831,
+          0.1971468503174477,
+          0.20061132468902237
+        ],
+        "signed_change": [
+          0.010764147032163385,
+          -0.003464474371574683
+        ],
+        "absolute_change": [
+          0.010764147032163385,
+          0.003464474371574683
+        ],
+        "root_change": [
+          0.016331056433908697,
+          -0.003884337132704474
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.03384220118669659,
+          0.02911685148476197,
+          0.036750464414421945,
+          0.02113704965955994
+        ],
+        "signed_change": [
+          0.004725349701934622,
+          0.015613414754862005
+        ],
+        "absolute_change": [
+          0.004725349701934622,
+          0.015613414754862005
+        ],
+        "root_change": [
+          0.013325892882970897,
+          0.04631824169273724
+        ]
+      },
+      "prediction": -0.020389844954429456,
+      "observed": 0.04631824169273724,
+      "single_source_contribution": -0.00033324721971559387,
+      "margin_contribution": -1.5435425266219585e-05,
+      "scalar_margin": -0.0009444217666767025,
+      "topics": [
+        "sea tangle",
+        "cotton strain"
+      ],
+      "wording_1": [
+        [
+          "What do sea tangle fronds look like?",
+          "They cascade in a loose, undulating pattern."
+        ],
+        [
+          "How does the sea tangle's holdfast attach to the seabed?",
+          "It clings firmly, rooted deep."
+        ],
+        [
+          "What do sea tangle fronds resemble when they unfurl?",
+          "They look like fingers reaching for sunlight."
+        ],
+        [
+          "What does the cotton boll weevil look like as it feeds?",
+          "Its long body contrasts with fluffy cotton; antennae twitching."
+        ],
+        [
+          "What pest is damaging the cotton plants?",
+          "Bollworms are feeding on the crops."
+        ],
+        [
+          "What's feeding on the cotton leaves?",
+          "A boll weevil crawls slowly."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What did you see in the kelp forest?",
+          "A fish darted between the kelp's broad leaves."
+        ],
+        [
+          "What is the woman doing with the sea tangle?",
+          "She is gently pulling at it."
+        ],
+        [
+          "Can you describe the sea tangle you see?",
+          "A forest of Laminaria sways, fronds unfurling, leathery texture visible."
+        ],
+        [
+          "What insect primarily feeds on cotton?",
+          "Cotton boll weevil."
+        ],
+        [
+          "What did the farmer notice in his Texas cotton fields?",
+          "Signs of bollworm damage on cotton plants."
+        ],
+        [
+          "What insect primarily feeds on cotton in a field?",
+          "Boll weevil."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.47992398496033695,
+          0.47431563864790904,
+          0.5830913727439573,
+          0.6031643760859261
+        ],
+        "signed_change": [
+          0.005608346312427903,
+          -0.02007300334196882
+        ],
+        "absolute_change": [
+          0.005608346312427903,
+          0.02007300334196882
+        ],
+        "root_change": [
+          0.004059690987864406,
+          -0.013032380148941147
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.7321223295888999,
+          0.6385920604800228,
+          0.5442502311314146,
+          0.4664049517555604
+        ],
+        "signed_change": [
+          0.09353026910887707,
+          0.07784527937585417
+        ],
+        "absolute_change": [
+          0.09353026910887707,
+          0.07784527937585417
+        ],
+        "root_change": [
+          0.05652191926564443,
+          0.054794702187820676
+        ]
+      },
+      "prediction": 0.012263848701868129,
+      "observed": 0.054794702187820676,
+      "single_source_contribution": -0.0003521501676718439,
+      "margin_contribution": -1.92959635629698e-05,
+      "scalar_margin": 0.0006719939372953553,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U023",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.5294751028006414,
+          0.5025800301297041,
+          0.5819342884318117,
+          0.5449849358338894
+        ],
+        "signed_change": [
+          0.02689507267093727,
+          0.036949352597922314
+        ],
+        "absolute_change": [
+          0.02689507267093727,
+          0.036949352597922314
+        ],
+        "root_change": [
+          0.018721608158105307,
+          0.024615225926677642
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.5484689070987379,
+          0.5534034482261369,
+          0.25885898747680913,
+          0.2609152454039992
+        ],
+        "signed_change": [
+          -0.004934541127398995,
+          -0.0020562579271900527
+        ],
+        "absolute_change": [
+          0.004934541127398995,
+          0.0020562579271900527
+        ],
+        "root_change": [
+          -0.0033240474933973196,
+          -0.002016768587464024
+        ]
+      },
+      "prediction": -0.020454637048366562,
+      "observed": -0.002016768587464024,
+      "single_source_contribution": -0.0016239702656362731,
+      "margin_contribution": 3.2751722187108426e-06,
+      "scalar_margin": 4.1252269467123525e-05,
+      "topics": [
+        "animal leg",
+        "spotted dick"
+      ],
+      "wording_1": [
+        [
+          "What condition is noted for the horse's leg on the grass?",
+          "The fetlock hair is muddy."
+        ],
+        [
+          "Does a cat's leg move during sleep?",
+          "Yes, it twitches while dreaming."
+        ],
+        [
+          "What detail betrays the cat's subtle excitement?",
+          "The white tip of its twitching tail."
+        ],
+        [
+          "What does the surface of a spotted dick look like?",
+          "Scattered currants dot a steaming pudding."
+        ],
+        [
+          "How do the currants appear in the pudding?",
+          "They shine like miniature jewels."
+        ],
+        [
+          "What's the surface of the spotted dick like?",
+          "Golden and speckled with currants."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How does a horse's leg appear when it stands on grass?",
+          "Bent at the knee, firm, with matted fetlock hair."
+        ],
+        [
+          "Do cats twitch their legs in their sleep?",
+          "Yes, cats often twitch their legs while sleeping."
+        ],
+        [
+          "Why does my cat's tail twitch?",
+          "It reveals a white tip."
+        ],
+        [
+          "What did you notice about the spotted dick pudding?",
+          "Currants scattered like a constellation across its surface."
+        ],
+        [
+          "What is spotted dick?",
+          "A suet pudding with currants."
+        ],
+        [
+          "Can you describe the appearance of the spotted dick on the table?",
+          "Golden exterior speckled with currants."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U093",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.7716277509480153,
+          0.6930082005002239,
+          0.8549847864966814,
+          0.8704139881981064
+        ],
+        "signed_change": [
+          0.07861955044779134,
+          -0.015429201701425033
+        ],
+        "absolute_change": [
+          0.07861955044779134,
+          0.015429201701425033
+        ],
+        "root_change": [
+          0.045952305323594955,
+          -0.00830592599488078
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.7495639229248297,
+          0.5071752911476537,
+          0.7721582549130523,
+          0.5585664419965771
+        ],
+        "signed_change": [
+          0.24238863177717596,
+          0.21359181291647522
+        ],
+        "absolute_change": [
+          0.24238863177717596,
+          0.21359181291647522
+        ],
+        "root_change": [
+          0.15361119292343273,
+          0.13135233072793295
+        ]
+      },
+      "prediction": -0.03422070550276672,
+      "observed": 0.13135233072793295,
+      "single_source_contribution": -0.003986045261322784,
+      "margin_contribution": -0.0005235763354617803,
+      "scalar_margin": -0.0044949694269426094,
+      "topics": [
+        "rabbit brush",
+        "pine sawyer"
+      ],
+      "wording_1": [
+        [
+          "What covers the alkali plains in a golden carpet?",
+          "Rabbit brush with swaying, hairy branches."
+        ],
+        [
+          "What does rabbit brush smell like?",
+          "It has a pleasant, aromatic scent."
+        ],
+        [
+          "What does rabbit brush look like on alkali plains?",
+          "Tall, swaying branches with yellow flowers dotting the flat land."
+        ],
+        [
+          "What do pine sawyer larvae create in pine trees?",
+          "Intricate, crisscrossing tunnels in the trunks."
+        ],
+        [
+          "What's the pine sawyer looking for?",
+          "A pine tree to bore into."
+        ],
+        [
+          "What emerges as the sun sets, leaving golden needles in its wake?",
+          "A glossy black pine sawyer beetle, emerging from a hole."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does the rabbit brush look like in the plains?",
+          "Tall, swaying branches form a golden carpet."
+        ],
+        [
+          "Did you notice the rabbit brush's aroma in the plains?",
+          "Yes, its pleasant scent filled the air."
+        ],
+        [
+          "What does rabbit brush look like in western alkali plains?",
+          "Tall, flexible branches with yellow flowers."
+        ],
+        [
+          "Can you describe the larvae you observed in the pine trees?",
+          "White, saw-toothed larvae created a complex network of tunnels."
+        ],
+        [
+          "What does a large pine sawyer beetle look like?",
+          "Black and white striped wings."
+        ],
+        [
+          "What did you notice about the pine sawyer beetle?",
+          "It emerged from a freshly excavated hole, its mandibles clamped shut."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.07202343912752569,
+          0.0784506829234408,
+          0.06312712352923634,
+          0.07407460721158592
+        ],
+        "signed_change": [
+          -0.006427243795915111,
+          -0.010947483682349574
+        ],
+        "absolute_change": [
+          0.006427243795915111,
+          0.010947483682349574
+        ],
+        "root_change": [
+          -0.011718660616696353,
+          -0.020915389936684792
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.47992398496033695,
+          0.47431563864790904,
+          0.5830913727439573,
+          0.6031643760859261
+        ],
+        "signed_change": [
+          0.005608346312427903,
+          -0.02007300334196882
+        ],
+        "absolute_change": [
+          0.005608346312427903,
+          0.02007300334196882
+        ],
+        "root_change": [
+          0.004059690987864406,
+          -0.013032380148941147
+        ]
+      },
+      "prediction": -0.006973087756984334,
+      "observed": -0.013032380148941147,
+      "single_source_contribution": -0.001924189619569874,
+      "margin_contribution": 2.5076770600881044e-05,
+      "scalar_margin": 9.087593046094718e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U262",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.07443517009910802,
+          0.07554859734016744,
+          0.07990015836785765,
+          0.08881826272222648
+        ],
+        "signed_change": [
+          -0.0011134272410594226,
+          -0.008918104354368836
+        ],
+        "absolute_change": [
+          0.0011134272410594226,
+          0.008918104354368836
+        ],
+        "root_change": [
+          -0.0020329547275633186,
+          -0.015357769146679356
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.7074886143291667,
+          0.7198716586003715,
+          0.6089373073271825,
+          0.6320769415572525
+        ],
+        "signed_change": [
+          -0.012383044271204846,
+          -0.023139634230069928
+        ],
+        "absolute_change": [
+          0.012383044271204846,
+          0.023139634230069928
+        ],
+        "root_change": [
+          -0.007329084201442515,
+          -0.014688315212709746
+        ]
+      },
+      "prediction": -0.0015260074474493625,
+      "observed": -0.014688315212709746,
+      "single_source_contribution": -0.0003338086588376364,
+      "margin_contribution": 4.9030868017390926e-06,
+      "scalar_margin": 2.241447840507884e-05,
+      "topics": [
+        "sand leek",
+        "handle"
+      ],
+      "wording_1": [
+        [
+          "What do the leeks look like in the garden?",
+          "Rows of green leaves standing upright."
+        ],
+        [
+          "What do the sand leeks look like as they're being harvested?",
+          "Delicate white stalks emerge from the soil."
+        ],
+        [
+          "What do the leeks look like in the field?",
+          "Long, green leaves unfurl in a vibrant patch."
+        ],
+        [
+          "Where is the handle usually placed on a coffee mug?",
+          "Center, for balance and security."
+        ],
+        [
+          "What did the visitor notice about the handle's texture?",
+          "It was smooth and cool to the touch."
+        ],
+        [
+          "What distinguishes the coffee mug's handle?",
+          "It's a circular protrusion for easy gripping."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the arrangement of European leeks in a typical garden.",
+          "Neat rows, upright plants, dense green canopy."
+        ],
+        [
+          "What is a sand leek?",
+          "A European leek cultivated like leeks."
+        ],
+        [
+          "What did you notice about the sand leek?",
+          "It sprouts in fertile soil, leaves unfurling in vibrant green."
+        ],
+        [
+          "What is the typical shape of a coffee mug handle?",
+          "Cylindrical with a slight curve at the top."
+        ],
+        [
+          "What did he feel when he gripped the jar's handle?",
+          "Cool and smooth."
+        ],
+        [
+          "What makes the coffee mug easy to hold?",
+          "The circular handle on the side."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U055",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.10030294677670315,
+          0.09776745411160365,
+          0.08668607765202704,
+          0.0798302827300105
+        ],
+        "signed_change": [
+          0.0025354926650995036,
+          0.006855794922016545
+        ],
+        "absolute_change": [
+          0.0025354926650995036,
+          0.006855794922016545
+        ],
+        "root_change": [
+          0.004028528743154958,
+          0.011882462347703127
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.5119096147762296,
+          0.5063311595432587,
+          0.4146877694299421,
+          0.5442813141390203
+        ],
+        "signed_change": [
+          0.005578455232970958,
+          -0.12959354470907813
+        ],
+        "absolute_change": [
+          0.005578455232970958,
+          0.12959354470907813
+        ],
+        "root_change": [
+          0.003909087051414906,
+          -0.09379168413441175
+        ]
+      },
+      "prediction": 0.024744370853682078,
+      "observed": -0.09379168413441175,
+      "single_source_contribution": 0.0006614794508745604,
+      "margin_contribution": -6.20412717178309e-05,
+      "scalar_margin": -0.0023208162152132937,
+      "topics": [
+        "stick",
+        "tail"
+      ],
+      "wording_1": [
+        [
+          "What unique detail catches your eye on the curved stick?",
+          "A bright red leaf balances perfectly on its tip."
+        ],
+        [
+          "What's flaking off as he twirls it?",
+          "The stick's bark, bit by bit."
+        ],
+        [
+          "What does the man's stick feel like?",
+          "It's rough, like sandpaper."
+        ],
+        [
+          "What does a cat's twitching tail look like?",
+          "The tip curves like a question mark."
+        ],
+        [
+          "Did you notice the cat's tail?",
+          "It twitched as she stroked it gently."
+        ],
+        [
+          "What color is the tip of the cat's tail?",
+          "The tip is black."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What do you see on the path?",
+          "A wooden stick with a red leaf on its tip."
+        ],
+        [
+          "What is the man doing with the stick?",
+          "Twirling it, bark flakes off."
+        ],
+        [
+          "What does the man hold?",
+          "A rough, sandpaper-like stick."
+        ],
+        [
+          "How does a cat's tail move when it's curious?",
+          "Twitches, tip curved like a question mark."
+        ],
+        [
+          "Does a cat's tail twitch when stroked?",
+          "Yes, a cat's tail twitches when gently stroked."
+        ],
+        [
+          "Describe the cat's tail.",
+          "Its tail is black and gently twitching."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9647286461597735,
+          0.9510705867059354,
+          0.974732032325581,
+          0.966055037904683
+        ],
+        "signed_change": [
+          0.013658059453838134,
+          0.008676994420898088
+        ],
+        "absolute_change": [
+          0.013658059453838134,
+          0.008676994420898088
+        ],
+        "root_change": [
+          0.006977530808150334,
+          0.004404194197515809
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.07202343912752569,
+          0.0784506829234408,
+          0.06312712352923634,
+          0.07407460721158592
+        ],
+        "signed_change": [
+          -0.006427243795915111,
+          -0.010947483682349574
+        ],
+        "absolute_change": [
+          0.006427243795915111,
+          0.010947483682349574
+        ],
+        "root_change": [
+          -0.011718660616696353,
+          -0.020915389936684792
+        ]
+      },
+      "prediction": -0.002374832165293762,
+      "observed": -0.020915389936684792,
+      "single_source_contribution": -0.00029367003815711766,
+      "margin_contribution": 6.142223360777217e-06,
+      "scalar_margin": 4.9670540771300505e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U199",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9917461001601794,
+          0.992605748393006,
+          0.9887678025271903,
+          0.9906726393156926
+        ],
+        "signed_change": [
+          -0.000859648232826582,
+          -0.0019048367885022843
+        ],
+        "absolute_change": [
+          0.000859648232826582,
+          0.0019048367885022843
+        ],
+        "root_change": [
+          -0.0004315155465993703,
+          -0.0009573518988114094
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.050691467190016035,
+          0.05125152827738316,
+          0.12107199084532243,
+          0.08946654994745287
+        ],
+        "signed_change": [
+          -0.000560061087367128,
+          0.031605440897869555
+        ],
+        "absolute_change": [
+          0.000560061087367128,
+          0.031605440897869555
+        ],
+        "root_change": [
+          -0.0012403474114601742,
+          0.048844411584626546
+        ]
+      },
+      "prediction": 0.0007696724069363892,
+      "observed": 0.048844411584626546,
+      "single_source_contribution": 1.8161609102062778e-05,
+      "margin_contribution": 8.870931100202541e-07,
+      "scalar_margin": 3.759419582973117e-05,
+      "topics": [
+        "uniform",
+        "scrambled eggs"
+      ],
+      "wording_1": [
+        [
+          "What forms a straight line?",
+          "Their hats align neatly above."
+        ],
+        [
+          "What did the officer wear?",
+          "A crisp, blue uniform with a reflective badge."
+        ],
+        [
+          "What do you notice about the postal workers in the square?",
+          "Their red uniforms and reflective stripes shine in the sun."
+        ],
+        [
+          "What pattern do the eggs form on the plate?",
+          "They spread in a circular pattern softly set."
+        ],
+        [
+          "How did the eggs look as she stirred them?",
+          "Yellow strands twirled around the spatula."
+        ],
+        [
+          "How do the eggs look on the plate?",
+          "Softly set, they form a golden, lumpy expanse."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What do postal workers wear to identify themselves?",
+          "Blue uniforms with straight, horizontal hats and glinting badges."
+        ],
+        [
+          "Can you describe the police officer's uniform in the city square?",
+          "Blue uniform, reflective badge, directed traffic."
+        ],
+        [
+          "What do postal workers in the city square do?",
+          "They sort mail in their red uniforms."
+        ],
+        [
+          "How do you describe the appearance of perfectly cooked scrambled eggs?",
+          "Softly set, spread in a circular pattern, spatula's edge leaves a faint, wavy line."
+        ],
+        [
+          "How did she cook the eggs?",
+          "She stirred the eggs, their yellow tendrils coiling around the spatula."
+        ],
+        [
+          "Describe the appearance of the scrambled eggs.",
+          "Golden, slightly lumpy, softly set."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U067",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9752493042584729,
+          0.976894561583736,
+          0.978878552914938,
+          0.9765697293644425
+        ],
+        "signed_change": [
+          -0.0016452573252631053,
+          0.0023088235504954424
+        ],
+        "absolute_change": [
+          0.0016452573252631053,
+          0.0023088235504954424
+        ],
+        "root_change": [
+          -0.0008326509149841899,
+          0.0011674886157025943
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.06310971080327846,
+          0.04784942601647165,
+          0.07883044073042576,
+          0.10132727413799693
+        ],
+        "signed_change": [
+          0.015260284786806806,
+          -0.022496833407571165
+        ],
+        "absolute_change": [
+          0.015260284786806806,
+          0.022496833407571165
+        ],
+        "root_change": [
+          0.032471345492166404,
+          -0.03755186094517893
+        ]
+      },
+      "prediction": 0.017164968991858487,
+      "observed": -0.03755186094517893,
+      "single_source_contribution": 3.5044578476004855e-05,
+      "margin_contribution": -1.3159891378133448e-06,
+      "scalar_margin": -0.000644576528710578,
+      "topics": [
+        "hard candy",
+        "palace"
+      ],
+      "wording_1": [
+        [
+          "What does a bowl of hard candies look like?",
+          "Colorful pyramid with a half-eaten red one."
+        ],
+        [
+          "What does the lollipop's surface do in the sun?",
+          "It reflects sunlight, shiny like a gem."
+        ],
+        [
+          "What do you notice about the hard candies?",
+          "Their colors shine through the window."
+        ],
+        [
+          "What serene scene did the diary describe?",
+          "A grand palace reflected in a still pond; a swan glided by."
+        ],
+        [
+          "What do the golden eagles on the palace pillars reflect in the sunlight?",
+          "They glint like shiny coins in the evening light."
+        ],
+        [
+          "What does the palace look like at dusk?",
+          "Towering spires pierce the twilight sky."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What kind of candy is on the table?",
+          "Hard candy, half-eaten."
+        ],
+        [
+          "What happens when a child unwraps a red lollipop?",
+          "Its shiny surface reflects sunlight."
+        ],
+        [
+          "What is on the counter?",
+          "A bowl of hard candies."
+        ],
+        [
+          "Can you describe the palace's appearance and surroundings?",
+          "Majestic, symmetrical, mirrored in the still pond, with a lone swan gliding gracefully."
+        ],
+        [
+          "What is happening in the grand estate?",
+          "A gardener prunes roses by the marble steps."
+        ],
+        [
+          "Describe the palace's appearance at dusk.",
+          "Towering spires pierce the twilight sky."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.7533517685653671,
+          0.7377369572655853,
+          0.7496223868431132,
+          0.7910132339164835
+        ],
+        "signed_change": [
+          0.015614811299781817,
+          -0.04139084707337026
+        ],
+        "absolute_change": [
+          0.015614811299781817,
+          0.04139084707337026
+        ],
+        "root_change": [
+          0.009042238393628388,
+          -0.02358188641759995
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9647286461597735,
+          0.9510705867059354,
+          0.974732032325581,
+          0.966055037904683
+        ],
+        "signed_change": [
+          0.013658059453838134,
+          0.008676994420898088
+        ],
+        "absolute_change": [
+          0.013658059453838134,
+          0.008676994420898088
+        ],
+        "root_change": [
+          0.006977530808150334,
+          0.004404194197515809
+        ]
+      },
+      "prediction": 0.003912714813425625,
+      "observed": 0.004404194197515809,
+      "single_source_contribution": 0.000167668171540724,
+      "margin_contribution": 7.38443188207742e-07,
+      "scalar_margin": 1.723235587782329e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U225",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.8782953492767621,
+          0.9288781074558133,
+          0.5909138428623623,
+          0.6569508127353105
+        ],
+        "signed_change": [
+          -0.050582758179051224,
+          -0.06603696987294827
+        ],
+        "absolute_change": [
+          0.050582758179051224,
+          0.06603696987294827
+        ],
+        "root_change": [
+          -0.02660909673678813,
+          -0.041815817235405506
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9870952152957267,
+          0.9860476828743725,
+          0.9814946659099071,
+          0.9821035968670636
+        ],
+        "signed_change": [
+          0.001047532421354247,
+          -0.0006089309571565282
+        ],
+        "absolute_change": [
+          0.001047532421354247,
+          0.0006089309571565282
+        ],
+        "root_change": [
+          0.0005273187591751105,
+          -0.00030727465610891347
+        ]
+      },
+      "prediction": 0.00019673523530148757,
+      "observed": -0.00030727465610891347,
+      "single_source_contribution": -0.0004934064334502955,
+      "margin_contribution": 1.5161129216036504e-07,
+      "scalar_margin": -6.045175177177076e-08,
+      "topics": [
+        "horse chestnut",
+        "box turtle"
+      ],
+      "wording_1": [
+        [
+          "What does the leaf arrangement of a horse chestnut look like?",
+          "It's palmate, resembling a fan."
+        ],
+        [
+          "What kind of tree has those big, hand-like leaves and lots of white flowers?",
+          "It's a horse chestnut tree, known for its palmate leaves and clusters of white flowers."
+        ],
+        [
+          "What distinctive feature do horse chestnut leaves have?",
+          "They are palmate with five lobes."
+        ],
+        [
+          "What kind of turtle has a hinged shell and lives on land?",
+          "A box turtle lives on land and can close its shell."
+        ],
+        [
+          "Where might you find a box turtle basking?",
+          "On a log in a tranquil park."
+        ],
+        [
+          "What unique feature does a box turtle show when basking?",
+          "It exposes its light underside through the hinged plastron."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What shape are the leaves of a horse chestnut tree?",
+          "Fan-shaped leaves."
+        ],
+        [
+          "Did you notice the horse chestnut tree's large, palmate leaves and abundant white flowers?",
+          "Yes, I did."
+        ],
+        [
+          "What are the distinctive features of a horse chestnut tree in the park?",
+          "Tall, palmate leaves, white to red flowers, brown seeds."
+        ],
+        [
+          "Describe the box turtle you saw.",
+          "It had a domed shell, dark brown, and sat still on moss."
+        ],
+        [
+          "Where does a box turtle typically sun itself?",
+          "On a log in a quiet park."
+        ],
+        [
+          "What did you see about the box turtle on the lawn?",
+          "It sunbathed with its dark shell and light underside visible."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U136",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.952250455280393,
+          0.957443655950364,
+          0.9322837361361702,
+          0.949702109738594
+        ],
+        "signed_change": [
+          -0.0051932006699709765,
+          -0.01741837360242382
+        ],
+        "absolute_change": [
+          0.0051932006699709765,
+          0.01741837360242382
+        ],
+        "root_change": [
+          -0.0026572878612094453,
+          -0.008978195905651742
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.949917286286681,
+          0.9614045435670759,
+          0.9174781673236378,
+          0.8854674541481466
+        ],
+        "signed_change": [
+          -0.011487257280394902,
+          0.0320107131754912
+        ],
+        "absolute_change": [
+          0.011487257280394902,
+          0.0320107131754912
+        ],
+        "root_change": [
+          -0.0058753859606063275,
+          0.01685800401217974
+        ]
+      },
+      "prediction": -0.01965830198598686,
+      "observed": 0.01685800401217974,
+      "single_source_contribution": -4.9273484899524485e-05,
+      "margin_contribution": -8.306526061302616e-07,
+      "scalar_margin": -0.00033139973375240743,
+      "topics": [
+        "oriental plane",
+        "tone arm"
+      ],
+      "wording_1": [
+        [
+          "What kind of tree is that big one with wide branches?",
+          "It's an oriental plane, known for its wide canopy."
+        ],
+        [
+          "What does the oriental plane tree look like?",
+          "Tall, with a peeling silver-grey trunk and dark green leaves."
+        ],
+        [
+          "Does the oriental plane's bark change colors?",
+          "Yes, it reveals silvery underlayers as it peels."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It smoothly glides, delicately touching the vinyl."
+        ],
+        [
+          "What happens when the tone arm touches the record?",
+          "Static sparks as the needle enters the groove."
+        ],
+        [
+          "How does the tone arm interact with the vinyl?",
+          "It gently rests, tip shining softly."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the oriental plane you saw?",
+          "Tall, branches outstretched, leaves rustling, casting dappled shadows."
+        ],
+        [
+          "What stands out?",
+          "An oriental plane tree in the park."
+        ],
+        [
+          "What did you notice about the oriental plane's bark?",
+          "Peeling bark showed silvery patches."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It arches gracefully, tip touching vinyl."
+        ],
+        [
+          "How does the tone arm move when lowering the needle?",
+          "Gently lowers onto the spinning record."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It gently hovers, glinting in the soft light."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.03412077328592012,
+          0.02961855153877251,
+          0.018544475791881114,
+          0.012577790810516767
+        ],
+        "signed_change": [
+          0.004502221747147612,
+          0.005966684981364347
+        ],
+        "absolute_change": [
+          0.004502221747147612,
+          0.005966684981364347
+        ],
+        "root_change": [
+          0.01261768017736195,
+          0.024027352823934617
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.7533517685653671,
+          0.7377369572655853,
+          0.7496223868431132,
+          0.7910132339164835
+        ],
+        "signed_change": [
+          0.015614811299781817,
+          -0.04139084707337026
+        ],
+        "absolute_change": [
+          0.015614811299781817,
+          0.04139084707337026
+        ],
+        "root_change": [
+          0.009042238393628388,
+          -0.02358188641759995
+        ]
+      },
+      "prediction": 0.007245454540640326,
+      "observed": -0.02358188641759995,
+      "single_source_contribution": 0.0030873993560335904,
+      "margin_contribution": -7.280670093975536e-05,
+      "scalar_margin": -0.000170861486021264,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U204",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.05276021862289997,
+          0.022142847380169795,
+          0.046773233834720075,
+          0.03118590850401587
+        ],
+        "signed_change": [
+          0.030617371242730177,
+          0.015587325330704206
+        ],
+        "absolute_change": [
+          0.030617371242730177,
+          0.015587325330704206
+        ],
+        "root_change": [
+          0.08089119741461337,
+          0.0396758802301983
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.9417476193957943,
+          0.9277129496139638,
+          0.9418620726320941,
+          0.9417268913948267
+        ],
+        "signed_change": [
+          0.014034669781830544,
+          0.00013518123726741216
+        ],
+        "absolute_change": [
+          0.014034669781830544,
+          0.00013518123726741216
+        ],
+        "root_change": [
+          0.007258253059628239,
+          6.964795206321206e-05
+        ]
+      },
+      "prediction": 0.015314862474412645,
+      "observed": 6.964795206321206e-05,
+      "single_source_contribution": 0.01979313370572994,
+      "margin_contribution": 1.3785512275174258e-06,
+      "scalar_margin": 1.066648807472577e-06,
+      "topics": [
+        "black mangrove",
+        "germ layer"
+      ],
+      "wording_1": [
+        [
+          "What unique feature do black mangrove roots resemble?",
+          "They look like skeletal fingers reaching skyward."
+        ],
+        [
+          "What unique feature does the black mangrove have in the estuary?",
+          "Its roots resemble gnarled fingers in the mud."
+        ],
+        [
+          "What does a solitary black mangrove resemble?",
+          "Its roots stretch like ancient fingers to the sky."
+        ],
+        [
+          "How do the germ layers form in an embryo?",
+          "They fold and stack like layers in a pastry."
+        ],
+        [
+          "Which embryonic layer does the woman touch?",
+          "The epiblast, the outer layer."
+        ],
+        [
+          "Can each segment of a caterpillar represent a germ layer?",
+          "Yes, reflecting embryonic cell layers."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What did you notice about the black mangrove?",
+          "It stood alone, roots like skeletal fingers reaching for the sun."
+        ],
+        [
+          "What is a black mangrove in Australia?",
+          "A tree resembling West Indies' black mangrove, found in estuaries."
+        ],
+        [
+          "Can you describe the black mangrove you see here?",
+          "A lone black mangrove stands sentinel, its roots exposed like gnarled fingers reaching for the sun."
+        ],
+        [
+          "What are the three germ layers in embryos?",
+          "Ectoderm, mesoderm, endoderm."
+        ],
+        [
+          "Can you explain the germ layers in embryology?",
+          "Three layers form during gastrulation: ectoderm, mesoderm, endoderm."
+        ],
+        [
+          "What are the three germ layers in embryos?",
+          "Ectoderm, mesoderm, endoderm."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U111",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.051730677660902245,
+          0.06629908398328495,
+          0.06835739680284787,
+          0.08468179497588398
+        ],
+        "signed_change": [
+          -0.014568406322382703,
+          -0.016324398173036103
+        ],
+        "absolute_change": [
+          0.014568406322382703,
+          0.016324398173036103
+        ],
+        "root_change": [
+          -0.030042294915604173,
+          -0.029548890706739328
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.0711975093130916,
+          0.024806118030552552,
+          0.2686596721818994,
+          0.15426966134841597
+        ],
+        "signed_change": [
+          0.04639139128253905,
+          0.11439001083348344
+        ],
+        "absolute_change": [
+          0.04639139128253905,
+          0.11439001083348344
+        ],
+        "root_change": [
+          0.10932903307098116,
+          0.12555213912354102
+        ]
+      },
+      "prediction": -0.047053225283768485,
+      "observed": 0.12555213912354102,
+      "single_source_contribution": -0.007350999603129887,
+      "margin_contribution": -0.0009229337248692584,
+      "scalar_margin": -0.005907633087039019,
+      "topics": [
+        "olla podrida",
+        "monkey puzzle"
+      ],
+      "wording_1": [
+        [
+          "What's simmering in the large earthen pot?",
+          "Olla podrida, slow-cooked meats and veggies."
+        ],
+        [
+          "What's that savory smell?",
+          "It's olla podrida, a hearty stew."
+        ],
+        [
+          "What distinctive feature marks the earthen pot on the hearth?",
+          "The hand-painted design on its exterior."
+        ],
+        [
+          "What do the leaves look like and how do they affect the light?",
+          "Sharp, rigid needles cast intricate patterns."
+        ],
+        [
+          "What unique feature does the monkey puzzle tree have?",
+          "Its branches intertwine like a complex puzzle."
+        ],
+        [
+          "What natural feature protects the monkey puzzle tree?",
+          "Its spiky leaves form a wind barrier."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What is the centerpiece of the demonstration?",
+          "A large, round earthen pot, an olla, simmers over an open flame."
+        ],
+        [
+          "Can you describe the scene in the kitchen where the olla podrida was being prepared?",
+          "A woman stirred the rich, aromatic stew, its deep color hinting at hearty ingredients."
+        ],
+        [
+          "What is the distinctive feature of the olla podrida pot?",
+          "Rustic, hand-painted design on the exterior."
+        ],
+        [
+          "Describe the appearance of the monkey puzzle trees in the grove.",
+          "Tall, intertwined branches form a natural fortress. Leaves catch sunlight, casting intricate patterns."
+        ],
+        [
+          "What is the tree called that has intertwined branches and edible nuts?",
+          "Monkey puzzle tree."
+        ],
+        [
+          "Did you see the squirrels on the monkey puzzle tree?",
+          "Yes, they were climbing its spiky branches."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.30592443228240734,
+          0.27679758045551556,
+          0.21102224769263403,
+          0.17546751260939208
+        ],
+        "signed_change": [
+          0.029126851826891786,
+          0.035554735083241945
+        ],
+        "absolute_change": [
+          0.029126851826891786,
+          0.035554735083241945
+        ],
+        "root_change": [
+          0.026988801223590375,
+          0.040483154096069396
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.04100662130762311,
+          0.04441911872390527,
+          0.022579616801543707,
+          0.019485063318380978
+        ],
+        "signed_change": [
+          -0.003412497416282162,
+          0.0030945534831627285
+        ],
+        "absolute_change": [
+          0.003412497416282162,
+          0.0030945534831627285
+        ],
+        "root_change": [
+          -0.008257520091644321,
+          0.010676246688446578
+        ]
+      },
+      "prediction": -0.008826684578988926,
+      "observed": 0.010676246688446578,
+      "single_source_contribution": -0.004284793794183831,
+      "margin_contribution": -4.574551555583157e-05,
+      "scalar_margin": -9.423586200639299e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U244",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.15958016309365053,
+          0.1666495206122873,
+          0.1486492957457161,
+          0.1273743343481081
+        ],
+        "signed_change": [
+          -0.007069357518636771,
+          0.021274961397607983
+        ],
+        "absolute_change": [
+          0.007069357518636771,
+          0.021274961397607983
+        ],
+        "root_change": [
+          -0.00875243123065661,
+          0.02865522872720877
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.012637959122479085,
+          0.010300444241263616,
+          0.01577729219595761,
+          0.01703677639398159
+        ],
+        "signed_change": [
+          0.0023375148812154693,
+          -0.0012594841980239808
+        ],
+        "absolute_change": [
+          0.0023375148812154693,
+          0.0012594841980239808
+        ],
+        "root_change": [
+          0.010927573571644353,
+          -0.00491731131835077
+        ]
+      },
+      "prediction": -0.001688811544376635,
+      "observed": -0.00491731131835077,
+      "single_source_contribution": 0.0013895527522859417,
+      "margin_contribution": -6.832863476261125e-06,
+      "scalar_margin": 8.304412121724671e-06,
+      "topics": [
+        "crow",
+        "milk punch"
+      ],
+      "wording_1": [
+        [
+          "Why do those crows sound so loud?",
+          "They gather in groups and call together."
+        ],
+        [
+          "What noisy bird interacted with a person during the hike?",
+          "A crow cawed while catching tossed bread."
+        ],
+        [
+          "Why do you call them \"murder\" when they're just crows?",
+          "It's an old term, likely from fear of their numbers."
+        ],
+        [
+          "What does the punch bowl look like?",
+          "It's steaming, with contents swirling like a storm."
+        ],
+        [
+          "What does the milk punch look like as it stirs?",
+          "Its surface ripples, catching the fireplace's warm light."
+        ],
+        [
+          "What topping adorns the milk punch?",
+          "A thin layer of nutmeg dusts the surface."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Did you hear the crows' loud calls?",
+          "Yes, their harsh caws echoed."
+        ],
+        [
+          "Did the crow caw loudly when given bread?",
+          "Yes, the crow cawed loudly."
+        ],
+        [
+          "What did you notice about the crows?",
+          "They cawed loudly in a bare, winter tree."
+        ],
+        [
+          "What is the appearance of the milk punch?",
+          "A steaming punch bowl, its contents swirling like a miniature storm."
+        ],
+        [
+          "What did the woman do with the milk punch?",
+          "She stirred it in a porcelain bowl."
+        ],
+        [
+          "What is the top layer of the milk punch?",
+          "A thin layer of nutmeg dust."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U136",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.15453457613840121,
+          0.12387566603013705,
+          0.15366692430677342,
+          0.13275313224232566
+        ],
+        "signed_change": [
+          0.03065891010826416,
+          0.020913792064447767
+        ],
+        "absolute_change": [
+          0.03065891010826416,
+          0.020913792064447767
+        ],
+        "root_change": [
+          0.041149109834503206,
+          0.027650697533477486
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.010191931545661772,
+          0.010830596015853492,
+          0.012944483406372453,
+          0.010242268887789584
+        ],
+        "signed_change": [
+          -0.0006386644701917195,
+          0.002702214518582869
+        ],
+        "absolute_change": [
+          0.0006386644701917195,
+          0.002702214518582869
+        ],
+        "root_change": [
+          -0.0031150528147521617,
+          0.01256973045211647
+        ]
+      },
+      "prediction": -0.03264552124915453,
+      "observed": 0.01256973045211647,
+      "single_source_contribution": -0.006532911521129526,
+      "margin_contribution": -8.211693688812433e-05,
+      "scalar_margin": -0.000410345402570713,
+      "topics": [
+        "oriental plane",
+        "tone arm"
+      ],
+      "wording_1": [
+        [
+          "What kind of tree is that big one with wide branches?",
+          "It's an oriental plane, known for its wide canopy."
+        ],
+        [
+          "What does the oriental plane tree look like?",
+          "Tall, with a peeling silver-grey trunk and dark green leaves."
+        ],
+        [
+          "Does the oriental plane's bark change colors?",
+          "Yes, it reveals silvery underlayers as it peels."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It smoothly glides, delicately touching the vinyl."
+        ],
+        [
+          "What happens when the tone arm touches the record?",
+          "Static sparks as the needle enters the groove."
+        ],
+        [
+          "How does the tone arm interact with the vinyl?",
+          "It gently rests, tip shining softly."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the oriental plane you saw?",
+          "Tall, branches outstretched, leaves rustling, casting dappled shadows."
+        ],
+        [
+          "What stands out?",
+          "An oriental plane tree in the park."
+        ],
+        [
+          "What did you notice about the oriental plane's bark?",
+          "Peeling bark showed silvery patches."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It arches gracefully, tip touching vinyl."
+        ],
+        [
+          "How does the tone arm move when lowering the needle?",
+          "Gently lowers onto the spinning record."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It gently hovers, glinting in the soft light."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.6191518424505701,
+          0.613430205442898,
+          0.46431104513472304,
+          0.4428812626525772
+        ],
+        "signed_change": [
+          0.005721637007672142,
+          0.02142978248214583
+        ],
+        "absolute_change": [
+          0.005721637007672142,
+          0.02142978248214583
+        ],
+        "root_change": [
+          0.003644169380506712,
+          0.015910483738559966
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.30592443228240734,
+          0.27679758045551556,
+          0.21102224769263403,
+          0.17546751260939208
+        ],
+        "signed_change": [
+          0.029126851826891786,
+          0.035554735083241945
+        ],
+        "absolute_change": [
+          0.029126851826891786,
+          0.035554735083241945
+        ],
+        "root_change": [
+          0.026988801223590375,
+          0.040483154096069396
+        ]
+      },
+      "prediction": 0.005743538493511282,
+      "observed": 0.040483154096069396,
+      "single_source_contribution": 0.0002014062050281275,
+      "margin_contribution": 8.153558434058233e-06,
+      "scalar_margin": 0.0002325165538895235,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U110",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.5741981153202037,
+          0.5595854721696314,
+          0.49430577125429487,
+          0.4383917532688609
+        ],
+        "signed_change": [
+          0.014612643150572313,
+          0.055914017985433995
+        ],
+        "absolute_change": [
+          0.014612643150572313,
+          0.055914017985433995
+        ],
+        "root_change": [
+          0.009704154807389731,
+          0.040957237261202484
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.27712012815275916,
+          0.2708962417977293,
+          0.25566108734902476,
+          0.255800933417168
+        ],
+        "signed_change": [
+          0.006223886355029851,
+          -0.00013984606814321232
+        ],
+        "absolute_change": [
+          0.006223886355029851,
+          0.00013984606814321232
+        ],
+        "root_change": [
+          0.005945068909383067,
+          -0.0001382701938031916
+        ]
+      },
+      "prediction": -0.008974649938150971,
+      "observed": -0.0001382701938031916,
+      "single_source_contribution": 0.0005363298981701176,
+      "margin_contribution": -7.415843896242819e-08,
+      "scalar_margin": 1.2409265862639365e-06,
+      "topics": [
+        "cherry tomato",
+        "shrimp cocktail"
+      ],
+      "wording_1": [
+        [
+          "What color are the cherry tomatoes against the leaves?",
+          "Vibrant red, standing out among green."
+        ],
+        [
+          "What do the tomatoes look like against the leaves?",
+          "Vibrant red against green, clustered on the vine."
+        ],
+        [
+          "What attracts bees to the tomato plant?",
+          "The sweet nectar from its red fruits."
+        ],
+        [
+          "What's on the table?",
+          "A neat row of cold shrimp, each with a lemon wedge."
+        ],
+        [
+          "What do the friends dip their shrimp into?",
+          "Tangy cocktail sauce with vibrant colors."
+        ],
+        [
+          "What stood out on the table?",
+          "The vibrant red sauce against the white tablecloth."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the cherry tomato plants in the garden?",
+          "Rows of small, red fruits cluster tightly on green vines."
+        ],
+        [
+          "What does Sarah see in the garden?",
+          "A cluster of vibrant red cherry tomatoes on a vine."
+        ],
+        [
+          "Describe the cherry tomato plant in the garden.",
+          "Sprawling green leaves, clusters of tiny, vibrant red fruits, attracting bees with sweet nectar."
+        ],
+        [
+          "What is the setup of a shrimp cocktail?",
+          "A neat row of cold shrimp, each with a lemon wedge."
+        ],
+        [
+          "Describe the scene at the summer barbeque.",
+          "Friends enjoy cold shrimp cocktails, dipping shrimp in vibrant sauce."
+        ],
+        [
+          "What color is the shrimp cocktail sauce?",
+          "Vibrant red."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U017",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.36546243269002143,
+          0.37044079474772007,
+          0.36160383506699995,
+          0.35945726902865943
+        ],
+        "signed_change": [
+          -0.004978362057698638,
+          0.002146566038340514
+        ],
+        "absolute_change": [
+          0.004978362057698638,
+          0.002146566038340514
+        ],
+        "root_change": [
+          -0.004103586674501614,
+          0.0017874903364752948
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.336836759712185,
+          0.37262628703737544,
+          0.33316826662175314,
+          0.28276875197592116
+        ],
+        "signed_change": [
+          -0.03578952732519042,
+          0.05039951464583198
+        ],
+        "absolute_change": [
+          0.03578952732519042,
+          0.05039951464583198
+        ],
+        "root_change": [
+          -0.030054835530290314,
+          0.04544724839398473
+        ]
+      },
+      "prediction": -0.013894719293032154,
+      "observed": 0.04544724839398473,
+      "single_source_contribution": -0.00022679731176503189,
+      "margin_contribution": -1.03073137628734e-05,
+      "scalar_margin": -0.0006314767590751242,
+      "topics": [
+        "towel",
+        "brown cup"
+      ],
+      "wording_1": [
+        [
+          "What does the towel look like on the rack?",
+          "It hangs neatly, reflecting warm light."
+        ],
+        [
+          "What does the visitor notice about the towel?",
+          "Its softness against his skin after drying."
+        ],
+        [
+          "What did the towel's texture reveal about the space?",
+          "It suggested a clean, cozy home environment."
+        ],
+        [
+          "What does the brown cup structure look like?",
+          "It's a cluster of small, dark, velvety mushrooms with moist edges."
+        ],
+        [
+          "What fungus causes the brown spots on plants?",
+          "Sclerotinia, a widespread and damaging fungus."
+        ],
+        [
+          "What does a sclerotinia infection look like on a leaf?",
+          "A brown cup-shaped structure, like a small mushroom."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does a rectangular towel look like when hung on a rack?",
+          "It hangs neatly, reflecting a warm, inviting glow."
+        ],
+        [
+          "What did the man notice about the towel?",
+          "The towel's soft texture against his skin."
+        ],
+        [
+          "What did the man notice as he stepped out of the shower?",
+          "A fluffy white towel hanging neatly on the rack."
+        ],
+        [
+          "What did you notice about the brown cup structure?",
+          "A small mushroom-like cluster on damp soil."
+        ],
+        [
+          "What is this brown cup on the ground?",
+          "Likely contaminated with sclerotinia, a harmful fungus."
+        ],
+        [
+          "Can you describe the brown cup-shaped fungus you see on the leaf?",
+          "It's a sclerotinia fungus, resembling a small mushroom."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.4883487896686933,
+          0.48006228216354063,
+          0.49577193707488826,
+          0.47470137653555866
+        ],
+        "signed_change": [
+          0.00828650750515264,
+          0.021070560539329597
+        ],
+        "absolute_change": [
+          0.00828650750515264,
+          0.021070560539329597
+        ],
+        "root_change": [
+          0.005954298901099442,
+          0.015124982740728932
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.6191518424505701,
+          0.613430205442898,
+          0.46431104513472304,
+          0.4428812626525772
+        ],
+        "signed_change": [
+          0.005721637007672142,
+          0.02142978248214583
+        ],
+        "absolute_change": [
+          0.005721637007672142,
+          0.02142978248214583
+        ],
+        "root_change": [
+          0.003644169380506712,
+          0.015910483738559966
+        ]
+      },
+      "prediction": 0.0012562218194207635,
+      "observed": 0.015910483738559966,
+      "single_source_contribution": 0.0008782423857729009,
+      "margin_contribution": 1.3973261197353849e-05,
+      "scalar_margin": 1.9987096829918273e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U110",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.4162118717625449,
+          0.41560118576075245,
+          0.4793504670832829,
+          0.47539355203949996
+        ],
+        "signed_change": [
+          0.000610686001792482,
+          0.003956915043782927
+        ],
+        "absolute_change": [
+          0.000610686001792482,
+          0.003956915043782927
+        ],
+        "root_change": [
+          0.00047346745263354695,
+          0.002863513186171951
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.5741981153202037,
+          0.5595854721696314,
+          0.49430577125429487,
+          0.4383917532688609
+        ],
+        "signed_change": [
+          0.014612643150572313,
+          0.055914017985433995
+        ],
+        "absolute_change": [
+          0.014612643150572313,
+          0.055914017985433995
+        ],
+        "root_change": [
+          0.009704154807389731,
+          0.040957237261202484
+        ]
+      },
+      "prediction": 0.0009055677853299656,
+      "observed": 0.040957237261202484,
+      "single_source_contribution": 6.983512116093544e-05,
+      "margin_contribution": 2.860253626553255e-06,
+      "scalar_margin": 3.708955463986108e-05,
+      "topics": [
+        "cherry tomato",
+        "shrimp cocktail"
+      ],
+      "wording_1": [
+        [
+          "What color are the cherry tomatoes against the leaves?",
+          "Vibrant red, standing out among green."
+        ],
+        [
+          "What do the tomatoes look like against the leaves?",
+          "Vibrant red against green, clustered on the vine."
+        ],
+        [
+          "What attracts bees to the tomato plant?",
+          "The sweet nectar from its red fruits."
+        ],
+        [
+          "What's on the table?",
+          "A neat row of cold shrimp, each with a lemon wedge."
+        ],
+        [
+          "What do the friends dip their shrimp into?",
+          "Tangy cocktail sauce with vibrant colors."
+        ],
+        [
+          "What stood out on the table?",
+          "The vibrant red sauce against the white tablecloth."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the cherry tomato plants in the garden?",
+          "Rows of small, red fruits cluster tightly on green vines."
+        ],
+        [
+          "What does Sarah see in the garden?",
+          "A cluster of vibrant red cherry tomatoes on a vine."
+        ],
+        [
+          "Describe the cherry tomato plant in the garden.",
+          "Sprawling green leaves, clusters of tiny, vibrant red fruits, attracting bees with sweet nectar."
+        ],
+        [
+          "What is the setup of a shrimp cocktail?",
+          "A neat row of cold shrimp, each with a lemon wedge."
+        ],
+        [
+          "Describe the scene at the summer barbeque.",
+          "Friends enjoy cold shrimp cocktails, dipping shrimp in vibrant sauce."
+        ],
+        [
+          "What color is the shrimp cocktail sauce?",
+          "Vibrant red."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U209",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.6092786718188774,
+          0.6272539747253169,
+          0.6903543695042195,
+          0.667152174062276
+        ],
+        "signed_change": [
+          -0.01797530290643945,
+          0.023202195441943463
+        ],
+        "absolute_change": [
+          0.01797530290643945,
+          0.023202195441943463
+        ],
+        "root_change": [
+          -0.011430622941076662,
+          0.01408182612315978
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.30867320848055574,
+          0.3299833711401945,
+          0.2568972507518321,
+          0.2947026868942887
+        ],
+        "signed_change": [
+          -0.021310162659638754,
+          -0.03780543614245657
+        ],
+        "absolute_change": [
+          0.021310162659638754,
+          0.03780543614245657
+        ],
+        "root_change": [
+          -0.01885812620761862,
+          -0.03601493284985069
+        ]
+      },
+      "prediction": 0.01811591181393797,
+      "observed": -0.03601493284985069,
+      "single_source_contribution": -0.0016859848202763182,
+      "margin_contribution": 6.072063008811918e-05,
+      "scalar_margin": -0.0006524433474927928,
+      "topics": [
+        "angel shark",
+        "dinner"
+      ],
+      "wording_1": [
+        [
+          "How does an angel shark move through the water?",
+          "With a graceful, gliding motion."
+        ],
+        [
+          "What makes an angel shark's movement so captivating?",
+          "Its flat body and winglike fins create beautiful patterns."
+        ],
+        [
+          "What unique feature do angel sharks leave in their wake?",
+          "They trail shimmering mucus as they glide."
+        ],
+        [
+          "What colors are the dishes?",
+          "Red, green, and yellow, each steaming."
+        ],
+        [
+          "How does Sarah feel after her dinner?",
+          "Satisfied from her grilled salmon and veggies."
+        ],
+        [
+          "What sets the mood for dinner?",
+          "The flickering candle casts a warm glow."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How does the angel shark move through the water?",
+          "Gracefully, with a gliding motion, leaving shimmering scales behind."
+        ],
+        [
+          "What did you notice about the angel shark's movement?",
+          "It swam gracefully, its broad flat body and winglike fins creating a mesmerizing pattern."
+        ],
+        [
+          "What does an angel shark look like?",
+          "Broad, flat body with winglike pectoral fins."
+        ],
+        [
+          "What did you notice about the dinner setup?",
+          "The table is neatly arranged with colorful, steaming dishes."
+        ],
+        [
+          "What did Sarah eat for dinner?",
+          "Grilled salmon and roasted vegetables."
+        ],
+        [
+          "Can you describe the scene as dinner is served?",
+          "Sun sets, candle flickers, warm glow, table comfort."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.34005419201530795,
+          0.3489277238388333,
+          0.35391579197932954,
+          0.3688887168083597
+        ],
+        "signed_change": [
+          -0.008873531823525349,
+          -0.014972924829030176
+        ],
+        "absolute_change": [
+          0.008873531823525349,
+          0.014972924829030176
+        ],
+        "root_change": [
+          -0.007559387483333402,
+          -0.012453875471756692
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.4883487896686933,
+          0.48006228216354063,
+          0.49577193707488826,
+          0.47470137653555866
+        ],
+        "signed_change": [
+          0.00828650750515264,
+          0.021070560539329597
+        ],
+        "absolute_change": [
+          0.00828650750515264,
+          0.021070560539329597
+        ],
+        "root_change": [
+          0.005954298901099442,
+          0.015124982740728932
+        ]
+      },
+      "prediction": 0.00272991406718728,
+      "observed": 0.015124982740728932,
+      "single_source_contribution": 0.00020591641215907277,
+      "margin_contribution": 3.1144821799388008e-06,
+      "scalar_margin": 4.128990314988073e-05,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U161",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.34181388106036503,
+          0.31395991185211863,
+          0.3387655163692596,
+          0.3278326225277601
+        ],
+        "signed_change": [
+          0.0278539692082464,
+          0.010932893841499536
+        ],
+        "absolute_change": [
+          0.0278539692082464,
+          0.010932893841499536
+        ],
+        "root_change": [
+          0.02432725297784144,
+          0.009468968878606931
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.5680830362376906,
+          0.556673341070802,
+          0.5834140838205402,
+          0.5870779557608578
+        ],
+        "signed_change": [
+          0.011409695166888612,
+          -0.003663871940317587
+        ],
+        "absolute_change": [
+          0.011409695166888612,
+          0.003663871940317587
+        ],
+        "root_change": [
+          0.0076073850382287755,
+          -0.002394647471207878
+        ]
+      },
+      "prediction": -0.001997526817542553,
+      "observed": -0.002394647471207878,
+      "single_source_contribution": -0.0006626701782290809,
+      "margin_contribution": 1.5868614665411424e-06,
+      "scalar_margin": 4.783372542298195e-06,
+      "topics": [
+        "horned whiff",
+        "social insect"
+      ],
+      "wording_1": [
+        [
+          "What does a horned whiff look like in its natural habitat?",
+          "It floats lazily, its blue-green spiraled shell swaying with the current."
+        ],
+        [
+          "What oceanic scent might indicate you're near the Caribbean or Gulf of Mexico?",
+          "It's similar to a whiff from waters stretching to Brazil."
+        ],
+        [
+          "What notable feature distinguishes a horned whiff?",
+          "Its distinctive horn-like appendage on the head."
+        ],
+        [
+          "Do ants maintain a set formation while marching?",
+          "Yes, they walk in a single file line."
+        ],
+        [
+          "What trail does a worker ant leave behind?",
+          "A trail of tiny droplets on a leaf."
+        ],
+        [
+          "What do worker ants do in an ant colony?",
+          "They carry food back to the anthill."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What is a horned whiff?",
+          "A small, delicate creature with a spiraled shell, found in warm, clear waters."
+        ],
+        [
+          "Did you notice a faint, salty scent from the ocean today?",
+          "Yes, it reminded me of waters from the Bahamas to Brazil."
+        ],
+        [
+          "What is a horned whiff's unique feature?",
+          "A horn-like appendage on its head."
+        ],
+        [
+          "What did you notice about the ants' movement?",
+          "They walked in a single file, each slightly behind the one in front."
+        ],
+        [
+          "What do worker ants do on a leaf?",
+          "They leave a trail of tiny droplets."
+        ],
+        [
+          "What do you see in a bustling ant colony?",
+          "Worker ants carrying food back to the anthill, moving in coordinated, rhythmic patterns."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U017",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.42669126675282626,
+          0.4376639028865987,
+          0.3833911751317367,
+          0.3556102249608067
+        ],
+        "signed_change": [
+          -0.010972636133772418,
+          0.02778095017093002
+        ],
+        "absolute_change": [
+          0.010972636133772418,
+          0.02778095017093002
+        ],
+        "root_change": [
+          -0.00834562011129869,
+          0.022855263143232274
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.6256046947614287,
+          0.6608943624542148,
+          0.637399978940361,
+          0.5998845761110585
+        ],
+        "signed_change": [
+          -0.035289667692786186,
+          0.03751540282930255
+        ],
+        "absolute_change": [
+          0.035289667692786186,
+          0.03751540282930255
+        ],
+        "root_change": [
+          -0.02200233102492566,
+          0.023851173201418496
+        ]
+      },
+      "prediction": -0.016609242836106878,
+      "observed": 0.023851173201418496,
+      "single_source_contribution": 0.00022733325343489799,
+      "margin_contribution": 5.4221648021177185e-06,
+      "scalar_margin": -0.00039614992762840453,
+      "topics": [
+        "towel",
+        "brown cup"
+      ],
+      "wording_1": [
+        [
+          "What does the towel look like on the rack?",
+          "It hangs neatly, reflecting warm light."
+        ],
+        [
+          "What does the visitor notice about the towel?",
+          "Its softness against his skin after drying."
+        ],
+        [
+          "What did the towel's texture reveal about the space?",
+          "It suggested a clean, cozy home environment."
+        ],
+        [
+          "What does the brown cup structure look like?",
+          "It's a cluster of small, dark, velvety mushrooms with moist edges."
+        ],
+        [
+          "What fungus causes the brown spots on plants?",
+          "Sclerotinia, a widespread and damaging fungus."
+        ],
+        [
+          "What does a sclerotinia infection look like on a leaf?",
+          "A brown cup-shaped structure, like a small mushroom."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does a rectangular towel look like when hung on a rack?",
+          "It hangs neatly, reflecting a warm, inviting glow."
+        ],
+        [
+          "What did the man notice about the towel?",
+          "The towel's soft texture against his skin."
+        ],
+        [
+          "What did the man notice as he stepped out of the shower?",
+          "A fluffy white towel hanging neatly on the rack."
+        ],
+        [
+          "What did you notice about the brown cup structure?",
+          "A small mushroom-like cluster on damp soil."
+        ],
+        [
+          "What is this brown cup on the ground?",
+          "Likely contaminated with sclerotinia, a harmful fungus."
+        ],
+        [
+          "Can you describe the brown cup-shaped fungus you see on the leaf?",
+          "It's a sclerotinia fungus, resembling a small mushroom."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.06484345491317452,
+          0.06847563763103434,
+          0.06362593456970979,
+          0.062194758730103265
+        ],
+        "signed_change": [
+          -0.003632182717859825,
+          0.001431175839606523
+        ],
+        "absolute_change": [
+          0.003632182717859825,
+          0.001431175839606523
+        ],
+        "root_change": [
+          -0.007034720080646928,
+          0.0028530473900894027
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.34005419201530795,
+          0.3489277238388333,
+          0.35391579197932954,
+          0.3688887168083597
+        ],
+        "signed_change": [
+          -0.008873531823525349,
+          -0.014972924829030176
+        ],
+        "absolute_change": [
+          0.008873531823525349,
+          0.014972924829030176
+        ],
+        "root_change": [
+          -0.007559387483333402,
+          -0.012453875471756692
+        ]
+      },
+      "prediction": -3.104923582767337e-05,
+      "observed": -0.012453875471756692,
+      "single_source_contribution": 0.00025809416801878736,
+      "margin_contribution": -3.2142726284926264e-06,
+      "scalar_margin": 3.866833164910505e-07,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U196",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.0493564503431078,
+          0.044106779014729834,
+          0.05252154277970737,
+          0.047974610783616776
+        ],
+        "signed_change": [
+          0.005249671328377968,
+          0.004546931996090596
+        ],
+        "absolute_change": [
+          0.005249671328377968,
+          0.004546931996090596
+        ],
+        "root_change": [
+          0.012146976631732587,
+          0.01014471748155002
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.2909061313751619,
+          0.3152315851349732,
+          0.3595871537270591,
+          0.354753072205284
+        ],
+        "signed_change": [
+          -0.024325453759811266,
+          0.004834081521775058
+        ],
+        "absolute_change": [
+          0.024325453759811266,
+          0.004834081521775058
+        ],
+        "root_change": [
+          -0.02209773614397037,
+          0.004044351604816532
+        ]
+      },
+      "prediction": 0.0011467657021922103,
+      "observed": 0.004044351604816532,
+      "single_source_contribution": -0.0004456558031833396,
+      "margin_contribution": -1.8023887628003398e-06,
+      "scalar_margin": 4.637923708009622e-06,
+      "topics": [
+        "rattlesnake",
+        "soft drink"
+      ],
+      "wording_1": [
+        [
+          "What are those hard segments on a rattlesnake's tail?",
+          "They're called the rattle and it sounds when shaken."
+        ],
+        [
+          "What movement reveals the rattlesnake's tail feature?",
+          "Twitching tail shows the segmented rattle."
+        ],
+        [
+          "Can you describe the rattle on a coiled rattlesnake?",
+          "It's faint, segmented, and twitching with the snake."
+        ],
+        [
+          "What does the cola's condensation look like on the counter?",
+          "A wet ring forms around the glass."
+        ],
+        [
+          "What's forming on the outside of his soda bottle?",
+          "Condensation from the cold drink."
+        ],
+        [
+          "What does a child's sticky hand reveal?",
+          "A trail of soda on the table."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Did you see the rattlesnake in the grass?",
+          "Yes, its tail coiled, segments rattled."
+        ],
+        [
+          "What does a rattlesnake do in the desert?",
+          "It sunbathes on a rock."
+        ],
+        [
+          "Did you see the rattlesnake's tail in the grass?",
+          "Yes, it had a faint, segmented rattle."
+        ],
+        [
+          "What does a glass of cola on the counter look like?",
+          "Bubbles rise in a straight line, wet ring on the counter."
+        ],
+        [
+          "What did you notice about the soda?",
+          "Condensation beading on the glass bottle."
+        ],
+        [
+          "What did the child's hand leave on the table?",
+          "A sticky trail of soda."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U136",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.046443527488592644,
+          0.0454255755190117,
+          0.048570212414484906,
+          0.045952503377123526
+        ],
+        "signed_change": [
+          0.0010179519695809464,
+          0.0026177090373613807
+        ],
+        "absolute_change": [
+          0.0010179519695809464,
+          0.0026177090373613807
+        ],
+        "root_change": [
+          0.002374839241935489,
+          0.006021156654271664
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.1561354297778542,
+          0.185795415428961,
+          0.17032862387520023,
+          0.21057289460177747
+        ],
+        "signed_change": [
+          -0.029659985651106807,
+          -0.04024427072657724
+        ],
+        "absolute_change": [
+          0.029659985651106807,
+          0.04024427072657724
+        ],
+        "root_change": [
+          -0.03590016343870783,
+          -0.0461733378757635
+        ]
+      },
+      "prediction": 0.022768757547138994,
+      "observed": -0.0461733378757635,
+      "single_source_contribution": -8.71295732166988e-05,
+      "margin_contribution": 4.023063223105708e-06,
+      "scalar_margin": -0.0010513095352353888,
+      "topics": [
+        "oriental plane",
+        "tone arm"
+      ],
+      "wording_1": [
+        [
+          "What kind of tree is that big one with wide branches?",
+          "It's an oriental plane, known for its wide canopy."
+        ],
+        [
+          "What does the oriental plane tree look like?",
+          "Tall, with a peeling silver-grey trunk and dark green leaves."
+        ],
+        [
+          "Does the oriental plane's bark change colors?",
+          "Yes, it reveals silvery underlayers as it peels."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It smoothly glides, delicately touching the vinyl."
+        ],
+        [
+          "What happens when the tone arm touches the record?",
+          "Static sparks as the needle enters the groove."
+        ],
+        [
+          "How does the tone arm interact with the vinyl?",
+          "It gently rests, tip shining softly."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the oriental plane you saw?",
+          "Tall, branches outstretched, leaves rustling, casting dappled shadows."
+        ],
+        [
+          "What stands out?",
+          "An oriental plane tree in the park."
+        ],
+        [
+          "What did you notice about the oriental plane's bark?",
+          "Peeling bark showed silvery patches."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It arches gracefully, tip touching vinyl."
+        ],
+        [
+          "How does the tone arm move when lowering the needle?",
+          "Gently lowers onto the spinning record."
+        ],
+        [
+          "How does the tone arm move over the record?",
+          "It gently hovers, glinting in the soft light."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "assigned",
+      "family": "U004",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.04100662130762311,
+          0.04441911872390527,
+          0.022579616801543707,
+          0.019485063318380978
+        ],
+        "signed_change": [
+          -0.003412497416282162,
+          0.0030945534831627285
+        ],
+        "absolute_change": [
+          0.003412497416282162,
+          0.0030945534831627285
+        ],
+        "root_change": [
+          -0.008257520091644321,
+          0.010676246688446578
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.06484345491317452,
+          0.06847563763103434,
+          0.06362593456970979,
+          0.062194758730103265
+        ],
+        "signed_change": [
+          -0.003632182717859825,
+          0.001431175839606523
+        ],
+        "absolute_change": [
+          0.003632182717859825,
+          0.001431175839606523
+        ],
+        "root_change": [
+          -0.007034720080646928,
+          0.0028530473900894027
+        ]
+      },
+      "prediction": 0.0004953226916578555,
+      "observed": 0.0028530473900894027,
+      "single_source_contribution": -6.894282500619616e-05,
+      "margin_contribution": -1.9669714694931837e-07,
+      "scalar_margin": 1.4131791126865027e-06,
+      "topics": [
+        "rock elm",
+        "simple"
+      ],
+      "wording_1": [
+        [
+          "What kind of trees form this shady canopy on our street?",
+          "Rock elms create the dense shade with intertwined branches."
+        ],
+        [
+          "What type of elm is this tree?",
+          "It's an American elm."
+        ],
+        [
+          "What distinctive feature does a mature rock elm have?",
+          "Its rough, gray bark is deeply furrowed."
+        ],
+        [
+          "What does this low-growing plant with toothed edges look like?",
+          "A cluster of green leaves closely huddling to the ground."
+        ],
+        [
+          "What medicinal property does the silvery leaf belong to?",
+          "Thyme fights infections and aids digestion."
+        ],
+        [
+          "What plant is the woman nurturing in her garden?",
+          "Chamomile, known for its soothing properties."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the row of mature rock elms lining the street.",
+          "Their branches intertwined, forming a natural archway."
+        ],
+        [
+          "Is the tree in the city park an American elm?",
+          "Yes, it's a towering American elm."
+        ],
+        [
+          "What does a mature rock elm look like?",
+          "Tall, with deeply furrowed, gray bark."
+        ],
+        [
+          "What does a cluster of green leaves huddled close to the ground look like?",
+          "Slightly serrated edges, close to the ground."
+        ],
+        [
+          "What did the woman notice about the thyme leaf?",
+          "Silvery underside glistens in the sun."
+        ],
+        [
+          "What is she tending to in her garden?",
+          "Feathery chamomile leaves."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "median",
+      "family": "U053",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.42418893869163266,
+          0.424980330020543,
+          0.4987011139644434,
+          0.5048020317132126
+        ],
+        "signed_change": [
+          -0.000791391328910318,
+          -0.006100917748769197
+        ],
+        "absolute_change": [
+          0.000791391328910318,
+          0.006100917748769197
+        ],
+        "root_change": [
+          -0.0006072663302733039,
+          -0.004306483718283238
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.07493958942296575,
+          0.07203733620601717,
+          0.07140435693471156,
+          0.06283715612624102
+        ],
+        "signed_change": [
+          0.0029022532169485776,
+          0.008567200808470538
+        ],
+        "absolute_change": [
+          0.0029022532169485776,
+          0.008567200808470538
+        ],
+        "root_change": [
+          0.00535324221941641,
+          0.016542531599479826
+        ]
+      },
+      "prediction": 2.339778589925803e-05,
+      "observed": 0.016542531599479826,
+      "single_source_contribution": -5.070124671274085e-06,
+      "margin_contribution": -8.387269758785381e-08,
+      "scalar_margin": 3.870586125963395e-07,
+      "topics": [
+        "anaconda",
+        "red fox"
+      ],
+      "wording_1": [
+        [
+          "What is the anaconda doing in the rainforest?",
+          "Slithering along tree trunks, creating shadows."
+        ],
+        [
+          "What's the arboreal boa doing in the canopy?",
+          "Slithering gracefully, basking in sunlight."
+        ],
+        [
+          "How does an anaconda move through the rainforest canopy?",
+          "It slithers along tree trunks, body wide like the trunk itself."
+        ],
+        [
+          "What does this weedy annual look like in the meadow?",
+          "Tall spikes of silver-white flowers arch densely."
+        ],
+        [
+          "What does the red fox observe in the weedy field?",
+          "Its eyes gaze through silver-white flower spikes."
+        ],
+        [
+          "What unusual plant does the red fox resemble in the field?",
+          "A weedy annual with silver-white flower spikes."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Where do anacondas typically live?",
+          "In the dense, lush canopy of tropical rainforests."
+        ],
+        [
+          "What did the hiker notice about the anaconda in the rainforest?",
+          "A large arboreal boa glistening, moving slowly, mesmerized the hiker."
+        ],
+        [
+          "What do you see in the rainforest canopy?",
+          "A massive anaconda slithers along a tree trunk."
+        ],
+        [
+          "What did you notice about the red fox plant in the meadow?",
+          "It has dense, arching spikes of silver-white flowers."
+        ],
+        [
+          "What does a red fox do in a weedy field?",
+          "It peers through silver-white spikes of annual flowers."
+        ],
+        [
+          "Can you describe the red fox you just spotted in the field?",
+          "A red fox with silver-white flower spikes stands out in the weedy field."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "historical",
+      "selection": "opposed",
+      "family": "U070",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.018955570394109274,
+          0.021770285343326538,
+          0.011329317943724175,
+          0.010312306626267672
+        ],
+        "signed_change": [
+          -0.0028147149492172632,
+          0.0010170113174565037
+        ],
+        "absolute_change": [
+          0.0028147149492172632,
+          0.0010170113174565037
+        ],
+        "root_change": [
+          -0.009868339688982986,
+          0.004889740857866365
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.026180943910512344,
+          0.028210721752947296,
+          0.03305522731850048,
+          0.03797903156086552
+        ],
+        "signed_change": [
+          -0.0020297778424349516,
+          -0.004923804242365035
+        ],
+        "absolute_change": [
+          0.0020297778424349516,
+          0.004923804242365035
+        ],
+        "root_change": [
+          -0.0061552113605289616,
+          -0.013071130671416714
+        ]
+      },
+      "prediction": 0.005510891942571638,
+      "observed": -0.013071130671416714,
+      "single_source_contribution": -8.239171188547188e-05,
+      "margin_contribution": 1.0769528322967205e-06,
+      "scalar_margin": -7.203358869741138e-05,
+      "topics": [
+        "champagne",
+        "living rock"
+      ],
+      "wording_1": [
+        [
+          "What's that sparkling white drink in the bottle?",
+          "It's champagne with bubbles."
+        ],
+        [
+          "What does the champagne's sparkle resemble?",
+          "Its bubbles dance like city lights."
+        ],
+        [
+          "What does the lighting enhance during the champagne tasting?",
+          "It highlights each sip's golden sparkle and joy."
+        ],
+        [
+          "What unique features does this cactus have?",
+          "Spiny, warty, magenta-flowered, and white-fruited."
+        ],
+        [
+          "What color are the cactus flowers?",
+          "They are magenta."
+        ],
+        [
+          "What makes the living rock cactus's flowers so noticeable?",
+          "Their magenta color contrasts sharply with the desert."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does the bottle of champagne look like?",
+          "Creamy white, effervescent bubbles visible through clear glass."
+        ],
+        [
+          "What is champagne?",
+          "A white sparkling wine from Champagne or similar regions."
+        ],
+        [
+          "What color are the bubbles in champagne?",
+          "White and delicate."
+        ],
+        [
+          "What is the appearance of the living rock cactus?",
+          "Solitary, spiny, magenta flowers, white fruit, warty tubercles."
+        ],
+        [
+          "What did the traveler notice about the cactus?",
+          "Its magenta blooms and warty spines contrasting with the desert sand."
+        ],
+        [
+          "What color are the flowers of the living rock cactus?",
+          "Vibrant magenta."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    }
+  ],
+  "definition": "Illustration-only scalar ridge fits each of six named target associations on Phase 6. Its complete source block excludes both target words. Each row records original and independently rewritten text, exact probabilities, signed and absolute differences, full prediction and one named source contribution."
+}

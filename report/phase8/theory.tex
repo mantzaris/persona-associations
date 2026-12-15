@@ -1,0 +1,42 @@
+\eyebrow{Mathematical theory}
+\pagetitle{The graph on directed associations}
+For a topic family $f$, independent wording $r$, cue $i$ and named response $j$, write $p^{frh}_{ij}$ for the native probability under order $h$. Our annotation of a directed word edge is $D^{fr}_{ij}=\sqrt{p^{fr,AB}_{ij}}-\sqrt{p^{fr,BA}_{ij}}$. A positive value means the named event is more probable under AB. The word graph has 64 nodes. A second graph has $64^2$ association nodes indexed by $(i,j)$, including self-associations. Its $8{,}386{,}560$ possible undirected pairs describe how two such contrasts vary across families. Endpoint incidence defines a separate line-graph comparator.
+
+\subhead{An indefinite reproducible component}
+Let $X,Y$ be family-by-cell matrices centered within their respective wordings. Set $M=(X+Y)/2$ and $N=(X-Y)/2$. Expanding products yields
+\[
+ C=\frac{X^\mathsf{T}Y+Y^\mathsf{T}X}{2(F-1)}
+  =\frac{M^\mathsf{T}M-N^\mathsf{T}N}{F-1}.
+\]
+On the null space of $M$, the quadratic form is nonpositive. The positive inertia of $C$ is therefore at most $\mathrm{rank}(M)\le F-1$. The negative inertia is bounded analogously. These bounds explain why signed analysis matters even with perfectly measured probabilities. Independent zero-mean rewrite errors conditional on a shared family response make the cross moment an estimator of the shared covariance. Correlated rewrite errors, schedule effects and variations in response concentration can also generate agreement.
+
+For cell $i$, define $s_i^2=(\|X_i\|^2+\|Y_i\|^2)/(2(F-1))$. Cauchy--Schwarz in the stacked wording space gives $|C_{ij}|\le s_i s_j$. We add a small training variance floor before normalization. Uncentered second moments retain the common order direction. A within-wording covariance also retains rewrite-specific variation. Partial correlations from a ridge-stabilized within-wording inverse describe conditional linear association on a restricted panel. Their signs and units can differ from the cross-wording coefficient.
+
+\subhead{The regression equivalence}
+Stack both source wordings into $Z$ and the opposite target wordings into $T$. Squared target error with penalty $\lambda\|B\|_F^2$ has normal equations
+\[
+  (Z^\mathsf{T}Z+\lambda I)B=Z^\mathsf{T}T.
+\]
+The numerator is the corresponding cross-wording source--target moment and the source Gram matrix is positive semidefinite. This is conventional multivariate ridge. Replacing the Gram matrix by an indefinite cross moment can lose convexity. Our explicit sparse topology imposes edge selection, signed routes and shared coefficients across matchings. That restriction creates testable constraints on prediction, storage and which observed events contribute to each target.
+
+\breakpage
+\eyebrow{Mathematical theory}
+\pagetitle{What can survive compression?}
+\subhead{Pooling and sign cancellation}
+For positive weights summing to one, $\sum w_e d_e^2-(\sum w_e d_e)^2=\sum w_e(d_e-\sum w_e d_e)^2$. Opposite-signed contrasts within a population may preserve substantial individual-edge energy while the pooled value approaches zero. We measure $1-|\sum w_e d_e|/\sum|w_e d_e|$ on active groups. A neutral partition can reconstruct a static level accurately even when these contextual derivatives cancel.
+
+\subhead{Exact angular prediction}
+Let the entries of $R$ be independent $N(0,1/d)$. For fixed vectors $x,y$, the projected inner product is unbiased, with variance $(\|x\|^2\|y\|^2+\langle x,y\rangle^2)/d$. Normalize the two vectors and let $\rho$ be their cosine. The sum and difference vectors are orthogonal. Their independent projected squared lengths reduce the sign of the margin to the sign of $(1+\rho)U-(1-\rho)V$, with $U,V$ independent $\chi^2_d$. Hence
+\[
+  \Pr[\langle Rx,Ry\rangle>0]=I_{(1+\rho)/2}(d/2,d/2).
+\]
+For preservation of the original sign substitute $|\rho|$. For $d=1$ the expression becomes $1/2+\arcsin(\rho)/\pi$. This conditional calculation applies standard Gaussian projection geometry to the measured distribution of margins. The underlying matrices need not be reconstructible in $d$ dimensions.
+
+\subhead{Deletion, selection and noise}
+On a selected coordinate set $J$, the unseen margin has magnitude at most $\|x_{J^c}\|\|y_{J^c}\|$. A larger observed absolute margin certifies the original sign. For $k$ influential edges among $p$, uniform selection of $m$ edges misses them all with probability $\binom{p-k}{m}/\binom{p}{m}$. Concentration on dynamically chosen edges is therefore different from the value of fixed probes. For coefficient deletion $E$ and measurement error $\delta$, the forecast drift is at most $\|x\|\|E\|_{\rm op}+\|\delta\|\|B-E\|_{\rm op}$. Multiplying by the target norm bounds the change in the dot-product decision margin.
+
+\subhead{Nuisance subspaces and transfer}
+For independently fitted nuisance spans $U,V$, a residual observer sees $(I-P_U)C(I-P_V)$. Effects lying in those spans cannot be separated by residual measurement alone. Applying a fixed projection to an anonymously oriented target is an odd operation and commutes with sign reversal. With training-whitened sources, the best rank-$r$ squared-loss map retains the first $r$ singular directions of the predictive cross moment. Its tail energies measure lost linearly predictable variation in that metric.
+
+\subhead{Unmeasured probability}
+The complement preserves total mass without identifying excluded words. A temperature transformation of the aggregated complement differs from aggregating temperature-transformed individual probabilities. The fitted concentration model and residual coupling refer to the explicitly measured categories. The experiment establishes neither hidden-vocabulary structure nor causation between named association cells.

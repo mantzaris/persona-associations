@@ -78,7 +78,7 @@ def plate_B():
             ax.text(.455,y+.027,f"{v:+.2f}",ha="center",va="bottom",fontsize=7.2,color=TEAL if v>0 else RUST)
             ax.text(.59,y,g["label"],va="center",fontsize=8.4,color=INK)
         ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis("off");ax.set_title(NAMES[m],loc="left")
-    finish(fig,"B_readable_coupling","Line color and label encode signed discovery coupling. These four-distinct-word links are illustrations; individual multiplicity-controlled tests are reported separately.")
+    finish(fig,"B_readable_coupling","Line color and label encode signed discovery coupling. The two word sets in each row are disjoint. A word can repeat within a single association.")
 def backbone():
     fig=new("Selected paths through the association network","A fixed-coordinate view of connected, stable discovery links between associations that share no word identities",11.5,6.7)
     grids=fig.add_gridspec(2,2,left=.055,right=.975,top=.78,bottom=.16,hspace=.08,wspace=.22,height_ratios=(2.6,1.1))
@@ -138,8 +138,8 @@ def plate_D():
             if not label and not name.startswith("random_"):continue
             x=float(r["cancellation"]);y=float(r["mean_cosine"])
             col=GRAY if not label else {"Semantic":RUST,"Signed contextual":TEAL,"Context words":GREEN,"Supervised":"#8c658c"}[label]
-            ax.scatter(x,y,s=55 if label else 15,color=col,alpha=1 if label else .5,zorder=3)
-            if label:ax.annotate(label,(x,y),xytext=(3,5),textcoords="offset points",fontsize=7.3,color=col)
+            ax.scatter(x,y,s=55 if label else 15,color=col,alpha=1 if label else .5,zorder=3,label=label)
+        ax.legend(frameon=False,fontsize=7.1,loc="best")
         ax.set(xlabel="Mean within-group cancellation",ylabel="Disjoint predictive cosine",title=NAMES[m]);ax.margins(.18,.22);light(ax)
     finish(fig,"D_population_geometry","Gray points are 24 single randomized partitions. A value of one on the horizontal axis means complete cancellation inside a group.")
 def plate_E():
@@ -223,4 +223,6 @@ if PHASE=="historical":
     plate_B();backbone();plate_D();plate_F()
 plate_A();plate_C();plate_E();plate_G();plate_H();plate_J()
 if PHASE=="fresh":plate_I()
+from phase8_fig_extras import produce
+produce(sys.modules[__name__])
 (OUT/("figure_index_"+PHASE+".json")).write_text(json.dumps(plates,indent=2)+"\n")

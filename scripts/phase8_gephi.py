@@ -8,6 +8,7 @@ import subprocess
 import sys
 from xml.etree import ElementTree as ET
 
+os.environ.setdefault("SOURCE_DATE_EPOCH","1797292800")
 root=Path(__file__).resolve().parents[1]
 out=root/"results/ada_associations_v8/networks"
 fig=root/"figures/phase8";cache=root/".local/phase8/gephi";classes=cache/"classes"

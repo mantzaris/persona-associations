@@ -1,0 +1,152 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "raw": {
+        "full_families": 260,
+        "blocks": 16,
+        "block_sizes": [
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "strict_pairs": 22899,
+        "pooled_profile_correlation": 0.5552217878593925,
+        "exact_support_template_score": {
+          "n": 16,
+          "mean": 0.43311388511519955,
+          "lo": 0.15933651705741175,
+          "hi": 0.7492043811564502
+        },
+        "p": 0.0001220703125,
+        "nominated_direction_agreement": 0.5,
+        "adjusted_four": 0.00048828125
+      },
+      "joint": {
+        "full_families": 260,
+        "blocks": 16,
+        "block_sizes": [
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "strict_pairs": 22899,
+        "pooled_profile_correlation": 0.37587077654405526,
+        "exact_support_template_score": {
+          "n": 16,
+          "mean": 0.4494796015871716,
+          "lo": 0.18094845027806197,
+          "hi": 0.7597344523605459
+        },
+        "p": 0.0001220703125,
+        "nominated_direction_agreement": 0.625,
+        "adjusted_four": 0.00048828125
+      }
+    },
+    "phi": {
+      "raw": {
+        "full_families": 240,
+        "blocks": 16,
+        "block_sizes": [
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          3,
+          16,
+          15,
+          16,
+          16,
+          16,
+          12,
+          16,
+          15
+        ],
+        "strict_pairs": 18150,
+        "pooled_profile_correlation": 0.6645749208178583,
+        "exact_support_template_score": {
+          "n": 16,
+          "mean": 2.1425270364715945,
+          "lo": 1.1259196755616956,
+          "hi": 3.015661153042318
+        },
+        "p": 0.0001220703125,
+        "nominated_direction_agreement": 0.5,
+        "adjusted_four": 0.00048828125
+      },
+      "joint": {
+        "full_families": 240,
+        "blocks": 16,
+        "block_sizes": [
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          3,
+          16,
+          15,
+          16,
+          16,
+          16,
+          12,
+          16,
+          15
+        ],
+        "strict_pairs": 18150,
+        "pooled_profile_correlation": 0.6311645295717397,
+        "exact_support_template_score": {
+          "n": 16,
+          "mean": 1.1557870986161372,
+          "lo": 0.6611409759495749,
+          "hi": 1.6050331851454853
+        },
+        "p": 0.0001220703125,
+        "nominated_direction_agreement": 0.6666666666666666,
+        "adjusted_four": 0.00048828125
+      }
+    }
+  },
+  "individual_replicated": 0,
+  "rule": "Exploratory amendment written while outcomes remained blinded. Each retained matched design block receives equal weight. Training and evaluation are centered within their own schedules. Strictly four distinct words in both tests. One-sided aggregate test reassigns wording 2 within blocks. The two-sided individual tests jointly reassign both target wordings. Separate Holm families cover four aggregate tests and 96 nominated link-by-adjustment tests per cohort."
+}

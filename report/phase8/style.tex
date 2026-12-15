@@ -1,0 +1,34 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,fancyhdr,hyperref}
+\usepackage[margin=0.78in,top=0.78in,bottom=0.78in]{geometry}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{19353F}
+\definecolor{ocean}{HTML}{176C80}
+\definecolor{rust}{HTML}{A64933}
+\definecolor{muted}{HTML}{50666D}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,pdfauthor={Persona Associations project},pdfcreator={Phase 8 research build}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Persona Associations}
+\fancyhead[R]{\sffamily\small\color{muted}Phase 8 \enspace / \enspace Internal research}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\eyebrow}[1]{{\sffamily\small\bfseries\color{ocean}#1}\par}
+\newcommand{\pagetitle}[1]{{\sffamily\fontsize{22}{25}\selectfont\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1}\par}
+\newcommand{\captionline}[1]{{\sffamily\footnotesize\color{muted}#1\par}}
+\newcommand{\plate}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{../../figures/phase8/#1}\end{center}}
+\newcommand{\breakpage}{\clearpage}
+\newcommand{\answer}[2]{\textbf{\color{ink}#1}\enspace #2\par}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy\raggedbottom
+\graphicspath{{../../figures/phase8/}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
