@@ -32,6 +32,8 @@ run(["python3","scripts/phase7_seal.py","verify"],work,env)
 # Inputs include original packed measurements, pilot precision repeats and all unrestricted response samples.
 keep_dirs={"core","within","different","precision","generated"}
 keep_files={"freeze.json","opening.json","DICTIONARY.md","REPRODUCE.md","provenance.json","checksums.sha256","reconstruction.json","pdf_verification.json","visual_review.json"}
+folders=(out,work/"figures/phase8",work/"report/phase8")
+original={p.relative_to(work):sha(p) for folder in folders for p in folder.rglob("*") if p.is_file()}
 expected=[]
 for p in sorted(out.rglob("*")):
     if not p.is_file():continue
@@ -49,24 +51,27 @@ for mod in ("replay","development","coupling","aggregate","representations","inv
 for phase in ("historical","fresh"):
     if phase=="fresh":
         invoke("pilot_score");invoke("statistics");invoke("inference");invoke("independent")
-    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions"):invoke(mod,phase)
+    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions","support_cost"):invoke(mod,phase)
 for m in ("qwen","phi"):invoke("generated","analyze",m)
 invoke("sampled_forecast")
 invoke("synthesis")
 run(["python3","scripts/phase8_gephi.py"],work,env)
 for phase in ("historical","fresh"):run([root/".venv/bin/python","scripts/phase8_figures.py",phase],work,env)
 run([root/".venv/bin/python","scripts/phase8_reports.py"],work,env)
-# Require exact byte identity for all generated scientific files and independently built figures and reports.
-diff=[]
-for rel in sorted(set(expected)):
-    a,b=root/rel,work/rel
-    if not b.exists() or sha(a)!=sha(b):diff.append(str(rel))
+# Compare against the archive itself, including raw inputs, and detect missing or extra artifacts.
+rebuilt={p.relative_to(work):sha(p) for folder in folders for p in folder.rglob("*") if p.is_file()}
+diff=sorted(str(rel) for rel in original.keys() | rebuilt.keys() if original.get(rel)!=rebuilt.get(rel))
 assert not diff,{"mismatches":diff,"work":str(work)}
-assert sha(work/"data/phase8/families.json")==sha(root/"data/phase8/families.json")
+assert sha(work/"data/phase8/families.json")==freeze["operands"]["data/phase8/families.json"]
 for p,h in freeze["operands"].items():assert sha(work/p)==h,p
 run([root/".venv/bin/python","-B","-m","unittest","discover","-s","tests","-p","test_phase8_release.py"],work,env)
 receipt=dict(rebuilt_commit=commit,prior_verified=7,protected_operands=len(freeze["operands"]),derived_files=len(set(expected)),
-             byte_identical=True,reconstructed_stimuli=True,registration=opening["local"],
+             byte_identical=True,reconstructed_stimuli=True,archived_artifacts_checked=len(original),registration=opening["local"],
              method="A new git archive with generated outputs removed ran the GPU numerical pipeline, native Gephi imports, vector plotting and LaTeX builds in order. Verified the prior manifests, input registration and file hashes.")
-(initial/"reconstruction.json").write_text(json.dumps(receipt,indent=2)+"\n")
+if (out/"checksums.sha256").is_file():
+    # Re-verifying a sealed release preserves its original build receipt.
+    run(["python3","scripts/phase8_seal.py","verify"],work,env)
+    (local/"phase8/reconstruction.json").write_text(json.dumps(receipt,indent=2)+"\n")
+else:
+    (initial/"reconstruction.json").write_text(json.dumps(receipt,indent=2)+"\n")
 print(receipt,flush=True)

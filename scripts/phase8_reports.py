@@ -53,7 +53,7 @@ def render(name,pages):
 def data():
     keys=("primary","independent","design","opening","development","historical_replay","coupling","aggregate","representations",
         "calibration","inventory","geometry_historical","geometry_fresh","secondary_historical","secondary_fresh",
-        "diagnostics_historical","diagnostics_fresh","evidence_fresh","evidence_historical","examples_fresh","examples_historical","synthesis","template_fresh","template_historical","sampled_forecast","conditions_fresh","conditions_historical","panel_details_fresh","panel_details_historical")
+        "diagnostics_historical","diagnostics_fresh","evidence_fresh","evidence_historical","examples_fresh","examples_historical","synthesis","template_fresh","template_historical","sampled_forecast","conditions_fresh","conditions_historical","support_cost_fresh","support_cost_historical","panel_details_fresh","panel_details_historical")
     return {k:read(k) for k in keys}
 MOD=("qwen","phi");N={"qwen":"Qwen","phi":"Phi"}
 def by(d,k,m):return d[k]["models"][m]
@@ -110,12 +110,13 @@ def report(d):
     doc.extend(decision_details(d))
     doc.extend(extended_evidence(d))
     doc.extend(condition_page(d))
+    doc.append(support_cost_page(d))
     doc.extend(assessment_pages(d))
     doc.extend(reference_pages())
     return doc
 
 if __name__=="__main__":
-    from phase8_report_sections import network_pages,experiment_pages,assessment_pages,reference_pages,extended_evidence,condition_page,decision_details
+    from phase8_report_sections import network_pages,experiment_pages,assessment_pages,reference_pages,extended_evidence,condition_page,decision_details,support_cost_page
     from phase8_atlas import atlas
     values=data()
     render("Phase_8_Experimental_Report",report(values))

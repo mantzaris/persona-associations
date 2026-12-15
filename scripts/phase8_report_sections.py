@@ -2,6 +2,10 @@
 from phase8_reports import *
 
 
+def modelpair(format_model):
+    return ", ".join(N[m]+" "+format_model(m) for m in MOD)
+
+
 def network_pages(d):
     c=d["coupling"]["models"];ag=d["aggregate"]["models"];cal=d["calibration"];dev=d["development"]["models"]
     rows=[]
@@ -151,7 +155,6 @@ def answers(d):
     r=d["primary"]["models"];ag=d["aggregate"]["models"];c=d["coupling"]["models"];s=d["synthesis"]["models"]
     pop=tab("population_geometry");selfs=tab("self_retraining");pr=tab("projection_historical");xf=tab("alignment_fresh")
     sec=d["secondary_fresh"]["models"];geo=d["geometry_fresh"]["models"]
-    modelpair=lambda fn:", ".join(N[m]+" "+fn(m) for m in MOD)
     win=lambda h:[v for v in d["primary"]["decisions"] if v["hypothesis"]==h and v["supported"]]
     raw=tab("substitution_fresh")
     spec="H1 passed on "+", ".join(N[z["model"]] for z in win("H1"))+"." if win("H1") else "Neither checkpoint passed H1."
@@ -308,3 +311,30 @@ def decision_details(d):
         grid(["Fixed cells on full panels","Qwen cues / packed calls","Phi cues / packed calls"],[[k,*[(lambda z:str(z["physical_cues"])+" / "+str(z["projected_packed_calls"]))(next(r for r in by(d,"synthesis",m)["probe_fractions"] if r["k"]==k)) for m in MOD]] for k in (4,8,16,32,64,128,256)],True),
         para("The second table describes a counterfactual acquisition over four histories with only the selected cues. Projected counts include four prefix calls. The observed full-panel recordings actually queried all 64 cues per history. Random projections mix the complete cell vector and do not realize a reduction in required cue prompts."))
     return [comparisons,identity,budget]
+
+
+
+def support_cost_page(d):
+    fresh=d["support_cost_fresh"]["models"];old=d["support_cost_historical"]["models"]
+    methods=(("Frozen graph","frozen_routes"),("Frozen weights, rewired routes","fixed_weights_on_rewired_routes"),
+        ("Refit weights on genuine routes","independent_weights_on_frozen_routes"),
+        ("Refit weights on rewired routes","independent_weights_on_rewired_routes"),
+        ("Matched global model","restricted_global"),("Matched word ridge","restricted_ridge"))
+    rows=[]
+    for label_,method in methods:
+        cells=[]
+        for m in MOD:
+            s=fresh[m]["methods"][method]
+            cells.append(number(s["on_support"]["mean"])+" / "+number(s["on_full_zero_outside"]["mean"]))
+        rows.append([label_,*cells])
+    prices=[[N[m],fresh[m]["order_source_cells"],fresh[m]["order_source_cues"],
+             fresh[m]["identification_source_cells"],fresh[m]["identification_source_cues"]] for m in MOD]
+    return page("Secondary measurement-budget control","What can each method do with the same cells?",
+        para("Every predictor in this comparison receives only the frozen graph's selected source associations. Each predicts exactly the same target cells. The remaining target forecasts equal zero. The two restricted baselines retain their original development-selected settings and fit on the same eligible Phase 6 families. Each rewired result averages 24 maps."),
+        grid(["Signed forecast cosine","Qwen active / full target","Phi active / full target"],rows,True),
+        h("How output coverage changes the attainable score"),
+        para("When a forecast is zero outside a cell set, its full-target cosine is its cosine on that set multiplied by the fraction of the target norm in that set. This fraction is the highest possible full-target cosine at that support. Its fresh block mean was "+modelpair(lambda m:format(fresh[m]["attainable_cosine_ceiling"]["mean"],".4%"))+". The withheld norm enters this diagnostic only after predicting."),
+        para("Refitting a separate coefficient on every genuine and randomized route matches their predictor size and calibration. The genuine-minus-randomized full-target cosines were "+modelpair(lambda m:ci(fresh[m]["refitted_real_minus_refitted_rewired"]))+" on new families. Historical estimates were "+modelpair(lambda m:number(old[m]["refitted_real_minus_refitted_rewired"]["mean"]))+". These comparisons were specified during blinded acquisition and carry exploratory status."),
+        h("Which cues an observer must query"),
+        grid(["Checkpoint","Order cells","Order cues","Retrieval cells","Retrieval cues"],prices,True),
+        label("Counts refer to one source contrast. Its two order arms each require those cues. Anonymous family identification also projects away a common source direction learned over the full permitted block and normalizes the full target. The 992 off-diagonal target cells all enter that normalization."))

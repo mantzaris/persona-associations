@@ -24,7 +24,7 @@ if sys.argv[1:]==["primary"]:
     study("independent")
 elif sys.argv[1:]==["secondary"]:
     for m in ("qwen","phi"):study("generated","collect",m)
-    for m in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions"):study(m,"fresh")
+    for m in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions","support_cost"):study(m,"fresh")
     study("sampled_forecast")
     study("synthesis")
     run("python3","scripts/phase8_gephi.py")
