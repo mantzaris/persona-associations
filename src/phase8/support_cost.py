@@ -50,7 +50,16 @@ def model_panel(model, phase):
     cfg = read(OUT / "development.json")["models"][model]["selection"]
     base = refs(model)["a"][:64,:64]
     ridge = fit_ridge(x, y, cfg["ridge"]["alpha"])
-    global_ = fit_global(x, y, pack["s"][s], base, cfg["global_model"]["name"], cfg["global_model"]["alpha"])
+    # The restricted marginal basis sums multiple cells for a cue. Select the
+    # deterministic CUDA reduction for this secondary refit.
+    deterministic = torch.are_deterministic_algorithms_enabled()
+    warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
+    try:
+        torch.use_deterministic_algorithms(True)
+        global_ = fit_global(x, y, pack["s"][s], base,
+                             cfg["global_model"]["name"], cfg["global_model"]["alpha"])
+    finally:
+        torch.use_deterministic_algorithms(deterministic, warn_only=warn_only)
     real = graph_predict(source, graph, len(pack["t"]))
     conditional = cos(real[:,t], target)
     full = cos(real, full_target)
