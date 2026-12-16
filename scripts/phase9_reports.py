@@ -38,6 +38,7 @@ def bibliography():
 def render(name,pages):
     REP.mkdir(parents=True,exist_ok=True)
     theme=(ROOT/"report/phase8/style.tex").read_text().replace("Phase 8","Phase 9").replace("phase8","phase9")
+    theme=theme.replace(r"\fontsize{22}{25}\selectfont\bfseries",r"\fontsize{22}{25}\selectfont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries")
     (REP/"style.tex").write_text(theme)
     title=name.replace("_"," ");tex=REP/(name+".tex")
     tex.write_text(r"\input{style.tex}"+"\n"+r"\hypersetup{pdftitle={"+esc(title)+r"}}"+"\n"+r"\begin{document}"+"\n"+("\n"+r"\breakpage"+"\n").join(pages)+"\n"+r"\end{document}"+"\n")
@@ -59,6 +60,7 @@ def scientific_report():
     pages=[page("Phase 9   /   Experimental report","Collective modes and conversation-specific information",
        para("Contextual association networks of large language models"),h("Independent result"),
        para(summary[0][1]),h("Checkpoint comparison"),para(summary[1][1]),h("Network evidence"),para(summary[12][1]),para(summary[11][1]),
+       saved_figure("replication","Correct-source advantage with 95% whole-quartet intervals. The independent cohort uses shared literal bookends. Order recovery is in percentage points and continuous transfer is in cosine units.",".26\\textheight"),
        label("Internal scientific report · Persona Associations · December 2026. The separately compiled atlas presents signed networks, measured dialogues and probability-level examples."))]
     pages.append(page("Study question","A factual answer can be identical under two histories",
         para("Two conversation histories contain the same exchanges, yet place the two inner topic blocks in opposite orders. After an identical factual question and a verified identical answer, the model receives separate association probes. The response law for each cue is measured from the native model probabilities. This isolates changes in the distribution of possible subsequent answers after the same observable factual response."),
@@ -136,6 +138,15 @@ def evidence_pages():
         fig("sensitivity","Whole-quartet order contrasts under the designated counterfactual scoring rules. The first row is the frozen direct replication."),
         para(answers[2][1]),para("The direct-mention and semantic masks apply one common exclusion mask to every candidate within a quartet. The fitted dyadic sensitivity predicts score variation from source/target coverage, concentration, entropy, lexical and length features learned in Phase 6. It uses the target only during evaluation. A second sensitivity exchanges checkpoint operators while holding measured probabilities fixed."),
         grid(["Checkpoint","Literal mask retained","Topic mask retained","Between-graph source overlap"],[[N[m],pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="direct_lexical")),pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="topic_related")),pct(ip[m]["support"]["source_overlap"])] for m in MOD])))
+    accounting=[]
+    for n in (7,8,9):
+        view=read(f"controls_{n}")["models"]["phi"]["source_attribution"]["frozen_training_mean"]["order"]
+        accounting.append([str(n),cp(view["common_source"]),iv(view["correct_minus_common"],100),iv(view["common_minus_wrong"],100)])
+    pages.append(page("Experiment D","Why the historical gains need a baseline",
+        fig("checkpoint_factors","The source law, fitted readout and target law contribute to the paired Phi-minus-Qwen contrast. The six-order allocation uses the same intact observations within each cohort."),
+        para("A training-mean source gives equal correct and incorrect rates by construction. The following decomposition expresses Phi's correct-source uplift and mismatch loss against that common forecast in percentage points. A negative mismatch-loss value means the wrong source itself improves on the historical mean."),
+        grid(["Cohort","Common order accuracy","Correct minus common, pp","Common minus wrong, pp"],accounting,True),
+        label("The quartet-mean baseline produces the same total advantage with a different division between its two terms. The next page crosses the source and target measurements explicitly.")))
     cross=read("interpretation_9")["checkpoint_factorial"];split=cross["attribution"]
     pages.append(page("Experiment D","What changes when the checkpoint changes?",
         para("The source probabilities, sparse operator and target probabilities can be switched independently on the same eligible quartets. Each combination below uses the same 64 words and correct-minus-wrong scoring rule."),
@@ -264,6 +275,7 @@ def atlas():
         h("How to read the maps"),para("A word graph draws an arrow from a cue to one possible response. In a higher-order graph an entire directed association is one node. A link means that two changes co-vary across experimental families. The sign describes coordinated or opposing changes. The statistical analysis uses all permitted pairs in the relevant panel."),
         para("The same node has the same position across comparable maps. For the three main higher-order layers the same 900 discovery-selected candidate edges are drawn. Held weights determine color and width against the same reference scale. A fading edge therefore has a measured interpretation. A display restriction is independent of the statistical test."),
         para("Teal represents positive signed values and rust represents negative values. Word-node colors denote the frozen ordinary vocabulary communities. Higher-order node colors denote discovery edge communities. The ranked list beside each plate supplies readable labels and numerical values even in a dense layout."),
+        saved_figure("map_phi_four_words","Phi’s independent four-distinct-word network. Each point represents a directed association and each line joins perturbations that co-vary across the measured families. The full-size plate and the signed data follow.",".35\\textheight"),
         label("This internal companion to the experimental report includes first-order word maps, networks of directed associations, spectral and predictive diagnostics, and exact dialogue/probability examples."))]
     desc={
       "ordinary":("Ordinary semantic associations","Directed arrows show neutral native word probabilities. The 220 largest neutral entries are retained for display. Small loops indicate self-association. The strongest non-self links among the top 38 entries receive arrowheads, and the export retains every direction. The actual statistical network contains the full 64-by-64 matrix."),
@@ -285,6 +297,10 @@ def atlas():
                 k=int(layer[-1]);a=mo[m]["interpretation"][7+k];extra=f" Its effective support is {a['participating_cells']:.1f} of 4,096 possible associations. Positive loadings carry {pct(a['positive_energy'])} of squared loading energy."
             ps.append(page("Network plate   /   "+N[m],title,saved_figure("map_"+m+"_"+layer,cap+extra,".60\\textheight"),
                 label("A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.")))
+    for m in MOD:
+        ps.append(page("Gephi discovery map   /   "+N[m],"Covariation learned from the earlier conversations",
+            saved_figure(m+"_cross_wording_gephi","Native Gephi rendering of the 256 directed-association nodes and 900 discovery-ranked links. The signed training coefficients determine color and thickness. The independent cross-wording plate uses these same candidate links and node positions to show the held measurements.",".64\\textheight"),
+            label("Each node is one cue–response association. Blue marks positive training covariance and rust marks negative training covariance. Node colors identify discovery communities.")))
     for name,title,cap in [
         ("signed_loadings_qwen","Qwen’s positive and negative loading tails","Signs use the canonical orientation of the training eigenvector. These are the four largest loading magnitudes in each tail of each mode."),
         ("signed_loadings_phi","Phi’s positive and negative loading tails","The four named positive and negative extremes identify different coordinated responses within each reproducible direction."),
@@ -295,6 +311,7 @@ def atlas():
         ("subspace_stability","Eigenspace agreement across cohorts","Squared cosines of principal angles are averaged within each indicated subspace. Larger values indicate greater alignment. Individual-vector interpretation becomes fragile near a degenerate eigengap."),
         ("localization","Effective support and independent repeatability","Eight directions per method and checkpoint. Lower effective support means that a smaller set of named word associations carries more squared loading energy."),
         ("replication","Historical and prospectively held-out estimates","Positive excess means that a family’s true source performs better than its three matched alternatives. The order and continuous estimands have different units."),
+        ("checkpoint_factors","Separating the three checkpoint substitutions","Each mark allocates part of the Phi-minus-Qwen difference to a changed measurement or readout. The three contributions sum to the observed difference for each cohort. Intervals preserve matched quartets."),
         ("source_attribution","Where the source advantage comes from","Both terms use the same common-source prediction within a quartet. Positive values represent correct-source improvement or incorrect-source degradation relative to that common prediction. Changing the common source reallocates the two terms while preserving their sum."),
         ("source_pairs","What happens to correct and incorrect sources?","All twelve ordered mismatches travel with their quartet. Intervals resample whole quartets."),
         ("threshold_response","Order advantage across score thresholds","The two curves show how the hit advantage changes when the cutoff moves. Its integral over the full cosine support recovers the continuous advantage."),

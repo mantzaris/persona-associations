@@ -84,6 +84,18 @@ def primary():
         ax[j].set_ylabel("Change in order recovery (points)");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(handles=[Line2D([],[],color=co,marker="o",ls="none",label=s) for s,co in (("Training mean",POS),("Quartet mean",NEG))],fontsize=7)
     save(fig,"source_attribution")
+    fig,ax=form(height=3.5)
+    factors=("source_measurement","sparse_operator","target_measurement")
+    colors=("#64809c","#94768f",POS)
+    for j,phase in enumerate((7,8,9)):
+        crossed=read(f"interpretation_{phase}")["checkpoint_factorial"]["attribution"]
+        for axis,(metric,mult) in enumerate((("order",100),("cosine",1))):
+            for i,key in enumerate(factors):err(ax[axis],i+.15*(j-1),crossed[metric]["components"][key],colors[j],mult)
+    for a,unit_ in zip(ax,("Order recovery (points)","Continuous cosine")):
+        a.axhline(0,c=GRAY,lw=.7);a.set_xticks(range(3),["Source laws","Sparse operator","Target laws"]);a.set_title(unit_,loc="left")
+    ax[0].set_ylabel("Contribution to Phi minus Qwen")
+    ax[0].legend(handles=[Line2D([],[],marker="o",ls="none",c=col,label=tag) for col,tag in zip(colors,("Phase 7","Phase 8","Phase 9"))],fontsize=7)
+    save(fig,"checkpoint_factors")
     for name,gridlist in (("sensitivity",["frozen_off_diagonal","generic_source_and_target_removed","source_global_basis_removed","target_subspace_removed_8","history_and_output_covariates","direct_lexical","topic_related","other_checkpoint_operator"]),
                           ("decomposition",None)):
         fig,ax=form(height=3.7)

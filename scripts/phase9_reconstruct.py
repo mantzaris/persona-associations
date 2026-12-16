@@ -6,13 +6,17 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
 
 root=Path(__file__).resolve().parents[1];target=Path("results/ada_associations_v9")
 def git(*args):return subprocess.check_output(["git",*args],cwd=root,text=True).strip()
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def js(p):return json.loads(p.read_text())
 assert git("branch","--show-current")=="main"
-commit=git("rev-parse","HEAD");folder=root/".local/phase9/rebuilds";folder.mkdir(parents=True,exist_ok=True)
+registration_only=sys.argv[1:]==["--registration-only"]
+assert registration_only or not sys.argv[1:],"Choose the full reconstruction or --registration-only"
+commit=(git("log","-1","--diff-filter=A","--format=%H","--",str(target/"opening.json")) if registration_only else git("rev-parse","HEAD"))
+folder=root/".local/phase9/rebuilds";folder.mkdir(parents=True,exist_ok=True)
 work=Path(tempfile.mkdtemp(prefix=commit[:9]+"-",dir=folder))
 with subprocess.Popen(["git","archive",commit],cwd=root,stdout=subprocess.PIPE) as arc:
     subprocess.run(["tar","-x","-C",work],stdin=arc.stdout,check=True)
@@ -32,7 +36,7 @@ run("python3","scripts/phase8_seal.py","verify")
 directories=[out,work/"figures/phase9",work/"report/phase9",work/"data/phase9"]
 original={p.relative_to(work):sha(p) for d in directories for p in d.rglob("*") if p.is_file()}
 raw={"core","alternate","originalends","lag0","lag4","base8","lag16","repeat0","repeat8","short8","quality","precision"}
-keep={"freeze.json","opening.json","DICTIONARY.md","REPRODUCE.md","checksums.sha256","visual_review.json","reconstruction.json"}
+keep={"freeze.json","opening.json","DICTIONARY.md","REPRODUCE.md","checksums.sha256","visual_review.json","reconstruction.json","registration_reconstruction.json"}
 fit=cache/"frozen";fit.mkdir()
 fitpaths=[p for pat in ("modes/*.npz","observers/*.npz","semantic.npz","semantic.json","mode_training.json","observer_fit.json") for p in out.glob(pat)]
 for p in fitpaths:
@@ -56,7 +60,8 @@ for phase in ("7","8"):
     for mod in ("observation","templates","audit","modes","controls","identification","networks","interpret"):invoke(mod,phase)
 invoke("panel_check");invoke("power");invoke("preflight")
 for name,h in f["operands"].items():assert sha(work/name)==h,name
-run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
+if registration_only:run(root/".venv/bin/python","scripts/phase9_figures.py","signed_loadings")
+else:run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
 run(root/".venv/bin/python","-m","unittest","discover","-s","tests","-p","test_phase9_release.py","-v")
 rebuilt={p.relative_to(work):sha(p) for d in directories for p in d.rglob("*") if p.is_file()}
 diff=[str(n) for n in sorted(set(original)|set(rebuilt)) if original.get(n)!=rebuilt.get(n)]
@@ -65,7 +70,11 @@ assert not diff,("Reconstruction differences",work,diff[:25])
 rc=dict(commit=commit,registration=o["local"],freeze_operands=len(f["operands"]),archived_artifacts_checked=len(original),
     derived_files=len(derived),historical_refit=refit,all_downstream_byte_identical=True,
     scope="Clean Git archive, repeated stimulus matching, independent GPU refits, all three cohort analyses, native Gephi verification, every PDF and SVG, and complete rendered-page QA. Primary scoring uses the originally frozen coefficients.")
-path=(cache if (out/"checksums.sha256").exists() else initial)/"reconstruction.json"
+if registration_only:
+    rc["scope"]="Exact opening archive with zero candidate observations. Rebuilt the roster, match, calibration, historical refits, both development-cohort analyses, historical illustrations, power and fixtures."
+    path=(cache if (initial/"checksums.sha256").exists() else initial)/"registration_reconstruction.json"
+else:
+    path=(cache if (out/"checksums.sha256").exists() else initial)/"reconstruction.json"
 path.write_text(json.dumps(rc,indent=2)+"\n")
-if (out/"checksums.sha256").exists():run("python3","scripts/phase9_seal.py","verify")
+if not registration_only and (out/"checksums.sha256").exists():run("python3","scripts/phase9_seal.py","verify")
 print("Rebuilt",len(derived),"derived products from",commit,"archive",work,flush=True)

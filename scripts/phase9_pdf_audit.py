@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 from xml.etree import ElementTree as ET
 from PIL import Image,ImageChops,ImageDraw
 
@@ -20,7 +21,8 @@ def sheet(group,name):
 def audit(p,expect=None):
     info=run("pdfinfo",p);n=int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1]);assert expect is None or n==expect,(p.name,n,expect)
     subprocess.run(["pdftoppm","-r","80","-png",str(p),str(cache/p.stem)],check=True)
-    pictures=sorted(cache.glob(p.stem+"-*.png"),key=lambda x:int(x.stem.rsplit("-",1)[1]));assert len(pictures)==n
+    digits=len(str(n));pictures=[cache/f"{p.stem}-{k:0{digits}d}.png" for k in range(1,n+1)]
+    assert all(pic.is_file() for pic in pictures),(p.name,"Missing current render")
     rootx=ET.fromstring(run("pdftotext","-bbox",p,"-"));pages=rootx.findall(".//{*}page");assert len(pages)==n
     receipts=[]
     for k,(pic,element) in enumerate(zip(pictures,pages),1):
@@ -48,12 +50,25 @@ if __name__=="__main__":
     assert all(q in report for q in ("Phi","Qwen","Preregistration","Questions 21","four-word","Fano"))
     assert all(c["id"] in atlas for cases in examples["models"].values() for c in cases)
     assert all(word in atlas for word in ("banana","piano","river","chef","memory","recall"))
+    def normalize_numbers(value):
+        return unicodedata.normalize("NFKC",value).translate(str.maketrans({"−":"-","‐":"-","‑":"-","\u00ad":""}))
+    cover=normalize_numbers(run("pdftotext","-f","1","-l","1","-layout",rep/"Phase_9_Experimental_Report.pdf","-"))
+    report=normalize_numbers(report);atlas=normalize_numbers(atlas)
+    obs=json.loads((out/"predictions_9.json").read_text())
+    phi=obs["models"]["phi"]["observers"]["sparse"]
+    direct=dec["models"]
+    values=[format(100*phi["order_delta"][k],"+.2f") for k in ("mean","lo","hi")]
+    values.extend([format(100*direct["qwen"]["delta"],"+.2f"),format(direct["phi"]["exact_p"],".3g"),
+        format(dec["secondary"]["interaction"]["holm"],".3g"),format(dec["secondary"]["four_word_Phi"]["holm"],".3g"),
+        format(dec["secondary"]["residual_Phi"]["holm"],".3g")])
+    assert all(x in cover for x in values),("Decision numbers absent on first page",[x for x in values if x not in cover])
+    for first in (1,5,9,13,17,21):assert "Questions "+str(first) in report
     checked=0
     for m in ("qwen","phi"):
         for c in examples["models"][m]:
             for item,fields in [(c,("AB","BA","observed","predicted"))]+[(v,("AB","BA")) for v in c["named"]]:
                 for k in fields:
                     assert format(item[k],".6g") in atlas,(m,c["id"],k,item[k]);checked+=1
-    (out/"pdf_verification.json").write_text(json.dumps(dict(reports=allrep,figures=allfig,case_probabilities_checked=checked,
+    (out/"pdf_verification.json").write_text(json.dumps(dict(reports=allrep,figures=allfig,case_probabilities_checked=checked,cover_decision_values_checked=len(values),scientific_answers=24,
         method="Poppler rendered every page at 80 dpi. The audit checks nonblank extent, searchable text bounds, figure and report counts, numerical case values, and paired SVG parseability."),indent=2)+"\n")
     print("Verified",sum(v["pages"] for v in allrep),"document pages and",len(allfig),"standalone vector panels")
