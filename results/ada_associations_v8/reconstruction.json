@@ -1,0 +1,71 @@
+{
+  "rebuilt_commit": "673ee9b522f2a1069c439796e9149c4153cdfb8d",
+  "prior_verified": 7,
+  "protected_operands": 322,
+  "derived_files": 195,
+  "all_scored_products_byte_identical": true,
+  "historical_training_refit": {
+    "device": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "device_id": "02fceae24e39",
+      "bus": "00000000:2F:00.0",
+      "nvml_mib": 32760,
+      "runtime": "12.8",
+      "driver": "590.48.01",
+      "torch": "2.8.0+cu128",
+      "native_bf16": true
+    },
+    "models": {
+      "qwen": {
+        "operator_max_absolute_error": 2.9340418983281324e-13,
+        "operator_scale": 3.244269887411422,
+        "basis_projector_max_absolute_error": 7.444067064155124e-14,
+        "historical_family_score_max_absolute_errors": {
+          "global_model": 5.702174843413843e-13,
+          "single_global": 7.662898093840909e-13
+        },
+        "all_other_operator_and_historical_arrays_equal": true
+      },
+      "phi": {
+        "operator_max_absolute_error": 0.0,
+        "operator_scale": 1.0,
+        "basis_projector_max_absolute_error": 0.0,
+        "historical_family_score_max_absolute_errors": {
+          "global_model": 0.0,
+          "single_global": 0.0
+        },
+        "all_other_operator_and_historical_arrays_equal": true
+      }
+    },
+    "training_global_score_max_absolute_error": 3.640143741989732e-14,
+    "score_limit": 1e-09,
+    "operator_limit_scaled_by_max_entry": 1e-09,
+    "exact_selection_and_non_global_training_statistics": true,
+    "hashes": {
+      "development.json": {
+        "registered": "4207809874f13a228118fc1d986da0ba2e6f0ca20d1ed589e01fd9f2bac8b307",
+        "refitted": "1fa83582e808bdeb72933d779ae9c625b47ab68466df022526f8b0ee362da00c"
+      },
+      "operators/qwen.npz": {
+        "registered": "459ead3715e104fd07bd871afea379ef585a0d0075b21d132802819242c09fd7",
+        "refitted": "cea893b9670fd4a3bf52c0c01e46cc9e8931d742004f5f984a3db1e59b0aebec"
+      },
+      "operators/phi.npz": {
+        "registered": "65e8c1d335892f3551b4326a48a9499b09f4064c0a8a56dcc8d5f08f62134b23",
+        "refitted": "65e8c1d335892f3551b4326a48a9499b09f4064c0a8a56dcc8d5f08f62134b23"
+      },
+      "historical/qwen.npz": {
+        "registered": "e3cceeaaeec9c9b3bcbbafbc0b87e7be411561555019b4e3c39cf73f02919fae",
+        "refitted": "616e7454a9f8c08aaf03e3ea38af5346819118bf9696bc21d6a7fbe2b299faff"
+      },
+      "historical/phi.npz": {
+        "registered": "00c9902711e0af21fa039493c759344ada105a7d493e13e11708bdfc5c89d6b3",
+        "refitted": "00c9902711e0af21fa039493c759344ada105a7d493e13e11708bdfc5c89d6b3"
+      }
+    }
+  },
+  "reconstructed_stimuli": true,
+  "archived_artifacts_checked": 1932,
+  "registration": "d067ac676e87b1e56ab53982478e8aec81e11344",
+  "method": "A fresh Git archive refitted all historical training operands from compact measurements, checked the functional global map, and verified every other model array exactly. Scoring used the original five registered training operands. Each other derived product, both PDFs, the figure readbacks and all page render hashes were regenerated and checked byte for byte."
+}
