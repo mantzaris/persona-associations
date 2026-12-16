@@ -10,6 +10,8 @@ python3 scripts/phase9_seal.py verify
 python3 scripts/phase9_reconstruct.py
 ```
 
+The release verifier checks every frozen input and the complete Phase 9 file inventory. In a Git checkout it also compares all eight older manifests directly with their bytes at the Phase 8 release commit.
+
 The reconstruction program creates a fresh archive of the current main commit under the ignored local cache. It verifies the eight older manifests, the registration commit and all frozen inputs. It discards the new derived measurements, layouts, TeX sources, figures and PDFs inside this archive. It rebuilds the roster and matched stimuli from retained author transcripts, refits historical modes, observers and the independent lexical encoder, compares the historical fits, and restores the exact registered operands for scoring. It then rescans the raw records for each cohort, rebuilds all decision and diagnostic tables, reimports the signed GEXF exports through Gephi Toolkit and renders every report page and figure. The final check compares the products with the original archive. Rerunning a sealed release writes its new comparison receipt only to the ignored local rebuild directory.
 
 The optional `python3 scripts/phase9_reconstruct.py --registration-only` selects the original opening commit itself and rebuilds its zero-candidate state. It checks the historical score tables, both independent decisions, the calibration and matching records, fitted observers, figures and full operand list. The retained `registration_reconstruction.json` records that check separately from the final full rebuild.
