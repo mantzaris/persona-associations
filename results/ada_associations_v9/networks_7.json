@@ -1,0 +1,531 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "n_train": 189,
+      "n_held": 260,
+      "layers": {
+        "within_covariance": {
+          "training": {
+            "pos": 641.8484498813709,
+            "neg": 534.0311450609047,
+            "participation": 0.8326587039420519,
+            "signed_role_agreement": 0.040159916879362156,
+            "abs_within_role_share": 0.2430829390499848,
+            "core_endpoint_fraction": 0.37367907142401746,
+            "top_spectral_fraction": 0.16932142194998814,
+            "spectral_participation": 67.61590263541095,
+            "leading_ipr": 0.013324694755431622
+          },
+          "held": {
+            "pos": 668.8268175189353,
+            "neg": 550.5350608734565,
+            "participation": 0.8151565159291458,
+            "signed_role_agreement": -0.0011021244989954137,
+            "abs_within_role_share": 0.251083835476531,
+            "core_endpoint_fraction": 0.449959372986364,
+            "top_spectral_fraction": 0.22149502150933936,
+            "spectral_participation": 42.02496298499869,
+            "leading_ipr": 0.01840773934704929
+          },
+          "node_strength_r": 0.8047401189242229,
+          "community_ari": 0.19874619843635782,
+          "proportion_strong_shared": 0.4583333432674408,
+          "sign_agreement_strong": 0.9399509803921569,
+          "disjoint_r": 0.6334077329566529,
+          "adjusted_disjoint_r": 0.6328310181523664,
+          "neutral_variance_null": [
+            -0.013479364505043544,
+            0.00039771517555830605,
+            0.021336375917116953
+          ],
+          "shared_endpoint_r": 0.690537185689701,
+          "possible_edges": 32640,
+          "four_distinct_edges": 22899
+        },
+        "cross_wording": {
+          "training": {
+            "pos": 484.8222702811477,
+            "neg": 476.147428588606,
+            "participation": 0.8259280799324872,
+            "signed_role_agreement": 0.015537835423353089,
+            "abs_within_role_share": 0.21695752221314002,
+            "core_endpoint_fraction": 0.37472266144398,
+            "top_spectral_fraction": 0.1729828675339852,
+            "spectral_participation": 58.35582705646036,
+            "leading_ipr": 0.012532885401141503
+          },
+          "held": {
+            "pos": 493.246232382162,
+            "neg": 464.2077577367054,
+            "participation": 0.7166049419221943,
+            "signed_role_agreement": 0.005869618910633617,
+            "abs_within_role_share": 0.2289781038363919,
+            "core_endpoint_fraction": 0.46782775995224585,
+            "top_spectral_fraction": 0.23224482610632705,
+            "spectral_participation": 31.158546686114917,
+            "leading_ipr": 0.01778493940410563
+          },
+          "node_strength_r": 0.7694692046345056,
+          "community_ari": 0.27333762876391765,
+          "proportion_strong_shared": 0.35600489377975464,
+          "sign_agreement_strong": 0.8627450980392157,
+          "disjoint_r": 0.5195807197894422,
+          "adjusted_disjoint_r": 0.5196611193049264,
+          "neutral_variance_null": [
+            -0.01394740778352728,
+            -0.0008476267543814697,
+            0.02448361244235793
+          ],
+          "shared_endpoint_r": 0.4847002470787134,
+          "possible_edges": 32640,
+          "four_distinct_edges": 22899
+        },
+        "global_adjusted": {
+          "training": {
+            "pos": 348.162727708994,
+            "neg": 348.605102253571,
+            "participation": 0.8835466415876398,
+            "signed_role_agreement": 0.012682429757553265,
+            "abs_within_role_share": 0.1939283749390749,
+            "core_endpoint_fraction": 0.33716098329328903,
+            "top_spectral_fraction": 0.12632674883601225,
+            "spectral_participation": 83.90612976306073,
+            "leading_ipr": 0.020182419504012096
+          },
+          "held": {
+            "pos": 263.48117201568255,
+            "neg": 270.74855069433903,
+            "participation": 0.8809357168741813,
+            "signed_role_agreement": 0.025721890285835828,
+            "abs_within_role_share": 0.19383999226862061,
+            "core_endpoint_fraction": 0.3971120363083254,
+            "top_spectral_fraction": 0.1353699697763666,
+            "spectral_participation": 75.45430817714875,
+            "leading_ipr": 0.08009711378960542
+          },
+          "node_strength_r": 0.6868207295007831,
+          "community_ari": 0.09704029580323577,
+          "proportion_strong_shared": 0.15808823704719543,
+          "sign_agreement_strong": 0.5680147058823529,
+          "disjoint_r": 0.06083217290381626,
+          "adjusted_disjoint_r": 0.06019277519576462,
+          "neutral_variance_null": [
+            -0.01433681926992302,
+            0.003172780459063153,
+            0.01748625142669727
+          ],
+          "shared_endpoint_r": 0.2753274354638588,
+          "possible_edges": 32640,
+          "four_distinct_edges": 22899
+        },
+        "collective_residual": {
+          "training": {
+            "pos": 335.0194385166636,
+            "neg": 334.467127094395,
+            "participation": 0.8855572357501701,
+            "signed_role_agreement": 0.002738959044239497,
+            "abs_within_role_share": 0.19124498753070204,
+            "core_endpoint_fraction": 0.33636403069125603,
+            "top_spectral_fraction": 0.11345130654879707,
+            "spectral_participation": 87.20752650948934,
+            "leading_ipr": 0.03411004737910801
+          },
+          "held": {
+            "pos": 277.0129830360895,
+            "neg": 284.2401252051902,
+            "participation": 0.8810552155649861,
+            "signed_role_agreement": 0.002377438025410513,
+            "abs_within_role_share": 0.19391646419045397,
+            "core_endpoint_fraction": 0.39533428596934406,
+            "top_spectral_fraction": 0.12725252253536246,
+            "spectral_participation": 77.73633277076938,
+            "leading_ipr": 0.11906365215176028
+          },
+          "node_strength_r": 0.7023885516145771,
+          "community_ari": 0.11785325774210768,
+          "proportion_strong_shared": 0.1458333283662796,
+          "sign_agreement_strong": 0.548406862745098,
+          "disjoint_r": 0.037369297014439626,
+          "adjusted_disjoint_r": 0.03686216979279211,
+          "neutral_variance_null": [
+            -0.014177872223177354,
+            0.0025853931211201,
+            0.017184225722711808
+          ],
+          "shared_endpoint_r": 0.22842978958971014,
+          "possible_edges": 32640,
+          "four_distinct_edges": 22899
+        },
+        "partial": {
+          "training": {
+            "pos": 30.015938193323926,
+            "neg": 58.65656387579066,
+            "participation": 0.8433214978504393,
+            "signed_role_agreement": 0.01275619893937222,
+            "abs_within_role_share": 0.3177373524072594,
+            "core_endpoint_fraction": 0.3190154984816823,
+            "top_spectral_fraction": 0.19202550786797426,
+            "spectral_participation": 38.35891911644531,
+            "leading_ipr": 0.07302452752917296
+          },
+          "held": {
+            "pos": 28.2432454475467,
+            "neg": 56.61953306558284,
+            "participation": 0.831252235463972,
+            "signed_role_agreement": 0.015169507116455679,
+            "abs_within_role_share": 0.33556222151944864,
+            "core_endpoint_fraction": 0.35303358873212226,
+            "top_spectral_fraction": 0.2171373083989422,
+            "spectral_participation": 35.53464290795267,
+            "leading_ipr": 0.09088716703897542
+          },
+          "node_strength_r": 0.9305902039914996,
+          "community_ari": 0.23590550159713328,
+          "proportion_strong_shared": 0.6930692791938782,
+          "sign_agreement_strong": 0.9900990099009901,
+          "disjoint_r": 0.7625553491414256,
+          "adjusted_disjoint_r": 0.7646474764878772,
+          "neutral_variance_null": [
+            -0.04783507554817207,
+            0.010211961902010826,
+            0.07701107637140284
+          ],
+          "shared_endpoint_r": 0.8834513457400626,
+          "possible_edges": 2016,
+          "four_distinct_edges": 1564
+        }
+      },
+      "all_4096_nodes": {
+        "cross_wording": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.026269229635212415
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.030605794750490068
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.0185118882587478
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.05178786702193725
+          }
+        },
+        "global_adjusted": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.20765874013725147
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.12037118197152989
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.5194277506148677
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.0
+          }
+        },
+        "collective_residual": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.19107489364493155
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.11077225501209187
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.4733783203937638
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.0
+          }
+        }
+      },
+      "ordinary": {
+        "cue_strength_r": 0.9810371564843985,
+        "response_strength_r": 0.987539539447271,
+        "direction_asymmetry": 0.6449200781070376,
+        "static_edge_r": 0.9826504733220734
+      }
+    },
+    "phi": {
+      "n_train": 177,
+      "n_held": 240,
+      "layers": {
+        "within_covariance": {
+          "training": {
+            "pos": 2441.99939968585,
+            "neg": 1512.5168028049736,
+            "participation": 0.7972348334377256,
+            "signed_role_agreement": 0.02459754567291522,
+            "abs_within_role_share": 0.14065048266767316,
+            "core_endpoint_fraction": 0.30575317962462617,
+            "top_spectral_fraction": 0.2725632139903621,
+            "spectral_participation": 38.302550301704244,
+            "leading_ipr": 0.010912957218198266
+          },
+          "held": {
+            "pos": 2452.400335953923,
+            "neg": 1411.3975374457996,
+            "participation": 0.80010391533113,
+            "signed_role_agreement": 0.026433017305603806,
+            "abs_within_role_share": 0.14597668525675844,
+            "core_endpoint_fraction": 0.3367781061238832,
+            "top_spectral_fraction": 0.28598248837265744,
+            "spectral_participation": 33.9164633579671,
+            "leading_ipr": 0.012764447676441854
+          },
+          "node_strength_r": 0.9096886934621601,
+          "community_ari": 0.4591843590173615,
+          "proportion_strong_shared": 0.7340686321258545,
+          "sign_agreement_strong": 1.0,
+          "disjoint_r": 0.8463272235349105,
+          "adjusted_disjoint_r": 0.842216803093196,
+          "neutral_variance_null": [
+            0.0050773306482159285,
+            0.022856997022005606,
+            0.04725532599757497
+          ],
+          "shared_endpoint_r": 0.8145794385585167,
+          "possible_edges": 32640,
+          "four_distinct_edges": 18150
+        },
+        "cross_wording": {
+          "training": {
+            "pos": 1097.396617545563,
+            "neg": 877.0761252869926,
+            "participation": 0.8192607702808021,
+            "signed_role_agreement": -0.0009333572655708958,
+            "abs_within_role_share": 0.12645607064548953,
+            "core_endpoint_fraction": 0.31394161341599064,
+            "top_spectral_fraction": 0.23254327565623792,
+            "spectral_participation": 42.302354872440596,
+            "leading_ipr": 0.00960510128312525
+          },
+          "held": {
+            "pos": 1112.8075859622345,
+            "neg": 829.236263729648,
+            "participation": 0.8194334809717085,
+            "signed_role_agreement": 0.007496315191546699,
+            "abs_within_role_share": 0.1371318298405191,
+            "core_endpoint_fraction": 0.33079764932397715,
+            "top_spectral_fraction": 0.26726354771668415,
+            "spectral_participation": 36.020078433416515,
+            "leading_ipr": 0.011542133548116321
+          },
+          "node_strength_r": 0.6661678543548057,
+          "community_ari": 0.3059490952972426,
+          "proportion_strong_shared": 0.3486519753932953,
+          "sign_agreement_strong": 0.9589460784313726,
+          "disjoint_r": 0.651312613130761,
+          "adjusted_disjoint_r": 0.6490770532528026,
+          "neutral_variance_null": [
+            -0.006243765348922608,
+            0.006588886952918989,
+            0.029922578938615812
+          ],
+          "shared_endpoint_r": 0.5605629842627022,
+          "possible_edges": 32640,
+          "four_distinct_edges": 18150
+        },
+        "global_adjusted": {
+          "training": {
+            "pos": 416.6694153112568,
+            "neg": 415.41684302383624,
+            "participation": 0.8807909628847829,
+            "signed_role_agreement": 0.0042354131108161075,
+            "abs_within_role_share": 0.12091858637640113,
+            "core_endpoint_fraction": 0.31408034964326875,
+            "top_spectral_fraction": 0.1355135755888684,
+            "spectral_participation": 79.11519366691846,
+            "leading_ipr": 0.012799632249870022
+          },
+          "held": {
+            "pos": 388.01619093515126,
+            "neg": 375.7387950116861,
+            "participation": 0.8865248121052924,
+            "signed_role_agreement": 0.0027144659835962952,
+            "abs_within_role_share": 0.12283865757097608,
+            "core_endpoint_fraction": 0.3465868036817657,
+            "top_spectral_fraction": 0.15250615393238082,
+            "spectral_participation": 73.25068403329492,
+            "leading_ipr": 0.01679781435405321
+          },
+          "node_strength_r": 0.8648545456425226,
+          "community_ari": 0.2165206144366453,
+          "proportion_strong_shared": 0.13909313082695007,
+          "sign_agreement_strong": 0.6286764705882353,
+          "disjoint_r": 0.13332849192736904,
+          "adjusted_disjoint_r": 0.13220887081734337,
+          "neutral_variance_null": [
+            -0.012256470953183711,
+            0.001726394592949424,
+            0.01526918376227057
+          ],
+          "shared_endpoint_r": 0.3186016391414249,
+          "possible_edges": 32640,
+          "four_distinct_edges": 18150
+        },
+        "collective_residual": {
+          "training": {
+            "pos": 408.93918629623045,
+            "neg": 417.76685087648036,
+            "participation": 0.8977965418567908,
+            "signed_role_agreement": 0.011909793794941144,
+            "abs_within_role_share": 0.11447473860144754,
+            "core_endpoint_fraction": 0.305164038471098,
+            "top_spectral_fraction": 0.12043715632749732,
+            "spectral_participation": 86.31313217636487,
+            "leading_ipr": 0.030668716842589462
+          },
+          "held": {
+            "pos": 408.15674344089206,
+            "neg": 401.6860034291865,
+            "participation": 0.894335581570498,
+            "signed_role_agreement": 0.011731950176123974,
+            "abs_within_role_share": 0.11794820186211205,
+            "core_endpoint_fraction": 0.35469436018068495,
+            "top_spectral_fraction": 0.14454640470291735,
+            "spectral_participation": 77.1625809418545,
+            "leading_ipr": 0.0169538122930454
+          },
+          "node_strength_r": 0.8677602930284392,
+          "community_ari": 0.21406554860324983,
+          "proportion_strong_shared": 0.13235294818878174,
+          "sign_agreement_strong": 0.6194852941176471,
+          "disjoint_r": 0.11905490350305582,
+          "adjusted_disjoint_r": 0.11871020985819769,
+          "neutral_variance_null": [
+            -0.01189978458935453,
+            0.0009462203942400511,
+            0.01625864157468031
+          ],
+          "shared_endpoint_r": 0.3134478571463796,
+          "possible_edges": 32640,
+          "four_distinct_edges": 18150
+        },
+        "partial": {
+          "training": {
+            "pos": 27.19208963307893,
+            "neg": 37.15063913374115,
+            "participation": 0.8679422432330113,
+            "signed_role_agreement": -0.007852981139027706,
+            "abs_within_role_share": 0.18627710854769022,
+            "core_endpoint_fraction": 0.3435111584462501,
+            "top_spectral_fraction": 0.2088199386154596,
+            "spectral_participation": 32.3925673081918,
+            "leading_ipr": 0.05668415560150575
+          },
+          "held": {
+            "pos": 25.445869507332112,
+            "neg": 37.32737199268608,
+            "participation": 0.8740509714760711,
+            "signed_role_agreement": 0.022615427149571477,
+            "abs_within_role_share": 0.18503984523296685,
+            "core_endpoint_fraction": 0.3687154770263539,
+            "top_spectral_fraction": 0.23558539714405297,
+            "spectral_participation": 30.318767827122294,
+            "leading_ipr": 0.05120339782975977
+          },
+          "node_strength_r": 0.9713758718371636,
+          "community_ari": 0.27086342668095614,
+          "proportion_strong_shared": 0.5841584205627441,
+          "sign_agreement_strong": 0.9900990099009901,
+          "disjoint_r": 0.7943292244431757,
+          "adjusted_disjoint_r": 0.7919018428816772,
+          "neutral_variance_null": [
+            -0.034140639856994795,
+            0.031051371324409254,
+            0.1125206678826835
+          ],
+          "shared_endpoint_r": 0.9120771426114451,
+          "possible_edges": 2016,
+          "four_distinct_edges": 988
+        }
+      },
+      "all_4096_nodes": {
+        "cross_wording": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.5437438010358803
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.5812061930811564
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.3894922405547243
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.5221074571471752
+          }
+        },
+        "global_adjusted": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.22803359900574702
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.140944634093791
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.5191924292002821
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.0
+          }
+        },
+        "collective_residual": {
+          "all": {
+            "pairs": 8386560,
+            "profile_r": 0.2547118867121074
+          },
+          "four_distinct": {
+            "pairs": 7624512,
+            "profile_r": 0.16659639969481368
+          },
+          "shared_endpoint": {
+            "pairs": 510048,
+            "profile_r": 0.5247615301241215
+          },
+          "self_without_shared": {
+            "pairs": 252000,
+            "profile_r": 0.0
+          }
+        }
+      },
+      "ordinary": {
+        "cue_strength_r": 0.9859959342107855,
+        "response_strength_r": 0.9891236779609819,
+        "direction_asymmetry": 0.6237496287675102,
+        "static_edge_r": 0.9872867450960184
+      }
+    }
+  },
+  "description": "Word networks are directed. Covariance and regularized partial-correlation networks are signed and symmetric. Frozen 256-node and 64-node panels use all permitted pairs for inference. The displayed subset is labeled separately. Signed communities use embedding of absolute-eigenvalue-weighted spectral directions."
+}

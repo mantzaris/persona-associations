@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator,PercentFormatter
-from matplotlib.patches import FancyArrowPatch
+from matplotlib.patches import Arc,FancyArrowPatch
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"results/ada_associations_v9";FIG=ROOT/"figures/phase9"
 FIG.mkdir(parents=True,exist_ok=True);os.environ.setdefault("SOURCE_DATE_EPOCH","1797379200")
@@ -73,6 +73,17 @@ def primary():
             ax[j].stairs(h/h.sum()*100,e,color=col,lw=1.6,label=lab.capitalize())
         ax[j].axvline(0,color=GRAY,ls=":",lw=.8);ax[j].set(xlabel="Signed cosine",ylabel="Pairings per 0.025-wide bin (%)");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend();save(fig,"score_distribution")
+    fig,ax=form(height=3.4)
+    labs=["Own − common","Common − wrong","Own − wrong"]
+    for j,m in enumerate(MOD):
+        for t,model in enumerate(("frozen_training_mean","matched_source_mean")):
+            z=ctrl[m]["source_attribution"][model]["order"]
+            for i,k in enumerate(("correct_minus_common","common_minus_wrong","delta")):
+                err(ax[j],i+(t-.5)*.12,z[k],(POS,NEG)[t],100)
+        ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(3),labs,rotation=15,ha="right")
+        ax[j].set_ylabel("Change in order recovery (points)");ax[j].set_title(NAME[m],loc="left")
+    ax[0].legend(handles=[Line2D([],[],color=co,marker="o",ls="none",label=s) for s,co in (("Training mean",POS),("Quartet mean",NEG))],fontsize=7)
+    save(fig,"source_attribution")
     for name,gridlist in (("sensitivity",["frozen_off_diagonal","generic_source_and_target_removed","source_global_basis_removed","target_subspace_removed_8","history_and_output_covariates","direct_lexical","topic_related","other_checkpoint_operator"]),
                           ("decomposition",None)):
         fig,ax=form(height=3.7)
@@ -174,10 +185,13 @@ def maps():
             reference=gz(m+"_cross_wording_edges") if comparable else links
             scale=max(abs(float(v[metric])) for v in reference) or 1
             seg=[];colors=[];width=[]
+            radius=.012*np.ptp(np.array(list(X.values())),axis=0).max()
             for edge in reversed(links):
                 a,b=edge["source"],edge["target"];v=float(edge[metric]);mag=min(1,abs(v)/scale)
-                if a==b:continue
                 col=matplotlib.colors.to_rgba(POS if v>=0 else NEG,alpha=.035+.60*mag**.6)
+                if a==b:
+                    x0,y0=X[a];ax.add_patch(Arc((x0+.50*radius,y0+.60*radius),2*radius,1.8*radius,angle=18,theta1=235,theta2=555,color=col,lw=.26+1.7*mag**.75,zorder=1))
+                    continue
                 seg.append([X[a],X[b]]);colors.append(col);width.append(.16+2.25*mag**.75)
             ax.add_collection(LineCollection(seg,colors=colors,linewidths=width,zorder=1))
             if word:

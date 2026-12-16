@@ -18,6 +18,16 @@ def run(args,device):
         max_quartet_token_ranges=ranges.max(0).values.tolist(),average_matched_cost=float(tensor([v["min"] for v in costs]).mean()),
         average_random_partition_cost=float(tensor([v["average_possible"] for v in costs]).mean()),pilot_compressed_bytes=sum(size_),
         representatives=design["full"][:1],registered_families=len(design["assigned"]),separate_pilots=len(design["pilot"]))
+    import re
+    cjk=re.compile(r"[\u3400-\u9fff]")
+    marked={};count=0
+    for f in read(DATA/"matched.json"):
+        turns=[turn for wording in f["versions"] for side in wording for turn in side]
+        mixed=sum(bool(cjk.search(" ".join(turn["qa"]))) for turn in turns)
+        fallback=sum(bool(turn["format_fallback"]) for turn in turns)
+        if mixed or fallback:marked[f["id"]]=dict(CJK_turns=mixed,transcribed_turns=fallback)
+        count+=len(turns)
+    vals["text_audit"]=dict(turns=count,marked=marked,definition="A Unicode CJK ideograph or an author-format transcription flag in a used exchange. A restricted exploratory estimate drops each entire marked quartet.")
     put(OUT/"preflight.json",vals)
     lines=["# Phase 9 pre-observation calibration addendum","","This addendum records completed pilot, calibration and planning measurements before the independent cohort opened. The main protocol defines all tests.","",
         "## Separate historical operating characteristics","",

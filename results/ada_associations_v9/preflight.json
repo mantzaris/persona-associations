@@ -1,0 +1,147 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "pilot_seconds": {
+    "qwen": {
+      "False": 19.967439404979814,
+      "True": 58.67177710594842
+    },
+    "phi": {
+      "False": 10.769781814015005,
+      "True": 34.90246662899153
+    }
+  },
+  "estimated_core_hours": 13.187218657595416,
+  "pilot_numeric": {
+    "qwen": {
+      "graph_cosine_error": 0.00018563787818846877,
+      "secondary_tolerance": 0.0007425515127538751,
+      "packing_and_direct": [
+        [
+          3.830903480939174e-06,
+          4.0206408545196575e-10
+        ],
+        [
+          7.836486164813916e-06,
+          6.575511639734198e-10
+        ],
+        [
+          4.08576335519939e-06,
+          1.681376050805851e-07
+        ],
+        [
+          9.222867465213946e-06,
+          6.04281611398666e-08
+        ]
+      ]
+    },
+    "phi": {
+      "graph_cosine_error": 7.352798134663274e-05,
+      "secondary_tolerance": 0.0009294769369336819,
+      "packing_and_direct": [
+        [
+          1.017571435657505e-05,
+          6.182412280416379e-09
+        ],
+        [
+          1.4677814363761588e-05,
+          1.7365181553992415e-08
+        ],
+        [
+          9.480268011397008e-06,
+          9.032660448493601e-07
+        ],
+        [
+          8.038057156406486e-06,
+          2.4535625739841027e-05
+        ]
+      ]
+    }
+  },
+  "median_quartet_token_ranges": [
+    13.0,
+    13.0,
+    18.0,
+    18.0
+  ],
+  "max_quartet_token_ranges": [
+    37.0,
+    36.0,
+    61.0,
+    60.0
+  ],
+  "average_matched_cost": 0.8254120970141329,
+  "average_random_partition_cost": 1.0711538178773177,
+  "pilot_compressed_bytes": 1511481,
+  "representatives": [
+    "W0008"
+  ],
+  "registered_families": 1152,
+  "separate_pilots": 8,
+  "text_audit": {
+    "turns": 13920,
+    "marked": {
+      "W0012": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0016": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W0068": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W0236": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0237": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W0272": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0513": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0544": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W0611": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W0809": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0822": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      },
+      "W0916": {
+        "CJK_turns": 0,
+        "transcribed_turns": 1
+      },
+      "W1099": {
+        "CJK_turns": 1,
+        "transcribed_turns": 0
+      }
+    },
+    "definition": "A Unicode CJK ideograph or an author-format transcription flag in a used exchange. A restricted exploratory estimate drops each entire marked quartet."
+  }
+}

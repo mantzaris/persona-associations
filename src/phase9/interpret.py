@@ -86,6 +86,36 @@ def support(m,phase):
         sensitivity=data,rewired_substitution_distribution=null.mean(2).quantile(tensor([.025,.5,.975]),dim=0).tolist(),
         observed_minus_rewired_order=ci(fixed-null[:,1].mean(0),165),observed_minus_rewired_cosine=ci(advantages(original)[2]-null[:,0].mean(0),166))
 
+def checkpoint_crossing(phase):
+    from itertools import permutations,product
+    data={}
+    for m in MODELS:
+        fs,z,ok=cohort(m,phase);x,y=pairs(z);data[m]=(fs,ok,x,y,pack(m))
+    assert [f["id"] for f in data["qwen"][0]]==[f["id"] for f in data["phi"][0]]
+    B=uniform_blocks(data["qwen"][0],data["qwen"][1]&data["phi"][1],phase)
+    cells={};rows=[]
+    for src,op,dst in product(("qwen","phi"),repeat=3):
+        book=data[op][4];yp=graph_predict(data[src][2],pick(book,"graph"),len(book["t"]))
+        mat=score_blocks(yp,data[dst][3],B)
+        o=advantages(orient(mat));c=advantages(mat)
+        cells[src,op,dst]=(o[2],c[2])
+        rows.append(dict(source=src,operator=op,target=dst,order=ci(o[2],1081),cosine=ci(c[2],1082),
+            order_correct=ci(o[0],1083),order_wrong=ci(o[1],1084)))
+    labels=("source_measurement","sparse_operator","target_measurement")
+    parts={}
+    for metric,k in (("order",0),("cosine",1)):
+        total=cells["phi","phi","phi"][k]-cells["qwen","qwen","qwen"][k]
+        contrib=total.new_zeros(3,len(B))
+        for perm in permutations(range(3)):
+            selected=["qwen"]*3
+            for bit in perm:
+                before=cells[tuple(selected)][k];selected[bit]="phi"
+                contrib[bit]+=(cells[tuple(selected)][k]-before)/6
+        error=float((contrib.sum(0)-total).abs().max());assert error<2e-12
+        parts[metric]=dict(total=ci(total,1085),components={tag:ci(v,1086) for tag,v in zip(labels,contrib)},max_identity_error=error)
+    return dict(quartets=len(B),cells=rows,attribution=parts,
+        interpretation="The eight measured combinations are descriptive interventions on the observer tuple. The contributions average each factor's increment over all six paths from all-Qwen to all-Phi. The crossed tuples do not isolate model architecture.")
+
 def pool_ci():
     d=read(OUT/"design.json");by={v["id"]:v for v in read(DATA/"matched.json")};result={}
     for m in MODELS:
@@ -98,4 +128,4 @@ def pool_ci():
 
 def run(args,device):
     phase=int(args[0]);out={m:dict(behavior=behavior(m,phase),support=support(m,phase)) for m in MODELS}
-    put(OUT/f"interpretation_{phase}.json",dict(device=device,models=out,pool_cluster_sensitivity=pool_ci() if phase==9 else None))
+    put(OUT/f"interpretation_{phase}.json",dict(device=device,models=out,checkpoint_factorial=checkpoint_crossing(phase),pool_cluster_sensitivity=pool_ci() if phase==9 else None))

@@ -36,11 +36,18 @@ def adjust(m,fs,z,B,x,y,raw,h):
     tr,train,ok=old_data(m,6);xx,yy=pairs(train);p=pack(m);g=pick(p,"graph")
     bt=uniform_blocks(tr,ok,6);ht,_=descriptors(tr,train,m)
     mu=ht[ok].mean(0);sd=ht[ok].std(0).clamp_min(1e-8)
-    aa=pair_features(ht,bt,mu,sd).flatten(0,2);bb=pair_features(h,B,mu,sd)
     A=score_blocks(graph_predict(xx,g,len(p["t"])),yy,bt).flatten()
-    cen=aa.mean(0);u=aa-cen
-    coef=torch.linalg.solve(u.T@u+.3*len(u)*eye(u.shape[-1]),u.T@(A-A.mean()))
-    return raw-(bb-cen)@coef
+    fields={"history_and_output_covariates":list(range(h.shape[-1])),"coverage_alone":[0,5],
+        "concentration_and_entropy":[1,2,3,4,6,7,8,9],"native_length_and_position":[10,11],
+        "lexical_exposure":[12,13,14,15]}
+    adjusted={}
+    for name,selected in fields.items():
+        aa=pair_features(ht[:,:,selected],bt,mu[:,selected],sd[:,selected]).flatten(0,2)
+        bb=pair_features(h[:,:,selected],B,mu[:,selected],sd[:,selected])
+        cen=aa.mean(0);u=aa-cen
+        coef=torch.linalg.solve(u.T@u+.3*len(u)*eye(u.shape[-1]),u.T@(A-A.mean()))
+        adjusted[name]=raw-(bb-cen)@coef
+    return adjusted
 
 def record(label,mat):
     acc=advantages(orient(mat));c=advantages(mat)
@@ -51,6 +58,11 @@ def evaluate(m,phase):
     fs,z,ok=cohort(m,phase);x,y=pairs(z);B=uniform_blocks(fs,ok,phase);p=pack(m);g=pick(p,"graph")
     predictions,b=models(m,x,detail=False);v=predictions["sparse"];mat=score_blocks(v,y,B)
     rows=[record("frozen_off_diagonal",mat)]
+    if phase==9:
+        marked=read(OUT/"preflight.json")["text_audit"]["marked"]
+        clean=tensor([f["id"] not in marked for f in fs],torch.bool)
+        subset=clean[B].all(1)
+        if subset.any():rows.append(record("omit_quartets_with_flagged_turns",mat[subset]))
     def project(label,xp,yt,vectors=None):
         yp=graph_predict(xp,g,len(p["t"]));yp=off(yp,vectors) if vectors is not None else yp
         rows.append(record(label,score_blocks(yp,yt,B)))
@@ -61,7 +73,22 @@ def evaluate(m,phase):
         q=b["decomp"][:k];rows.append(record("target_subspace_removed_"+str(k),score_blocks(off(v,q),off(y,q),B)))
     for k in (1,4,8,16):
         q=b["target_pc"][:k];rows.append(record("target_variance_removed_"+str(k),score_blocks(off(v,q),off(y,q),B)))
-    h,direct=descriptors(fs,z,m);rows.append(record("history_and_output_covariates",adjust(m,fs,z,B,x,y,mat,h)))
+    h,direct=descriptors(fs,z,m)
+    rows.extend(record(name,scores) for name,scores in adjust(m,fs,z,B,x,y,mat,h).items())
+    # A common-source forecast has equal diagonal and mismatch averages in every quartet.
+    # Splitting around its accuracy makes the own-source uplift and mismatch loss explicit.
+    common_x=g["mean_x"].reshape(1,-1).expand(len(B),-1)
+    attrib={}
+    for name,mean_x in (("frozen_training_mean",common_x),("matched_source_mean",x[B].mean(1))):
+        yp=graph_predict(mean_x,g,len(p["t"]));base=unit(yp)[:,None,:]@unit(y[B]).transpose(1,2)
+        metrics={}
+        for key,score,baseline in (("order",orient(mat),orient(base)),("cosine",mat,base)):
+            correct,wrong,delta=advantages(score);neutral=baseline.mean((1,2))
+            own_gain=correct-neutral;wrong_loss=neutral-wrong
+            error=float((own_gain+wrong_loss-delta).abs().max());assert error<1e-12
+            metrics[key]=dict(common_source=ci(neutral,930),correct_minus_common=ci(own_gain,931),
+                common_minus_wrong=ci(wrong_loss,932),delta=ci(delta,933),maximum_identity_error=error)
+        attrib[name]=metrics
     sem=load_arrays(OUT/"semantic.npz");ids=read(OUT/"semantic.json")["ids"][str(phase)];index={key:j for j,key in enumerate(ids)}
     related=sem["related_"+str(phase)][[index[f["id"]] for f in fs],:64]>.35
     for label,unavailable in (("direct_lexical",direct.any(1)),("topic_related",related),("both",related|direct.any(1))):
@@ -99,7 +126,7 @@ def evaluate(m,phase):
     identity=float((parts.sum(1)-integral).abs().max());assert identity<1e-12
     checkpoint(OUT/"decomposition"/f"{phase}_{m}.npz",coordinates=p["t"],edges=parts.mean(0),components=components,
         coordinate_fraction=parts.abs().mean(0),thresholds=tensor([[v[k] for k in ("t","correct","incorrect","delta")] for v in thresholds]))
-    return dict(controls=rows,ties=margins,thresholds=thresholds,distributions=dist,additive=[ci(q,913) for q in components.T],
+    return dict(controls=rows,source_attribution=attrib,ties=margins,thresholds=thresholds,distributions=dist,additive=[ci(q,913) for q in components.T],
         additive_labels=["global","predictive_1_4","predictive_5_8","predictive_9_16","orthogonal_remainder"],
         covariance_identity_max_error=identity,source_scale_range=[float(g["sx"].min()),float(g["sx"].max())],
         target_scale_range=[float(g["sy"].min()),float(g["sy"].max())],support_count=len(g["i"]),named_coverage=float(z.sum(-1).mean()),

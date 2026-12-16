@@ -20,14 +20,18 @@ def saved_figure(name,cap,height=".46\\textheight"):return plate(name,height)+"\
 def bibliography():
     records=json.loads((ROOT/"data/phase9/literature.json").read_text())["records"];pages=[];bib=[]
     for i,r in enumerate(records):
-        fields={"author":" and ".join(r["authors"]),"title":r["title"],"journal":r["venue"],"year":r["year"],"doi":r["doi"],"url":r["url"]}
-        bib.append("@article{phase9ref"+str(i+1)+",\n"+",\n".join("  "+k+" = {"+str(v)+"}" for k,v in fields.items())+"\n}")
+        kind={"book-chapter":"incollection","proceedings-article":"inproceedings"}.get(r.get("type"),"article")
+        fields={"author":" and ".join(r["authors"]),"title":r["title"],"journal" if kind=="article" else "booktitle":r["venue"],"year":r["year"],"doi":r["doi"],"url":r["url"]}
+        for name,k in (("volume","volume"),("pages","page"),("publisher","publisher")):
+            if r.get(k):fields[name]=r[k]
+        bib.append("@"+kind+"{phase9ref"+str(i+1)+",\n"+",\n".join("  "+k+" = {"+str(v)+"}" for k,v in fields.items())+"\n}")
     (REP/"references.bib").write_text("\n\n".join(bib)+"\n")
     for j in range(0,len(records),6):
         body=[]
         for i,r in enumerate(records[j:j+6],j+1):
             authors=r["authors"][0]+(" et al." if len(r["authors"])>1 else "")
-            body.append(entry(str(i),authors+" ("+str(r["year"])+"). "+r["title"]+". "+r["venue"]+".")+" "+link(r["doi"],r["url"])+"\\par")
+            location=", ".join(str(v) for v in (r["venue"],r.get("volume"),r.get("page")) if v)
+            body.append(entry(str(i),authors+" ("+str(r["year"])+"). "+r["title"]+". "+location+".")+" "+link(r["doi"],r["url"])+"\\par")
         pages.append(page("Sources","Primary research and lexical resources",*body))
     return pages
 
@@ -76,9 +80,9 @@ def scientific_report():
         para("An outcome-blind taxonomy audit replaced 124 initial senses in 120 families. Both sides of those families were reauthored. Family IDs, categorical pools and sample size were fixed throughout. Final quartet membership was determined from the corrected text before measurement."),
         para("Each matching pool shares two ordered categories, source model, factual anchor, opening order and eight neutral intervening exchanges. The optimum of 35 outcome-blind four-versus-four partitions minimizes differences in both subjects’ native token counts, lexical exposure and rewrite overlap. Exact sequence lengths apply within each family’s AB/BA contrast. Length balance across families is approximate."),
         grid(["Checkpoint","Assigned","Eligible families","Complete quartets","Eligible full networks"],[[N[m],len(d["assigned"]),obs[m]["eligible"],obs[m]["blocks"],templates["models"][m]["joint"]["families"]] for m in MOD]),
-        para(f"Across generations, {len(materials['repeated_nonframe_exchanges'])} recorded nonframe repetitions were flagged and {materials['transcription_count']} active turns used the declared transcription fallback. Genuine new family identities were checked against prior materials. All assignments, ineligible answers and their raw measurements remain available."),
+        para(f"Across generations, {len(materials['repeated_nonframe_exchanges'])} recorded nonframe repetitions were flagged and {materials['transcription_count']} active turns used the declared transcription fallback. Seven candidate turns contained CJK ideographs. The whole-quartet text-quality sensitivity covers those turns and format fallbacks. Genuine new family identities were checked against prior materials. All assignments, ineligible answers and their raw measurements remain available."),
         h("Automated review"),grid(["Reviewer","Fidelity sensitivity","Fidelity specificity","Relation sensitivity","Relation specificity"],[[N[m],*[pct(inventory["rewrite_quality"][m]["controls"][role][v]) for role in ("fidelity","relation") for v in ("sensitivity","specificity")]] for m in MOD]),
-        label("The positive/negative control results qualify the automated semantic judgments. All four natural factual answers determine primary eligibility. The labels also cover the separate shared-frame prompts.")))
+        label("Phi met the registered sensitivity and specificity criterion for both review tasks. Qwen met it for fidelity and classified only half the negative relation controls correctly. Reviews describe the material. All four natural factual answers determine primary eligibility.")))
     ppowers=[v for v in power["scenarios"] if v["assigned_quartets"]==288]
     pages.append(page("Registration and operating characteristics","Power was estimated from matched groups",
         para("The original sparse, global and unrestricted ridge rows were reconstructed on both historical cohorts. All correct-source rates, wrong-source rates and continuous excesses matched the released tables within 2 × 10 to the power −11. Each replicate in planning resampled whole groups and incorporated exact-answer attrition."),
@@ -132,6 +136,15 @@ def evidence_pages():
         fig("sensitivity","Whole-quartet order contrasts under the designated counterfactual scoring rules. The first row is the frozen direct replication."),
         para(answers[2][1]),para("The direct-mention and semantic masks apply one common exclusion mask to every candidate within a quartet. The fitted dyadic sensitivity predicts score variation from source/target coverage, concentration, entropy, lexical and length features learned in Phase 6. It uses the target only during evaluation. A second sensitivity exchanges checkpoint operators while holding measured probabilities fixed."),
         grid(["Checkpoint","Literal mask retained","Topic mask retained","Between-graph source overlap"],[[N[m],pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="direct_lexical")),pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="topic_related")),pct(ip[m]["support"]["source_overlap"])] for m in MOD])))
+    cross=read("interpretation_9")["checkpoint_factorial"];split=cross["attribution"]
+    pages.append(page("Experiment D","What changes when the checkpoint changes?",
+        para("The source probabilities, sparse operator and target probabilities can be switched independently on the same eligible quartets. Each combination below uses the same 64 words and correct-minus-wrong scoring rule."),
+        grid(["Source","Operator","Target","Order advantage, pp","Cosine advantage"],
+            [[N[q["source"]],N[q["operator"]],N[q["target"]],iv(q["order"],100),interval(q["cosine"])] for q in cross["cells"]],True),
+        h("Allocating the measured Phi-minus-Qwen contrast"),
+        grid(["Factor switched","Order contribution, pp","Cosine contribution"],
+            [[s.replace("_"," ").title(),iv(split["order"]["components"][s],100),interval(split["cosine"]["components"][s])] for s in split["order"]["components"]],True),
+        para("Each contribution is the average increment over the six possible switching orders. Their sum equals the paired checkpoint contrast in each quartet. The allocation describes the specific measured readouts and checkpoints. Identifying an architectural effect would require separately controlled training and model variants.")))
     pages.append(page("Experiments A and B","Variance and reproducibility have different spectra",
         fig("repeatability_scree","Shading is the pointwise 95% envelope of within-schedule intact-wording permutations on Phase 6. New families do not select these axes."),
         grid(["Checkpoint","Variance participation","Entropy rank","Cross positive participation","Top-4 variance"],[[N[m],f(tr[m]["variance"]["participation"]),f(tr[m]["variance"]["entropy_rank"]),f(tr[m]["positive_cross"]["participation"]),pct(tr[m]["variance"]["fractions"][1])] for m in MOD]),
@@ -253,7 +266,7 @@ def atlas():
         para("Teal represents positive signed values and rust represents negative values. Word-node colors denote the frozen ordinary vocabulary communities. Higher-order node colors denote discovery edge communities. The ranked list beside each plate supplies readable labels and numerical values even in a dense layout."),
         label("This internal companion to the experimental report includes first-order word maps, networks of directed associations, spectral and predictive diagnostics, and exact dialogue/probability examples."))]
     desc={
-      "ordinary":("Ordinary semantic associations","Directed arrows show neutral native word probabilities. The 220 largest neutral entries are retained for display, including loops in the exported data. The actual statistical network contains the full 64-by-64 matrix."),
+      "ordinary":("Ordinary semantic associations","Directed arrows show neutral native word probabilities. The 220 largest neutral entries are retained for display. Small loops indicate self-association. The strongest non-self links among the top 38 entries receive arrowheads, and the export retains every direction. The actual statistical network contains the full 64-by-64 matrix."),
       "within_covariance":("Within-wording covariation","These links summarize the average covariance of association changes within each wording. Colors report the independent held value among the strongest discovery links. The next cross-wording comparison isolates coordination that transfers to a separately written dialogue."),
       "perturbation":("A signed conversational perturbation","The first eligible full family supplies a measured signed AB-minus-BA square-root probability change in wording 1. Node positions match the neutral word map. Positive and negative arrows can occur among ordinarily strong or weak associations."),
       "cross_wording":("Reproducible contextual co-change","A node is a directed cue–response association. The displayed candidates are the 900 largest absolute discovery cross-wording weights. Their colors and widths show independent held covariance on frozen training scales."),
@@ -282,6 +295,7 @@ def atlas():
         ("subspace_stability","Eigenspace agreement across cohorts","Squared cosines of principal angles are averaged within each indicated subspace. Larger values indicate greater alignment. Individual-vector interpretation becomes fragile near a degenerate eigengap."),
         ("localization","Effective support and independent repeatability","Eight directions per method and checkpoint. Lower effective support means that a smaller set of named word associations carries more squared loading energy."),
         ("replication","Historical and prospectively held-out estimates","Positive excess means that a family’s true source performs better than its three matched alternatives. The order and continuous estimands have different units."),
+        ("source_attribution","Where the source advantage comes from","Both terms use the same common-source prediction within a quartet. Positive values represent correct-source improvement or incorrect-source degradation relative to that common prediction. Changing the common source reallocates the two terms while preserving their sum."),
         ("source_pairs","What happens to correct and incorrect sources?","All twelve ordered mismatches travel with their quartet. Intervals resample whole quartets."),
         ("threshold_response","Order advantage across score thresholds","The two curves show how the hit advantage changes when the cutoff moves. Its integral over the full cosine support recovers the continuous advantage."),
         ("decomposition","An exactly additive conversation contrast","The broad forecast space is allocated first, then orthogonal predictive directions and their complement. The original source and target normalization is fixed throughout."),

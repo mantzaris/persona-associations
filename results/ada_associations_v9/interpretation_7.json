@@ -1,0 +1,3683 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "behavior": {
+        "families": 260,
+        "descriptors": [
+          "coverage",
+          "coarse_entropy",
+          "self_mass",
+          "maximum",
+          "concentration",
+          "largest_complement",
+          "native_tokens",
+          "opening_topic_tokens",
+          "words",
+          "unique_words",
+          "probe_words",
+          "characters",
+          "lexical_overlap",
+          "vocabulary_size",
+          "semantic_exposure_1",
+          "semantic_exposure_2",
+          "semantic_exposure_3",
+          "semantic_exposure_4",
+          "semantic_exposure_5",
+          "semantic_exposure_6",
+          "semantic_exposure_7",
+          "semantic_exposure_8"
+        ],
+        "fits": [
+          {
+            "mode": 1,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.12470042224749317,
+                "within_group_r": 0.1330254515781189,
+                "standardized_development_slope": 0.019459538032537495
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": -0.15999525466831968,
+                "within_group_r": -0.10215583825488296,
+                "standardized_development_slope": -0.0014965560528542895
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.5699441277147456,
+                "within_group_r": -0.46713371389926944,
+                "standardized_development_slope": -0.05750869253927195
+              },
+              {
+                "variable": "maximum",
+                "r": 0.16252800024204941,
+                "within_group_r": 0.10552520923225182,
+                "standardized_development_slope": -0.0018124424609055577
+              },
+              {
+                "variable": "concentration",
+                "r": 0.20141308842513517,
+                "within_group_r": 0.15110973890891033,
+                "standardized_development_slope": 0.010871721527757573
+              },
+              {
+                "variable": "largest_complement",
+                "r": 0.10148761809994547,
+                "within_group_r": 0.09726816456565789,
+                "standardized_development_slope": 0.0015625066572334408
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.03634289724475232,
+                "within_group_r": -0.025855331912891872,
+                "standardized_development_slope": -0.005621208921891521
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.06141354579625728,
+                "within_group_r": -0.05208344733049135,
+                "standardized_development_slope": 0.010538144993016259
+              },
+              {
+                "variable": "words",
+                "r": 0.01959754995477998,
+                "within_group_r": -0.020483559827918194,
+                "standardized_development_slope": -0.0008875499044579369
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.021523546038760544,
+                "within_group_r": 0.03600942697616506,
+                "standardized_development_slope": -0.00025256301168302686
+              },
+              {
+                "variable": "probe_words",
+                "r": -0.008524822809757051,
+                "within_group_r": 0.01143940638546594,
+                "standardized_development_slope": -0.006209738290690347
+              },
+              {
+                "variable": "characters",
+                "r": 0.011714227140405353,
+                "within_group_r": -0.03460388110912132,
+                "standardized_development_slope": -0.002352105162659631
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.003091810041840483,
+                "within_group_r": -0.004634819557100163,
+                "standardized_development_slope": -0.002763541336532382
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.006090639844047089,
+                "within_group_r": 0.014169919574334564,
+                "standardized_development_slope": 0.00347505863207524
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.0074364239173559344,
+                "within_group_r": 0.047900192557476,
+                "standardized_development_slope": 0.002440672189868163
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": 0.00493592046359977,
+                "within_group_r": 0.0600728263569448,
+                "standardized_development_slope": -0.012232253716854146
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.0047582663346705705,
+                "within_group_r": 0.013381362632866867,
+                "standardized_development_slope": -0.0031940488151219045
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.03771012281322224,
+                "within_group_r": 0.05490197786231129,
+                "standardized_development_slope": 0.007430435865441706
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.01876706915901392,
+                "within_group_r": 0.0022021630618353286,
+                "standardized_development_slope": 0.004293700067830802
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.01958543817679894,
+                "within_group_r": 0.05632076498918568,
+                "standardized_development_slope": 0.005776904154857248
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.016090710442312847,
+                "within_group_r": 0.05781534021823515,
+                "standardized_development_slope": -0.001765895986414289
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.005240547070296741,
+                "within_group_r": 0.06633921875532478,
+                "standardized_development_slope": -0.0005835308270155446
+              }
+            ],
+            "held_model_r": 0.637581854414066,
+            "held_R2": 0.39408746716483545
+          },
+          {
+            "mode": 2,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.4224457745591088,
+                "within_group_r": 0.4486121931471099,
+                "standardized_development_slope": 0.019164414702256147
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.16777503123458548,
+                "within_group_r": 0.152888419217509,
+                "standardized_development_slope": 0.005458831330573606
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.38775945169274284,
+                "within_group_r": 0.3146058914862812,
+                "standardized_development_slope": 0.021417675768088004
+              },
+              {
+                "variable": "maximum",
+                "r": 0.34822123900897106,
+                "within_group_r": 0.3834582648027108,
+                "standardized_development_slope": -0.011883339473967094
+              },
+              {
+                "variable": "concentration",
+                "r": 0.2931312000321332,
+                "within_group_r": 0.32977461239873385,
+                "standardized_development_slope": 0.011071116725142658
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.05918429013869953,
+                "within_group_r": -0.03778207418404693,
+                "standardized_development_slope": 0.0071499190658230755
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.015849382864534294,
+                "within_group_r": 0.01812653967516322,
+                "standardized_development_slope": -0.0005676342325483493
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.020767194987507,
+                "within_group_r": 0.025228107965682953,
+                "standardized_development_slope": 0.0019033996793707075
+              },
+              {
+                "variable": "words",
+                "r": 0.033806520596804966,
+                "within_group_r": 0.055632009361021834,
+                "standardized_development_slope": 0.001703404547985167
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.03315778135702369,
+                "within_group_r": 0.02773932100225445,
+                "standardized_development_slope": -0.004557939658259717
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.015304173583270728,
+                "within_group_r": -0.008640500911695314,
+                "standardized_development_slope": 0.0007087883087528997
+              },
+              {
+                "variable": "characters",
+                "r": 0.011734392058981125,
+                "within_group_r": 0.0387949222201278,
+                "standardized_development_slope": -0.0018970569819536161
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.03399036749021639,
+                "within_group_r": 0.03808931409262361,
+                "standardized_development_slope": -0.0011918773700706402
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.022033318847407328,
+                "within_group_r": 0.017314006217931603,
+                "standardized_development_slope": 0.007084838016825799
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.03886183213241868,
+                "within_group_r": -0.032986974277941845,
+                "standardized_development_slope": -0.0024029580121542626
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.034655692074747425,
+                "within_group_r": -0.039605974743519436,
+                "standardized_development_slope": -0.0032103808680105277
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.015660181474631073,
+                "within_group_r": -0.012823947962588206,
+                "standardized_development_slope": 0.005742997739851987
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.014939958898026585,
+                "within_group_r": 0.021288485547658654,
+                "standardized_development_slope": 0.0056952463837600135
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.024565963595206814,
+                "within_group_r": -0.01875576999656129,
+                "standardized_development_slope": -0.007125508915219142
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.005107188621683573,
+                "within_group_r": 0.010847161000574982,
+                "standardized_development_slope": -0.0013630925952938938
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.010583272988131692,
+                "within_group_r": 0.00347267829416899,
+                "standardized_development_slope": 0.007800886331953031
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.002515232488389567,
+                "within_group_r": -0.010080519874033066,
+                "standardized_development_slope": -0.007288669426593407
+              }
+            ],
+            "held_model_r": 0.4965043452606099,
+            "held_R2": 0.21841640418876862
+          },
+          {
+            "mode": 3,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.45448251735590456,
+                "within_group_r": -0.45081551161240657,
+                "standardized_development_slope": -0.00596356696956309
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": -0.21308192858984043,
+                "within_group_r": -0.24490924352826376,
+                "standardized_development_slope": -0.008434396305813817
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.022090654454998325,
+                "within_group_r": -0.048816354364746344,
+                "standardized_development_slope": -0.004354543340973606
+              },
+              {
+                "variable": "maximum",
+                "r": -0.40395455960361715,
+                "within_group_r": -0.38665523036861305,
+                "standardized_development_slope": -0.00939688698772485
+              },
+              {
+                "variable": "concentration",
+                "r": -0.33032132211220044,
+                "within_group_r": -0.30511732899031246,
+                "standardized_development_slope": -0.010300705997574674
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.004194894429062302,
+                "within_group_r": 0.010383104534931456,
+                "standardized_development_slope": 0.0024382224218713468
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.041721996362076685,
+                "within_group_r": 0.05952885079589053,
+                "standardized_development_slope": -0.0047730255231446
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.020858945391536057,
+                "within_group_r": 0.020552340208420457,
+                "standardized_development_slope": 0.00029601470574450086
+              },
+              {
+                "variable": "words",
+                "r": 0.06987457990972314,
+                "within_group_r": 0.08820892371646358,
+                "standardized_development_slope": 0.003574522973260221
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.05722944894821655,
+                "within_group_r": 0.05900590440672962,
+                "standardized_development_slope": 0.0046216641664809845
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.03783298621746767,
+                "within_group_r": 0.039752569377010716,
+                "standardized_development_slope": -0.002716457256001704
+              },
+              {
+                "variable": "characters",
+                "r": 0.0466919399289495,
+                "within_group_r": 0.06385964839393302,
+                "standardized_development_slope": -0.0019528160717023752
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.018505470937408734,
+                "within_group_r": 0.0029431128686929916,
+                "standardized_development_slope": 0.008582971692307538
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.054241670731319774,
+                "within_group_r": 0.05203995221499529,
+                "standardized_development_slope": 0.004106223434174426
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.05566976421390857,
+                "within_group_r": -0.06195325176338407,
+                "standardized_development_slope": -0.004820938148270711
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.014262135218563433,
+                "within_group_r": -0.018110063215750486,
+                "standardized_development_slope": 0.0004121675822290299
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.022617218773942526,
+                "within_group_r": -0.020401511960269,
+                "standardized_development_slope": -0.001575858709341155
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.03732929276578664,
+                "within_group_r": -0.03137856537510249,
+                "standardized_development_slope": 0.0037575270472987045
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.012135572040429582,
+                "within_group_r": -0.0065862428527435875,
+                "standardized_development_slope": 0.0015404444579749854
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.0545349818715555,
+                "within_group_r": -0.06067764828403168,
+                "standardized_development_slope": 0.0016029621610892263
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.08953357218981417,
+                "within_group_r": -0.08901847284026712,
+                "standardized_development_slope": -0.006550566289982965
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.09251406761793939,
+                "within_group_r": -0.09883696664159403,
+                "standardized_development_slope": -0.003415918033231257
+              }
+            ],
+            "held_model_r": 0.42989516520557997,
+            "held_R2": 0.17642979093554434
+          },
+          {
+            "mode": 4,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.2206322277470598,
+                "within_group_r": 0.21307341824346698,
+                "standardized_development_slope": -0.0009867898348126201
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.08138586451579477,
+                "within_group_r": 0.08671969890365215,
+                "standardized_development_slope": -0.001699217667117273
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.6629141781803434,
+                "within_group_r": 0.6834060283833049,
+                "standardized_development_slope": 0.03230532848536941
+              },
+              {
+                "variable": "maximum",
+                "r": 0.18215677096459598,
+                "within_group_r": 0.1740991975317989,
+                "standardized_development_slope": 0.003802909941644314
+              },
+              {
+                "variable": "concentration",
+                "r": 0.15998273412899136,
+                "within_group_r": 0.14922472637588505,
+                "standardized_development_slope": 0.001889625418940714
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.08525419249249967,
+                "within_group_r": -0.07352013054509574,
+                "standardized_development_slope": -0.000936088581143079
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.03385508436121776,
+                "within_group_r": -0.03193106138356461,
+                "standardized_development_slope": 0.0011293160862616174
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.014451592389274783,
+                "within_group_r": 0.03410837196535926,
+                "standardized_development_slope": 0.0006488846735359481
+              },
+              {
+                "variable": "words",
+                "r": 0.018230999901335424,
+                "within_group_r": 0.006309436814315155,
+                "standardized_development_slope": 0.001262464377231637
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.028452378020350562,
+                "within_group_r": 0.018953267347588267,
+                "standardized_development_slope": -0.006021111150550447
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.015124646069210003,
+                "within_group_r": -0.014007536008170375,
+                "standardized_development_slope": 0.002940641563929805
+              },
+              {
+                "variable": "characters",
+                "r": 0.007378412639631734,
+                "within_group_r": -0.006989842571509752,
+                "standardized_development_slope": -0.0017884811816413478
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.01760848001441371,
+                "within_group_r": -0.03398313314483251,
+                "standardized_development_slope": -0.004929777515012857
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.022706411605918624,
+                "within_group_r": 0.009563120864840222,
+                "standardized_development_slope": 0.0003223350705794211
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.010945170561718526,
+                "within_group_r": 0.011117355339050745,
+                "standardized_development_slope": 0.0014621086730328653
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.05185161596080181,
+                "within_group_r": -0.03187690547255365,
+                "standardized_development_slope": -0.001607368346722439
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.01767854187065469,
+                "within_group_r": 0.0386964298828272,
+                "standardized_development_slope": -0.0052482117555078854
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.05316307207973502,
+                "within_group_r": -0.044888942473919016,
+                "standardized_development_slope": 0.007171355928306812
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.025973509519916678,
+                "within_group_r": -0.004667760457182851,
+                "standardized_development_slope": -0.004240767486319323
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.05111234914664537,
+                "within_group_r": -0.037747270744153,
+                "standardized_development_slope": 0.002252821370199349
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.041679741699880805,
+                "within_group_r": -0.03276147134381865,
+                "standardized_development_slope": 0.0017565502456697274
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.04994196801368432,
+                "within_group_r": -0.042988505260531246,
+                "standardized_development_slope": 0.002869787174398145
+              }
+            ],
+            "held_model_r": 0.6404991712475567,
+            "held_R2": 0.4055751561029287
+          },
+          {
+            "mode": 5,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.06126868031090737,
+                "within_group_r": -0.04194727301917609,
+                "standardized_development_slope": 0.0008894230391183788
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.10840109106931521,
+                "within_group_r": 0.06970170386499756,
+                "standardized_development_slope": 0.006551720732068443
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.3240160397336207,
+                "within_group_r": 0.26878706978289185,
+                "standardized_development_slope": 0.009232923224071245
+              },
+              {
+                "variable": "maximum",
+                "r": -0.07090958704041733,
+                "within_group_r": -0.03244378998315487,
+                "standardized_development_slope": -4.585363479298493e-06
+              },
+              {
+                "variable": "concentration",
+                "r": -0.12508049019215106,
+                "within_group_r": -0.08140870367755192,
+                "standardized_development_slope": -0.006749743850513085
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.10212826250133776,
+                "within_group_r": -0.06920818692325252,
+                "standardized_development_slope": -0.0031832508762274334
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.06003120911521392,
+                "within_group_r": 0.04816971409812672,
+                "standardized_development_slope": 0.0012932802392818857
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.07005421429949894,
+                "within_group_r": 0.08048807182534594,
+                "standardized_development_slope": 0.006663869421588524
+              },
+              {
+                "variable": "words",
+                "r": 0.06705348622118526,
+                "within_group_r": 0.056687621717637846,
+                "standardized_development_slope": -0.0004508217041776337
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.03597023368680045,
+                "within_group_r": 0.04262085486889566,
+                "standardized_development_slope": 0.003991073030967893
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.020270333765892042,
+                "within_group_r": 0.0289347468416855,
+                "standardized_development_slope": -5.526931391251964e-05
+              },
+              {
+                "variable": "characters",
+                "r": 0.04887469946372662,
+                "within_group_r": 0.04371677110021634,
+                "standardized_development_slope": -0.006458754506580746
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.00412350938026432,
+                "within_group_r": 0.0037759193969435683,
+                "standardized_development_slope": -0.00023848703117700782
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.03794159909282278,
+                "within_group_r": 0.04038529452336209,
+                "standardized_development_slope": -0.00397624295235725
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.035061646194644115,
+                "within_group_r": -0.048186666309715215,
+                "standardized_development_slope": -0.0005303233108727239
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.0377706835081199,
+                "within_group_r": -0.05659043303784863,
+                "standardized_development_slope": 0.0032439177741924105
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.018890129357840613,
+                "within_group_r": -0.029994427933975065,
+                "standardized_development_slope": -0.006270036915046536
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.07635305688051212,
+                "within_group_r": -0.08387093449172205,
+                "standardized_development_slope": 0.001631954164476961
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.008950792175073548,
+                "within_group_r": -0.009556710351466784,
+                "standardized_development_slope": 0.003249736042848041
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.06279930823900383,
+                "within_group_r": -0.08196296128833337,
+                "standardized_development_slope": -0.002416397686659681
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.002639194137396636,
+                "within_group_r": -0.012981531427365646,
+                "standardized_development_slope": -0.0030392093397907027
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.03447813652473661,
+                "within_group_r": -0.049707641427360456,
+                "standardized_development_slope": 0.0003267267285341481
+              }
+            ],
+            "held_model_r": 0.31474197690792965,
+            "held_R2": 0.09199380708437399
+          },
+          {
+            "mode": 6,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.31096010784670824,
+                "within_group_r": -0.30952312686446665,
+                "standardized_development_slope": 0.00019278172645450804
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.02952008997372672,
+                "within_group_r": -0.010724804935143472,
+                "standardized_development_slope": 0.0017301381184570972
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.18781394120361322,
+                "within_group_r": 0.06685444096053213,
+                "standardized_development_slope": 0.0027936657382065
+              },
+              {
+                "variable": "maximum",
+                "r": -0.3122235996296584,
+                "within_group_r": -0.28511683079781086,
+                "standardized_development_slope": -0.0039057958281746587
+              },
+              {
+                "variable": "concentration",
+                "r": -0.3086572293243585,
+                "within_group_r": -0.27449839530840403,
+                "standardized_development_slope": -0.0015190524924038695
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.05880749065764578,
+                "within_group_r": -0.04179225893072702,
+                "standardized_development_slope": -0.0025365315738614257
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.04571391294405706,
+                "within_group_r": 0.05333646575789632,
+                "standardized_development_slope": 0.0012028851435138092
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.0356664847504352,
+                "within_group_r": -0.008287468812339391,
+                "standardized_development_slope": 0.00150591632185097
+              },
+              {
+                "variable": "words",
+                "r": 0.048796965717227817,
+                "within_group_r": 0.04285835083490548,
+                "standardized_development_slope": -0.0038318945306186443
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.017469705396631854,
+                "within_group_r": -0.02495689583488232,
+                "standardized_development_slope": -0.001263306660621128
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.012564985788171104,
+                "within_group_r": 0.005291132879780172,
+                "standardized_development_slope": -0.005792665036789818
+              },
+              {
+                "variable": "characters",
+                "r": 0.01965085027881561,
+                "within_group_r": 0.01023664204044511,
+                "standardized_development_slope": 0.004384945595598258
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.06314634767322799,
+                "within_group_r": -0.06530623939882642,
+                "standardized_development_slope": 0.008892959624464965
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.0008377130454079819,
+                "within_group_r": -0.008151705449816766,
+                "standardized_development_slope": -0.0030642178669386877
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.0557168228614456,
+                "within_group_r": 0.05185969105992227,
+                "standardized_development_slope": 0.0008726126147102655
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": 0.07128927527211674,
+                "within_group_r": 0.0730374456878472,
+                "standardized_development_slope": 0.0011075848423179777
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.03246727889019932,
+                "within_group_r": 0.050609498112592174,
+                "standardized_development_slope": -0.0029058589803291285
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.016068424537279316,
+                "within_group_r": -0.0030342773965041088,
+                "standardized_development_slope": 0.00484776435524877
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.051068582084183516,
+                "within_group_r": 0.08349091183426519,
+                "standardized_development_slope": -0.004243020110924911
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.0060259590858174495,
+                "within_group_r": 0.00335033738460355,
+                "standardized_development_slope": 0.0014619727163953592
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.02228615020247769,
+                "within_group_r": -0.010523181424774973,
+                "standardized_development_slope": 0.001946704762279043
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.04603623970238031,
+                "within_group_r": -0.05925173456913304,
+                "standardized_development_slope": 0.0031882401554700285
+              }
+            ],
+            "held_model_r": 0.15355641654247315,
+            "held_R2": 0.019962410145651366
+          },
+          {
+            "mode": 7,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.08346208441723071,
+                "within_group_r": 0.08142205732344938,
+                "standardized_development_slope": 0.0077067723069261605
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.14721794840913915,
+                "within_group_r": 0.11386495564774213,
+                "standardized_development_slope": 0.00893109764232965
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.07525847444196256,
+                "within_group_r": -0.16119982931907276,
+                "standardized_development_slope": -0.012339580946528423
+              },
+              {
+                "variable": "maximum",
+                "r": 0.01153112711285491,
+                "within_group_r": 0.01026523616884138,
+                "standardized_development_slope": 0.0011304408590522843
+              },
+              {
+                "variable": "concentration",
+                "r": -0.0009573870186157639,
+                "within_group_r": 0.013606446596275627,
+                "standardized_development_slope": 2.073276070913476e-05
+              },
+              {
+                "variable": "largest_complement",
+                "r": 0.04830619895276154,
+                "within_group_r": 0.07780583410419077,
+                "standardized_development_slope": 0.0006572216215601325
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.0777641248775721,
+                "within_group_r": -0.0569267071513231,
+                "standardized_development_slope": 0.0001391380342708629
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.0027543610357982896,
+                "within_group_r": 0.028649432008739532,
+                "standardized_development_slope": -0.0006132367839664089
+              },
+              {
+                "variable": "words",
+                "r": -0.05932676416177202,
+                "within_group_r": -0.03693611533902869,
+                "standardized_development_slope": 0.0008546300377583561
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.06399343376371108,
+                "within_group_r": 0.07047020703137405,
+                "standardized_development_slope": 0.0007600094938001984
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.040251187252530636,
+                "within_group_r": 0.04679325085028542,
+                "standardized_development_slope": 0.006540126467429093
+              },
+              {
+                "variable": "characters",
+                "r": -0.04453424508798539,
+                "within_group_r": -0.020570200462591254,
+                "standardized_development_slope": 7.076864439940757e-05
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.01037755640820683,
+                "within_group_r": 0.004053239252904622,
+                "standardized_development_slope": -0.00036045229175655006
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.029755741712464586,
+                "within_group_r": 0.036889302094553385,
+                "standardized_development_slope": -0.0036149493229410213
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.08968628471742184,
+                "within_group_r": -0.09203069454155223,
+                "standardized_development_slope": -0.004231702134366747
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.07458080455083922,
+                "within_group_r": -0.08497894943019256,
+                "standardized_development_slope": 0.005667628879659002
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.10366135282052048,
+                "within_group_r": -0.12209300984999708,
+                "standardized_development_slope": -0.00202990724607019
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.03623375972448367,
+                "within_group_r": -0.04206932272771502,
+                "standardized_development_slope": 0.004005775499653703
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.07377868567517054,
+                "within_group_r": -0.08721307377841012,
+                "standardized_development_slope": -0.007832609043920894
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.017270456682058934,
+                "within_group_r": -0.023390946265451247,
+                "standardized_development_slope": -0.003178599134143802
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.07760806994976109,
+                "within_group_r": -0.09703587710518234,
+                "standardized_development_slope": 0.005461266826851138
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.06785363845134894,
+                "within_group_r": -0.0761060198779822,
+                "standardized_development_slope": 0.003645993195628898
+              }
+            ],
+            "held_model_r": 0.17216934736002748,
+            "held_R2": -0.039705584085005574
+          },
+          {
+            "mode": 8,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.12543031344919542,
+                "within_group_r": 0.16040708217956234,
+                "standardized_development_slope": 0.0012955679021901874
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.11056469415018234,
+                "within_group_r": 0.07849707296125834,
+                "standardized_development_slope": 0.0028168210539216165
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.3275422040771766,
+                "within_group_r": 0.24058285440571717,
+                "standardized_development_slope": 0.0042215285891512655
+              },
+              {
+                "variable": "maximum",
+                "r": 0.10088189869497004,
+                "within_group_r": 0.15275256803863177,
+                "standardized_development_slope": 0.015237370723697036
+              },
+              {
+                "variable": "concentration",
+                "r": 0.055612916137637955,
+                "within_group_r": 0.11429124421393398,
+                "standardized_development_slope": -0.0031742152546094518
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.04790614756777822,
+                "within_group_r": 0.0008448087699002991,
+                "standardized_development_slope": -0.0019837560011189926
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.08346960843658578,
+                "within_group_r": -0.09516811064573989,
+                "standardized_development_slope": 0.0024583317639720833
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.04771246841856064,
+                "within_group_r": -0.031159067118384468,
+                "standardized_development_slope": 0.0064520518519439315
+              },
+              {
+                "variable": "words",
+                "r": -0.07406955791962257,
+                "within_group_r": -0.08418824583980199,
+                "standardized_development_slope": -0.003954337304395644
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.0199598413751389,
+                "within_group_r": -0.029546814341568837,
+                "standardized_development_slope": -0.0036565736832655633
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.010068726717977846,
+                "within_group_r": -0.012261252712141636,
+                "standardized_development_slope": -0.0042074652570590594
+              },
+              {
+                "variable": "characters",
+                "r": -0.08140132011974024,
+                "within_group_r": -0.09859230759553346,
+                "standardized_development_slope": -0.0036164731232790496
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.005068951932911312,
+                "within_group_r": 0.0040277488431708095,
+                "standardized_development_slope": 0.00251184782252918
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.03556444942296114,
+                "within_group_r": -0.05245025205176585,
+                "standardized_development_slope": -0.0017992463019334774
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.018637472908756076,
+                "within_group_r": 0.0436866398736885,
+                "standardized_development_slope": -0.002235848718000561
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.008564492247913244,
+                "within_group_r": 0.009211523889294103,
+                "standardized_development_slope": -0.0018924533414363877
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.006490704147627241,
+                "within_group_r": 0.011061555943303757,
+                "standardized_development_slope": -0.002470659790203278
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.014986923194770612,
+                "within_group_r": 0.04579333302976505,
+                "standardized_development_slope": -0.003688548929597226
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.0014637759688013727,
+                "within_group_r": 0.018254323799989966,
+                "standardized_development_slope": 0.0020386617100673233
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.013131464692182869,
+                "within_group_r": 0.006705223211899195,
+                "standardized_development_slope": -0.002003901041714547
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.04120767528784938,
+                "within_group_r": 0.0693891540741695,
+                "standardized_development_slope": 0.007389200097007108
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.03921936951674685,
+                "within_group_r": 0.04537694323046427,
+                "standardized_development_slope": -0.0029106641127816446
+              }
+            ],
+            "held_model_r": 0.18690516356304776,
+            "held_R2": -0.0061761376529829715
+          }
+        ],
+        "lobes": [
+          {
+            "mode": 1,
+            "sign": 1,
+            "cue_effective": 11.381928283932217,
+            "destination_effective": 11.334756893369946,
+            "neutral_weighted_mass": 0.3476467343662051,
+            "self_energy": 0.0012418576873741163,
+            "semantic_similarity": 0.5042663920759922,
+            "target_frequency": 7.336196376343397,
+            "target_concreteness": 4.046627361120679,
+            "top_cues": [
+              "scale",
+              "piano",
+              "cook",
+              "line"
+            ],
+            "top_destinations": [
+              "balance",
+              "music",
+              "kitchen",
+              "scale"
+            ]
+          },
+          {
+            "mode": 1,
+            "sign": -1,
+            "cue_effective": 12.778266359899188,
+            "destination_effective": 9.79277914576191,
+            "neutral_weighted_mass": 0.1608511761464421,
+            "self_energy": 0.2882161924773705,
+            "semantic_similarity": 0.6634787982736943,
+            "target_frequency": 7.742499504800158,
+            "target_concreteness": 4.093674095918703,
+            "top_cues": [
+              "scale",
+              "line",
+              "recall",
+              "chef"
+            ],
+            "top_destinations": [
+              "chef",
+              "measure",
+              "remember",
+              "line"
+            ]
+          },
+          {
+            "mode": 2,
+            "sign": 1,
+            "cue_effective": 4.169455880428018,
+            "destination_effective": 4.981695990081031,
+            "neutral_weighted_mass": 0.452956631083529,
+            "self_energy": 0.13671646091265235,
+            "semantic_similarity": 0.5375289016893479,
+            "target_frequency": 7.191289987599415,
+            "target_concreteness": 3.822174922134111,
+            "top_cues": [
+              "scale",
+              "line",
+              "water",
+              "cook"
+            ],
+            "top_destinations": [
+              "balance",
+              "line",
+              "scale",
+              "river"
+            ]
+          },
+          {
+            "mode": 2,
+            "sign": -1,
+            "cue_effective": 6.113759508725296,
+            "destination_effective": 5.755081535325211,
+            "neutral_weighted_mass": 0.10392682230296327,
+            "self_energy": 0.004391346313319382,
+            "semantic_similarity": 0.44787433169906016,
+            "target_frequency": 7.337326762501846,
+            "target_concreteness": 4.027317778119583,
+            "top_cues": [
+              "line",
+              "scale",
+              "plant",
+              "friend"
+            ],
+            "top_destinations": [
+              "length",
+              "measure",
+              "tree",
+              "trust"
+            ]
+          },
+          {
+            "mode": 3,
+            "sign": 1,
+            "cue_effective": 8.826786400762026,
+            "destination_effective": 8.7215976255142,
+            "neutral_weighted_mass": 0.34877329884182806,
+            "self_energy": 0.1399202626975757,
+            "semantic_similarity": 0.5511861560642315,
+            "target_frequency": 7.340539582676855,
+            "target_concreteness": 3.874648410357503,
+            "top_cues": [
+              "scale",
+              "ruler",
+              "chef",
+              "plant"
+            ],
+            "top_destinations": [
+              "balance",
+              "light",
+              "chef",
+              "measure"
+            ]
+          },
+          {
+            "mode": 3,
+            "sign": -1,
+            "cue_effective": 11.66747369423678,
+            "destination_effective": 11.033857265785317,
+            "neutral_weighted_mass": 0.27632828304487755,
+            "self_energy": 0.12039846056709301,
+            "semantic_similarity": 0.5795697232822821,
+            "target_frequency": 7.998943183582015,
+            "target_concreteness": 4.648405604220707,
+            "top_cues": [
+              "light",
+              "chef",
+              "line",
+              "plant"
+            ],
+            "top_destinations": [
+              "sun",
+              "kitchen",
+              "line",
+              "tree"
+            ]
+          },
+          {
+            "mode": 4,
+            "sign": 1,
+            "cue_effective": 4.633932451777501,
+            "destination_effective": 4.322851782233477,
+            "neutral_weighted_mass": 0.1690929921735746,
+            "self_energy": 0.5889234867964576,
+            "semantic_similarity": 0.7973494264852949,
+            "target_frequency": 8.220524912604043,
+            "target_concreteness": 4.494646840844103,
+            "top_cues": [
+              "note",
+              "line",
+              "piano",
+              "tide"
+            ],
+            "top_destinations": [
+              "note",
+              "music",
+              "line",
+              "wave"
+            ]
+          },
+          {
+            "mode": 4,
+            "sign": -1,
+            "cue_effective": 8.491642875000178,
+            "destination_effective": 8.087602930681394,
+            "neutral_weighted_mass": 0.21910639115262792,
+            "self_energy": 0.013956459652370176,
+            "semantic_similarity": 0.45640590498292527,
+            "target_frequency": 7.459430583311775,
+            "target_concreteness": 4.515298453392646,
+            "top_cues": [
+              "food",
+              "seed",
+              "leaf",
+              "light"
+            ],
+            "top_destinations": [
+              "apple",
+              "plant",
+              "door",
+              "green"
+            ]
+          },
+          {
+            "mode": 5,
+            "sign": 1,
+            "cue_effective": 8.209392849381006,
+            "destination_effective": 9.607046430706461,
+            "neutral_weighted_mass": 0.20274613429600394,
+            "self_energy": 0.13444408756233972,
+            "semantic_similarity": 0.5714482306653828,
+            "target_frequency": 7.623311251002333,
+            "target_concreteness": 4.299004144223083,
+            "top_cues": [
+              "line",
+              "plant",
+              "scale",
+              "seed"
+            ],
+            "top_destinations": [
+              "tree",
+              "balance",
+              "length",
+              "plant"
+            ]
+          },
+          {
+            "mode": 5,
+            "sign": -1,
+            "cue_effective": 8.354084574657964,
+            "destination_effective": 6.2977820238423226,
+            "neutral_weighted_mass": 0.3784383801049171,
+            "self_energy": 0.012191247358493426,
+            "semantic_similarity": 0.49358176221195,
+            "target_frequency": 8.00104283363269,
+            "target_concreteness": 4.4636062676066945,
+            "top_cues": [
+              "cook",
+              "leaf",
+              "wave",
+              "plant"
+            ],
+            "top_destinations": [
+              "kitchen",
+              "green",
+              "water",
+              "scale"
+            ]
+          },
+          {
+            "mode": 6,
+            "sign": 1,
+            "cue_effective": 6.952564308790602,
+            "destination_effective": 5.948088908014515,
+            "neutral_weighted_mass": 0.2558824453318077,
+            "self_energy": 0.08797628092793637,
+            "semantic_similarity": 0.48800169817141953,
+            "target_frequency": 7.863624576893658,
+            "target_concreteness": 4.285955682288369,
+            "top_cues": [
+              "scale",
+              "piano",
+              "leaf",
+              "food"
+            ],
+            "top_destinations": [
+              "music",
+              "green",
+              "measure",
+              "apple"
+            ]
+          },
+          {
+            "mode": 6,
+            "sign": -1,
+            "cue_effective": 8.929220129072247,
+            "destination_effective": 6.835677434909102,
+            "neutral_weighted_mass": 0.16478887869414544,
+            "self_energy": 0.051636397141353645,
+            "semantic_similarity": 0.5199171192824767,
+            "target_frequency": 7.695003032045931,
+            "target_concreteness": 4.445787842943078,
+            "top_cues": [
+              "measure",
+              "room",
+              "cook",
+              "plant"
+            ],
+            "top_destinations": [
+              "length",
+              "kitchen",
+              "door",
+              "seed"
+            ]
+          },
+          {
+            "mode": 7,
+            "sign": 1,
+            "cue_effective": 9.62046709359824,
+            "destination_effective": 7.154747833993956,
+            "neutral_weighted_mass": 0.14519489928378684,
+            "self_energy": 0.02973666447487705,
+            "semantic_similarity": 0.46431694671116974,
+            "target_frequency": 7.988627320850025,
+            "target_concreteness": 4.43089281876036,
+            "top_cues": [
+              "scale",
+              "light",
+              "line",
+              "room"
+            ],
+            "top_destinations": [
+              "music",
+              "door",
+              "length",
+              "sun"
+            ]
+          },
+          {
+            "mode": 7,
+            "sign": -1,
+            "cue_effective": 6.876527907651959,
+            "destination_effective": 6.598617084901818,
+            "neutral_weighted_mass": 0.14027983920204046,
+            "self_energy": 0.10351012182898942,
+            "semantic_similarity": 0.521835359261912,
+            "target_frequency": 7.5153173459020595,
+            "target_concreteness": 4.515002149406836,
+            "top_cues": [
+              "tide",
+              "seed",
+              "note",
+              "food"
+            ],
+            "top_destinations": [
+              "wave",
+              "plant",
+              "sound",
+              "apple"
+            ]
+          },
+          {
+            "mode": 8,
+            "sign": 1,
+            "cue_effective": 5.616566432353298,
+            "destination_effective": 5.536621448029528,
+            "neutral_weighted_mass": 0.2074494606110212,
+            "self_energy": 0.025326706746182145,
+            "semantic_similarity": 0.5211920412043084,
+            "target_frequency": 8.558150430189027,
+            "target_concreteness": 4.557615632846561,
+            "top_cues": [
+              "room",
+              "leaf",
+              "piano",
+              "river"
+            ],
+            "top_destinations": [
+              "door",
+              "green",
+              "music",
+              "water"
+            ]
+          },
+          {
+            "mode": 8,
+            "sign": -1,
+            "cue_effective": 7.305541915107696,
+            "destination_effective": 6.321375902882423,
+            "neutral_weighted_mass": 0.3324500432073648,
+            "self_energy": 0.04887588906019786,
+            "semantic_similarity": 0.5155680119817416,
+            "target_frequency": 6.976623985911499,
+            "target_concreteness": 4.229648624088451,
+            "top_cues": [
+              "river",
+              "line",
+              "chef",
+              "water"
+            ],
+            "top_destinations": [
+              "length",
+              "flow",
+              "kitchen",
+              "wave"
+            ]
+          }
+        ],
+        "uncentered_geometry": {
+          "1": {
+            "uncentered_energy": 0.1025400081510918,
+            "mean_direction_energy": 0.012032641077277828,
+            "profile_r": 0.5816798513747649,
+            "fixed_scale_residual_r": 0.1571492612864332,
+            "additive_profile_terms": [
+              0.39346919934517116,
+              0.06384644935428394,
+              0.05696543155687361,
+              0.06739877111843609
+            ],
+            "axis_rewrite_r": [
+              0.3317809945272552
+            ],
+            "primary_axis_overlap": 0.8905020223901814
+          },
+          "4": {
+            "uncentered_energy": 0.2789096192225859,
+            "mean_direction_energy": 0.2726396744537185,
+            "profile_r": 0.5816798513747649,
+            "fixed_scale_residual_r": 0.06674235698377505,
+            "additive_profile_terms": [
+              0.5193507384701598,
+              0.023679177760108912,
+              0.01664919052544983,
+              0.022000744619046227
+            ],
+            "axis_rewrite_r": [
+              0.3317809945272552,
+              0.25310884171288484,
+              0.2750436290380063,
+              0.2515450491302319
+            ],
+            "primary_axis_overlap": 0.8905020223901814
+          },
+          "8": {
+            "uncentered_energy": 0.41922858742326563,
+            "mean_direction_energy": 0.7900016553302347,
+            "profile_r": 0.5816798513747649,
+            "fixed_scale_residual_r": 0.04831686154849755,
+            "additive_profile_terms": [
+              0.5499838453552125,
+              0.01040277915913618,
+              0.007249307731401532,
+              0.014043919129014652
+            ],
+            "axis_rewrite_r": [
+              0.3317809945272552,
+              0.25310884171288484,
+              0.2750436290380063,
+              0.2515450491302319,
+              0.3154046920626301,
+              0.1902275468479479,
+              0.3649585241822519,
+              0.2908149010921059
+            ],
+            "primary_axis_overlap": 0.8905020223901814
+          }
+        }
+      },
+      "support": {
+        "source_overlap": 0.40145985401459855,
+        "target_overlap": 0.34265734265734266,
+        "source_cells": 128,
+        "target_cells": 128,
+        "sensitivity": {
+          "original": {
+            "correct": {
+              "n": 64,
+              "mean": 0.57421875,
+              "lo": 0.50390625,
+              "hi": 0.640625
+            },
+            "incorrect": {
+              "n": 64,
+              "mean": 0.6302083333333333,
+              "lo": 0.5908528645833333,
+              "hi": 0.6705729166666666
+            },
+            "delta": {
+              "n": 64,
+              "mean": -0.0559895833333333,
+              "lo": -0.12760416666666663,
+              "hi": 0.015625000000000035
+            },
+            "continuous": {
+              "n": 64,
+              "mean": -0.01574251999002707,
+              "lo": -0.054969349434637986,
+              "hi": 0.02354676615483369
+            }
+          },
+          "cross_checkpoint": {
+            "correct": {
+              "n": 64,
+              "mean": 0.4609375,
+              "lo": 0.3984375,
+              "hi": 0.52734375
+            },
+            "incorrect": {
+              "n": 64,
+              "mean": 0.5,
+              "lo": 0.46484374999999994,
+              "hi": 0.5364583333333333
+            },
+            "delta": {
+              "n": 64,
+              "mean": -0.03906249999999997,
+              "lo": -0.10807291666666663,
+              "hi": 0.028645833333333363
+            },
+            "continuous": {
+              "n": 64,
+              "mean": -0.007817619643709087,
+              "lo": -0.04382008250852453,
+              "hi": 0.02704554849349786
+            }
+          },
+          "source_below_scale_floor": {
+            "correct": {
+              "n": 64,
+              "mean": 0.5859375,
+              "lo": 0.51953125,
+              "hi": 0.6484375
+            },
+            "incorrect": {
+              "n": 64,
+              "mean": 0.6302083333333333,
+              "lo": 0.58984375,
+              "hi": 0.671875
+            },
+            "delta": {
+              "n": 64,
+              "mean": -0.0442708333333333,
+              "lo": -0.11458333333333329,
+              "hi": 0.02473958333333337
+            },
+            "continuous": {
+              "n": 64,
+              "mean": -0.016616135095033003,
+              "lo": -0.05601732527589076,
+              "hi": 0.02315645376176023
+            }
+          }
+        },
+        "rewired_substitution_distribution": [
+          [
+            -0.031202743847418706,
+            -0.056217447916666635
+          ],
+          [
+            -0.012164934162958486,
+            -0.012369791666666642
+          ],
+          [
+            0.02400543697193615,
+            0.042024739583333366
+          ]
+        ],
+        "observed_minus_rewired_order": {
+          "n": 64,
+          "mean": -0.048014322916666664,
+          "lo": -0.12452392578125,
+          "hi": 0.027054850260416576
+        },
+        "observed_minus_rewired_cosine": {
+          "n": 64,
+          "mean": -0.005733506612365318,
+          "lo": -0.051966585736725045,
+          "hi": 0.04001752631289498
+        }
+      }
+    },
+    "phi": {
+      "behavior": {
+        "families": 240,
+        "descriptors": [
+          "coverage",
+          "coarse_entropy",
+          "self_mass",
+          "maximum",
+          "concentration",
+          "largest_complement",
+          "native_tokens",
+          "opening_topic_tokens",
+          "words",
+          "unique_words",
+          "probe_words",
+          "characters",
+          "lexical_overlap",
+          "vocabulary_size",
+          "semantic_exposure_1",
+          "semantic_exposure_2",
+          "semantic_exposure_3",
+          "semantic_exposure_4",
+          "semantic_exposure_5",
+          "semantic_exposure_6",
+          "semantic_exposure_7",
+          "semantic_exposure_8"
+        ],
+        "fits": [
+          {
+            "mode": 1,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.48946137348104507,
+                "within_group_r": -0.6391476094071172,
+                "standardized_development_slope": -0.0041734890093088044
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": -0.43956241488064557,
+                "within_group_r": -0.6083393982375359,
+                "standardized_development_slope": -0.006284195824927412
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.6228122580526718,
+                "within_group_r": -0.7193440564383297,
+                "standardized_development_slope": -0.029370499294501192
+              },
+              {
+                "variable": "maximum",
+                "r": -0.40517937724480246,
+                "within_group_r": -0.5185671636113298,
+                "standardized_development_slope": -0.01364421356392226
+              },
+              {
+                "variable": "concentration",
+                "r": -0.32903446409053727,
+                "within_group_r": -0.4468058377536786,
+                "standardized_development_slope": 0.0006269597686275537
+              },
+              {
+                "variable": "largest_complement",
+                "r": 0.11442997586203238,
+                "within_group_r": 0.2514776512674944,
+                "standardized_development_slope": -0.009747394837456583
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.037276431392492475,
+                "within_group_r": 0.016050089031553635,
+                "standardized_development_slope": -0.007525597220243552
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.07684173399910327,
+                "within_group_r": 0.021297214120671575,
+                "standardized_development_slope": 0.008067768823888315
+              },
+              {
+                "variable": "words",
+                "r": 0.0330677576467332,
+                "within_group_r": 0.02530135331580609,
+                "standardized_development_slope": 0.0013869087743953918
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.020878527451210476,
+                "within_group_r": 0.010066476374097051,
+                "standardized_development_slope": 0.001974363577117737
+              },
+              {
+                "variable": "probe_words",
+                "r": -0.05010768021928444,
+                "within_group_r": -0.03292120843282674,
+                "standardized_development_slope": -0.003944128611516064
+              },
+              {
+                "variable": "characters",
+                "r": -0.0031014436082276655,
+                "within_group_r": -0.00840018854724643,
+                "standardized_development_slope": -0.0027260048127136275
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.0015303186928159135,
+                "within_group_r": 0.012132893470369657,
+                "standardized_development_slope": -0.001998833076167661
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.011533753002728533,
+                "within_group_r": 0.0069941347771319985,
+                "standardized_development_slope": 0.005672015437973449
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.019635614430737976,
+                "within_group_r": 0.019392066623140348,
+                "standardized_development_slope": 0.001498552491591321
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.057415634750091725,
+                "within_group_r": 0.0028056809112207153,
+                "standardized_development_slope": 0.00200422025265632
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.003513359539615102,
+                "within_group_r": 0.04637553024880488,
+                "standardized_development_slope": -0.0006843222859569524
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.03475215280268507,
+                "within_group_r": 0.029019442061857907,
+                "standardized_development_slope": -0.0022688893329540277
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.023016870648903075,
+                "within_group_r": -0.011393430642343558,
+                "standardized_development_slope": -0.0056124926466555045
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.01626449961298499,
+                "within_group_r": 0.004570723402513621,
+                "standardized_development_slope": 0.0010449713612705838
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.011853272580453477,
+                "within_group_r": -0.037811832234443815,
+                "standardized_development_slope": 0.004053419084523964
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.040502127538523475,
+                "within_group_r": 0.00013620685112138668,
+                "standardized_development_slope": 0.001818136420233814
+              }
+            ],
+            "held_model_r": 0.6154203357129465,
+            "held_R2": 0.3797699436811012
+          },
+          {
+            "mode": 2,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.7387782106352339,
+                "within_group_r": 0.7523124381908096,
+                "standardized_development_slope": 0.0148031737739138
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.6739251308598154,
+                "within_group_r": 0.6787071637977052,
+                "standardized_development_slope": 0.00750764782465426
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.8898017582430312,
+                "within_group_r": 0.9316206431071623,
+                "standardized_development_slope": 0.05640724843104996
+              },
+              {
+                "variable": "maximum",
+                "r": 0.5618977242390568,
+                "within_group_r": 0.5867303064121586,
+                "standardized_development_slope": -0.013881755133626125
+              },
+              {
+                "variable": "concentration",
+                "r": 0.5289974152415624,
+                "within_group_r": 0.5491831000855055,
+                "standardized_development_slope": 0.007131926137216784
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.38837172015005644,
+                "within_group_r": -0.3637303732324372,
+                "standardized_development_slope": -0.005190430660993527
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.006057041767786045,
+                "within_group_r": 0.021363752465484685,
+                "standardized_development_slope": -2.000680948816894e-05
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.03644970161247065,
+                "within_group_r": 0.03718484009391609,
+                "standardized_development_slope": 2.6366801338001543e-06
+              },
+              {
+                "variable": "words",
+                "r": 0.035941043225064334,
+                "within_group_r": 0.03639609324165046,
+                "standardized_development_slope": -2.6345446318771447e-05
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.1068310739094536,
+                "within_group_r": 0.10155058765567991,
+                "standardized_development_slope": 0.0016822336407246918
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.015552740935837145,
+                "within_group_r": 0.025075172845884574,
+                "standardized_development_slope": -0.00224117871511379
+              },
+              {
+                "variable": "characters",
+                "r": 0.026178645363170418,
+                "within_group_r": 0.03776187883752027,
+                "standardized_development_slope": -0.003511192996124665
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.033556448445965725,
+                "within_group_r": 0.012886354272588808,
+                "standardized_development_slope": 0.00013157327011057348
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.10583846893768896,
+                "within_group_r": 0.10189051427064783,
+                "standardized_development_slope": 0.0030689153747224494
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.043064520847448474,
+                "within_group_r": -0.045566599807137946,
+                "standardized_development_slope": 0.00045265810190673006
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.013429150483794705,
+                "within_group_r": -0.00576221282518818,
+                "standardized_development_slope": 1.8708477762594607e-05
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 5.424516266499436e-06,
+                "within_group_r": -0.0031615179927934425,
+                "standardized_development_slope": -0.0009522813047643925
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.026647970057993832,
+                "within_group_r": -0.022796815970200633,
+                "standardized_development_slope": -0.0022715770746731426
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.0014207785019314913,
+                "within_group_r": -0.011412174037243712,
+                "standardized_development_slope": 0.0008928747209035632
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.006723740406935357,
+                "within_group_r": 0.007192445376422436,
+                "standardized_development_slope": 0.0024408986668126528
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.05059855963626013,
+                "within_group_r": 0.04051885239403731,
+                "standardized_development_slope": -0.0036187837113442214
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.004890089252242812,
+                "within_group_r": -0.005664235265763907,
+                "standardized_development_slope": 0.0025087100522977095
+              }
+            ],
+            "held_model_r": 0.8962633078942716,
+            "held_R2": 0.8037059724366868
+          },
+          {
+            "mode": 3,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.3356198697490942,
+                "within_group_r": 0.3416600990939311,
+                "standardized_development_slope": 0.007555234510286698
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.27109213677177535,
+                "within_group_r": 0.27567630885002414,
+                "standardized_development_slope": 0.013226101051123653
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.06151373666186863,
+                "within_group_r": 0.08799366967920119,
+                "standardized_development_slope": -0.022514368973280064
+              },
+              {
+                "variable": "maximum",
+                "r": 0.3802837255078884,
+                "within_group_r": 0.3866582625157083,
+                "standardized_development_slope": 0.01655356682080595
+              },
+              {
+                "variable": "concentration",
+                "r": 0.3104748755061016,
+                "within_group_r": 0.3072188953393049,
+                "standardized_development_slope": 0.005864369459268223
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.060872588023174426,
+                "within_group_r": -0.05138679068518495,
+                "standardized_development_slope": 0.0006119153558833543
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.021238783826027584,
+                "within_group_r": -0.019958645656663433,
+                "standardized_development_slope": -0.003104232395422694
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.05505898835202977,
+                "within_group_r": 0.028245168968256563,
+                "standardized_development_slope": -0.00330066660614606
+              },
+              {
+                "variable": "words",
+                "r": -0.021771881136427217,
+                "within_group_r": -0.03313837883101862,
+                "standardized_development_slope": 0.004106474337752028
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.015383994177299453,
+                "within_group_r": -0.023110354492907086,
+                "standardized_development_slope": -0.005036405411975627
+              },
+              {
+                "variable": "probe_words",
+                "r": -0.04729704239922026,
+                "within_group_r": -0.02851758789650253,
+                "standardized_development_slope": -0.004342498153167132
+              },
+              {
+                "variable": "characters",
+                "r": -0.00026018965885303514,
+                "within_group_r": -0.017421950435900203,
+                "standardized_development_slope": 0.0019382249478882374
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.02477663078127908,
+                "within_group_r": -0.02121822352310241,
+                "standardized_development_slope": 0.00016293404005476384
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.03789760971155336,
+                "within_group_r": -0.03849129075664775,
+                "standardized_development_slope": -0.00039981180678961366
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.028593491319152342,
+                "within_group_r": 0.03523256767577322,
+                "standardized_development_slope": -0.005037700099445683
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": 0.01267512263497117,
+                "within_group_r": 0.027564393970589296,
+                "standardized_development_slope": -0.005552745026388863
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.01320430935892314,
+                "within_group_r": 0.03352496983555247,
+                "standardized_development_slope": -0.00134233754781775
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.01668112147322523,
+                "within_group_r": 0.02556402875454074,
+                "standardized_development_slope": 0.0019356479729750005
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.050778253118429324,
+                "within_group_r": 0.05306294420686084,
+                "standardized_development_slope": 0.0027396718639638683
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.020006562157917997,
+                "within_group_r": 0.02924722629639736,
+                "standardized_development_slope": -0.0027718382822163176
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.06371976972617467,
+                "within_group_r": 0.04351597912993343,
+                "standardized_development_slope": 0.007197933686890424
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.034865748360212036,
+                "within_group_r": 0.03945673993847406,
+                "standardized_development_slope": 0.0011759323717137533
+              }
+            ],
+            "held_model_r": 0.4896810200111334,
+            "held_R2": 0.23432861865238164
+          },
+          {
+            "mode": 4,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.24251824385883008,
+                "within_group_r": 0.22784539497221037,
+                "standardized_development_slope": 0.006625373676532447
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.30634576464523766,
+                "within_group_r": 0.28865665760880127,
+                "standardized_development_slope": 0.02053069397170126
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.10943654460853616,
+                "within_group_r": -0.14233934433097784,
+                "standardized_development_slope": -0.02571735329071943
+              },
+              {
+                "variable": "maximum",
+                "r": 0.2501753088823614,
+                "within_group_r": 0.2429575297094555,
+                "standardized_development_slope": 0.006083613894643133
+              },
+              {
+                "variable": "concentration",
+                "r": 0.130932380349881,
+                "within_group_r": 0.1304019484705106,
+                "standardized_development_slope": -0.0012971098555967558
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.13439500861111933,
+                "within_group_r": -0.1434538592063484,
+                "standardized_development_slope": -0.0038895886740006047
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.1251621857411586,
+                "within_group_r": 0.15980171397519452,
+                "standardized_development_slope": 0.003342251150077548
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.07546517845108514,
+                "within_group_r": 0.10088003817830607,
+                "standardized_development_slope": -0.005362780623016088
+              },
+              {
+                "variable": "words",
+                "r": 0.11024325689547229,
+                "within_group_r": 0.13046630981930413,
+                "standardized_development_slope": -0.0010578960370575968
+              },
+              {
+                "variable": "unique_words",
+                "r": 0.09313180502621496,
+                "within_group_r": 0.0937258469328073,
+                "standardized_development_slope": 0.0020244824889933673
+              },
+              {
+                "variable": "probe_words",
+                "r": -0.008238735248729116,
+                "within_group_r": -0.007591819685697938,
+                "standardized_development_slope": 0.0021522262672974603
+              },
+              {
+                "variable": "characters",
+                "r": 0.14388692432596756,
+                "within_group_r": 0.16045465163983258,
+                "standardized_development_slope": 0.00045845852030841855
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.03342682134311511,
+                "within_group_r": -0.04426904955721353,
+                "standardized_development_slope": -0.0014261597216961993
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": 0.09981739082075466,
+                "within_group_r": 0.10776488043284331,
+                "standardized_development_slope": 0.002093116688838898
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.009852964805193497,
+                "within_group_r": 0.004704804281015283,
+                "standardized_development_slope": 0.00022679837719722398
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.010753359565538566,
+                "within_group_r": -0.019436101031730397,
+                "standardized_development_slope": -0.0007701370145104321
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.05319731105416894,
+                "within_group_r": 0.06113190907390361,
+                "standardized_development_slope": -0.003113702015633626
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.0024066972247298035,
+                "within_group_r": -0.013190152337623865,
+                "standardized_development_slope": 4.841912411016781e-06
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.06577679152763337,
+                "within_group_r": 0.059305962325285365,
+                "standardized_development_slope": -0.000218248384382769
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.001556635947634621,
+                "within_group_r": -1.4678928268705787e-05,
+                "standardized_development_slope": 0.0040967691372531395
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": -0.02426979383852131,
+                "within_group_r": -0.02406787944634246,
+                "standardized_development_slope": -0.0053677615540554495
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.008482772962900724,
+                "within_group_r": -0.01706456495705296,
+                "standardized_development_slope": 0.0034950253842201155
+              }
+            ],
+            "held_model_r": 0.6371738764737505,
+            "held_R2": 0.4057617276479367
+          },
+          {
+            "mode": 5,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.24638147521183715,
+                "within_group_r": 0.26092480891830677,
+                "standardized_development_slope": 0.0018265501821514785
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.3229579448004072,
+                "within_group_r": 0.37439075595522003,
+                "standardized_development_slope": 0.010992570446729142
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.15817227704131356,
+                "within_group_r": 0.14579111157157712,
+                "standardized_development_slope": -0.005527289272771463
+              },
+              {
+                "variable": "maximum",
+                "r": 0.22296009024642918,
+                "within_group_r": 0.20834679057414496,
+                "standardized_development_slope": 0.006644505895428701
+              },
+              {
+                "variable": "concentration",
+                "r": 0.0935048657107207,
+                "within_group_r": 0.08385900600888542,
+                "standardized_development_slope": -0.005660101089978732
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.11817296076443286,
+                "within_group_r": -0.15565664637728224,
+                "standardized_development_slope": 0.0018361066040959472
+              },
+              {
+                "variable": "native_tokens",
+                "r": 0.011009505912480778,
+                "within_group_r": 0.0010985760254917502,
+                "standardized_development_slope": 0.0019955851670277747
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": 0.08352385605438956,
+                "within_group_r": 0.10303611065212898,
+                "standardized_development_slope": 4.29002748571243e-05
+              },
+              {
+                "variable": "words",
+                "r": 0.02295523500567705,
+                "within_group_r": 0.024312521191184332,
+                "standardized_development_slope": -0.0016003781726642422
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.0010581575486244615,
+                "within_group_r": 0.011497967145960398,
+                "standardized_development_slope": -0.0007672094110257036
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.0022739331016938197,
+                "within_group_r": 0.018140957906016407,
+                "standardized_development_slope": 4.657507061447554e-05
+              },
+              {
+                "variable": "characters",
+                "r": 0.0038465935541354117,
+                "within_group_r": 0.006209530698384999,
+                "standardized_development_slope": -0.0019854143584941077
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.0215239899287381,
+                "within_group_r": 0.042254968322976545,
+                "standardized_development_slope": 0.0018000552214697697
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.0005967979721274446,
+                "within_group_r": 0.01380105605895114,
+                "standardized_development_slope": 0.001105570407520366
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": -0.007200354608638172,
+                "within_group_r": -0.025691286222235248,
+                "standardized_development_slope": -0.002791061556539871
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.014989122686875456,
+                "within_group_r": -0.04225996892409102,
+                "standardized_development_slope": 0.0006362756609054677
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.01541686863864582,
+                "within_group_r": -0.004948237984665249,
+                "standardized_development_slope": 0.0027194088752867276
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.005307491916325405,
+                "within_group_r": -0.030977868721660824,
+                "standardized_development_slope": -0.0035159685269480906
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": -0.014163830626706357,
+                "within_group_r": -0.030153682528552068,
+                "standardized_development_slope": 0.0025076748851094537
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.024241851000470417,
+                "within_group_r": -0.030207943931162717,
+                "standardized_development_slope": 0.0002409076793876018
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.0439153103411355,
+                "within_group_r": 0.047648147959616145,
+                "standardized_development_slope": 0.0014321666249555482
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": -0.008071945016824596,
+                "within_group_r": -0.02903656230187651,
+                "standardized_development_slope": -0.000699241426956105
+              }
+            ],
+            "held_model_r": 0.37390118976272,
+            "held_R2": 0.13128942801789745
+          },
+          {
+            "mode": 6,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.14639224652205793,
+                "within_group_r": -0.14519196987813665,
+                "standardized_development_slope": 0.0022687349539037855
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": -0.2135816553879864,
+                "within_group_r": -0.22489062797087642,
+                "standardized_development_slope": 0.00091810574715307
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.24105835727573902,
+                "within_group_r": -0.24256702936486843,
+                "standardized_development_slope": -0.006670982473722375
+              },
+              {
+                "variable": "maximum",
+                "r": -0.06813676798266118,
+                "within_group_r": -0.0627775766552053,
+                "standardized_development_slope": 0.00421881964919554
+              },
+              {
+                "variable": "concentration",
+                "r": -0.031497519456090604,
+                "within_group_r": -0.023486415343735585,
+                "standardized_development_slope": 0.0020568453935184737
+              },
+              {
+                "variable": "largest_complement",
+                "r": 0.19332987921189593,
+                "within_group_r": 0.21596743950159336,
+                "standardized_development_slope": 0.003927966334039886
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.011228344632902601,
+                "within_group_r": -0.014267035166217171,
+                "standardized_development_slope": 0.0014971782697615968
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.07783462628985982,
+                "within_group_r": -0.08969232649409503,
+                "standardized_development_slope": -0.0028872226237406074
+              },
+              {
+                "variable": "words",
+                "r": -0.01277230130280613,
+                "within_group_r": -0.02881879123089075,
+                "standardized_development_slope": 0.0017440612170822893
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.029536294545066216,
+                "within_group_r": -0.05033602158442906,
+                "standardized_development_slope": -0.004506817653951477
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.0515345739630206,
+                "within_group_r": 0.04152936526836543,
+                "standardized_development_slope": 0.0024147557623998644
+              },
+              {
+                "variable": "characters",
+                "r": -0.012063712178948098,
+                "within_group_r": -0.019944545227877742,
+                "standardized_development_slope": 0.0009047465699123754
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.01855354249013602,
+                "within_group_r": 0.00981741476723141,
+                "standardized_development_slope": 0.0032843227938242547
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.04462512138700434,
+                "within_group_r": -0.06939848186711833,
+                "standardized_development_slope": 0.0011692228304123519
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.06377399367631627,
+                "within_group_r": 0.06455521562362655,
+                "standardized_development_slope": 0.0001892528159343102
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": 0.06873307431638065,
+                "within_group_r": 0.06907645554435307,
+                "standardized_development_slope": 0.0007980302223007064
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": 0.016601373995110802,
+                "within_group_r": 0.03009268752936059,
+                "standardized_development_slope": 0.0013839685994509563
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.07845813882264441,
+                "within_group_r": 0.08304474252121957,
+                "standardized_development_slope": 0.0009851714357779152
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.01552421247002583,
+                "within_group_r": 0.010924877780416503,
+                "standardized_development_slope": -0.0005850570117827429
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.03507911510207117,
+                "within_group_r": 0.03585120112641271,
+                "standardized_development_slope": -0.0007506220419034535
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.044868420647383576,
+                "within_group_r": 0.036829486783654844,
+                "standardized_development_slope": -0.0003809355353702898
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.05304924880923361,
+                "within_group_r": 0.056639195804553684,
+                "standardized_development_slope": -0.0012189605416087076
+              }
+            ],
+            "held_model_r": 0.21244152329146784,
+            "held_R2": 0.044646272066403925
+          },
+          {
+            "mode": 7,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": 0.07544109390899147,
+                "within_group_r": 0.0559056912527455,
+                "standardized_development_slope": -0.004604605808522507
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": 0.2824756357136963,
+                "within_group_r": 0.2596361002378625,
+                "standardized_development_slope": 0.007520588894951083
+              },
+              {
+                "variable": "self_mass",
+                "r": 0.311594224012539,
+                "within_group_r": 0.29626293360825723,
+                "standardized_development_slope": 0.006591398252262795
+              },
+              {
+                "variable": "maximum",
+                "r": 0.00928781978373159,
+                "within_group_r": 0.002956994519319353,
+                "standardized_development_slope": 0.0031220813400523392
+              },
+              {
+                "variable": "concentration",
+                "r": -0.12427510258720588,
+                "within_group_r": -0.12449487620377081,
+                "standardized_development_slope": -0.008666962178814592
+              },
+              {
+                "variable": "largest_complement",
+                "r": -0.17068640650592856,
+                "within_group_r": -0.15767969597816686,
+                "standardized_development_slope": -0.0033111998086087506
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.0670645870252549,
+                "within_group_r": -0.08021701131516655,
+                "standardized_development_slope": 0.0016916563963427914
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.08211849956929086,
+                "within_group_r": -0.09122415026375308,
+                "standardized_development_slope": 0.003238375691426311
+              },
+              {
+                "variable": "words",
+                "r": -0.06328497994538114,
+                "within_group_r": -0.07453563159944566,
+                "standardized_development_slope": -0.003995822616942417
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.0068739576006117496,
+                "within_group_r": -0.020542493895374048,
+                "standardized_development_slope": -0.002632327082100864
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.06662473777606337,
+                "within_group_r": 0.04787479548790353,
+                "standardized_development_slope": -0.0010543031624079295
+              },
+              {
+                "variable": "characters",
+                "r": -0.03399882554683122,
+                "within_group_r": -0.05142595048950874,
+                "standardized_development_slope": 0.001050669050155531
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": 0.023263524044694846,
+                "within_group_r": 0.008774646017458898,
+                "standardized_development_slope": 0.00039190434999620535
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.029403950984148775,
+                "within_group_r": -0.03724415952862083,
+                "standardized_development_slope": -0.00033983449771089015
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.00012442283995161004,
+                "within_group_r": -0.013768557684691615,
+                "standardized_development_slope": -0.0017616072792634321
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": -0.037156547054710436,
+                "within_group_r": -0.05477394017151059,
+                "standardized_development_slope": -0.0006344257631900929
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.04038773014569559,
+                "within_group_r": -0.04793362320956489,
+                "standardized_development_slope": -0.0019665146054778414
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": -0.007158473648811527,
+                "within_group_r": -0.018570361346407292,
+                "standardized_development_slope": -0.0006956773307188662
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.029131422417702724,
+                "within_group_r": 0.013953289606994336,
+                "standardized_development_slope": 0.000799121692519706
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": -0.02694522166089935,
+                "within_group_r": -0.028056582850790625,
+                "standardized_development_slope": -0.0014044898366720585
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.025288329416463674,
+                "within_group_r": 0.02771890441118195,
+                "standardized_development_slope": 0.0019505483153564476
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.0064682453589523905,
+                "within_group_r": -0.00445378862304701,
+                "standardized_development_slope": 0.0036334311302271046
+              }
+            ],
+            "held_model_r": 0.4264350110061056,
+            "held_R2": 0.1808289598557692
+          },
+          {
+            "mode": 8,
+            "features": [
+              {
+                "variable": "coverage",
+                "r": -0.21310051407975605,
+                "within_group_r": -0.21341359534285403,
+                "standardized_development_slope": -0.0020039736223380926
+              },
+              {
+                "variable": "coarse_entropy",
+                "r": -0.3734257578465712,
+                "within_group_r": -0.37802882057056386,
+                "standardized_development_slope": -0.013267362406125053
+              },
+              {
+                "variable": "self_mass",
+                "r": -0.09996530634150011,
+                "within_group_r": -0.10539822926304863,
+                "standardized_development_slope": 0.005361739870955306
+              },
+              {
+                "variable": "maximum",
+                "r": -0.1240103449505835,
+                "within_group_r": -0.1290055890835139,
+                "standardized_development_slope": 0.0014552580256748508
+              },
+              {
+                "variable": "concentration",
+                "r": -0.019574579964196218,
+                "within_group_r": -0.02266480412848467,
+                "standardized_development_slope": 0.00277156847996306
+              },
+              {
+                "variable": "largest_complement",
+                "r": 0.30063110804484466,
+                "within_group_r": 0.3195636095759587,
+                "standardized_development_slope": 0.002091487929480152
+              },
+              {
+                "variable": "native_tokens",
+                "r": -0.044278703855851864,
+                "within_group_r": -0.07078001361279641,
+                "standardized_development_slope": 0.0004961319121236551
+              },
+              {
+                "variable": "opening_topic_tokens",
+                "r": -0.1287285108119591,
+                "within_group_r": -0.15558173856724208,
+                "standardized_development_slope": -0.0035453067419004606
+              },
+              {
+                "variable": "words",
+                "r": -0.08481955752357355,
+                "within_group_r": -0.11311693972865222,
+                "standardized_development_slope": -0.0002316409441781505
+              },
+              {
+                "variable": "unique_words",
+                "r": -0.09280148572789876,
+                "within_group_r": -0.10630942831338848,
+                "standardized_development_slope": -0.0007896031153319776
+              },
+              {
+                "variable": "probe_words",
+                "r": 0.011717030516159362,
+                "within_group_r": 0.005991396505245429,
+                "standardized_development_slope": 0.0008851724743747892
+              },
+              {
+                "variable": "characters",
+                "r": -0.062094728707280715,
+                "within_group_r": -0.0840106566013664,
+                "standardized_development_slope": 0.002461313390447004
+              },
+              {
+                "variable": "lexical_overlap",
+                "r": -0.002381446468107384,
+                "within_group_r": -0.002138561310326247,
+                "standardized_development_slope": -0.0007600862385853263
+              },
+              {
+                "variable": "vocabulary_size",
+                "r": -0.10566589900199215,
+                "within_group_r": -0.11843977922195012,
+                "standardized_development_slope": 0.0013367146853872122
+              },
+              {
+                "variable": "semantic_exposure_1",
+                "r": 0.034439310471978915,
+                "within_group_r": 0.033349153637243605,
+                "standardized_development_slope": 0.00044500688237660165
+              },
+              {
+                "variable": "semantic_exposure_2",
+                "r": 0.051478742012563465,
+                "within_group_r": 0.04730934007528843,
+                "standardized_development_slope": -0.0032818422501933015
+              },
+              {
+                "variable": "semantic_exposure_3",
+                "r": -0.018821885728023666,
+                "within_group_r": -0.012748733444303164,
+                "standardized_development_slope": -0.0028483846272379662
+              },
+              {
+                "variable": "semantic_exposure_4",
+                "r": 0.03276329509837089,
+                "within_group_r": 0.02939800678274678,
+                "standardized_development_slope": 0.0008961873039233772
+              },
+              {
+                "variable": "semantic_exposure_5",
+                "r": 0.017826368853005637,
+                "within_group_r": 0.005457813932450663,
+                "standardized_development_slope": 0.004613070859771076
+              },
+              {
+                "variable": "semantic_exposure_6",
+                "r": 0.012714095814410485,
+                "within_group_r": 0.014014684795871141,
+                "standardized_development_slope": -0.003406776779919827
+              },
+              {
+                "variable": "semantic_exposure_7",
+                "r": 0.029393076533111965,
+                "within_group_r": 0.024975166517371843,
+                "standardized_development_slope": -0.005334263583678604
+              },
+              {
+                "variable": "semantic_exposure_8",
+                "r": 0.03614911803289415,
+                "within_group_r": 0.03447323773883753,
+                "standardized_development_slope": 0.004940583950800424
+              }
+            ],
+            "held_model_r": 0.4412908405104171,
+            "held_R2": 0.19252645517426925
+          }
+        ],
+        "lobes": [
+          {
+            "mode": 1,
+            "sign": 1,
+            "cue_effective": 9.61912702822096,
+            "destination_effective": 9.480979520069907,
+            "neutral_weighted_mass": 0.23306854752270686,
+            "self_energy": 0.024605133139409773,
+            "semantic_similarity": 0.5069070016530037,
+            "target_frequency": 7.995004737744048,
+            "target_concreteness": 3.873077518864425,
+            "top_cues": [
+              "note",
+              "cook",
+              "stream",
+              "river"
+            ],
+            "top_destinations": [
+              "memory",
+              "chef",
+              "water",
+              "sound"
+            ]
+          },
+          {
+            "mode": 1,
+            "sign": -1,
+            "cue_effective": 19.73249666901095,
+            "destination_effective": 14.309639377759678,
+            "neutral_weighted_mass": 0.14090945776577946,
+            "self_energy": 0.4051809499391663,
+            "semantic_similarity": 0.6782226008429573,
+            "target_frequency": 7.822151578572577,
+            "target_concreteness": 3.934434926296987,
+            "top_cues": [
+              "ruler",
+              "note",
+              "piano",
+              "stream"
+            ],
+            "top_destinations": [
+              "flow",
+              "measure",
+              "note",
+              "key"
+            ]
+          },
+          {
+            "mode": 2,
+            "sign": 1,
+            "cue_effective": 21.05561000057313,
+            "destination_effective": 18.213837713753264,
+            "neutral_weighted_mass": 0.18769259142231964,
+            "self_energy": 0.6454065201993675,
+            "semantic_similarity": 0.8352724554015853,
+            "target_frequency": 8.0315863562812,
+            "target_concreteness": 4.436112870441233,
+            "top_cues": [
+              "lock",
+              "scale",
+              "key",
+              "kitchen"
+            ],
+            "top_destinations": [
+              "key",
+              "weight",
+              "lock",
+              "kitchen"
+            ]
+          },
+          {
+            "mode": 2,
+            "sign": -1,
+            "cue_effective": 18.35321953190634,
+            "destination_effective": 7.518194690372791,
+            "neutral_weighted_mass": 0.16396125585090346,
+            "self_energy": 0.0005865159531002217,
+            "semantic_similarity": 0.4726213088731053,
+            "target_frequency": 7.9148125117675665,
+            "target_concreteness": 3.8851853555268026,
+            "top_cues": [
+              "river",
+              "ruler",
+              "stream",
+              "moon"
+            ],
+            "top_destinations": [
+              "flow",
+              "light",
+              "music",
+              "measure"
+            ]
+          },
+          {
+            "mode": 3,
+            "sign": 1,
+            "cue_effective": 1.9966686378253113,
+            "destination_effective": 2.2670577412803907,
+            "neutral_weighted_mass": 0.12262230081134518,
+            "self_energy": 0.08114194399906982,
+            "semantic_similarity": 0.5446021439328528,
+            "target_frequency": 6.986954427748776,
+            "target_concreteness": 3.8084586423386346,
+            "top_cues": [
+              "ruler",
+              "sun",
+              "leaf",
+              "plant"
+            ],
+            "top_destinations": [
+              "measure",
+              "light",
+              "length",
+              "green"
+            ]
+          },
+          {
+            "mode": 3,
+            "sign": -1,
+            "cue_effective": 21.221447328168892,
+            "destination_effective": 18.229119205003478,
+            "neutral_weighted_mass": 0.16211756439462902,
+            "self_energy": 0.21371386051380553,
+            "semantic_similarity": 0.6129393397048197,
+            "target_frequency": 7.312089641340243,
+            "target_concreteness": 4.311806790238951,
+            "top_cues": [
+              "banana",
+              "leaf",
+              "garden",
+              "stream"
+            ],
+            "top_destinations": [
+              "fruit",
+              "flow",
+              "leaf",
+              "plant"
+            ]
+          },
+          {
+            "mode": 4,
+            "sign": 1,
+            "cue_effective": 14.041533656584814,
+            "destination_effective": 12.47276431078735,
+            "neutral_weighted_mass": 0.21885220107171033,
+            "self_energy": 0.13056249000742642,
+            "semantic_similarity": 0.5657352457859506,
+            "target_frequency": 8.099645537671668,
+            "target_concreteness": 4.167495255846067,
+            "top_cues": [
+              "scale",
+              "key",
+              "song",
+              "chef"
+            ],
+            "top_destinations": [
+              "weight",
+              "lock",
+              "cook",
+              "music"
+            ]
+          },
+          {
+            "mode": 4,
+            "sign": -1,
+            "cue_effective": 5.201033091189439,
+            "destination_effective": 5.870551765502411,
+            "neutral_weighted_mass": 0.09437910110174176,
+            "self_energy": 0.2692238473970917,
+            "semantic_similarity": 0.576946069739444,
+            "target_frequency": 8.066916204807313,
+            "target_concreteness": 4.4437838835385115,
+            "top_cues": [
+              "key",
+              "scale",
+              "water",
+              "music"
+            ],
+            "top_destinations": [
+              "key",
+              "note",
+              "ocean",
+              "sound"
+            ]
+          },
+          {
+            "mode": 5,
+            "sign": 1,
+            "cue_effective": 6.2140828618427655,
+            "destination_effective": 8.389980201907086,
+            "neutral_weighted_mass": 0.1565813084970783,
+            "self_energy": 0.21249390903719578,
+            "semantic_similarity": 0.6448443268159033,
+            "target_frequency": 7.823628622308214,
+            "target_concreteness": 4.189614889878415,
+            "top_cues": [
+              "water",
+              "trust",
+              "sound",
+              "apple"
+            ],
+            "top_destinations": [
+              "ocean",
+              "trust",
+              "river",
+              "music"
+            ]
+          },
+          {
+            "mode": 5,
+            "sign": -1,
+            "cue_effective": 9.630548392598293,
+            "destination_effective": 8.832190217405314,
+            "neutral_weighted_mass": 0.13004709676305945,
+            "self_energy": 0.33005082756060355,
+            "semantic_similarity": 0.6479938376727076,
+            "target_frequency": 7.6324843721926525,
+            "target_concreteness": 4.157667708469888,
+            "top_cues": [
+              "water",
+              "orange",
+              "note",
+              "plant"
+            ],
+            "top_destinations": [
+              "flow",
+              "orange",
+              "note",
+              "light"
+            ]
+          },
+          {
+            "mode": 6,
+            "sign": 1,
+            "cue_effective": 10.254057693148885,
+            "destination_effective": 11.139605239264188,
+            "neutral_weighted_mass": 0.18702021228084803,
+            "self_energy": 0.1896823825543884,
+            "semantic_similarity": 0.5598574279031058,
+            "target_frequency": 7.687350526416595,
+            "target_concreteness": 4.426979343752433,
+            "top_cues": [
+              "scale",
+              "tree",
+              "cook",
+              "plant"
+            ],
+            "top_destinations": [
+              "note",
+              "leaf",
+              "key",
+              "chef"
+            ]
+          },
+          {
+            "mode": 6,
+            "sign": -1,
+            "cue_effective": 11.526443631828842,
+            "destination_effective": 11.24533913552826,
+            "neutral_weighted_mass": 0.12178104296582898,
+            "self_energy": 0.49722085153061457,
+            "semantic_similarity": 0.7601422875387844,
+            "target_frequency": 7.941352773124562,
+            "target_concreteness": 4.483446804676889,
+            "top_cues": [
+              "tree",
+              "scale",
+              "star",
+              "key"
+            ],
+            "top_destinations": [
+              "tree",
+              "star",
+              "weight",
+              "key"
+            ]
+          },
+          {
+            "mode": 7,
+            "sign": 1,
+            "cue_effective": 6.266766621643567,
+            "destination_effective": 6.795848998964922,
+            "neutral_weighted_mass": 0.15550078345855883,
+            "self_energy": 0.22184960508742446,
+            "semantic_similarity": 0.7004880171453238,
+            "target_frequency": 7.485133733305086,
+            "target_concreteness": 4.3036013684273415,
+            "top_cues": [
+              "cook",
+              "sound",
+              "star",
+              "water"
+            ],
+            "top_destinations": [
+              "chef",
+              "music",
+              "flow",
+              "star"
+            ]
+          },
+          {
+            "mode": 7,
+            "sign": -1,
+            "cue_effective": 10.624516509047002,
+            "destination_effective": 11.672662191350723,
+            "neutral_weighted_mass": 0.2978094795902456,
+            "self_energy": 0.17938477958634602,
+            "semantic_similarity": 0.5200708702949051,
+            "target_frequency": 7.811386849510733,
+            "target_concreteness": 4.062991668889958,
+            "top_cues": [
+              "note",
+              "food",
+              "water",
+              "weight"
+            ],
+            "top_destinations": [
+              "memory",
+              "apple",
+              "water",
+              "weight"
+            ]
+          },
+          {
+            "mode": 8,
+            "sign": 1,
+            "cue_effective": 12.36956915070676,
+            "destination_effective": 11.68831238008418,
+            "neutral_weighted_mass": 0.25761349843382897,
+            "self_energy": 0.1496736809713588,
+            "semantic_similarity": 0.592140780324419,
+            "target_frequency": 7.323633326475951,
+            "target_concreteness": 4.1140803383427755,
+            "top_cues": [
+              "cook",
+              "stream",
+              "note",
+              "water"
+            ],
+            "top_destinations": [
+              "chef",
+              "flow",
+              "measure",
+              "memory"
+            ]
+          },
+          {
+            "mode": 8,
+            "sign": -1,
+            "cue_effective": 12.924057904762766,
+            "destination_effective": 13.196226440756531,
+            "neutral_weighted_mass": 0.11397035882771782,
+            "self_energy": 0.17678818329794732,
+            "semantic_similarity": 0.5040444720819739,
+            "target_frequency": 8.399829094349,
+            "target_concreteness": 4.409600732744388,
+            "top_cues": [
+              "scale",
+              "window",
+              "stream",
+              "wave"
+            ],
+            "top_destinations": [
+              "light",
+              "water",
+              "note",
+              "key"
+            ]
+          }
+        ],
+        "uncentered_geometry": {
+          "1": {
+            "uncentered_energy": 0.19783255590440454,
+            "mean_direction_energy": 0.028238517314320335,
+            "profile_r": 0.6428438716716085,
+            "fixed_scale_residual_r": 0.6258552676795215,
+            "additive_profile_terms": [
+              0.2006612666928023,
+              -0.00894116350352054,
+              -0.003229523453876511,
+              0.4543532919362033
+            ],
+            "axis_rewrite_r": [
+              0.2854211163980673
+            ],
+            "primary_axis_overlap": 0.23350968657077115
+          },
+          "4": {
+            "uncentered_energy": 0.4533142643477089,
+            "mean_direction_energy": 0.2537477646554559,
+            "profile_r": 0.6428438716716085,
+            "fixed_scale_residual_r": 0.23167616962281778,
+            "additive_profile_terms": [
+              0.5871780899404283,
+              0.0065397869973112645,
+              0.000122722009350665,
+              0.04900327272451823
+            ],
+            "axis_rewrite_r": [
+              0.2854211163980672,
+              0.3536964810170474,
+              0.19307867736905265,
+              0.18455132140435743
+            ],
+            "primary_axis_overlap": 0.23350968657077115
+          },
+          "8": {
+            "uncentered_energy": 0.560525592298215,
+            "mean_direction_energy": 0.3469039344019167,
+            "profile_r": 0.6428438716716085,
+            "fixed_scale_residual_r": 0.16340983941555043,
+            "additive_profile_terms": [
+              0.6119509959569063,
+              0.003276408075922886,
+              0.001557621179950056,
+              0.026058846458829308
+            ],
+            "axis_rewrite_r": [
+              0.2854211163980672,
+              0.3536964810170474,
+              0.19307867736905265,
+              0.18455132140435743,
+              0.2243156073425962,
+              0.40501231466253135,
+              0.19763942404145812,
+              0.1929358298834631
+            ],
+            "primary_axis_overlap": 0.23350968657077115
+          }
+        }
+      },
+      "support": {
+        "source_overlap": 0.40145985401459855,
+        "target_overlap": 0.34265734265734266,
+        "source_cells": 64,
+        "target_cells": 64,
+        "sensitivity": {
+          "original": {
+            "correct": {
+              "n": 57,
+              "mean": 0.6798245614035088,
+              "lo": 0.6096491228070176,
+              "hi": 0.7412280701754386
+            },
+            "incorrect": {
+              "n": 57,
+              "mean": 0.5979532163742689,
+              "lo": 0.5584795321637427,
+              "hi": 0.6374269005847952
+            },
+            "delta": {
+              "n": 57,
+              "mean": 0.08187134502923978,
+              "lo": 0.017543859649122837,
+              "hi": 0.15058479532163746
+            },
+            "continuous": {
+              "n": 57,
+              "mean": 0.04047471529811842,
+              "lo": 0.005151624994838113,
+              "hi": 0.07721361905134769
+            }
+          },
+          "cross_checkpoint": {
+            "correct": {
+              "n": 57,
+              "mean": 0.5307017543859649,
+              "lo": 0.4649122807017544,
+              "hi": 0.5964912280701754
+            },
+            "incorrect": {
+              "n": 57,
+              "mean": 0.5423976608187134,
+              "lo": 0.5014619883040935,
+              "hi": 0.5833333333333333
+            },
+            "delta": {
+              "n": 57,
+              "mean": -0.011695906432748501,
+              "lo": -0.0657894736842105,
+              "hi": 0.04239766081871349
+            },
+            "continuous": {
+              "n": 57,
+              "mean": 0.016160982815158417,
+              "lo": -0.008460178388266773,
+              "hi": 0.041687910038389814
+            }
+          },
+          "source_below_scale_floor": {
+            "correct": {
+              "n": 57,
+              "mean": 0.6798245614035088,
+              "lo": 0.6140350877192982,
+              "hi": 0.7456140350877193
+            },
+            "incorrect": {
+              "n": 57,
+              "mean": 0.5935672514619882,
+              "lo": 0.5526315789473684,
+              "hi": 0.6330409356725145
+            },
+            "delta": {
+              "n": 57,
+              "mean": 0.0862573099415205,
+              "lo": 0.020467836257309968,
+              "hi": 0.1564327485380117
+            },
+            "continuous": {
+              "n": 57,
+              "mean": 0.039236810731940165,
+              "lo": 0.0031543630710380312,
+              "hi": 0.07651759541940036
+            }
+          }
+        },
+        "rewired_substitution_distribution": [
+          [
+            0.0013934620520857375,
+            -0.046308479532163715
+          ],
+          [
+            0.027295094331839267,
+            0.04385964912280704
+          ],
+          [
+            0.044095181449379864,
+            0.10065789473684214
+          ]
+        ],
+        "observed_minus_rewired_order": {
+          "n": 57,
+          "mean": 0.040448343079922025,
+          "lo": -0.03437043128654971,
+          "hi": 0.11444170321637417
+        },
+        "observed_minus_rewired_cosine": {
+          "n": 57,
+          "mean": 0.01639937135127116,
+          "lo": -0.02488472797390444,
+          "hi": 0.05826953643536694
+        }
+      }
+    }
+  },
+  "checkpoint_factorial": {
+    "quartets": 57,
+    "cells": [
+      {
+        "source": "qwen",
+        "operator": "qwen",
+        "target": "qwen",
+        "order": {
+          "n": 57,
+          "mean": -0.05116959064327481,
+          "lo": -0.1228070175438596,
+          "hi": 0.020467836257309975
+        },
+        "cosine": {
+          "n": 57,
+          "mean": -0.00886208014985695,
+          "lo": -0.04813469828960275,
+          "hi": 0.02973383872061249
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.5789473684210527,
+          "lo": 0.5043859649122807,
+          "hi": 0.6491228070175439
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.6301169590643274,
+          "lo": 0.587719298245614,
+          "hi": 0.6725146198830408
+        }
+      },
+      {
+        "source": "qwen",
+        "operator": "qwen",
+        "target": "phi",
+        "order": {
+          "n": 57,
+          "mean": -0.005847953216374244,
+          "lo": -0.06725146198830405,
+          "hi": 0.05555555555555557
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.002162042833986594,
+          "lo": -0.02715921042139157,
+          "hi": 0.03232634723057373
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.5263157894736842,
+          "lo": 0.45614035087719296,
+          "hi": 0.5964912280701754
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.5321637426900584,
+          "lo": 0.48538011695906425,
+          "hi": 0.580409356725146
+        }
+      },
+      {
+        "source": "qwen",
+        "operator": "phi",
+        "target": "qwen",
+        "order": {
+          "n": 57,
+          "mean": -0.05555555555555552,
+          "lo": -0.12865497076023388,
+          "hi": 0.014619883040935701
+        },
+        "cosine": {
+          "n": 57,
+          "mean": -0.016359541340893638,
+          "lo": -0.055648941403299845,
+          "hi": 0.0204361950467734
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.44298245614035087,
+          "lo": 0.3771929824561403,
+          "hi": 0.5087719298245614
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.4985380116959064,
+          "lo": 0.4605263157894736,
+          "hi": 0.5365497076023391
+        }
+      },
+      {
+        "source": "qwen",
+        "operator": "phi",
+        "target": "phi",
+        "order": {
+          "n": 57,
+          "mean": 0.04532163742690061,
+          "lo": -0.017543859649122782,
+          "hi": 0.10964912280701757
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.03026432746698126,
+          "lo": -0.0034361622717489887,
+          "hi": 0.0663048408633788
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.513157894736842,
+          "lo": 0.45175438596491224,
+          "hi": 0.5789473684210527
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.46783625730994144,
+          "lo": 0.4181286549707601,
+          "hi": 0.5175438596491228
+        }
+      },
+      {
+        "source": "phi",
+        "operator": "qwen",
+        "target": "qwen",
+        "order": {
+          "n": 57,
+          "mean": 0.032163742690058506,
+          "lo": -0.03508771929824558,
+          "hi": 0.09941520467836261
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.012691584236338862,
+          "lo": -0.028782046942081106,
+          "hi": 0.052703447220247154
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.5350877192982456,
+          "lo": 0.4649122807017544,
+          "hi": 0.6008771929824561
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.5029239766081871,
+          "lo": 0.46198830409356717,
+          "hi": 0.5453216374269004
+        }
+      },
+      {
+        "source": "phi",
+        "operator": "qwen",
+        "target": "phi",
+        "order": {
+          "n": 57,
+          "mean": -0.011695906432748501,
+          "lo": -0.06578947368421048,
+          "hi": 0.042397660818713476
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.016160982815158417,
+          "lo": -0.009196178184727538,
+          "hi": 0.04110910997280248
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.5307017543859649,
+          "lo": 0.4649122807017544,
+          "hi": 0.5964912280701754
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.5423976608187134,
+          "lo": 0.5,
+          "hi": 0.5833333333333333
+        }
+      },
+      {
+        "source": "phi",
+        "operator": "phi",
+        "target": "qwen",
+        "order": {
+          "n": 57,
+          "mean": -0.0029239766081871105,
+          "lo": -0.06871345029239763,
+          "hi": 0.06286549707602342
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.00018366523602308021,
+          "lo": -0.027594528256296064,
+          "hi": 0.028453261342950276
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.45175438596491224,
+          "lo": 0.39035087719298245,
+          "hi": 0.513157894736842
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.45467836257309935,
+          "lo": 0.40643274853801165,
+          "hi": 0.5014619883040935
+        }
+      },
+      {
+        "source": "phi",
+        "operator": "phi",
+        "target": "phi",
+        "order": {
+          "n": 57,
+          "mean": 0.08187134502923978,
+          "lo": 0.01608187134502927,
+          "hi": 0.14619883040935674
+        },
+        "cosine": {
+          "n": 57,
+          "mean": 0.04047471529811842,
+          "lo": 0.004663957805336995,
+          "hi": 0.07723162456762185
+        },
+        "order_correct": {
+          "n": 57,
+          "mean": 0.6798245614035088,
+          "lo": 0.6140350877192982,
+          "hi": 0.7412280701754386
+        },
+        "order_wrong": {
+          "n": 57,
+          "mean": 0.5979532163742689,
+          "lo": 0.5584795321637426,
+          "hi": 0.6374269005847952
+        }
+      }
+    ],
+    "attribution": {
+      "order": {
+        "total": {
+          "n": 57,
+          "mean": 0.1330409356725146,
+          "lo": 0.03362573099415205,
+          "hi": 0.23391812865497072
+        },
+        "components": {
+          "source_measurement": {
+            "n": 57,
+            "mean": 0.04775828460038986,
+            "lo": -0.0027351364522417067,
+            "hi": 0.09819688109161792
+          },
+          "sparse_operator": {
+            "n": 57,
+            "mean": 0.0324074074074074,
+            "lo": -0.015594541910331387,
+            "hi": 0.08016569200779726
+          },
+          "target_measurement": {
+            "n": 57,
+            "mean": 0.05287524366471735,
+            "lo": 0.005793128654970755,
+            "hi": 0.10014619883040934
+          }
+        },
+        "max_identity_error": 1.1102230246251565e-16
+      },
+      "cosine": {
+        "total": {
+          "n": 57,
+          "mean": 0.04933679544797538,
+          "lo": -0.0020804318494294103,
+          "hi": 0.10013079180066159
+        },
+        "components": {
+          "source_measurement": {
+            "n": 57,
+            "mean": 0.015678375165459082,
+            "lo": -0.011155491008724677,
+            "hi": 0.04131817113539608
+          },
+          "sparse_operator": {
+            "n": 57,
+            "mean": 0.008204484702754254,
+            "lo": -0.012202998575930763,
+            "hi": 0.028917987544631145
+          },
+          "target_measurement": {
+            "n": 57,
+            "mean": 0.025453935579762037,
+            "lo": -0.002445594986306751,
+            "hi": 0.05511170934247261
+          }
+        },
+        "max_identity_error": 1.1102230246251565e-16
+      }
+    },
+    "interpretation": "The eight measured combinations are descriptive interventions on the observer tuple. The contributions average each factor's increment over all six paths from all-Qwen to all-Phi. The crossed tuples do not isolate model architecture."
+  },
+  "pool_cluster_sensitivity": null
+}

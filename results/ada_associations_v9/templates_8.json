@@ -1,0 +1,112 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "raw": {
+        "estimate": {
+          "n": 8,
+          "mean": 0.2750053119227651,
+          "lo": -0.13620144594202802,
+          "hi": 0.6981111996492622
+        },
+        "p": 0.080413818359375,
+        "families": 32,
+        "block_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "full_profile_r": 0.25029913026638023,
+        "strict_pairs": 22899,
+        "mean_conditional_sd": 0.5282774397535891
+      },
+      "joint": {
+        "estimate": {
+          "n": 8,
+          "mean": 0.4172014375663734,
+          "lo": -0.08250886064866762,
+          "hi": 0.915793031472773
+        },
+        "p": 0.029998779296875,
+        "families": 32,
+        "block_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "full_profile_r": 0.09119744578357687,
+        "strict_pairs": 22899,
+        "mean_conditional_sd": 0.5989552673327041
+      }
+    },
+    "phi": {
+      "raw": {
+        "estimate": {
+          "n": 8,
+          "mean": 2.727820070352152,
+          "lo": 1.9218321877927047,
+          "hi": 3.5081173428319934
+        },
+        "p": 0.0018310546875,
+        "families": 32,
+        "block_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "full_profile_r": 0.2668800842903762,
+        "strict_pairs": 18150,
+        "mean_conditional_sd": 2.7469538697433222
+      },
+      "joint": {
+        "estimate": {
+          "n": 8,
+          "mean": 1.2324785098513704,
+          "lo": 0.3960052126969282,
+          "hi": 2.0200423985704736
+        },
+        "p": 0.010589599609375,
+        "families": 32,
+        "block_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "full_profile_r": 0.25021816463921676,
+        "strict_pairs": 18150,
+        "mean_conditional_sd": 1.5164948557469615
+      }
+    }
+  },
+  "replicated_links": 0,
+  "description": "Aggregate uses wording-2 permutations. Individual tests reassign both wordings of the second association together. Eligible groups have at least two families. Estimate and resampling give each group unit weight."
+}

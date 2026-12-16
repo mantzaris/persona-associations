@@ -8,14 +8,14 @@ def git(*args):
 
 def paths():
     pats=("plan/Phase_9*.md","scripts/phase9.py","scripts/phase9_lanes.py","configs/phase[346789].json",
-          *["src/phase9/"+name+".py" for name in ("common","registration","acquire","audit","cohort","controls","extensions","fixtures","identification","matching","material","modes","networks","observation","planning","power","predictors","scope","semantic","stats","templates","interpret")],
+          *["src/phase9/"+name+".py" for name in ("common","registration","acquire","audit","cases","cohort","controls","extensions","fixtures","identification","matching","material","modes","networks","observation","panel_check","planning","power","preflight","predictors","scope","semantic","stats","templates","interpret")],
           "src/phase[2345678]/*.py","src/persona_associations/*.py","data/phase9/*.json","data/phase9/REVIEW.md",
           "results/ada_associations_v[1-8]/checksums.sha256","results/ada_associations_v6/instrument.json",
           "results/ada_associations_v6/calibration/*.npz","results/ada_associations_v8/operators/*.npz",
           "results/ada_associations_v8/coupling/*.npz","results/ada_associations_v8/precision/*/tolerance.json",
           "results/ada_associations_v9/design.json","results/ada_associations_v9/quality/*.json","results/ada_associations_v9/precision/*",
           "results/ada_associations_v9/materials.json","results/ada_associations_v9/planning.json","results/ada_associations_v9/secondary_power.json","results/ada_associations_v9/preflight.json",
-          "results/ada_associations_v9/fixtures.json","results/ada_associations_v9/observer_fit.json","results/ada_associations_v9/observers/*.npz",
+          "results/ada_associations_v9/fixtures.json","results/ada_associations_v9/historical_panel_validation.json","results/ada_associations_v9/observer_fit.json","results/ada_associations_v9/observers/*.npz",
           "results/ada_associations_v9/modes/*.npz","results/ada_associations_v9/mode_training.json","results/ada_associations_v9/semantic.*",
           "results/ada_associations_v9/core/*/W000[0-7].*","results/ada_associations_v9/decisions_[78].json")
     return sorted({p.relative_to(ROOT).as_posix() for pat in pats for p in ROOT.glob(pat) if p.is_file()})
