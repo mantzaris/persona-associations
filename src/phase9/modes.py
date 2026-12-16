@@ -27,7 +27,7 @@ def basis(x):
         uncentered=pcs), (q,a,b)
 
 def spectrum(v):
-    v=v.clamp_min(0);prob=v/v.sum().clamp_min(1e-40)
+    v=v.clamp_min(0).sort(descending=True).values;prob=v/v.sum().clamp_min(1e-40)
     entropy=-torch.special.xlogy(prob,prob.clamp_min(1e-40)).sum()
     return dict(participation=float(1/prob.square().sum()),entropy=float(entropy),entropy_rank=float(entropy.exp()),
                 fractions=[float(prob[:k].sum()) for k in (1,4,8,16,24)],positive_rank=int((v>v.max()*1e-9).sum()))
@@ -131,8 +131,13 @@ def evaluate(m,phase):
         associations[str(k+1)]=dict(descriptor_prediction_r=float(corr(yp,y)),
             held_R2=float(1-(y-yp).square().sum()/y.square().sum().clamp_min(1e-30)),
             descriptor_correlations=[float(corr(h[:,:,c].flatten(),y)) for c in range(h.shape[-1])])
+    other=next(name for name in MODELS if name!=m)
+    transferred=load_arrays(OUT/"modes"/(other+".npz"))["repro"]
+    amps=remove_stratum((x-b["mean"])@transferred.T,group);a1,a2=amps.unbind(1)
+    foreign=dict(source_checkpoint=other,within_group_rewrite_r=((a1*a2).sum(0)/(a1.square().sum(0)*a2.square().sum(0)).sqrt().clamp_min(1e-30)).tolist(),
+        angles={str(k):angular(transferred,local["repro"],k) for k in (1,4,8,16)})
     raw=(law[:,::2]-law[:,1::2]).flatten(2);br,_=basis(raw)
-    return dict(n=len(fs),methods=descriptive,ablation=ablate,controlled_amplitude=associations,
+    return dict(n=len(fs),methods=descriptive,ablation=ablate,controlled_amplitude=associations,other_checkpoint_transfer=foreign,
         raw_probability_vs_root_angles={str(k):angular(local["repro"],br["repro"],k) for k in (1,4,8)},
         local_variance=spectrum(local["variance"]),local_positive_cross=spectrum(local["cross"])),tests,ranks
 

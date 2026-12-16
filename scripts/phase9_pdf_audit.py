@@ -1,0 +1,59 @@
+"""Render and verify every PDF page and standalone figure, with contact sheets for visual review."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from xml.etree import ElementTree as ET
+from PIL import Image,ImageChops,ImageDraw
+
+root=Path(__file__).resolve().parents[1];out=root/"results/ada_associations_v9";fig=root/"figures/phase9";rep=root/"report/phase9";cache=root/".local/phase9/page_review"
+cache.mkdir(parents=True,exist_ok=True)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def run(*args):return subprocess.check_output(list(map(str,args)),text=True)
+def sheet(group,name):
+    thumb=(310,405);page=Image.new("RGB",(thumb[0]*3,(thumb[1]+22)*2),"#e4e9e9");draw=ImageDraw.Draw(page)
+    for j,(file,title) in enumerate(group):
+        im=Image.open(file).convert("RGB");im.thumbnail(thumb);x=j%3*thumb[0];y=j//3*(thumb[1]+22)
+        page.paste(im,(x+(thumb[0]-im.width)//2,y));draw.text((x+5,y+thumb[1]+2),title,fill="#17282f")
+    page.save(cache/(name+".jpg"),quality=89)
+def audit(p,expect=None):
+    info=run("pdfinfo",p);n=int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1]);assert expect is None or n==expect,(p.name,n,expect)
+    subprocess.run(["pdftoppm","-r","80","-png",str(p),str(cache/p.stem)],check=True)
+    pictures=sorted(cache.glob(p.stem+"-*.png"),key=lambda x:int(x.stem.rsplit("-",1)[1]));assert len(pictures)==n
+    rootx=ET.fromstring(run("pdftotext","-bbox",p,"-"));pages=rootx.findall(".//{*}page");assert len(pages)==n
+    receipts=[]
+    for k,(pic,element) in enumerate(zip(pictures,pages),1):
+        im=Image.open(pic).convert("RGB");w,h=im.size;box=ImageChops.difference(im,Image.new("RGB",im.size,"white")).convert("L").point(lambda q:255 if q>35 else 0).getbbox()
+        assert box and box[2]-box[0]>.35*w and box[3]-box[1]>.20*h,(p.name,k,box)
+        words=element.findall(".//{*}word");pw=float(element.attrib["width"]);ph=float(element.attrib["height"])
+        for a in words:
+            assert float(a.attrib["xMin"])>=-1 and float(a.attrib["xMax"])<=pw+1 and float(a.attrib["yMin"])>=-1 and float(a.attrib["yMax"])<=ph+1,(p.name,k,a.text)
+        if expect is not None:assert len(words)>=35,(p.name,k,len(words))
+        receipts.append(dict(page=k,words=len(words),bounds=list(box),size=[w,h]))
+    return dict(file=p.name,pages=n,sha256=sha(p),rendered=receipts),pictures
+if __name__=="__main__":
+    allfig=[];allrep=[];small=[];counts=json.loads((out/"document_structure.json").read_text())
+    for p in sorted(fig.glob("*.pdf")):
+        svg=p.with_suffix(".svg");xml=ET.parse(svg);assert xml.getroot().tag.endswith("svg")
+        rec,ims=audit(p);assert len(ims)==1
+        allfig.append(rec);small.append((ims[0],p.stem))
+    for i in range(0,len(small),6):sheet(small[i:i+6],"plates_"+str(i//6+1).zfill(2))
+    for p in sorted(rep.glob("*.pdf")):
+        name="atlas" if "Atlas" in p.name else "report";rec,ims=audit(p,counts[name]);allrep.append(rec)
+        for i in range(0,len(ims),6):sheet([(v,f"{name} page {j+1}") for j,v in enumerate(ims[i:i+6],i)],name+"_"+str(i//6+1).zfill(2))
+    assert len(allrep)==2 and len(allfig)>=30
+    dec=json.loads((out/"decisions_9.json").read_text());examples=json.loads((out/"examples.json").read_text());get=lambda p:run("pdftotext","-layout",p,"-")
+    report=get(rep/"Phase_9_Experimental_Report.pdf");atlas=get(rep/"Phase_9_Network_Atlas.pdf")
+    assert all(q in report for q in ("Phi","Qwen","Preregistration","Questions 21","four-word","Fano"))
+    assert all(c["id"] in atlas for cases in examples["models"].values() for c in cases)
+    assert all(word in atlas for word in ("banana","piano","river","chef","memory","recall"))
+    checked=0
+    for m in ("qwen","phi"):
+        for c in examples["models"][m]:
+            for item,fields in [(c,("AB","BA","observed","predicted"))]+[(v,("AB","BA")) for v in c["named"]]:
+                for k in fields:
+                    assert format(item[k],".6g") in atlas,(m,c["id"],k,item[k]);checked+=1
+    (out/"pdf_verification.json").write_text(json.dumps(dict(reports=allrep,figures=allfig,case_probabilities_checked=checked,
+        method="Poppler rendered every page at 80 dpi. The audit checks nonblank extent, searchable text bounds, figure and report counts, numerical case values, and paired SVG parseability."),indent=2)+"\n")
+    print("Verified",sum(v["pages"] for v in allrep),"document pages and",len(allfig),"standalone vector panels")

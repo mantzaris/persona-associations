@@ -14,7 +14,7 @@ def ordered(m,ids,lane):
 def perturbations(m):
     d=read(OUT/"design.json");ids=d["intervention"];panel=CFG["susceptibility_panel"]
     ix=tensor([WORDS.index(w) for w in panel],torch.long)
-    base,ok=ordered(m,ids,"core");data={"base8":base[:,:,ix][:,:,:,ix]};valid=ok
+    base,ok=ordered(m,ids,"core");wide=base[:,:,ix][:,:,:,ix];data={};valid=ok
     for lane in CONDITIONS:
         p,ok=ordered(m,ids,lane);data[lane]=p;valid=valid&ok
     assert valid.sum()>=3;names=[k for k,b in zip(ids,valid.tolist()) if b]
@@ -22,7 +22,7 @@ def perturbations(m):
     b=load_arrays(OUT/"modes"/(m+".npz"));coord=(64*ix[:,None]+ix).flatten()
     axes=b["repro"][:8,coord];q=torch.linalg.qr(axes.T).Q.T
     rank=torch.linalg.svdvals(axes)
-    curves=[];differences=[];gradients={};full=z["base8"]
+    curves=[];differences=[];gradients={}
     for k,h in z.items():
         mode=h@q.T;expl=mode.square().sum(2)/h.square().sum(2).clamp_min(1e-40)
         curves.append(dict(lane=k,amplitude=ci(h.norm(dim=2).mean(1),901),mode_energy=ci(expl.mean(1),902),
@@ -43,7 +43,7 @@ def perturbations(m):
     inter=ci(cos(interaction[:,0],interaction[:,1]),908)
     checkpoint(OUT/"susceptibility"/(m+".npz"),**{k:v for k,v in z.items()},axes=axes,interaction=interaction,
                **{"slope_"+k:v for k,v in gradients.items()})
-    return dict(ids=names,panel=panel,counts={k:len(ids) for k in data},complete=len(names),curves=curves,slopes=differences,
+    return dict(ids=names,panel=panel,full_vs_panel_probability_max=float((wide-data["base8"]).abs().max()),counts={k:len(ids) for k in data},complete=len(names),curves=curves,slopes=differences,
         pooled_axis_condition=float(rank[0]/rank[-1]),interaction_norm=ci(interaction.norm(dim=2).mean(1),909),
         relative_interaction=float(interaction.square().sum().sqrt()/(z["repeat8"]-z["lag0"]).square().sum().sqrt()),
         interaction_repeatability=inter,lag_midpoint_departure=ci(linear.norm(dim=2).mean(1),910),
@@ -65,7 +65,7 @@ def vocabulary(m):
     w=torch.linalg.solve(c.T@c+.30*len(c)*c.square().mean().clamp_min(1e-20)*eye(8),c.T@(y[fit]-yc))
     learned=yc+(amp-xc)@w
     first=z[fit].flatten(2);second=z[test].flatten(2);local,_=basis(first);held,_=basis(second)
-    train_sd=first.flatten(0,1).std(0).clamp_min(1e-5);ax,bx=(first-first.mean(0)).unbind(1)
+    ax,bx=(first-first.mean(0)).unbind(1)
     weights=(ax.T@bx+bx.T@ax)/(2*(len(first)-1));weights/=weights.norm().clamp_min(1e-20)
     G=uniform_blocks(fs,test,9);tg=z.flatten(2)[G];tg=tg-tg.mean(1,keepdim=True)
     cov=((tg[:,:,0]@weights)*tg[:,:,1]).sum(-1).mean(1)
@@ -93,4 +93,11 @@ def bookends(m):
 
 def run(args,device):
     out={m:dict(perturbations=perturbations(m),alternative=vocabulary(m),bookends=bookends(m)) for m in MODELS}
+    lines={}
+    for m in MODELS:
+        vals=load_arrays(OUT/"susceptibility"/(m+".npz"));words=CFG["susceptibility_panel"];lines[m]={}
+        for a,b in (("banana","fruit"),("piano","music"),("river","water"),("chef","kitchen"),("key","lock"),("memory","recall"),("tree","seed")):
+            e=words.index(a)*len(words)+words.index(b)
+            lines[m][a+" → "+b]=[ci(vals[k][:,:,e].mean(1),2001) for k in ("lag0","lag4","base8","lag16")]
+    put(OUT/"response_curves.json",dict(device=device,models=lines,unit="Mean square-root probability difference, AB minus BA, averaged across wordings per family."))
     put(OUT/"extensions.json",dict(device=device,models=out,exploratory=True))

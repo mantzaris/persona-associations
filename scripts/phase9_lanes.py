@@ -16,6 +16,10 @@ if __name__=="__main__":
         stop=min(len(d["assigned"]),start+48)
         for m in ("phi","qwen"):
             call("acquire","evaluation",m,"core",str(start),str(stop))
-    for lane in ("originalends","alternate","lag0","lag4","lag16","repeat0","repeat8","short8"):
+        if stop in (96,288,576,864,1152):
+            subprocess.run([sys.executable,"scripts/phase9_checkpoint.py",str(stop)],cwd=root,check=True)
+    for analysis in ("observation","templates","audit"):
+        call(analysis,"9")
+    for lane in ("originalends","alternate","base8","lag0","lag4","lag16","repeat0","repeat8","short8"):
         ids=d[lane if lane in ("originalends","alternate") else "intervention"]
         for m in ("phi","qwen"):call("acquire","evaluation",m,lane,"0",str(len(ids)))

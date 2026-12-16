@@ -25,7 +25,13 @@ def run(args,device):
     signal=norm(n,2)@axes[:2];noise=[norm(n,1)@axes[2:3]*3+.14*norm(n,64) for _ in range(2)]
     modes,_=basis(torch.stack([signal+v for v in noise],1))
     ar=angular(modes["repro"],axes,2)["mean_squared_overlap"];pc=angular(modes["pc"],axes,2)["mean_squared_overlap"]
-    assert ar>.87 and pc<.68
+    unconstrained=dict(reproducible_overlap=ar,variance_overlap=pc)
+    # With very high nuisance variance, two independent finite draws can share a large
+    # accidental sample covariance. A second fixture specifies its sample cross-covariance.
+    draws=norm(n,4);draws=torch.linalg.qr(draws-draws.mean(0)).Q*n**.5
+    planted_shared=draws[:,:2]@axes[:2];pair=[planted_shared+3*draws[:,k:k+1]@axes[2:3]+.10*norm(n,64) for k in (2,3)]
+    modes,_=basis(torch.stack(pair,1));ar=angular(modes["repro"],axes,2)["mean_squared_overlap"];pc=angular(modes["pc"],axes,2)["mean_squared_overlap"]
+    assert ar>.87 and pc<.68,(ar,pc)
     residual=norm(100,24);r=norm(100,24);base=norm(100,24);target=base+residual
     gain=(target-base).square().sum(1)-(target-base-r).square().sum(1)
     sse_error=float((gain-(2*(residual*r).sum(1)-r.square().sum(1))).abs().max());assert sse_error<1e-12
@@ -37,6 +43,6 @@ def run(args,device):
     put(OUT/"fixtures.json",dict(device=device,null_trials=len(pvalues),false_positive_frequency=false,planted_detection=power,
         trace_identity_error=err,common_order_accuracy=float(orient(shared).mean()),common_ID=retrieval(shared)["top1"]["mean"],
         continuous_excess_before=float(advantages(signed)[2].mean()),after_removing_generic=float(advantages(repro)[2].mean()),
-        variance_subspace_overlap=pc,reproducible_subspace_overlap=ar,signed_ID=sign_order,unsigned_ID=unidentified,
+        finite_unconstrained_noise=unconstrained,variance_subspace_overlap=pc,reproducible_subspace_overlap=ar,signed_ID=sign_order,unsigned_ID=unidentified,
         planted_route_cosine=float(correct),rewired_route_cosine=float(wrong),squared_gain_identity_error=sse_error,
         semantic_pool_cancellation=float(cancel.sum()),maximum_absolute_generalized_root=float(modes["generalized"].abs().max())))

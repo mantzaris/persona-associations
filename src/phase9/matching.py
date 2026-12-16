@@ -112,7 +112,13 @@ def run(args,device):
     if args[0]=="frames":return frames(args[1])
     if args==["match"]:return match()
     m,=args
-    with patch.multiple(quality,DATA=DATA,OUT=OUT,rows_csv=lambda key,rows:table(key.removesuffix(".csv"),rows)):
-        # Judge the locally authored facts against their unmodified rewrites. Shared frames
-        # are simple literal facts and are retained with both complete generated wordings.
+    base_judge=quality.Judge
+    class FrameAwareJudge(base_judge):
+        def vote(self,rows,role):
+            extra=[]
+            for writer in MODELS:
+                for j,v in enumerate(read(DATA/("frame_"+writer+".json"))):
+                    extra.append(dict(key=f"frame/{writer}/{j}",question=quality.fidelity(FACTS[j//2][j%2]," ".join(v["qa"]))))
+            return super().vote(rows+extra,role)
+    with patch.multiple(quality,DATA=DATA,OUT=OUT,Judge=FrameAwareJudge,rows_csv=lambda key,rows:table(key.removesuffix(".csv"),rows)):
         quality.screen(read(DATA/"families.json"),m,device)

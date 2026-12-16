@@ -91,8 +91,12 @@ def evaluate(m,phase):
     q=b["decomp"];mode=((xc@q.T)*(yc@q.T)).sum(1)/3
     components=torch.stack([mode[:,:4].sum(1),mode[:,4:8].sum(1),mode[:,8:12].sum(1),mode[:,12:].sum(1),parts.sum(1)-mode.sum(1)],1)
     # ∫[-1,1] 1(s>t)dt = s+1. Ties have zero Lebesgue measure.
-    integral=advantages(mat+1)[2];identity=float((parts.sum(1)-integral).abs().max())
-    assert identity<1e-12
+    cut=mat.flatten(1).sort(1).values
+    knots=torch.cat([cut.new_full((len(cut),1),-1.),cut,cut.new_ones(len(cut),1)],1)
+    mid=(knots[:,1:]+knots[:,:-1])/2
+    exceed=(mat[:,None]>mid[:,:,None,None]).double()
+    integral=(advantages(exceed)[2]*(knots[:,1:]-knots[:,:-1])).sum(1)
+    identity=float((parts.sum(1)-integral).abs().max());assert identity<1e-12
     checkpoint(OUT/"decomposition"/f"{phase}_{m}.npz",coordinates=p["t"],edges=parts.mean(0),components=components,
         coordinate_fraction=parts.abs().mean(0),thresholds=tensor([[v[k] for k in ("t","correct","incorrect","delta")] for v in thresholds]))
     return dict(controls=rows,ties=margins,thresholds=thresholds,distributions=dist,additive=[ci(q,913) for q in components.T],

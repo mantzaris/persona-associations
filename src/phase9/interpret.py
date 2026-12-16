@@ -22,7 +22,7 @@ def behavior(m,phase):
         extra=torch.cat([source,v[:,:,-6:],h[:,:,8:10],density.T[:,None].expand(-1,2,-1)],-1)
         y=(z-ref["mean"])@ref["repro"][:8].T
         return fs,extra,y,z,p
-    tr,ht,yt,_,_=features(6);fs,h,y,z,p=features(phase)
+    tr,ht,yt,zt,_=features(6);fs,h,y,z,p=features(phase)
     a=ht.flatten(0,1);center=a.mean(0);scale=a.std(0).clamp_min(1e-8);a=(a-center)/scale
     b=yt.flatten(0,1);mu=b.mean(0);s=torch.linalg.solve(a.T@a+.15*len(a)*eye(a.shape[1]),a.T@(b-mu))
     held=((h-center)/scale)@s+mu
@@ -45,7 +45,10 @@ def behavior(m,phase):
                neutral_weighted_mass=float((w*neutral).sum()),self_energy=float(w.diagonal().sum()),semantic_similarity=float((w*sem["word_cosine"][:64,:64]).sum()),
                target_frequency=float(w.sum(0)@sem["logfreq"][:64]),target_concreteness=float(w.sum(0)@sem["concrete"][:64]),
                top_cues=[WORDS[i] for i in w.sum(1).topk(4).indices.tolist()],top_destinations=[WORDS[i] for i in w.sum(0).topk(4).indices.tolist()]))
-    return dict(families=len(fs),descriptors=labels,fits=corrrows,lobes=lobes)
+    pooled=zt.flatten(0,1);mu=pooled.mean(0);u=ref["uncentered"]
+    broad={str(k):dict(uncentered_energy=float((pooled@u[:k].T).square().sum()/pooled.square().sum()),
+        mean_direction_energy=float((mu@u[:k].T).square().sum()/mu.square().sum())) for k in (1,4,8)}
+    return dict(families=len(fs),descriptors=labels,fits=corrrows,lobes=lobes,uncentered_geometry=broad)
 
 def support(m,phase):
     fs,z,ok=cohort(m,phase);B=uniform_blocks(fs,ok,phase);x,y=pairs(z);p=pack(m);g=pick(p,"graph")

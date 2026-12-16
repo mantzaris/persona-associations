@@ -43,7 +43,10 @@ def retrieval(mat,eps=1e-9):
     ranks=arange(k)+1
     w=((ranks>better[:,:,None])&(ranks<=better[:,:,None]+tied[:,:,None])).double()/tied[:,:,None]
     a=w[:,:,0].mean(1)
-    mean=float(a.mean());p=tensor(max(1/k,mean));e=1-p
-    bits=(tensor(k).log()+torch.special.xlogy(p,p)+torch.special.xlogy(e,e)-e*tensor(k-1).log())/tensor(2.).log()
-    return dict(top1=ci(a,131),top2=ci(w[:,:,:2].sum(2).mean(1),132),mrr=ci((w/ranks).sum(2).mean(1),133),
-                matched_advantage=ci(advantages(mat)[2],134),fano_bits=max(0.,float(bits)))
+    accuracy=ci(a,131)
+    def bound(value):
+        p=tensor(max(1/k,value));e=1-p
+        bits=(tensor(k).log()+torch.special.xlogy(p,p)+torch.special.xlogy(e,e)-e*tensor(k-1).log())/tensor(2.).log()
+        return max(0.,float(bits))
+    return dict(top1=accuracy,top2=ci(w[:,:,:2].sum(2).mean(1),132),mrr=ci((w/ranks).sum(2).mean(1),133),
+                matched_advantage=ci(advantages(mat)[2],134),fano_bits=bound(accuracy["mean"]),fano_lower_endpoint_bits=bound(accuracy["lo"]))
