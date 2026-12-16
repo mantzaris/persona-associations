@@ -107,8 +107,8 @@ def scientific_report():
         para("Centered rewrite matrices A and B yield a positive variance operator W and an indefinite reproducibility operator C. The uncentered operator adds the outer product of the order mean. Generalized eigenvectors maximize repeatability divided by regularized total variance. The signed spectrum has distinct positive and negative inertia. Sample rank and small eigengaps restrict which single directions can be interpreted."),
         r"\[\|y-b\|^2-\|y-b-r\|^2=2\langle y-b,r\rangle-\|r\|^2.\]",
         para("A useful residual vector needs sufficient directional and scale agreement. A one-cell matrix is simultaneously rank one and sparse. Sequential prediction defines an estimand but does not uniquely decompose a biological or physical mechanism. Equal-cell, equal-parameter, equal-rank and rewired competitors quantify what the graph itself adds.")))
-    pages.append(page("Independent confirmation","Correct and substituted sources",
-        saved_figure("replication","Points show equal-quartet means. Whiskers give 95% whole-quartet bootstrap intervals. Historical estimates retain the released grouping convention."),
+    pages.append(page("Independent confirmation","Source substitution and the two network tests",
+        saved_figure("registered_decisions","Left shows the Phi advantage and the paired checkpoint difference in percentage points. Center shows Phi’s adjusted four-word template across cohorts 7, 8 and 9. Right shows the Phi residual graph’s gain against three competitors. Intervals resample whole groups within each test."),
         para(summary[0][1]),para(summary[1][1]),
         label("Pool-clustered sensitivity for Phi, in percentage points, was "+iv(interp["pool_cluster_sensitivity"]["phi"],100)+". This resamples complete eight-family grouping pools and retains the quartet-weighted statistic.")))
     pages.append(page("Decision family","One primary and three corrected secondary tests",
@@ -302,6 +302,7 @@ def atlas():
             saved_figure(m+"_cross_wording_gephi","Native Gephi rendering of the 256 directed-association nodes and 900 discovery-ranked links. The signed training coefficients determine color and thickness. The independent cross-wording plate uses these same candidate links and node positions to show the held measurements.",".64\\textheight"),
             label("Each node is one cue–response association. Blue marks positive training covariance and rust marks negative training covariance. Node colors identify discovery communities.")))
     for name,title,cap in [
+        ("registered_decisions","What each registered contrast measures","The first panel shows the Phi source advantage and the checkpoint interaction. The four-word template uses the same training normalization in all three cohorts. In the right panel every independent Phi increment must be positive to support topology-specific forecasting. Whiskers are 95% whole-group intervals. The report gives the separate exact and multiplicity-adjusted decisions."),
         ("signed_loadings_qwen","Qwen’s positive and negative loading tails","Signs use the canonical orientation of the training eigenvector. These are the four largest loading magnitudes in each tail of each mode."),
         ("signed_loadings_phi","Phi’s positive and negative loading tails","The four named positive and negative extremes identify different coordinated responses within each reproducible direction."),
         ("variance_scree","Variance concentration against a structured null","The null exchanges complete cue rows inside the schedule while keeping each row’s two wordings together. Shading spans 32 randomizations. Variance axes have nonnegative eigenvalues."),

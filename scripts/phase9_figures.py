@@ -38,9 +38,12 @@ def form(n=2,height=3.1):
     fig,ax=plt.subplots(1,n,figsize=(8.4,height),layout="constrained",squeeze=False)
     for a in ax[0]:a.grid(axis="y",alpha=.15)
     return fig,ax[0]
-def err(a,x,v,c,mult=1):
+def err(a,x,v,c,mult=1,identifier=None):
     y=v["mean"]*mult
-    a.errorbar(x,y,[[max(0,y-v["lo"]*mult)],[max(0,v["hi"]*mult-y)]],color=c,fmt="o",ms=5,capsize=3,zorder=3)
+    points,_,bars=a.errorbar(x,y,[[max(0,y-v["lo"]*mult)],[max(0,v["hi"]*mult-y)]],color=c,fmt="o",ms=5,capsize=3,zorder=3)
+    if identifier:
+        points.set_gid(identifier+"-point")
+        bars[0].set_gid(identifier+"-interval")
 def group_legend():
     return [Line2D([],[],color=C[m],marker="o",label=NAME[m]) for m in MOD]
 
@@ -50,17 +53,38 @@ def primary():
     for m in MOD:
         for j,o in enumerate(obs):
             q=o["models"][m]["observers"]["sparse"];x=j+(-.075 if m=="qwen" else .075)
-            for a,k,mult in zip(ax,("order_delta","cosine_delta"),(100,1)):err(a,x,q[k],C[m],mult)
+            for a,k,mult in zip(ax,("order_delta","cosine_delta"),(100,1)):err(a,x,q[k],C[m],mult,f"{m}-{phases[j]}-{k}")
     for a,title,yl in zip(ax,("Order recovery","Continuous prediction"),("Correct minus wrong (percentage points)","Correct minus wrong (cosine)")):
         a.axhline(0,color=GRAY,lw=.8);a.set_xticks(range(3),["Historical 7","Historical 8","Independent 9"]);a.set_title(title,loc="left");a.set_ylabel(yl)
     ax[0].legend(handles=group_legend(),loc="best");save(fig,"replication")
     fig,ax=form()
     for j,m in enumerate(MOD):
         for t,(k,co) in enumerate((("order_correct",POS),("order_incorrect",NEG))):
-            for i,o in enumerate(obs):err(ax[j],i+(t-.5)*.12,o["models"][m]["observers"]["sparse"][k],co,100)
+            for i,o in enumerate(obs):err(ax[j],i+(t-.5)*.12,o["models"][m]["observers"]["sparse"][k],co,100,f"{m}-{phases[i]}-{k}")
         ax[j].set(xticks=range(3),xticklabels=["Historical 7","Historical 8","Independent 9"],ylabel="Recovered order (%)");ax[j].set_title(NAME[m],loc="left");ax[j].axhline(50,color=GRAY,ls=":",lw=.8)
     ax[0].legend(handles=[Line2D([],[],color=c,marker="o",label=s) for s,c in (("Correct source",POS),("Matched wrong source",NEG))],fontsize=8)
     save(fig,"source_pairs")
+    independent=obs[-1]
+    fig,ax=form(n=3,height=3.4)
+    tests=(("phi",independent["models"]["phi"]["observers"]["sparse"]["order_delta"]),
+           ("paired",independent["interaction"]["estimate"]))
+    for i,(name,estimate) in enumerate(tests):
+        err(ax[0],i,estimate,(C["phi"],"#78678c")[i],100,name)
+    ax[0].set(xticks=[0,1],xticklabels=["Phi", "Phi − Qwen"],ylabel="Order advantage (points)")
+    ax[0].set_title("Source substitution",loc="left")
+    for i,phase in enumerate(phases):
+        estimate=read(f"templates_{phase}")["models"]["phi"]["joint"]["estimate"]
+        err(ax[1],i,estimate,C["phi"] if phase==9 else GRAY,identifier=f"four-word-{phase}")
+    ax[1].set(xticks=[0,1,2],xticklabels=["7","8","9"],xlabel="Cohort",ylabel="Adjusted template score")
+    ax[1].set_title("Four distinct words",loc="left")
+    for i,key in enumerate(("global_low","ridge","rewired")):
+        err(ax[2],i,independent["models"]["phi"]["residual"][key]["gain"],C["phi"],identifier="residual-"+key)
+    ax[2].set(xticks=[0,1,2],xticklabels=["M5","Ridge","Rewired"],ylabel="M6 gain (signed cosine)")
+    ax[2].set_title("Residual topology",loc="left")
+    for axis in ax:
+        axis.axhline(0,color=GRAY,lw=.8)
+        axis.margins(x=.18)
+    save(fig,"registered_decisions")
     ctrl=read("controls_9")["models"];fig,ax=form()
     for j,m in enumerate(MOD):
         d=ctrl[m];r=d["thresholds"];ax[j].plot([v["t"] for v in r],[100*v["delta"] for v in r],c=C[m]);ax[j].axvline(0,color=GRAY,ls=":");ax[j].axhline(0,c=GRAY,lw=.7)
@@ -233,7 +257,7 @@ def extras():
     for j,m in enumerate(MOD):
         curves=read("response_curves")["models"][m]
         for a,b in (("banana","fruit"),("piano","music"),("river","water"),("memory","recall")):
-            vals=curves[a+" → "+b];ax[j].plot([0,4,8,16],[x["mean"] for x in vals],marker="o",ms=3,label=a+" → "+b)
+            vals=curves[a+" → "+b];ax[j].plot([0,4,8,16],[x["mean"] for x in vals],marker="o",ms=3,label=a+" → "+b,gid=m+"-"+a+"-"+b)
         ax[j].axhline(0,color=GRAY,lw=.6);ax[j].set_xticks([0,4,8,16]);ax[j].set(xlabel="Intervening neutral turns",ylabel="Mean signed square-root change");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(fontsize=7);save(fig,"response_curves")
     fig,ax=form()

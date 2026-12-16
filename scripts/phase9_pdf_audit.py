@@ -6,7 +6,8 @@ import re
 import subprocess
 import unicodedata
 from xml.etree import ElementTree as ET
-from PIL import Image,ImageChops,ImageDraw
+from PIL import Image,ImageChops,ImageDraw,ImageStat
+from phase9_vector_checks import verify_vectors,verify_native_examples
 
 root=Path(__file__).resolve().parents[1];out=root/"results/ada_associations_v9";fig=root/"figures/phase9";rep=root/"report/phase9";cache=root/".local/phase9/page_review"
 cache.mkdir(parents=True,exist_ok=True)
@@ -35,10 +36,20 @@ def audit(p,expect=None):
         receipts.append(dict(page=k,words=len(words),bounds=list(box),size=[w,h]))
     return dict(file=p.name,pages=n,sha256=sha(p),rendered=receipts),pictures
 if __name__=="__main__":
+    profile=cache/"inkscape_profile";profile.mkdir(exist_ok=True)
     allfig=[];allrep=[];small=[];counts=json.loads((out/"document_structure.json").read_text())
     for p in sorted(fig.glob("*.pdf")):
         svg=p.with_suffix(".svg");xml=ET.parse(svg);assert xml.getroot().tag.endswith("svg")
         rec,ims=audit(p);assert len(ims)==1
+        page=Image.open(ims[0]).convert("RGB")
+        svg_image=cache/(p.stem+"_svg.png")
+        run("env",f"INKSCAPE_PROFILE_DIR={profile}","inkscape",svg,"--export-background=#ffffff","--export-background-opacity=1",f"--export-width={page.width}",f"--export-filename={svg_image}")
+        raster=Image.open(svg_image).convert("RGB")
+        assert abs(raster.height-page.height)<=3,(p.name,page.size,raster.size)
+        channels=ImageStat.Stat(ImageChops.difference(page,raster.resize(page.size))).mean
+        distance=sum(channels)/(3*255)
+        assert distance<.09,(p.name,distance)
+        rec.update(svg_sha256=sha(svg),svg_pdf_mean_channel_difference=distance)
         allfig.append(rec);small.append((ims[0],p.stem))
     for i in range(0,len(small),6):sheet(small[i:i+6],"plates_"+str(i//6+1).zfill(2))
     for p in sorted(rep.glob("*.pdf")):
@@ -70,5 +81,6 @@ if __name__=="__main__":
                 for k in fields:
                     assert format(item[k],".6g") in atlas,(m,c["id"],k,item[k]);checked+=1
     (out/"pdf_verification.json").write_text(json.dumps(dict(reports=allrep,figures=allfig,case_probabilities_checked=checked,cover_decision_values_checked=len(values),scientific_answers=24,
-        method="Poppler rendered every page at 80 dpi. The audit checks nonblank extent, searchable text bounds, figure and report counts, numerical case values, and paired SVG parseability."),indent=2)+"\n")
+        plotted_coordinates=verify_vectors(root),native_example_readback=verify_native_examples(root,atlas),
+        method="Poppler rendered every PDF page at 80 dpi. The audit checks page bounds, printed decisions, native case probabilities and sums, plotted SVG coordinates against numeric scales, and independent Inkscape rasterization of every SVG against its PDF."),indent=2)+"\n")
     print("Verified",sum(v["pages"] for v in allrep),"document pages and",len(allfig),"standalone vector panels")
