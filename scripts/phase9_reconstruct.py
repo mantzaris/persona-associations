@@ -60,8 +60,11 @@ for phase in ("7","8"):
     for mod in ("observation","templates","audit","modes","controls","identification","networks","interpret"):invoke(mod,phase)
 invoke("panel_check");invoke("power");invoke("preflight")
 for name,h in f["operands"].items():assert sha(work/name)==h,name
-if registration_only:run(root/".venv/bin/python","scripts/phase9_figures.py","signed_loadings")
-else:run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
+if registration_only:
+    run(root/".venv/bin/python","scripts/phase9_figures.py","signed_loadings")
+else:
+    run("python3","scripts/phase9_checkpoint_identity.py")
+    run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
 run(root/".venv/bin/python","-m","unittest","discover","-s","tests","-p","test_phase9_release.py","-v")
 rebuilt={p.relative_to(work):sha(p) for d in directories for p in d.rglob("*") if p.is_file()}
 diff=[str(n) for n in sorted(set(original)|set(rebuilt)) if original.get(n)!=rebuilt.get(n)]

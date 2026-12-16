@@ -45,6 +45,18 @@ class PhaseNineRelease(unittest.TestCase):
             self.assertEqual(p["confirmatory_threshold"],1e-9)
             self.assertLess(max(x for row in p["packing_and_direct"] for x in row),.0003)
 
+    @unittest.skipUnless((OUT/"checkpoint_identity.json").exists(),"Independent file verification pending")
+    def test_checkpoint_names_and_content_identifiers(self):
+        receipt=read(OUT/"checkpoint_identity.json")
+        published=read(ROOT/"configs/phase9_checkpoint_files.json")["models"]
+        pinned=read(ROOT/"configs/phase4.json")["models"]
+        for model,name in (("phi","microsoft/Phi-4-mini-instruct"),("qwen","Qwen/Qwen2.5-7B-Instruct")):
+            verified=receipt["models"][model]
+            self.assertEqual(verified["publisher"],name)
+            self.assertEqual(verified["revision"],pinned[model][1])
+            self.assertEqual(verified["verified_digests"],{k:r["digest"] for k,r in published[model]["files"].items()})
+            self.assertEqual(verified["verified_bytes"],sum(v["bytes"] for v in published[model]["files"].values()))
+
     @unittest.skipUnless((OUT/"inventory.json").exists(),"Full acquisition pending")
     def test_all_assay_cells_and_decisions(self):
         v=read(OUT/"inventory.json");d=read(OUT/"decisions_9.json");a=read(OUT/"predictions_9.json")

@@ -22,4 +22,6 @@ The numerical entry point is `.venv/bin/python scripts/phase9.py MODULE [ARGUMEN
 
 The registered opening requires a clean published main and zero candidate observations. Its immutable receipt is retained. Use the existing release to reproduce the analyses. A newly proposed experiment requires its own registration and fresh sample. The original fixed acquisition schedule is recorded in `scripts/phase9_lanes.py`. Its native model pass uses four case/space forms, a native termination token, four ordered history cells per family and the supplementary complement.
 
+The local subjects are Qwen2.5-7B-Instruct and Phi-4-mini-instruct. The original registration prints an incorrect Phi model name alongside the correct revision identifier. The dated correction supplies both publisher records. To repeat the independent offline comparison of the two installed snapshots, run `python3 scripts/phase9_checkpoint_identity.py`. [Checkpoint correction](../../plan/Phase_9_Checkpoint_Corrigendum.md) · [File digest receipt](checkpoint_identity.json)
+
 The data dictionary explains array order, matching units and measurement units. All analytic figure data come from the GPU summaries. CPU software supplies page layout, drawing and independent file verification.
