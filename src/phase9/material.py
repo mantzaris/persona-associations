@@ -57,6 +57,8 @@ def roster():
                 domains=[v8.GROUPS[k] for k in (a,b)],topics=[v[1] for v in pair],
                 synsets=[v[2] for v in pair],senses=[v[3] for v in pair]))
     assert len(rows)==n+8 and len({t for f in rows for t in f["topics"]})==2*len(rows)
+    from .scope import clean
+    rows=clean(rows,groups)
     put(DATA/"roster.json",rows)
     print("Families",len(rows),"pool counts", {k:len(v) for k,v in groups.items()},used,flush=True)
 

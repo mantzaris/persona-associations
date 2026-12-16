@@ -31,6 +31,8 @@ def gz(n):
 def save(fig,n):
     fig.savefig(FIG/(n+".pdf"),bbox_inches="tight",metadata={"Creator":"Persona Associations","CreationDate":None,"ModDate":None})
     fig.savefig(FIG/(n+".svg"),bbox_inches="tight",metadata={"Date":None,"Creator":"Persona Associations"})
+    svg=FIG/(n+".svg")
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
     plt.close(fig)
 def form(n=2,height=3.1):
     fig,ax=plt.subplots(1,n,figsize=(8.4,height),layout="constrained",squeeze=False)
@@ -120,6 +122,19 @@ def collective():
         ax[j].set(xlabel="Leading subspace dimension",ylabel="Mean squared overlap",ylim=(0,1.03));ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(fontsize=7);save(fig,"subspace_stability")
 
+def signed_loadings():
+    fit=read("mode_training")["models"]
+    vocab=json.loads((ROOT/"results/ada_associations_v6/instrument.json").read_text())["cues"]
+    for m in MOD:
+        book=np.load(OUT/"modes"/(m+".npz"));fig,axes=form(height=4.3)
+        for k,ax in enumerate(axes):
+            info=next(v for v in fit[m]["interpretation"] if v["method"]=="repro" and v["mode"]==k+1)
+            ids=info["negative"][:4]+info["positive"][:4][::-1];values=[book["repro"][k,i] for i in ids]
+            names=[vocab[i//64]+" → "+vocab[i%64] for i in ids];positions=np.arange(len(names))
+            ax.barh(positions,values,color=[POS if v>=0 else NEG for v in values]);ax.set_yticks(positions,names,fontsize=7.5)
+            ax.axvline(0,c=GRAY,lw=.7);ax.set_xlabel("Signed unit-vector loading");ax.set_title("Direction "+str(k+1),loc="left")
+        save(fig,"signed_loadings_"+m)
+
 def predictors():
     results=read("predictions_9")["models"];keys=["zero","generic","global_marginal","low_rank","sparse","global_low","full_residual","ridge"]
     titles=["Zero","Generic","Global","Low-rank","Sparse","Global + low-rank","With residual graph","Full ridge"]
@@ -149,7 +164,7 @@ def predictors():
 def maps():
     index=read("networks/index")
     for m in MOD:
-        for layer in ("ordinary","perturbation","cross_wording","global_adjusted","collective_residual","four_words","partial","mode_1","mode_2"):
+        for layer in ("ordinary","perturbation","within_covariance","cross_wording","global_adjusted","collective_residual","four_words","partial","mode_1","mode_2"):
             name=m+"_"+layer;ns=gz(name+"_nodes");links=gz(name+"_edges");nodes={str(a["id"]):a for a in ns}
             X={k:np.array([float(v["x"]),float(v["y"])]) for k,v in nodes.items()}
             word=layer in ("ordinary","perturbation","mode_1","mode_2");metric="signed_value" if word else "held_value"
@@ -208,6 +223,19 @@ def extras():
         for i,k in enumerate(keys):err(ax[j],i,v[k]["paired_cosine"],C[m])
         ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(3),labels,rotation=17,ha="right");ax[j].set_ylabel("Independent-panel signed cosine");ax[j].set_title(NAME[m],loc="left")
     save(fig,"vocabulary_transfer")
+    fig,ax=form(height=3.8)
+    contrasts=("lag_0_4","lag_4_8","lag_8_16","exposure_1_2","exposure_2_4","repeat_effect_lag0")
+    ticks=("Lag 0–4","Lag 4–8","Lag 8–16","Exposure 1–2","Exposure 2–4","Repeat, lag 0")
+    for j,m in enumerate(MOD):
+        data=ext[m]["perturbations"]["independent_slope_forecasts"]
+        for i,key in enumerate(contrasts):
+            if data[key]["estimable"]:
+                for dx,method,col in [(-.09,"one_coefficient",GRAY),(.09,"eight_modes",C[m])]:
+                    err(ax[j],i+dx,data[key]["methods"][method]["mse_gain_over_zero"],col)
+        ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(len(ticks)),ticks,rotation=35,ha="right")
+        ax[j].set_ylabel("Held squared-error gain over zero");ax[j].set_title(NAME[m],loc="left")
+    ax[0].legend(handles=[Line2D([],[],marker="o",ls="none",c=co,label=nm) for nm,co in (("One coefficient",GRAY),("Eight modes",C["qwen"]))],fontsize=7)
+    save(fig,"slope_forecasts")
     ex=read("examples")["models"];fig,ax=form(height=3.3)
     for j,m in enumerate(MOD):
         for k,r in enumerate(ex[m]):
@@ -218,5 +246,5 @@ def extras():
     save(fig,"case_predictions")
 
 if __name__=="__main__":
-    functions={"primary":primary,"collective":collective,"predictors":predictors,"maps":maps,"extras":extras}
+    functions={"primary":primary,"collective":collective,"signed_loadings":signed_loadings,"predictors":predictors,"maps":maps,"extras":extras}
     for name in sys.argv[1:] or list(functions):functions[name]()

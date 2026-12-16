@@ -46,15 +46,15 @@ for p in list(out.rglob("*")):
 for d in (work/"figures/phase9",work/"report/phase9"):
     for p in list(d.rglob("*")):
         if p.is_file():derived.append(p.relative_to(work));p.unlink()
-for n in ("roster.json","families.json","matched.json"):
+for n in ("roster.json","families.json","matched.json","roster_replacements.json","scope_audit.json"):
     p=work/"data/phase9"/n;derived.append(p.relative_to(work));p.unlink()
-invoke("planning");invoke("material","roster");invoke("material","assemble");invoke("matching","match")
+invoke("planning");invoke("material","roster");invoke("material","assemble");invoke("scope","verify");invoke("matching","match")
 invoke("semantic");invoke("predictors");invoke("modes","fit");invoke("fixtures");invoke("refit_check",fit)
 refit=js(cache/"refit_comparison.json")
 for p in fitpaths:shutil.copyfile(fit/p.relative_to(out),p)
 for phase in ("7","8"):
     for mod in ("observation","templates","audit","modes","controls","identification","networks","interpret"):invoke(mod,phase)
-invoke("power");invoke("preflight")
+invoke("panel_check");invoke("power");invoke("preflight")
 for name,h in f["operands"].items():assert sha(work/name)==h,name
 run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
 run(root/".venv/bin/python","-m","unittest","discover","-s","tests","-p","test_phase9_release.py","-v")

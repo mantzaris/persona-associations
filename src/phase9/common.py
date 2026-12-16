@@ -33,6 +33,12 @@ def ci(values, offset=0, draws=8192):
 def pack(model):
     return load_arrays(V8 / "operators" / (model + ".npz"))
 
+def panel_contrast(laws):
+    """Signed square-root change for any square native cue and response panel."""
+    assert laws.ndim==4 and laws.shape[1]==4 and laws.shape[2]==laws.shape[3]
+    root=laws.clamp_min(0).sqrt()
+    return root[:,::2]-root[:,1::2]
+
 def pairs(z):
     delta=z[:,:,0].clamp_min(0).sqrt()-z[:,:,1].clamp_min(0).sqrt()
     mask=~eye(32).bool()

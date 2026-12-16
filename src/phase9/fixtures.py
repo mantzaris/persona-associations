@@ -3,6 +3,12 @@ from .stats import *
 from .modes import basis,angular
 
 def run(args,device):
+    checkgen=rng(689)
+    for width in (16,32,64):
+        rows=torch.rand(3,4,width,width,generator=checkgen,device=GPU,dtype=torch.double)/width
+        out=panel_contrast(rows);assert out.shape==(3,2,width,width)
+        assert torch.equal(out[:,0],rows[:,0].sqrt()-rows[:,1].sqrt())
+        if width==64:assert torch.equal(out,contrast(rows))
     gen=rng(688)
     def norm(*s):return torch.randn(*s,generator=gen,device=GPU,dtype=torch.double)
     k=4;B=arange(160).reshape(-1,4);g=unit(norm(1,40));idv=unit(norm(160,40))

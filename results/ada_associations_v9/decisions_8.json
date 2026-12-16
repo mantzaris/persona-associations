@@ -1,0 +1,50 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "family_count": 384,
+      "quartets": 96,
+      "delta": -0.02604166666666663,
+      "exact_p": 0.8615285491848531,
+      "max_cosine_error": 7.771561172376096e-16
+    },
+    "phi": {
+      "family_count": 384,
+      "quartets": 89,
+      "delta": 0.08146067415730339,
+      "exact_p": 0.0010526684867715264,
+      "max_cosine_error": 4.440892098500626e-16
+    }
+  },
+  "confirmatory": false,
+  "primary_passed": false,
+  "secondary": {
+    "interaction": {
+      "p": 0.0028076171875,
+      "holm": 0.0084228515625,
+      "passed": false
+    },
+    "four_word_Phi": {
+      "p": 0.010589599609375,
+      "holm": 0.02117919921875,
+      "passed": false
+    },
+    "residual_Phi": {
+      "p": 0.9998779296875,
+      "holm": 0.9998779296875,
+      "passed": false
+    }
+  },
+  "independent_template_difference": 6.217248937900877e-15,
+  "primary_method": "Direct coefficient multiplication, 16 explicit comparisons and shifted polynomial recursion.",
+  "independent_secondary_method": "Paired sums, explicit residual coefficient matrices, within-group four-word dyad products and independent Holm recursion."
+}

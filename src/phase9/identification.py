@@ -31,6 +31,17 @@ def groups(fs,ok,phase,k):
     out=[v for v in raw if bool(ok[v].all())]
     return tensor(out,torch.long) if out else None
 
+def parent_quartets(fs,B,phase):
+    if phase>=8:
+        return tensor([fs[j]["block"] for j in B[:,0].tolist()],torch.long)
+    counts={};keys=[]
+    for f in fs:
+        schedule=f["index"]%16
+        count=counts.get(schedule,0)
+        keys.append((schedule,count//4));counts[schedule]=count+1
+    lookup={key:j for j,key in enumerate(dict.fromkeys(keys))}
+    return tensor([lookup[keys[j]] for j in B[:,0].tolist()],torch.long)
+
 def measures(p,y,B,b):
     a=p[B];t=y[B];signed=unit(a)@unit(t).transpose(-1,-2)
     ans={"signed_cosine":signed,"absolute_cosine":signed.abs()}
@@ -60,7 +71,7 @@ def joint(mat):
 
 def evaluate(m,phase):
     fs,z,ok=cohort(m,phase);x,y=pairs(z);p,b=models(m,x,False);book=pack(m);g=pick(book,"graph")
-    src=unit(g["mean_x"][None]);dst=unit(g["mean_y"][None])
+    src=unit(g["mean_x"].reshape(1,-1));dst=unit(g["mean_y"].reshape(1,-1))
     gp=graph_predict(off(x,src),g,len(book["t"]));raw=p["sparse"]
     ap,ay=anonymous(m,fs,z);results=[];assign={}
     for k in (2,4,8,16):
@@ -70,8 +81,9 @@ def evaluate(m,phase):
         def geo(a,h):return unit(a[B])@unit(h[B]).transpose(1,2)
         mats.update(generic_removed=geo(off(gp,dst),off(y,dst)).abs(),residual=geo(p["residual_only"],y-p["global_low"]).abs(),
             learned_ridge=geo(p["ridge"],y).abs(),learned_signed_ridge=geo(p["ridge"],y),anonymous_one_history=geo(ap,ay))
+        clusters=parent_quartets(fs,B,phase) if k==2 else None
         for name,mat in mats.items():
-            value=retrieval(mat)
+            value=retrieval(mat,clusters=clusters)
             if name=="residual":
                 # For an incorrect candidate, subtract its own source-based broad prediction.
                 # This is a candidate-library residual matching task, separate from source-only prediction.
@@ -89,5 +101,5 @@ def run(args,device):
              lo=r["top1"]["lo"],hi=r["top1"]["hi"],mrr=r["mrr"]["mean"],top2=r["top2"]["mean"],excess=r["matched_advantage"]["mean"],fano_bits=r["fano_bits"]))
     table("identification_"+str(phase),rows)
     put(OUT/f"identification_{phase}.json",dict(device=device,models=out,
-        bounds="Plug-in Fano lower bound in bits for a uniform index, clipped to zero for chance or worse. Finite-sample performance intervals resample whole candidate groups. Quartets use all 24 simultaneous assignments; ties receive fractional credit.",
+        bounds="Plug-in Fano lower bound in bits for a uniform index, clipped to zero for chance or worse. Two-way intervals resample the enclosing matched quartet and retain the original pair weighting. Larger sets resample whole candidate groups. Quartets use all 24 simultaneous assignments; ties receive fractional credit.",
         tasks="Cosines with a sign reveal order. Absolute cosines and sign-invariant distances hide it. Disjoint source and target word panels are used throughout. The anonymous task uses only one history on each side and historical centering. Size 16 joins the closest available eight-family pools by registered categorical priority."))

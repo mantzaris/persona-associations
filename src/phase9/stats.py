@@ -37,16 +37,26 @@ def centered_contributions(pred,target,blocks):
     assert float((parts.sum(-1)-direct).abs().max())<2e-12
     return parts,xc,yc
 
-def retrieval(mat,eps=1e-9):
+def cluster_interval(values,clusters,seed):
+    if clusters is None:return ci(values,seed)
+    labels,ix=clusters.unique(return_inverse=True)
+    groups=torch.nn.functional.one_hot(ix,len(labels)).double()
+    counts=groups.sum(0);sums=groups.T@values
+    draw=torch.randint(len(labels),(8192,len(labels)),device=GPU,generator=rng(seed))
+    means=sums[draw].sum(1)/counts[draw].sum(1)
+    lo,hi=means.quantile(tensor([.025,.975])).tolist()
+    return dict(n=len(values),clusters=len(labels),mean=float(values.mean()),lo=lo,hi=hi)
+
+def retrieval(mat,eps=1e-9,clusters=None):
     k=mat.shape[-1];true=mat.diagonal(dim1=-2,dim2=-1).unsqueeze(-1)
     better=(mat>true+eps).sum(-1);tied=((mat-true).abs()<=eps).sum(-1)
     ranks=arange(k)+1
     w=((ranks>better[:,:,None])&(ranks<=better[:,:,None]+tied[:,:,None])).double()/tied[:,:,None]
     a=w[:,:,0].mean(1)
-    accuracy=ci(a,131)
+    accuracy=cluster_interval(a,clusters,131)
     def bound(value):
         p=tensor(max(1/k,value));e=1-p
         bits=(tensor(k).log()+torch.special.xlogy(p,p)+torch.special.xlogy(e,e)-e*tensor(k-1).log())/tensor(2.).log()
         return max(0.,float(bits))
-    return dict(top1=accuracy,top2=ci(w[:,:,:2].sum(2).mean(1),132),mrr=ci((w/ranks).sum(2).mean(1),133),
-                matched_advantage=ci(advantages(mat)[2],134),fano_bits=bound(accuracy["mean"]),fano_lower_endpoint_bits=bound(accuracy["lo"]))
+    return dict(top1=accuracy,top2=cluster_interval(w[:,:,:2].sum(2).mean(1),clusters,132),mrr=cluster_interval((w/ranks).sum(2).mean(1),clusters,133),
+                matched_advantage=cluster_interval(advantages(mat)[2],clusters,134),fano_bits=bound(accuracy["mean"]),fano_lower_endpoint_bits=bound(accuracy["lo"]))

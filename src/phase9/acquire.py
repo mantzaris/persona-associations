@@ -65,6 +65,7 @@ def verify_packing(sub,m,f,device):
 
 def run(args,device):
     mode,m=args[:2];d=read(OUT/"design.json");fs=read(DATA/"matched.json")
+    assert read(OUT/"materials.json")["scope_sha256"]==file_hash(DATA/"scope_audit.json")
     if mode=="pilot":
         assert not (OUT/"opening.json").exists()
         sub=assay.NetworkReader(m,"fp32")

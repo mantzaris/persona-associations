@@ -8,7 +8,7 @@ def git(*args):
 
 def paths():
     pats=("plan/Phase_9*.md","scripts/phase9.py","scripts/phase9_lanes.py","configs/phase[346789].json",
-          *["src/phase9/"+name+".py" for name in ("common","registration","acquire","audit","cohort","controls","extensions","fixtures","identification","matching","material","modes","networks","observation","planning","power","predictors","semantic","stats","templates","interpret")],
+          *["src/phase9/"+name+".py" for name in ("common","registration","acquire","audit","cohort","controls","extensions","fixtures","identification","matching","material","modes","networks","observation","planning","power","predictors","scope","semantic","stats","templates","interpret")],
           "src/phase[2345678]/*.py","src/persona_associations/*.py","data/phase9/*.json","data/phase9/REVIEW.md",
           "results/ada_associations_v[1-8]/checksums.sha256","results/ada_associations_v6/instrument.json",
           "results/ada_associations_v6/calibration/*.npz","results/ada_associations_v8/operators/*.npz",

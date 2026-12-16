@@ -39,6 +39,7 @@ def tokenizer(m):
     return AutoTokenizer.from_pretrained(ROOT/".local/models"/key,local_files_only=True)
 
 def match():
+    audit=read(DATA/"scope_audit.json");assert audit["verified_families"]==1160 and audit["families_sha256"]==file_hash(DATA/"families.json")
     fs=read(DATA/"families.json");frames_=[read(DATA/("frame_"+m+".json")) for m in MODELS]
     prior=set()
     from phase8.material import prior_labels
@@ -91,7 +92,7 @@ def match():
             for pos,t in enumerate(group):
                 f=pool[t];f.update(block=2*k+j,position=pos,matching_features=features[f["index"]]);matched.append(f)
     put(DATA/"matched.json",matched)
-    put(OUT/"materials.json",dict(families=len(fs),previous_exact_exchange_count=len(prior),unique_nonframe_exchanges=len(active),
+    put(OUT/"materials.json",dict(scope_sha256=file_hash(DATA/"scope_audit.json"),families=len(fs),previous_exact_exchange_count=len(prior),unique_nonframe_exchanges=len(active),
         repeated_nonframe_exchanges=duplicate,transcription_count=sum(t["format_fallback"] for f in fs for v in f["versions"] for side in v for t in side),
         immutable_family_hashes_unique=True,feature_scale=std.tolist(),balance=balance,
         construction="Groups share both literal bookends within wording, eight neutral exchanges, factual anchor, source and rewrite procedures, and both WordNet categories. Exact token counts and direct lexical exposure enter the outcome-blind minimum-variance partition, with 35 possible splits per eight families."))

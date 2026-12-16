@@ -96,6 +96,7 @@ def evaluate(m,phase):
     fs,law=full(m,phase);x=contrast(law).flatten(2);b=load_arrays(OUT/"modes"/(m+".npz"))
     local,_=basis(x);group=strata(fs,phase);kmax=min(K,len(x)-1)
     descriptive={};tests=[];ranks=[]
+    def block_means(v):return torch.stack([v[group==g].mean() for g in group.unique()])
     for name in ("pc","repro","ratio","svd"):
         v1=b["svd_left"] if name=="svd" else b[name];v2=b["svd_right"] if name=="svd" else v1
         a=(x[:,0]-b["mean"][0])@v1.T;c=(x[:,1]-b["mean"][1])@v2.T
@@ -113,8 +114,8 @@ def evaluate(m,phase):
         descriptive[name]=dict(repeatability=rep.tolist(),angles={str(k):angular(v1,vec,k) for k in (1,4,8,16) if k<=kmax})
         for k in (1,2,4,8,16,24):
             A=(x[:,0]-b["mean"][0])@v1[:k].T;B=(x[:,1]-b["mean"][1])@v2[:k].T
-            ranks.append(dict(model=m,method=name,rank=k,orientation=ci(orient((A*B).sum(1)),299+k),
-                paired_cosine=ci(cos(A,B),315+k),mean_cross_energy=float((A*B).sum(1).mean())))
+            ranks.append(dict(model=m,method=name,rank=k,orientation=ci(block_means(orient((A*B).sum(1))),299+k),
+                paired_cosine=ci(block_means(cos(A,B)),315+k),mean_cross_energy=float((A*B).sum(1).mean())))
     f0,p0=full(m,6);train=contrast(p0).flatten(2);nodes=load_arrays(V8/"coupling"/(m+".npz"))["nodes"]
     i,j,dis=edges(nodes,None);ablate=[]
     for method in ("centered_PC","uncentered_PC","reproducible"):

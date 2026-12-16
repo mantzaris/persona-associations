@@ -77,7 +77,7 @@ def evaluate(m,phase):
                      ("equal_unsigned_layers",{**g,"weights":torch.ones_like(g["weights"])})):
         rows.append(record(label,score_blocks(graph_predict(x,gg,len(p["t"])),y,B)))
     ps=OUT/"precision"/(m+".json")
-    eps=read(ps)["secondary_tolerance"] if ps.is_file() else read(V8/"precision"/m/"tolerance.json")["tolerance"]
+    eps=read(ps)["secondary_tolerance"] if phase==9 else read(V8/"precision"/m/"tolerance.json")["tolerance"]
     cutoffs=sorted(set([0.,1e-9,eps,.001,.005,.01,.025,.05,.10]))
     margins=[dict(tolerance=tie,order_advantage=float(advantages(orient(mat,tie))[2].mean())) for tie in cutoffs]
     thresholds=[]

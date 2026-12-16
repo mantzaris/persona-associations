@@ -4,7 +4,7 @@ from .modes import angular
 from .controls import descriptors,off
 from .stats import centered_contributions
 from .predictors import models
-from phase8.coupling import covars,corr,remove_stratum
+from phase8.coupling import covars,corr,remove_stratum,scale_from,moments,edges
 from phase4.design import original
 
 def behavior(m,phase):
@@ -48,6 +48,22 @@ def behavior(m,phase):
     pooled=zt.flatten(0,1);mu=pooled.mean(0);u=ref["uncentered"]
     broad={str(k):dict(uncentered_energy=float((pooled@u[:k].T).square().sum()/pooled.square().sum()),
         mean_direction_energy=float((mu@u[:k].T).square().sum()/mu.square().sum())) for k in (1,4,8)}
+    nodes=load_arrays(V8/"coupling"/(m+".npz"))["nodes"];i,j,dis=edges(nodes,None);i,j=i[dis],j[dis]
+    def link_parts(data,k):
+        target=data[:,:,nodes];scale=scale_from(target)
+        raw=moments(target/scale)[0][i,j]
+        remainder=(data-(data@u[:k].T)@u[:k])[:,:,nodes]
+        resid=moments(remainder/scale)[0][i,j]
+        return raw,raw-resid,resid
+    for k in (1,4,8):
+        a,a1,a2=link_parts(zt,k);b,b1,b2=link_parts(z,k)
+        def center(v):return v-v.mean()
+        scale=center(a).norm()*center(b).norm();terms=[float((center(left)@center(right))/scale) for left,right in ((a1,b1),(a1,b2),(a2,b1),(a2,b2))]
+        assert abs(sum(terms)-float(corr(a,b)))<1e-9
+        amplitude=remove_stratum(z@u[:k].T,strata(fs,phase))
+        broad[str(k)].update(profile_r=float(corr(a,b)),fixed_scale_residual_r=float(corr(a2,b2)),
+            additive_profile_terms=terms,axis_rewrite_r=[float(corr(v[:,0],v[:,1])) for v in amplitude.unbind(2)],
+            primary_axis_overlap=float((u[0]@ref["repro"][0]).square()))
     return dict(families=len(fs),descriptors=labels,fits=corrrows,lobes=lobes,uncentered_geometry=broad)
 
 def support(m,phase):

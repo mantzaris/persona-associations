@@ -1,0 +1,200 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "inputs": {
+    "7": {
+      "interaction": {
+        "historical_blocks": 57,
+        "planned": 288,
+        "retention": 0.9,
+        "block_mean": [
+          0.1330409356725146
+        ],
+        "block_sd": [
+          0.39209059160416704
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.03,
+            "power": 0.1181640625
+          },
+          {
+            "shift_each_component": 0.05,
+            "power": 0.366455078125
+          },
+          {
+            "shift_each_component": 0.08,
+            "power": 0.82666015625
+          },
+          {
+            "shift_each_component": 0.12,
+            "power": 0.99609375
+          }
+        ],
+        "trials": 4096
+      },
+      "residual_IUT": {
+        "historical_blocks": 57,
+        "planned": 288,
+        "retention": 0.9,
+        "block_mean": [
+          -0.003019637989060339,
+          -0.023209548536509104,
+          -0.003539206819548648
+        ],
+        "block_sd": [
+          0.017092113815105194,
+          0.087744323266554,
+          0.0160571804936652
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.0025,
+            "power": 0.0439453125
+          },
+          {
+            "shift_each_component": 0.005,
+            "power": 0.1220703125
+          },
+          {
+            "shift_each_component": 0.01,
+            "power": 0.391845703125
+          },
+          {
+            "shift_each_component": 0.02,
+            "power": 0.932373046875
+          }
+        ],
+        "trials": 4096
+      },
+      "template": {
+        "historical_blocks": 16,
+        "planned": 48,
+        "retention": 0.9,
+        "block_mean": [
+          1.1557870986161372
+        ],
+        "block_sd": [
+          0.9708879508636109
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.32111618739820313,
+            "power": 0.5546875
+          },
+          {
+            "shift_each_component": 0.6422323747964063,
+            "power": 0.9833984375
+          },
+          {
+            "shift_each_component": 1.2844647495928125,
+            "power": 1.0
+          }
+        ],
+        "trials": 4096
+      }
+    },
+    "8": {
+      "interaction": {
+        "historical_blocks": 89,
+        "planned": 288,
+        "retention": 0.9,
+        "block_mean": [
+          0.1104868913857678
+        ],
+        "block_sd": [
+          0.34054121754780114
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.03,
+            "power": 0.1640625
+          },
+          {
+            "shift_each_component": 0.05,
+            "power": 0.477294921875
+          },
+          {
+            "shift_each_component": 0.08,
+            "power": 0.923095703125
+          },
+          {
+            "shift_each_component": 0.12,
+            "power": 0.999755859375
+          }
+        ],
+        "trials": 4096
+      },
+      "residual_IUT": {
+        "historical_blocks": 89,
+        "planned": 288,
+        "retention": 0.9,
+        "block_mean": [
+          -0.007705453958089067,
+          -0.03496330423248589,
+          -0.007342233258277392
+        ],
+        "block_sd": [
+          0.018077409087206498,
+          0.10953525355059837,
+          0.01722823892626856
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.0025,
+            "power": 0.032958984375
+          },
+          {
+            "shift_each_component": 0.005,
+            "power": 0.088134765625
+          },
+          {
+            "shift_each_component": 0.01,
+            "power": 0.25732421875
+          },
+          {
+            "shift_each_component": 0.02,
+            "power": 0.779541015625
+          }
+        ],
+        "trials": 4096
+      },
+      "template": {
+        "historical_blocks": 8,
+        "planned": 48,
+        "retention": 0.9,
+        "block_mean": [
+          1.2324785098513704
+        ],
+        "block_sd": [
+          1.2279907401529235
+        ],
+        "alternatives": [
+          {
+            "shift_each_component": 0.332765542273069,
+            "power": 0.4130859375
+          },
+          {
+            "shift_each_component": 0.665531084546138,
+            "power": 0.95751953125
+          },
+          {
+            "shift_each_component": 1.331062169092276,
+            "power": 1.0
+          }
+        ],
+        "trials": 4096
+      }
+    }
+  },
+  "alpha": 0.016666666666666666,
+  "scope": "Approximate studentized whole-block bootstrap power at the smallest Holm threshold. Residual draws retain all three comparator errors jointly. Template shifts equal 25%, 50% and 100% of mean absolute historical block score in native normalized-template units. Phase 8 contributes only eight full groups, so that planning distribution is uncertain."
+}
