@@ -51,7 +51,7 @@ for mod in ("replay","development","coupling","aggregate","representations","inv
 for phase in ("historical","fresh"):
     if phase=="fresh":
         invoke("pilot_score");invoke("statistics");invoke("inference");invoke("independent")
-    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions","support_cost"):invoke(mod,phase)
+    for mod in ("geometry","alignment","secondary","comparators","networks","evidence","diagnostics","gallery","panel_details","template_generalization","conditions","support_cost","alignment_control"):invoke(mod,phase)
 for m in ("qwen","phi"):invoke("generated","analyze",m)
 invoke("sampled_forecast")
 invoke("synthesis")

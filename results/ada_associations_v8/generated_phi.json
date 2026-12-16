@@ -1,0 +1,60 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "model": "phi",
+  "families": [
+    {
+      "family": "V008",
+      "draws": 128,
+      "named": 19,
+      "exact_mass": 0.21165956284992415,
+      "generated_self": 4,
+      "exact_self": 0.04695665866213626
+    },
+    {
+      "family": "V009",
+      "draws": 128,
+      "named": 22,
+      "exact_mass": 0.20108339283678722,
+      "generated_self": 8,
+      "exact_self": 0.06696359000643579
+    },
+    {
+      "family": "V010",
+      "draws": 128,
+      "named": 30,
+      "exact_mass": 0.258891285556917,
+      "generated_self": 9,
+      "exact_self": 0.0623036714643775
+    },
+    {
+      "family": "V011",
+      "draws": 128,
+      "named": 31,
+      "exact_mass": 0.25940476230007403,
+      "generated_self": 9,
+      "exact_self": 0.045984667869985875
+    }
+  ],
+  "named_difference": {
+    "n": 4,
+    "mean": -0.0335410008859256,
+    "lo": -0.05354561852667236,
+    "hi": -0.02021504493425233
+  },
+  "self_difference": {
+    "n": 4,
+    "mean": 0.0030416029992661447,
+    "lo": -0.010085124334286023,
+    "hi": 0.017129976595901646
+  },
+  "limitation": "Four assigned families per checkpoint and four cues per wording; intervals describe these four independent units."
+}

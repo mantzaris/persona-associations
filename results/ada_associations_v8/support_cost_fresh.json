@@ -1,0 +1,317 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "training_families": 189,
+      "test_blocks": 96,
+      "test_families": 384,
+      "active_cells": 128,
+      "all_target_cells": 992,
+      "order_source_cells": 128,
+      "order_source_cues": 31,
+      "identification_source_cells": 992,
+      "identification_source_cues": 32,
+      "identification_target_cells": 992,
+      "frozen_layer_weights": 8,
+      "separate_route_weights": 1024,
+      "dense_restricted_coefficients": 16384,
+      "global_source_rank": 65,
+      "attainable_cosine_ceiling": {
+        "n": 96,
+        "mean": 0.9999854714892751,
+        "lo": 0.9999836938944464,
+        "hi": 0.9999871151730659
+      },
+      "max_factorization_error": 3.3306690738754696e-16,
+      "methods": {
+        "frozen_routes": {
+          "on_support": {
+            "n": 96,
+            "mean": 0.071322732610458,
+            "lo": 0.0384183174891253,
+            "hi": 0.10460493209091158
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": 0.07132161201846542,
+            "lo": 0.038750573362399544,
+            "hi": 0.10562255526958732
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": -2.120405811293265e-18,
+            "lo": -1.0261945328143724e-17,
+            "hi": 5.446421850845151e-18
+          }
+        },
+        "restricted_ridge": {
+          "on_support": {
+            "n": 96,
+            "mean": 0.11914234965831991,
+            "lo": 0.08302845209938609,
+            "hi": 0.1548773214927116
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": 0.11914096797581493,
+            "lo": 0.08401233649192616,
+            "hi": 0.1576880739996338
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": 0.04781935595734952,
+            "lo": 0.008804494982480681,
+            "hi": 0.08786097932223945
+          }
+        },
+        "restricted_global": {
+          "on_support": {
+            "n": 96,
+            "mean": 0.1253081308137024,
+            "lo": 0.08999213540836894,
+            "hi": 0.16006137586672678
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": 0.12530665275819156,
+            "lo": 0.09114476887313613,
+            "hi": 0.16310727939568115
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": 0.05398504073972614,
+            "lo": 0.015200581790567566,
+            "hi": 0.09384401937614228
+          }
+        },
+        "independent_weights_on_frozen_routes": {
+          "on_support": {
+            "n": 96,
+            "mean": 0.12930786581429832,
+            "lo": 0.09455617429227518,
+            "hi": 0.16355665137320635
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": 0.12930623494924048,
+            "lo": 0.09485513156806308,
+            "hi": 0.16477839024926758
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": 0.05798462293077509,
+            "lo": 0.033474590658574055,
+            "hi": 0.0827720988413693
+          }
+        },
+        "fixed_weights_on_rewired_routes": {
+          "on_support": {
+            "n": 96,
+            "mean": -0.025879666830416453,
+            "lo": -0.04597157457231554,
+            "hi": -0.005829888035984995
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": -0.02587937876682635,
+            "lo": -0.04563630289310516,
+            "hi": -0.004931459014971832
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": -0.09720099078529176,
+            "lo": -0.13308826939788276,
+            "hi": -0.0611111491107952
+          }
+        },
+        "independent_weights_on_rewired_routes": {
+          "on_support": {
+            "n": 96,
+            "mean": 0.10619175026882569,
+            "lo": 0.08351524842017333,
+            "hi": 0.12866063700753713
+          },
+          "on_full_zero_outside": {
+            "n": 96,
+            "mean": 0.1061906046205841,
+            "lo": 0.08459372859268742,
+            "hi": 0.12944107536874153
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 96,
+            "mean": 0.03486899260211868,
+            "lo": 0.002125764621483909,
+            "hi": 0.06767958390089877
+          }
+        }
+      },
+      "refitted_real_minus_refitted_rewired": {
+        "n": 96,
+        "mean": 0.023115630328656406,
+        "lo": -0.006885403297572151,
+        "hi": 0.05188906677433613
+      }
+    },
+    "phi": {
+      "training_families": 177,
+      "test_blocks": 95,
+      "test_families": 374,
+      "active_cells": 64,
+      "all_target_cells": 992,
+      "order_source_cells": 64,
+      "order_source_cues": 29,
+      "identification_source_cells": 992,
+      "identification_source_cues": 32,
+      "identification_target_cells": 992,
+      "frozen_layer_weights": 2,
+      "separate_route_weights": 128,
+      "dense_restricted_coefficients": 4096,
+      "global_source_rank": 55,
+      "attainable_cosine_ceiling": {
+        "n": 95,
+        "mean": 0.9982066949591771,
+        "lo": 0.998054003736168,
+        "hi": 0.9983569167138342
+      },
+      "max_factorization_error": 2.220446049250313e-16,
+      "methods": {
+        "frozen_routes": {
+          "on_support": {
+            "n": 95,
+            "mean": 0.1147170645590515,
+            "lo": 0.09037557318097282,
+            "hi": 0.14114204320389873
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": 0.11450830909676614,
+            "lo": 0.08901293303568938,
+            "hi": 0.1391013414687208
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": -5.424339553307964e-19,
+            "lo": -6.758229206371458e-18,
+            "hi": 5.985717326202962e-18
+          }
+        },
+        "restricted_ridge": {
+          "on_support": {
+            "n": 95,
+            "mean": 0.26971890504474116,
+            "lo": 0.24341747656955218,
+            "hi": 0.29638108709798133
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": 0.2692803675651119,
+            "lo": 0.24182016432261394,
+            "hi": 0.2959500903559687
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": 0.15477205846834577,
+            "lo": 0.1213837800958792,
+            "hi": 0.187269876545905
+          }
+        },
+        "restricted_global": {
+          "on_support": {
+            "n": 95,
+            "mean": 0.267430446810377,
+            "lo": 0.2414535557478515,
+            "hi": 0.2935314921245084
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": 0.26699671141298525,
+            "lo": 0.24002671107383855,
+            "hi": 0.2936522749657146
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": 0.1524884023162191,
+            "lo": 0.11918799942714613,
+            "hi": 0.1849804525391383
+          }
+        },
+        "independent_weights_on_frozen_routes": {
+          "on_support": {
+            "n": 95,
+            "mean": 0.15237914841052283,
+            "lo": 0.12918239356348385,
+            "hi": 0.17691669359975604
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": 0.152119855133375,
+            "lo": 0.12776749352013086,
+            "hi": 0.17544072397183427
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": 0.037611546036608885,
+            "lo": 0.023212117196402482,
+            "hi": 0.05211109376271827
+          }
+        },
+        "fixed_weights_on_rewired_routes": {
+          "on_support": {
+            "n": 95,
+            "mean": -0.014385576898750606,
+            "lo": -0.031759859420605996,
+            "hi": 0.0032713624328431262
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": -0.014379510069117665,
+            "lo": -0.032087363323481,
+            "hi": 0.003757136573993531
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": -0.12888781916588382,
+            "lo": -0.1561093258231182,
+            "hi": -0.103189393380051
+          }
+        },
+        "independent_weights_on_rewired_routes": {
+          "on_support": {
+            "n": 95,
+            "mean": 0.11783985204489808,
+            "lo": 0.10000557271454655,
+            "hi": 0.13531877197056047
+          },
+          "on_full_zero_outside": {
+            "n": 95,
+            "mean": 0.11766032372396804,
+            "lo": 0.10000863274268296,
+            "hi": 0.13505053624241664
+          },
+          "full_gain_over_frozen_graph": {
+            "n": 95,
+            "mean": 0.0031520146272018957,
+            "lo": -0.029571321408471168,
+            "hi": 0.03544050883660948
+          }
+        }
+      },
+      "refitted_real_minus_refitted_rewired": {
+        "n": 95,
+        "mean": 0.034459531409406996,
+        "lo": 0.004965806010561973,
+        "hi": 0.06446263765758282
+      }
+    }
+  },
+  "definition": "All methods observe the frozen k source cells and output the same k target cells. Other forecasts are zero. Full-target cosine equals on-support cosine times the active target norm fraction. The fraction is an evaluation-only attainable ceiling and is never supplied to a predictor. The restricted global and ridge reuse their respective frozen development settings and fit on all eligible Phase 6 families. Per-route refits use the same number of untied coefficients and penalty across the real and 24 randomized routing diagrams. Intervals resample matched design blocks. Historical schedule groups form complete quartets. Fresh groups retain every originally assigned quartet with at least two eligible families."
+}

@@ -2,6 +2,21 @@
 
 This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. Phase 1 used Qwen2.5-7B-Instruct as its primary model and Qwen2.5-1.5B-Instruct for the locked replication. Phase 2 introduced controlled rosters and visible-history forecasts. Phase 3 tests organically elicited vocabularies, implicit decision priorities and longer histories on three architectures. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
+## Phase 8
+
+Phase 8 asks whether directed word associations change together when the same conversation is reordered, and whether those changes identify a particular conversation across independent rewrites. Each of 384 new families was assigned to one of 96 matched quartets. The observer saw only off-diagonal changes among 32 words and predicted changes among 32 entirely different words. The two models used the same frozen procedure. [Protocol](plan/Phase_8_Protocol.md) · [Pre-acquisition registration](https://github.com/mantzaris/persona-associations/commit/d067ac676e87b1e56ab53982478e8aec81e11344)
+
+| Checkpoint | Four-way family matching, 95% interval | Graph minus rewired cosine, 95% interval | Graph minus global cosine, 95% interval |
+| --- | ---: | ---: | ---: |
+| Qwen2.5-7B-Instruct | 24.74% [20.83, 28.65] | +0.097 [+0.062, +0.133] | −0.053 [−0.090, −0.015] |
+| Phi-4-mini-instruct | 24.72% [20.51, 28.93] | +0.129 [+0.102, +0.155] | −0.151 [−0.184, −0.118] |
+
+Chance identification was 25% and the preregistered practical threshold was 30%. Qwen contributed 96 complete matching quartets and Phi contributed 89. The topology test required improvement over both comparators. The independently reconstructed analysis returned Holm-adjusted p = 1 for all four registered decisions. [Primary results](results/ada_associations_v8/primary.json) · [Independent replay](results/ada_associations_v8/independent.json)
+
+A signed pattern linking pairs of associations with four distinct words replicated across the two historical cohorts on both checkpoints, including after adjustment for output concentration, marginal effects, self-association and text. On 32 fresh families, the corresponding adjusted aggregate test passed on Phi (Holm p = 0.0352). Qwen’s adjusted p was 0.0618. None of 96 individual link-by-adjustment tests passed in the fresh analysis. On the same 32 families, 16 cells selected before measurement recovered order on 87.5% of Qwen families and 90.6% of Phi families. [Exploratory template test](results/ada_associations_v8/template_fresh.json) · [Probe budgets](results/ada_associations_v8/synthesis.json)
+
+The internal experimental report answers all twenty scientific questions. The network atlas traces measured word probabilities through the signed network to actual withheld predictions and anonymous conversation matches. The release includes the native Gephi graphs, compact probability records and offline build instructions. [Experimental report](report/phase8/Phase_8_Experimental_Report.pdf) · [Network atlas](report/phase8/Phase_8_Network_Atlas.pdf) · [Vector plates](figures/phase8/) · [Gephi files](results/ada_associations_v8/networks/) · [Reproduction guide](results/ada_associations_v8/REPRODUCE.md)
+
 ## Phase 7
 
 Phase 7 asks whether conversation order can be recovered from association changes among entirely different words. Each observer sees one rewriting and 32 cue and response words. It forecasts changes measured in a second rewriting on the other 32 words. Four alternative word splits, both directions of prediction and both wordings contribute one score per topic family. The prospective registration assigned 260 fresh families to each checkpoint. The masked predictors, block assignments, competitors, tests, practical thresholds and numerical tolerances were published before acquisition. [Registration](https://github.com/mantzaris/persona-associations/commit/f0858875dbc1f3c77c23c5035ba02ada7f334fcc) · [Opening receipt](results/ada_associations_v7/opening.json) · [Protocol](plan/Phase_7_Protocol.md)

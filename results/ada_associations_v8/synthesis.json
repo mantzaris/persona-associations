@@ -1,0 +1,246 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "probe_fractions": [
+        {
+          "k": 4,
+          "n": 32,
+          "accuracy": 0.75,
+          "excess_retained": 0.5714285714285714,
+          "ratio_lo": 0.21428571428571427,
+          "ratio_hi": 0.9230769230769231,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 3,
+          "projected_logical_prompts": 12,
+          "projected_packed_calls": 12
+        },
+        {
+          "k": 8,
+          "n": 32,
+          "accuracy": 0.875,
+          "excess_retained": 0.8571428571428571,
+          "ratio_lo": 0.5714285714285714,
+          "ratio_hi": 1.1538461538461537,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 6,
+          "projected_logical_prompts": 24,
+          "projected_packed_calls": 16
+        },
+        {
+          "k": 16,
+          "n": 32,
+          "accuracy": 0.875,
+          "excess_retained": 0.8571428571428571,
+          "ratio_lo": 0.5833333333333334,
+          "ratio_hi": 1.1538461538461537,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 12,
+          "projected_logical_prompts": 48,
+          "projected_packed_calls": 28
+        },
+        {
+          "k": 32,
+          "n": 32,
+          "accuracy": 0.90625,
+          "excess_retained": 0.9285714285714286,
+          "ratio_lo": 0.75,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 21,
+          "projected_logical_prompts": 84,
+          "projected_packed_calls": 48
+        },
+        {
+          "k": 64,
+          "n": 32,
+          "accuracy": 0.9375,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 37,
+          "projected_logical_prompts": 148,
+          "projected_packed_calls": 80
+        },
+        {
+          "k": 128,
+          "n": 32,
+          "accuracy": 0.9375,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 52,
+          "projected_logical_prompts": 208,
+          "projected_packed_calls": 108
+        },
+        {
+          "k": 256,
+          "n": 32,
+          "accuracy": 0.9375,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.9375,
+          "physical_cues": 59,
+          "projected_logical_prompts": 236,
+          "projected_packed_calls": 124
+        }
+      ],
+      "graph_bytes": 12352,
+      "ridge_bytes": 5999616,
+      "compression_ratio": 485.72020725388603,
+      "retrieval_directions_bytes": 15872,
+      "graph_payload_bytes_with_retrieval": 28224,
+      "sparse_prompt_count": 31,
+      "core_calls": 28160,
+      "core_cues": 53248,
+      "subject_conservation": 8.881784197001252e-15,
+      "quality": {
+        "relation": {
+          "sensitivity": 1.0,
+          "specificity": 0.5,
+          "qualified": false
+        },
+        "fidelity": {
+          "sensitivity": 1.0,
+          "specificity": 0.875,
+          "qualified": true
+        }
+      }
+    },
+    "phi": {
+      "probe_fractions": [
+        {
+          "k": 4,
+          "n": 32,
+          "accuracy": 0.78125,
+          "excess_retained": 0.6,
+          "ratio_lo": 0.2857142857142857,
+          "ratio_hi": 0.8666666666666667,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 4,
+          "projected_logical_prompts": 16,
+          "projected_packed_calls": 12
+        },
+        {
+          "k": 8,
+          "n": 32,
+          "accuracy": 0.78125,
+          "excess_retained": 0.6,
+          "ratio_lo": 0.2857142857142857,
+          "ratio_hi": 0.8666666666666667,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 7,
+          "projected_logical_prompts": 28,
+          "projected_packed_calls": 20
+        },
+        {
+          "k": 16,
+          "n": 32,
+          "accuracy": 0.90625,
+          "excess_retained": 0.8666666666666667,
+          "ratio_lo": 0.6666666666666666,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 13,
+          "projected_logical_prompts": 52,
+          "projected_packed_calls": 32
+        },
+        {
+          "k": 32,
+          "n": 32,
+          "accuracy": 0.9375,
+          "excess_retained": 0.9333333333333333,
+          "ratio_lo": 0.7857142857142857,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 24,
+          "projected_logical_prompts": 96,
+          "projected_packed_calls": 52
+        },
+        {
+          "k": 64,
+          "n": 32,
+          "accuracy": 0.96875,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 40,
+          "projected_logical_prompts": 160,
+          "projected_packed_calls": 84
+        },
+        {
+          "k": 128,
+          "n": 32,
+          "accuracy": 0.96875,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 57,
+          "projected_logical_prompts": 228,
+          "projected_packed_calls": 120
+        },
+        {
+          "k": 256,
+          "n": 32,
+          "accuracy": 0.96875,
+          "excess_retained": 1.0,
+          "ratio_lo": 1.0,
+          "ratio_hi": 1.0,
+          "bootstrap_defined": 4096,
+          "full_accuracy": 0.96875,
+          "physical_cues": 64,
+          "projected_logical_prompts": 256,
+          "projected_packed_calls": 132
+        }
+      ],
+      "graph_bytes": 3088,
+      "ridge_bytes": 5618688,
+      "compression_ratio": 1819.5233160621763,
+      "retrieval_directions_bytes": 15872,
+      "graph_payload_bytes_with_retrieval": 18960,
+      "sparse_prompt_count": 29,
+      "core_calls": 28160,
+      "core_cues": 53248,
+      "subject_conservation": 9.547918011776346e-15,
+      "quality": {
+        "relation": {
+          "sensitivity": 0.875,
+          "specificity": 0.9375,
+          "qualified": true
+        },
+        "fidelity": {
+          "sensitivity": 0.75,
+          "specificity": 1.0,
+          "qualified": true
+        }
+      }
+    }
+  }
+}

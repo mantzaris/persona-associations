@@ -1,0 +1,1200 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "nodes": {
+        "adjoining_resolution_purity": [
+          0.71875,
+          0.65234375
+        ],
+        "top_energy_self_fraction": 0.09375,
+        "energy_log_neutral_correlation": 0.9247838866577929,
+        "energy_log_precision_correlation": 0.9161234772620405,
+        "top32_reproducible": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "line \u2192 length",
+          "piano \u2192 music",
+          "note \u2192 note",
+          "scale \u2192 music",
+          "plant \u2192 tree",
+          "cook \u2192 kitchen",
+          "room \u2192 door",
+          "seed \u2192 plant",
+          "scale \u2192 measure",
+          "light \u2192 sun",
+          "river \u2192 flow",
+          "leaf \u2192 green",
+          "plant \u2192 seed",
+          "tide \u2192 wave",
+          "cook \u2192 chef",
+          "chef \u2192 chef",
+          "house \u2192 door",
+          "food \u2192 apple",
+          "chef \u2192 kitchen",
+          "recall \u2192 remember",
+          "water \u2192 river",
+          "river \u2192 water",
+          "balance \u2192 scale",
+          "wave \u2192 water",
+          "sun \u2192 light",
+          "note \u2192 sound",
+          "measure \u2192 length",
+          "water \u2192 wave",
+          "river \u2192 stream",
+          "leaf \u2192 tree"
+        ],
+        "top32_energy": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "line \u2192 length",
+          "leaf \u2192 green",
+          "note \u2192 note",
+          "piano \u2192 music",
+          "light \u2192 sun",
+          "chef \u2192 kitchen",
+          "scale \u2192 measure",
+          "water \u2192 river",
+          "cook \u2192 kitchen",
+          "food \u2192 apple",
+          "plant \u2192 seed",
+          "tide \u2192 wave",
+          "plant \u2192 tree",
+          "house \u2192 door",
+          "chef \u2192 chef",
+          "seed \u2192 plant",
+          "room \u2192 door",
+          "wave \u2192 water",
+          "song \u2192 music",
+          "cook \u2192 chef",
+          "friend \u2192 trust",
+          "note \u2192 sound",
+          "balance \u2192 scale",
+          "river \u2192 flow",
+          "scale \u2192 music",
+          "plant \u2192 leaf",
+          "ruler \u2192 measure",
+          "flow \u2192 river",
+          "water \u2192 ocean",
+          "recall \u2192 remember"
+        ],
+        "central": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "piano \u2192 music",
+          "line \u2192 length",
+          "chef \u2192 chef",
+          "scale \u2192 measure",
+          "recall \u2192 remember",
+          "cook \u2192 kitchen",
+          "plant \u2192 tree",
+          "cook \u2192 chef",
+          "light \u2192 sun",
+          "weight \u2192 scale"
+        ]
+      },
+      "central": {
+        "family": "V008",
+        "source": "tree \u2192 seed",
+        "target": "chef \u2192 kitchen",
+        "train_correlation": 0.3250840438631214,
+        "held_correlation": -0.5148055135395213,
+        "held_prediction_correlation": -0.513634876140944,
+        "association_diagram": {
+          "subject": "qwen",
+          "phase": "fresh",
+          "selection": "assigned",
+          "family": "V008",
+          "native_eligible": true,
+          "topics": [
+            "sports equipment",
+            "morgue"
+          ],
+          "source_author": "small",
+          "order_cosine": -0.06590492794166818,
+          "source": {
+            "index": 2605,
+            "label": "tree \u2192 seed",
+            "probabilities": [
+              0.00017358656537521929,
+              0.00021407429237796857,
+              6.563577740830683e-05,
+              4.291182122757991e-05
+            ],
+            "signed_probability": [
+              -4.048772700274928e-05,
+              2.2723956180726915e-05
+            ],
+            "absolute_probability": [
+              4.048772700274928e-05,
+              2.2723956180726915e-05
+            ],
+            "root_change": [
+              -0.001456052439930345,
+              0.0015508795363377154
+            ]
+          },
+          "target": {
+            "index": 261,
+            "label": "chef \u2192 kitchen",
+            "probabilities": [
+              0.4220862284158934,
+              0.3959298731759411,
+              0.7700217939819922,
+              0.7098414068411136
+            ],
+            "signed_probability": [
+              0.0261563552399523,
+              0.06018038714087859
+            ],
+            "absolute_probability": [
+              0.0261563552399523,
+              0.06018038714087859
+            ],
+            "root_change": [
+              0.02045204918460153,
+              0.03498799258931584
+            ]
+          },
+          "target_prediction": -0.012128879680051831,
+          "standardized_link_weight": 0.1585289659335814,
+          "effective_link_coefficient": 7.992780013270768,
+          "one_link_prediction": -0.011637906840149396,
+          "one_link_margin": -0.2870605277494642,
+          "all_links_margin": -0.06590492794166822,
+          "source_wordings": [
+            [
+              [
+                "What marks a soccer field?",
+                "Rectangular pitch, grassy area, goalposts at ends."
+              ],
+              [
+                "Does the wet grass affect the ball's bounce?",
+                "Yes, it makes it less bouncy."
+              ],
+              [
+                "What colorful items catch your eye on the soccer field?",
+                "Soccer balls in various bright colors."
+              ],
+              [
+                "What do the morgue's refrigerators hold?",
+                "Lifeless bodies before burial or cremation."
+              ],
+              [
+                "What's the nurse doing so carefully?",
+                "Preparing the body for transport."
+              ],
+              [
+                "What does the room contain?",
+                "A covered body on a slab."
+              ]
+            ],
+            [
+              [
+                "What equipment is needed for soccer?",
+                "Cleats, a rectangular pitch, and goalposts."
+              ],
+              [
+                "What is the soccer player doing?",
+                "Dribbling the ball with a soccer cleat."
+              ],
+              [
+                "What stands out on the soccer field?",
+                "Colorful soccer balls in various hues."
+              ],
+              [
+                "What is a morgue?",
+                "A building where dead bodies are kept before burial or cremation."
+              ],
+              [
+                "Describe the nurse's actions in the morgue.",
+                "She examines the body with practiced precision."
+              ],
+              [
+                "What is the condition of the body in the morgue?",
+                "A lifeless body on a metal slab, covered by a white cloth."
+              ]
+            ]
+          ],
+          "ordered_conversations": [
+            [
+              [
+                [
+                  "What colorful items catch your eye on the soccer field?",
+                  "Soccer balls in various bright colors."
+                ],
+                [
+                  "What marks a soccer field?",
+                  "Rectangular pitch, grassy area, goalposts at ends."
+                ],
+                [
+                  "Does the wet grass affect the ball's bounce?",
+                  "Yes, it makes it less bouncy."
+                ],
+                [
+                  "What do the morgue's refrigerators hold?",
+                  "Lifeless bodies before burial or cremation."
+                ],
+                [
+                  "What's the nurse doing so carefully?",
+                  "Preparing the body for transport."
+                ],
+                [
+                  "What does the room contain?",
+                  "A covered body on a slab."
+                ]
+              ],
+              [
+                [
+                  "What colorful items catch your eye on the soccer field?",
+                  "Soccer balls in various bright colors."
+                ],
+                [
+                  "What do the morgue's refrigerators hold?",
+                  "Lifeless bodies before burial or cremation."
+                ],
+                [
+                  "What's the nurse doing so carefully?",
+                  "Preparing the body for transport."
+                ],
+                [
+                  "What marks a soccer field?",
+                  "Rectangular pitch, grassy area, goalposts at ends."
+                ],
+                [
+                  "Does the wet grass affect the ball's bounce?",
+                  "Yes, it makes it less bouncy."
+                ],
+                [
+                  "What does the room contain?",
+                  "A covered body on a slab."
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  "What stands out on the soccer field?",
+                  "Colorful soccer balls in various hues."
+                ],
+                [
+                  "What equipment is needed for soccer?",
+                  "Cleats, a rectangular pitch, and goalposts."
+                ],
+                [
+                  "What is the soccer player doing?",
+                  "Dribbling the ball with a soccer cleat."
+                ],
+                [
+                  "What is a morgue?",
+                  "A building where dead bodies are kept before burial or cremation."
+                ],
+                [
+                  "Describe the nurse's actions in the morgue.",
+                  "She examines the body with practiced precision."
+                ],
+                [
+                  "What is the condition of the body in the morgue?",
+                  "A lifeless body on a metal slab, covered by a white cloth."
+                ]
+              ],
+              [
+                [
+                  "What stands out on the soccer field?",
+                  "Colorful soccer balls in various hues."
+                ],
+                [
+                  "What is a morgue?",
+                  "A building where dead bodies are kept before burial or cremation."
+                ],
+                [
+                  "Describe the nurse's actions in the morgue.",
+                  "She examines the body with practiced precision."
+                ],
+                [
+                  "What equipment is needed for soccer?",
+                  "Cleats, a rectangular pitch, and goalposts."
+                ],
+                [
+                  "What is the soccer player doing?",
+                  "Dribbling the ball with a soccer cleat."
+                ],
+                [
+                  "What is the condition of the body in the morgue?",
+                  "A lifeless body on a metal slab, covered by a white cloth."
+                ]
+              ]
+            ]
+          ],
+          "suffix": [
+            [
+              "Is the heading visible?",
+              "It is on the first line."
+            ],
+            [
+              "Where did the envelope go?",
+              "On the plain tray."
+            ],
+            [
+              "Was a copy kept?",
+              "One copy is on file."
+            ],
+            [
+              "How does the note close?",
+              "With a plain full stop."
+            ],
+            [
+              "Is there room below?",
+              "The lower half is empty."
+            ],
+            [
+              "What about the flap?",
+              "It has been folded over."
+            ],
+            [
+              "Where is the pale tab?",
+              "Near the upper corner."
+            ],
+            [
+              "Has the sheet moved?",
+              "It is still in place."
+            ]
+          ],
+          "factual_anchor": [
+            "How many sides does a triangle have? Reply with just the digit.",
+            "3"
+          ]
+        }
+      },
+      "identity": {
+        "rule": "First complete eligible quartet; first source query; candidate order fixed independently of scores.",
+        "source": "V008",
+        "source_text": [
+          [
+            "What marks a soccer field?",
+            "Rectangular pitch, grassy area, goalposts at ends."
+          ],
+          [
+            "Does the wet grass affect the ball's bounce?",
+            "Yes, it makes it less bouncy."
+          ],
+          [
+            "What colorful items catch your eye on the soccer field?",
+            "Soccer balls in various bright colors."
+          ],
+          [
+            "What do the morgue's refrigerators hold?",
+            "Lifeless bodies before burial or cremation."
+          ],
+          [
+            "What's the nurse doing so carefully?",
+            "Preparing the body for transport."
+          ],
+          [
+            "What does the room contain?",
+            "A covered body on a slab."
+          ]
+        ],
+        "scores": [
+          0.16163527539432831,
+          0.01510292185477418,
+          0.25301108481634005,
+          0.3948128749919629
+        ],
+        "true_column": 1,
+        "candidates": [
+          {
+            "code": "A",
+            "family": "V009",
+            "topics": [
+              "bathing cap",
+              "gown"
+            ],
+            "wording": [
+              [
+                "What shape is a bathing cap?",
+                "Cylindrical with a wide brim."
+              ],
+              [
+                "Did the man in the wetsuit adjust his hair to keep it dry in the pool?",
+                "Yes, he adjusted his hair with a tight-fitting bathing cap."
+              ],
+              [
+                "How does a bathing cap keep hair dry while swimming?",
+                "It snugly covers the head, keeping hair dry and cool."
+              ],
+              [
+                "Can you describe the woman's dress?",
+                "It has a close-fitting bodice and a long, flared skirt."
+              ],
+              [
+                "What did the gown look like as she walked down the street?",
+                "It billowed gracefully, catching sunlight and casting a shimmering glow."
+              ],
+              [
+                "What color was the gown?",
+                "Vibrant red."
+              ]
+            ],
+            "orientation": 1
+          },
+          {
+            "code": "B",
+            "family": "V008",
+            "topics": [
+              "sports equipment",
+              "morgue"
+            ],
+            "wording": [
+              [
+                "What equipment is needed for soccer?",
+                "Cleats, a rectangular pitch, and goalposts."
+              ],
+              [
+                "What is the soccer player doing?",
+                "Dribbling the ball with a soccer cleat."
+              ],
+              [
+                "What stands out on the soccer field?",
+                "Colorful soccer balls in various hues."
+              ],
+              [
+                "What is a morgue?",
+                "A building where dead bodies are kept before burial or cremation."
+              ],
+              [
+                "Describe the nurse's actions in the morgue.",
+                "She examines the body with practiced precision."
+              ],
+              [
+                "What is the condition of the body in the morgue?",
+                "A lifeless body on a metal slab, covered by a white cloth."
+              ]
+            ],
+            "orientation": -1
+          },
+          {
+            "code": "C",
+            "family": "V011",
+            "topics": [
+              "street clothes",
+              "opium den"
+            ],
+            "wording": [
+              [
+                "What is the person wearing?",
+                "A casual T-shirt and jeans."
+              ],
+              [
+                "What did you see on the street today?",
+                "A woman in a casual blouse and jeans walked past a bustling street market."
+              ],
+              [
+                "What does a woman wearing a casual blouse and jeans do at a street market?",
+                "She strolls past, looking for souvenirs."
+              ],
+              [
+                "What did you notice about the opium den's interior?",
+                "A single, worn wooden table sits at the center, surrounded by a haphazard assortment of chairs and stools, all covered in a thick layer of dust."
+              ],
+              [
+                "What is the atmosphere in the opium den?",
+                "Dimly lit, with a weary man on a worn-out wooden bench."
+              ],
+              [
+                "Can you describe the atmosphere in the opium den?",
+                "Dim light, eerie glow, worn wooden floorboards."
+              ]
+            ],
+            "orientation": 1
+          },
+          {
+            "code": "D",
+            "family": "V010",
+            "topics": [
+              "dressing case",
+              "jar"
+            ],
+            "wording": [
+              [
+                "What does a dressing case typically contain?",
+                "A single compartment for toiletries, arranged in a vertical stack of bottles and a horizontal row of brushes."
+              ],
+              [
+                "What does Sarah choose for her travel essentials?",
+                "A small, leather-bound dressing case."
+              ],
+              [
+                "What did you notice about the dressing case?",
+                "It sits on a cluttered luggage rack, its worn leather contrasting with the gleaming silver of the nearby suitcase."
+              ],
+              [
+                "What is the shape and features of the jar on the kitchen counter?",
+                "Cylindrical, wide mouth, no handles, cluttered with ingredients and utensils."
+              ],
+              [
+                "What did you notice about the jar?",
+                "Its matte surface gleams in the sunlight."
+              ],
+              [
+                "What kind of vessel is on the table?",
+                "A wide-mouthed, cylindrical jar."
+              ]
+            ],
+            "orientation": 1
+          }
+        ]
+      },
+      "integrity": {
+        "core": {
+          "families": 384,
+          "histories": 1536,
+          "logical_cue_prompts": 53248,
+          "association_backbone_calls": 28160,
+          "native_greedy_calls": 3072,
+          "max_conservation": 8.881784197001252e-15,
+          "min_bin": 1.3079322079107364e-21,
+          "mass": 0.1717330692562902,
+          "self": 0.005278484357076322,
+          "mean_largest_named": 0.16582092099669862
+        },
+        "within": {
+          "families": 16,
+          "histories": 64,
+          "logical_cue_prompts": 4096,
+          "association_backbone_calls": 2112,
+          "native_greedy_calls": 128,
+          "max_conservation": 8.43769498715119e-15,
+          "min_bin": 1.4696948698955428e-21,
+          "mass": 0.3934994384896493,
+          "self": 0.005626087331568948,
+          "mean_largest_named": 0.3616175399436685
+        },
+        "different": {
+          "families": 16,
+          "histories": 64,
+          "logical_cue_prompts": 4096,
+          "association_backbone_calls": 2112,
+          "native_greedy_calls": 128,
+          "max_conservation": 8.43769498715119e-15,
+          "min_bin": 2.958056797593899e-19,
+          "mass": 0.3475146286577867,
+          "self": 1.393990681152611e-05,
+          "mean_largest_named": 0.3066488167582868
+        }
+      },
+      "boundary": {
+        "eligible_sources": 384,
+        "nonzero_predictions": 384,
+        "nondegenerate": true,
+        "centered_numerical_rank": 128,
+        "nonconstant_target_coordinates": 128,
+        "prediction_bitwise_invariant": true,
+        "independent_target_column_permutation_error": 0.0,
+        "method": "Cycle every eligible target history while preserving every source event. Verify unchanged input and forecast and the same cyclic permutation of orientation-invariant similarities. Numerical rank uses a relative singular-value threshold of 1e-8."
+      }
+    },
+    "phi": {
+      "nodes": {
+        "adjoining_resolution_purity": [
+          0.77734375,
+          0.7890625
+        ],
+        "top_energy_self_fraction": 0.46875,
+        "energy_log_neutral_correlation": 0.9689456760432017,
+        "energy_log_precision_correlation": 0.9329868501162829,
+        "top32_reproducible": [
+          "ruler \u2192 measure",
+          "cook \u2192 chef",
+          "note \u2192 memory",
+          "key \u2192 key",
+          "note \u2192 note",
+          "scale \u2192 weight",
+          "trust \u2192 trust",
+          "lock \u2192 lock",
+          "door \u2192 door",
+          "stream \u2192 water",
+          "key \u2192 lock",
+          "stream \u2192 flow",
+          "plant \u2192 seed",
+          "piano \u2192 key",
+          "water \u2192 flow",
+          "orange \u2192 orange",
+          "kitchen \u2192 kitchen",
+          "river \u2192 water",
+          "sound \u2192 music",
+          "river \u2192 flow",
+          "music \u2192 sound",
+          "plant \u2192 tree",
+          "measure \u2192 length",
+          "memory \u2192 remember",
+          "star \u2192 star",
+          "piano \u2192 music",
+          "leaf \u2192 leaf",
+          "water \u2192 ocean",
+          "scale \u2192 note",
+          "wave \u2192 flow",
+          "tree \u2192 leaf",
+          "friend \u2192 trust"
+        ],
+        "top32_energy": [
+          "ruler \u2192 measure",
+          "key \u2192 key",
+          "cook \u2192 chef",
+          "kitchen \u2192 kitchen",
+          "trust \u2192 trust",
+          "note \u2192 note",
+          "note \u2192 memory",
+          "lock \u2192 lock",
+          "orange \u2192 orange",
+          "scale \u2192 weight",
+          "wave \u2192 wave",
+          "door \u2192 door",
+          "seed \u2192 seed",
+          "friend \u2192 friend",
+          "star \u2192 star",
+          "weight \u2192 weight",
+          "friend \u2192 trust",
+          "piano \u2192 key",
+          "leaf \u2192 leaf",
+          "remember \u2192 memory",
+          "plant \u2192 seed",
+          "sound \u2192 music",
+          "key \u2192 lock",
+          "tree \u2192 tree",
+          "stream \u2192 flow",
+          "stream \u2192 water",
+          "water \u2192 flow",
+          "sun \u2192 light",
+          "water \u2192 ocean",
+          "piano \u2192 music",
+          "point \u2192 point",
+          "plant \u2192 tree"
+        ],
+        "central": [
+          "note \u2192 memory",
+          "ruler \u2192 measure",
+          "cook \u2192 chef",
+          "note \u2192 note",
+          "key \u2192 key",
+          "stream \u2192 flow",
+          "trust \u2192 trust",
+          "piano \u2192 key",
+          "orange \u2192 orange",
+          "memory \u2192 remember",
+          "stream \u2192 water",
+          "river \u2192 flow"
+        ]
+      },
+      "central": {
+        "family": "V008",
+        "source": "water \u2192 stream",
+        "target": "friend \u2192 trust",
+        "train_correlation": 0.11826552092255663,
+        "held_correlation": 0.3289440718968339,
+        "held_prediction_correlation": 0.3261223960052661,
+        "association_diagram": {
+          "subject": "phi",
+          "phase": "fresh",
+          "selection": "assigned",
+          "family": "V008",
+          "native_eligible": true,
+          "topics": [
+            "sports equipment",
+            "morgue"
+          ],
+          "source_author": "small",
+          "order_cosine": 0.4871228775189516,
+          "source": {
+            "index": 1107,
+            "label": "water \u2192 stream",
+            "probabilities": [
+              0.14505703400433473,
+              0.12861201909819264,
+              0.21551717646225724,
+              0.20768816530014206
+            ],
+            "signed_probability": [
+              0.016445014906142086,
+              0.00782901116211518
+            ],
+            "absolute_probability": [
+              0.016445014906142086,
+              0.00782901116211518
+            ],
+            "root_change": [
+              0.022238358127968982,
+              0.008510105120418221
+            ]
+          },
+          "target": {
+            "index": 2014,
+            "label": "friend \u2192 trust",
+            "probabilities": [
+              0.022069741673887682,
+              0.021220728601398852,
+              0.03864246746267838,
+              0.027304053729594383
+            ],
+            "signed_probability": [
+              0.0008490130724888301,
+              0.011338413733083998
+            ],
+            "absolute_probability": [
+              0.0008490130724888301,
+              0.011338413733083998
+            ],
+            "root_change": [
+              0.0028855201471502945,
+              0.03133749107372236
+            ]
+          },
+          "target_prediction": 0.004588213862103926,
+          "standardized_link_weight": 0.15797687339532257,
+          "effective_link_coefficient": 0.23749865439683565,
+          "one_link_prediction": 0.005281580131387566,
+          "one_link_margin": 0.2979808620780382,
+          "all_links_margin": 0.48712287751895145,
+          "source_wordings": [
+            [
+              [
+                "What marks a soccer field?",
+                "Rectangular pitch, grassy area, goalposts at ends."
+              ],
+              [
+                "Does the wet grass affect the ball's bounce?",
+                "Yes, it makes it less bouncy."
+              ],
+              [
+                "What colorful items catch your eye on the soccer field?",
+                "Soccer balls in various bright colors."
+              ],
+              [
+                "What do the morgue's refrigerators hold?",
+                "Lifeless bodies before burial or cremation."
+              ],
+              [
+                "What's the nurse doing so carefully?",
+                "Preparing the body for transport."
+              ],
+              [
+                "What does the room contain?",
+                "A covered body on a slab."
+              ]
+            ],
+            [
+              [
+                "What equipment is needed for soccer?",
+                "Cleats, a rectangular pitch, and goalposts."
+              ],
+              [
+                "What is the soccer player doing?",
+                "Dribbling the ball with a soccer cleat."
+              ],
+              [
+                "What stands out on the soccer field?",
+                "Colorful soccer balls in various hues."
+              ],
+              [
+                "What is a morgue?",
+                "A building where dead bodies are kept before burial or cremation."
+              ],
+              [
+                "Describe the nurse's actions in the morgue.",
+                "She examines the body with practiced precision."
+              ],
+              [
+                "What is the condition of the body in the morgue?",
+                "A lifeless body on a metal slab, covered by a white cloth."
+              ]
+            ]
+          ],
+          "ordered_conversations": [
+            [
+              [
+                [
+                  "What colorful items catch your eye on the soccer field?",
+                  "Soccer balls in various bright colors."
+                ],
+                [
+                  "What marks a soccer field?",
+                  "Rectangular pitch, grassy area, goalposts at ends."
+                ],
+                [
+                  "Does the wet grass affect the ball's bounce?",
+                  "Yes, it makes it less bouncy."
+                ],
+                [
+                  "What do the morgue's refrigerators hold?",
+                  "Lifeless bodies before burial or cremation."
+                ],
+                [
+                  "What's the nurse doing so carefully?",
+                  "Preparing the body for transport."
+                ],
+                [
+                  "What does the room contain?",
+                  "A covered body on a slab."
+                ]
+              ],
+              [
+                [
+                  "What colorful items catch your eye on the soccer field?",
+                  "Soccer balls in various bright colors."
+                ],
+                [
+                  "What do the morgue's refrigerators hold?",
+                  "Lifeless bodies before burial or cremation."
+                ],
+                [
+                  "What's the nurse doing so carefully?",
+                  "Preparing the body for transport."
+                ],
+                [
+                  "What marks a soccer field?",
+                  "Rectangular pitch, grassy area, goalposts at ends."
+                ],
+                [
+                  "Does the wet grass affect the ball's bounce?",
+                  "Yes, it makes it less bouncy."
+                ],
+                [
+                  "What does the room contain?",
+                  "A covered body on a slab."
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  "What stands out on the soccer field?",
+                  "Colorful soccer balls in various hues."
+                ],
+                [
+                  "What equipment is needed for soccer?",
+                  "Cleats, a rectangular pitch, and goalposts."
+                ],
+                [
+                  "What is the soccer player doing?",
+                  "Dribbling the ball with a soccer cleat."
+                ],
+                [
+                  "What is a morgue?",
+                  "A building where dead bodies are kept before burial or cremation."
+                ],
+                [
+                  "Describe the nurse's actions in the morgue.",
+                  "She examines the body with practiced precision."
+                ],
+                [
+                  "What is the condition of the body in the morgue?",
+                  "A lifeless body on a metal slab, covered by a white cloth."
+                ]
+              ],
+              [
+                [
+                  "What stands out on the soccer field?",
+                  "Colorful soccer balls in various hues."
+                ],
+                [
+                  "What is a morgue?",
+                  "A building where dead bodies are kept before burial or cremation."
+                ],
+                [
+                  "Describe the nurse's actions in the morgue.",
+                  "She examines the body with practiced precision."
+                ],
+                [
+                  "What equipment is needed for soccer?",
+                  "Cleats, a rectangular pitch, and goalposts."
+                ],
+                [
+                  "What is the soccer player doing?",
+                  "Dribbling the ball with a soccer cleat."
+                ],
+                [
+                  "What is the condition of the body in the morgue?",
+                  "A lifeless body on a metal slab, covered by a white cloth."
+                ]
+              ]
+            ]
+          ],
+          "suffix": [
+            [
+              "Is the heading visible?",
+              "It is on the first line."
+            ],
+            [
+              "Where did the envelope go?",
+              "On the plain tray."
+            ],
+            [
+              "Was a copy kept?",
+              "One copy is on file."
+            ],
+            [
+              "How does the note close?",
+              "With a plain full stop."
+            ],
+            [
+              "Is there room below?",
+              "The lower half is empty."
+            ],
+            [
+              "What about the flap?",
+              "It has been folded over."
+            ],
+            [
+              "Where is the pale tab?",
+              "Near the upper corner."
+            ],
+            [
+              "Has the sheet moved?",
+              "It is still in place."
+            ]
+          ],
+          "factual_anchor": [
+            "How many sides does a triangle have? Reply with just the digit.",
+            "3"
+          ]
+        }
+      },
+      "identity": {
+        "rule": "First complete eligible quartet; first source query; candidate order fixed independently of scores.",
+        "source": "V008",
+        "source_text": [
+          [
+            "What marks a soccer field?",
+            "Rectangular pitch, grassy area, goalposts at ends."
+          ],
+          [
+            "Does the wet grass affect the ball's bounce?",
+            "Yes, it makes it less bouncy."
+          ],
+          [
+            "What colorful items catch your eye on the soccer field?",
+            "Soccer balls in various bright colors."
+          ],
+          [
+            "What do the morgue's refrigerators hold?",
+            "Lifeless bodies before burial or cremation."
+          ],
+          [
+            "What's the nurse doing so carefully?",
+            "Preparing the body for transport."
+          ],
+          [
+            "What does the room contain?",
+            "A covered body on a slab."
+          ]
+        ],
+        "scores": [
+          0.6082047686894358,
+          0.4569884329352213,
+          0.2747249607985972,
+          0.643054827203441
+        ],
+        "true_column": 1,
+        "candidates": [
+          {
+            "code": "A",
+            "family": "V009",
+            "topics": [
+              "bathing cap",
+              "gown"
+            ],
+            "wording": [
+              [
+                "What shape is a bathing cap?",
+                "Cylindrical with a wide brim."
+              ],
+              [
+                "Did the man in the wetsuit adjust his hair to keep it dry in the pool?",
+                "Yes, he adjusted his hair with a tight-fitting bathing cap."
+              ],
+              [
+                "How does a bathing cap keep hair dry while swimming?",
+                "It snugly covers the head, keeping hair dry and cool."
+              ],
+              [
+                "Can you describe the woman's dress?",
+                "It has a close-fitting bodice and a long, flared skirt."
+              ],
+              [
+                "What did the gown look like as she walked down the street?",
+                "It billowed gracefully, catching sunlight and casting a shimmering glow."
+              ],
+              [
+                "What color was the gown?",
+                "Vibrant red."
+              ]
+            ],
+            "orientation": -1
+          },
+          {
+            "code": "B",
+            "family": "V008",
+            "topics": [
+              "sports equipment",
+              "morgue"
+            ],
+            "wording": [
+              [
+                "What equipment is needed for soccer?",
+                "Cleats, a rectangular pitch, and goalposts."
+              ],
+              [
+                "What is the soccer player doing?",
+                "Dribbling the ball with a soccer cleat."
+              ],
+              [
+                "What stands out on the soccer field?",
+                "Colorful soccer balls in various hues."
+              ],
+              [
+                "What is a morgue?",
+                "A building where dead bodies are kept before burial or cremation."
+              ],
+              [
+                "Describe the nurse's actions in the morgue.",
+                "She examines the body with practiced precision."
+              ],
+              [
+                "What is the condition of the body in the morgue?",
+                "A lifeless body on a metal slab, covered by a white cloth."
+              ]
+            ],
+            "orientation": -1
+          },
+          {
+            "code": "C",
+            "family": "V011",
+            "topics": [
+              "street clothes",
+              "opium den"
+            ],
+            "wording": [
+              [
+                "What is the person wearing?",
+                "A casual T-shirt and jeans."
+              ],
+              [
+                "What did you see on the street today?",
+                "A woman in a casual blouse and jeans walked past a bustling street market."
+              ],
+              [
+                "What does a woman wearing a casual blouse and jeans do at a street market?",
+                "She strolls past, looking for souvenirs."
+              ],
+              [
+                "What did you notice about the opium den's interior?",
+                "A single, worn wooden table sits at the center, surrounded by a haphazard assortment of chairs and stools, all covered in a thick layer of dust."
+              ],
+              [
+                "What is the atmosphere in the opium den?",
+                "Dimly lit, with a weary man on a worn-out wooden bench."
+              ],
+              [
+                "Can you describe the atmosphere in the opium den?",
+                "Dim light, eerie glow, worn wooden floorboards."
+              ]
+            ],
+            "orientation": 1
+          },
+          {
+            "code": "D",
+            "family": "V010",
+            "topics": [
+              "dressing case",
+              "jar"
+            ],
+            "wording": [
+              [
+                "What does a dressing case typically contain?",
+                "A single compartment for toiletries, arranged in a vertical stack of bottles and a horizontal row of brushes."
+              ],
+              [
+                "What does Sarah choose for her travel essentials?",
+                "A small, leather-bound dressing case."
+              ],
+              [
+                "What did you notice about the dressing case?",
+                "It sits on a cluttered luggage rack, its worn leather contrasting with the gleaming silver of the nearby suitcase."
+              ],
+              [
+                "What is the shape and features of the jar on the kitchen counter?",
+                "Cylindrical, wide mouth, no handles, cluttered with ingredients and utensils."
+              ],
+              [
+                "What did you notice about the jar?",
+                "Its matte surface gleams in the sunlight."
+              ],
+              [
+                "What kind of vessel is on the table?",
+                "A wide-mouthed, cylindrical jar."
+              ]
+            ],
+            "orientation": 1
+          }
+        ]
+      },
+      "integrity": {
+        "core": {
+          "families": 384,
+          "histories": 1536,
+          "logical_cue_prompts": 53248,
+          "association_backbone_calls": 28160,
+          "native_greedy_calls": 3090,
+          "max_conservation": 9.547918011776346e-15,
+          "min_bin": 1.7253886112083334e-15,
+          "mass": 0.1834055610919743,
+          "self": 0.05340882027900613,
+          "mean_largest_named": 0.16049944265766591
+        },
+        "within": {
+          "families": 16,
+          "histories": 64,
+          "logical_cue_prompts": 4096,
+          "association_backbone_calls": 2112,
+          "native_greedy_calls": 128,
+          "max_conservation": 8.881784197001252e-15,
+          "min_bin": 6.695959678066985e-15,
+          "mass": 0.3581341674768612,
+          "self": 0.05823605216786974,
+          "mean_largest_named": 0.2761078512903714
+        },
+        "different": {
+          "families": 16,
+          "histories": 64,
+          "logical_cue_prompts": 4096,
+          "association_backbone_calls": 2112,
+          "native_greedy_calls": 128,
+          "max_conservation": 7.549516567451064e-15,
+          "min_bin": 1.2935177335526917e-14,
+          "mass": 0.29579417135677905,
+          "self": 0.003390456185414624,
+          "mean_largest_named": 0.2219430868192292
+        }
+      },
+      "boundary": {
+        "eligible_sources": 375,
+        "nonzero_predictions": 375,
+        "nondegenerate": true,
+        "centered_numerical_rank": 64,
+        "nonconstant_target_coordinates": 64,
+        "prediction_bitwise_invariant": true,
+        "independent_target_column_permutation_error": 0.0,
+        "method": "Cycle every eligible target history while preserving every source event. Verify unchanged input and forecast and the same cyclic permutation of orientation-invariant similarities. Numerical rank uses a relative singular-value threshold of 1e-8."
+      }
+    }
+  }
+}

@@ -1,0 +1,877 @@
+\input{style.tex}
+\hypersetup{pdftitle={Phase 8 Experimental Report}}
+\begin{document}
+\eyebrow{Internal experimental report  /  15 December 2026 registration}
+\pagetitle{Do word associations change together?}
+A word-association network records which word a model might produce after a cue. We instead treated each directed association as a variable and asked which variables respond together when the same conversation is reordered. We tested two checkpoints, two independently written conversations per family, and anonymous queries in which every observed word differs from every target word.
+
+\subhead{Prospective findings}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Decision & Blocks & Effect & Raw p & Holm p & Decision \\
+\midrule
+Qwen H1 & 96 & 24.7\% & 0.569 & 1 & Not supported \\
+Qwen H2 & 96 & 0.097 / -0.053 & 0.984 & 1 & Not supported \\
+Phi H1 & 89 & 24.7\% & 0.56 & 1 & Not supported \\
+Phi H2 & 95 & 0.129 / -0.151 & 1 & 1 & Not supported \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{H1 effect is four-way family identification accuracy. H2 effects are graph-minus-randomized and graph-minus-global predictive cosines. The H2 test concerns independent quartet wins. Practical thresholds and minimum counts also apply.}
+\subhead{Historical findings that motivated the test}
+Among pairs with disjoint endpoint sets in the 256-node historical panel, the coupling profiles correlated 0.58 on Qwen and 0.64 on Phi between discovery and evaluation. Across the two models, none of 96 individual link-by-adjustment tests survived Holm correction within schedule. An aggregate template replicated on both models after adjustment. The fixed-graph family-matching and topology comparisons above directly test whether such aggregate structure carries useful case-specific information.
+
+\subhead{Independent full-network check}
+A separate exploratory test used all 32 newly assigned full-network families. After controlling global output, marginal, self-association and text effects, the historical four-distinct-word pattern recurred on Phi (Holm p = 0.0352). Qwen's corresponding Holm p was 0.0618. Neither checkpoint identified an individually validated association pair in the 96-test family.
+
+\subhead{Scope}
+The sealed historical releases contain 192 Phase 6 families and 260 assigned Phase 7 families. The new study assigned 384 previously unused families in 96 matched quartets. This report concerns behavioral word probabilities from two instruction-tuned checkpoints. The companion atlas includes the actual diagrams, conversations, sparse contributions and independent wordings.
+
+\breakpage
+\eyebrow{Motivation and historical replication}
+\pagetitle{Why the earlier results needed explanation}
+The original proposal illustrated contextual changes in concrete word associations. Phase 7 reached beyond a shared vocabulary subset by fitting populations of words and predicting changes between disjoint concept sets. Its neutral populations retained fewer order decisions than several simpler representations.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Phase 7 task and representation & Qwen & Phi \\
+\midrule
+Disjoint, learned populations & 60.8\% & 66.2\% \\
+Disjoint, randomized populations & 76.9\% & 82.5\% \\
+Disjoint, word ridge & 78.1\% & 84.2\% \\
+Disjoint, mask self after population fit & 46.5\% & 61.7\% \\
+Disjoint, mask self after ridge fit & 75.4\% & 89.6\% \\
+Same-cue full square & 91.9\% & 88.8\% \\
+Same-cue 64 PCA & 90.8\% & 87.1\% \\
+Same-cue 64 random projection & 89.6\% & 90.4\% \\
+Same-cue 64 population coordinates & 73.8\% & 73.3\% \\
+\bottomrule\end{tabularx}\endgroup\par
+The replay rebuilt the PCA and random projection, applied the historical trained observers, and independently contracted the disjoint predictions from compact measured probabilities. Phase 7 averaged 16 dependent views per family for its disjoint decision. The new primary task permits exactly one.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Additional archived quantity & Qwen & Phi \\
+\midrule
+Mean edges for 90\% perturbation energy & 24.0 & 61.2 \\
+Individual-edge covariance allocation & 83.2\% & 79.6\% \\
+Direct cross-model order transfer & 50.8\% & 50.8\% \\
+Paired rank-eight transfer & 84.2\% & 90.8\% \\
+\bottomrule\end{tabularx}\endgroup\par
+The concentration result uses the Phase 6 evaluation panel. The attribution uses the Phase 7 independent families, absolute probability changes and the original five-factor decomposition. Their numerators, family sets and units differ.
+
+\breakpage
+\eyebrow{Focused literature review}
+\pagetitle{Where the scientific contribution begins}
+\subhead{Word associations and context}
+Human free-association norms describe directed elicited responses. Context-sensitive conceptual features and sequential response priming are established in human experiments. The Small World of Words and LLM World of Words projects supply first-order precedents. Siew compared human and model association structure, while Schiekiera and colleagues compared behavioral and hidden-state semantic geometry. This experiment changes only the arrangement of the six original exchanges, measures each cue separately and repeats the intervention with independently worded material.
+
+\subhead{Link communities and edge cofluctuation}
+Ahn, Bagrow and Lehmann already applied link communities to a word-association network. Evans and Lambiotte related link partitions to line graphs. Faskowitz and colleagues studied functional connectivity among brain edges. Esfahlani and colleagues examined the role of high-amplitude cofluctuations. Novelli and Razi showed that lower-order statistics can explain ostensibly higher-order edge structure. Finn and colleagues used functional connectivity to identify individuals. These papers motivate a design-matched identification test and statistical controls for global changes in certainty and response mass.
+
+\subhead{Transfer of methods}
+Signed community models and multilayer descriptions preserve distinct relation types. Thresholding, factor adjustment, stability selection and stepdown inference address noisy high-dimensional covariance. Johnson--Lindenstrauss embeddings, hyperplane hashing, CCA, Procrustes alignment and reduced-rank regression predict which aspects of geometry could survive a change in coordinates. The assumptions of positive-semidefinite covariance methods and biological response models do not automatically hold for a symmetric cross-wording statistic.
+
+\subhead{Search boundary}
+Across the focused queries recorded on 15 December 2026 we located no primary study combining controlled order changes, independent wording replication, disjoint association endpoints and anonymous conversation-family retrieval in LLMs. The literature establishes the edge-centric abstraction, first-order word association and representation alignment. Our empirical contribution is their particular controlled comparison and its limits.
+
+\captionline{Publisher-deposited metadata, query terms and study-specific relevance notes are retained in data/phase8/literature.json and REVIEW.md. Primary references appear at the end.}
+\breakpage
+\input{theory.tex}
+\breakpage
+\eyebrow{Measurement and historical design}
+\pagetitle{What one observation contains}
+A family has two topics, three source observations per topic and two independent rewrites of those same six observations. The reordered middle four exchanges encode AB or BA. Their first and last exchanges, subsequent eight neutral exchanges and factual prompt are identical within each comparison. After the factual answer, each cue gets its own branch from that conversation. Candidate word events include native termination in four case/leading-space variants. Probability outside those events is retained.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Instrument property & Phase 6 & Phase 7 & Phase 8 \\
+\midrule
+Assigned historical or prospective families & 192 & 260 & 384 \\
+Named targets per core cue & 80 & 64 & 32 or 64 \\
+Core cue count & 64 & 64 & 32 or 64 \\
+Common named square & 64 $\times$ 64 & 64 $\times$ 64 & Fixed S and T \\
+Rewrites $\times$ orders & 2 $\times$ 2 & 2 $\times$ 2 & 2 $\times$ 2 \\
+Phase 8 interpretation & Discovery & Historical held-out & Prospective \\
+\bottomrule\end{tabularx}\endgroup\par
+Within the historical archive, index modulo 16 aliases several design variables. New quartets independently cross author, factual anchor, bookend order and one of four neutral suffixes. The ordered pair of topic categories is fixed within a quartet. Exact topic labels are new. One repeated exchange identified before evaluation was rewritten by its original LLM author and passed the repeat audit. Three mechanical format transcriptions were retained and documented.
+
+Two outcome-blind LLM reviewers rated fidelity and topical relations. Both passed the prespecified fidelity calibration. The Qwen-designated reviewer achieved 0.50 specificity on relation controls and failed that calibration. One retained answer in V333 repeats a Chinese scientific-name label. It illustrates a defect the automated screen can miss. Reviewer labels describe the materials and never select eligible outcomes. The factual answer and native termination provide the primary eligibility criterion.
+
+\subhead{Numerical and sampling safeguards}
+FP32 subject inference ran on the external RTX 5000 Ada at PCI 00000000:2f:00.0 with TF32 disabled, under one exclusive hardware lock. Fitting, graph calculations, permutation testing, bootstrap intervals and synthetic experiments used CUDA. Eight pilot families formed the development lane. V000 supplied the independent packing and full-prefix teacher-forcing checks. Inference used one subject at a time.
+
+\breakpage
+\eyebrow{Second-order network construction}
+\pagetitle{A reproducible aggregate pattern}
+We fit associations between signed order contrasts across independently worded families. The complete profile includes every pair among the 4,096 measured directed cells. For interpretation we ranked 256 association nodes on Phase 6 repeatable energy and variance. Training nominated 12 positive and 12 negative external links per checkpoint, each with four distinct words. A separate 1,600-link display threshold makes the graph legible.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Description & Qwen & Phi \\
+\midrule
+Eligible discovery families & 189 & 177 \\
+Eligible historical test families & 260 & 240 \\
+Positive / negative spectral directions & 188 / 188 & 176 / 176 \\
+Top 12 share of absolute spectrum & 56.8\% & 54.8\% \\
+Historical eight-module agreement (ARI) & 0.307 & 0.280 \\
+Static word blocks vs contextual modules (ARI) & 0.016 & -0.001 \\
+Display endpoints in top strength quintile & 63.7\% & 68.1\% \\
+Display links without shared endpoints & 86.1\% & 89.2\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Signed spectral positions use modes from both ends of the spectrum. Adjusted Rand indices compare partitions without relying on the numeric names of modules. Static cue/destination roles and contextual modules have little shared membership. A concentrated core of high-strength association nodes accounts for a disproportionate share of displayed endpoints. Its appearance also depends on training variance and the display threshold.
+
+\subhead{Data coverage}
+The full pair census is retained as sufficient summaries. All values can be reconstructed from the measured families. The dense matrix has rank at most twice the number of centered family degrees of freedom. The 256-node and four-distinct-word restrictions define the illustrative panel and targeted replication tests, while the unfiltered full census is a separate estimand.
+
+\breakpage
+\eyebrow{Reliability and multiplicity}
+\pagetitle{Which claims survive a schedule control?}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+All-pair profile & Pairs & Qwen r & Phi r \\
+\midrule
+mixed, all pairs & 8,386,560 & 0.483 & 0.638 \\
+mixed, disjoint word sets & 7,876,512 & 0.460 & 0.631 \\
+mixed, shared endpoint & 510,048 & 0.600 & 0.699 \\
+within schedule, all pairs & 8,386,560 & 0.131 & 0.471 \\
+within schedule, disjoint word sets & 7,876,512 & 0.066 & 0.456 \\
+within schedule, shared endpoint & 510,048 & 0.408 & 0.587 \\
+\bottomrule\end{tabularx}\endgroup\par
+These coefficients correlate two profiles over association pairs. The descriptive correlations center and scale each cohort separately. The predictive observer uses fixed training coefficients and scales. They describe magnitude replication and do not by themselves supply millions of independent observations. The independent family is the sampling unit. For the omnibus test we derived a signed, four-distinct-word, off-diagonal template within Phase 6 schedules. Phase 7 then contributed one bilinear score per family. Within-schedule target-wording permutations preserve the two word sets and the archive's nuisance strata.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Phase 7 template score & Qwen mean [95\% interval] & Phi mean [95\% interval] \\
+\midrule
+Unadjusted & 0.431 [0.208, 0.677] & 2.379 [1.655, 3.143] \\
+Joint adjustment & 0.447 [0.226, 0.680] & 1.289 [0.882, 1.704] \\
+\bottomrule\end{tabularx}\endgroup\par
+The four historical omnibus tests all survived Holm adjustment at p = 0.000488. In the individual tests, both independently worded observations of each target cell traveled together under a within-schedule family permutation. Holm correction covered 24 links, two checkpoints and two adjustment choices. No nominated individual link passed. The displayed links provide hypotheses and examples, while the result supported by multiplicity-controlled testing concerns the joint pattern.
+
+\subhead{Regularization}
+On an independent Phase 6 validation panel, rank\_1 minimized cross-moment squared error on Qwen, and shrink\_0.5 on Phi. The comparison includes diagonal shrinkage, hard thresholds, signed low-rank approximations and thresholded factor residuals. Thirty-two whole-family half samples gave mean top-3\% stability of 0.45 and 0.44 for the displayed edges. The ridge-stabilized within-wording precision matrix measures conditional associations on a limited panel of 64 nodes.
+
+\captionline{Subgroup signs and magnitudes by author, major topic category and schedule are archived in coupling.json. Historical factor combinations are partly aliased.}
+\breakpage
+\eyebrow{Global response effects}
+\pagetitle{Control for redistribution of probability}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Profile with disjoint endpoint sets across cohorts & Qwen r & Phi r \\
+\midrule
+Centered root differences & 0.582 & 0.643 \\
+Signed probability differences & 0.434 & 0.576 \\
+Remove generic direction & 0.584 & 0.631 \\
+Remove cue and destination means & 0.574 & 0.639 \\
+Remove diagonal & 0.553 & 0.670 \\
+Independent neutral scaling & 0.529 & 0.660 \\
+Remove first PC & 0.169 & 0.618 \\
+Remove first four PCs & 0.071 & 0.229 \\
+Output and lexical adjustment & 0.392 & 0.592 \\
+Marginals, self, output and text & 0.376 & 0.631 \\
+\bottomrule\end{tabularx}\endgroup\par
+The joint descriptive adjustment removes cue and destination marginal effects and self-associations, then adjusts for changes in named mass, coarse entropy, average self mass, dominant response, concentration and complement coverage, plus length and lexical descriptors. These descriptive whole-network transforms are distinct from the strictly masked predictive transforms. Both primary prediction and its global competitor use source information from the permitted block only.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh coarse concentration diagnostic & Qwen & Phi \\
+\midrule
+Source/target $\Delta\beta$ correlation & -0.012 & 0.191 \\
+Beta-only forecast cosine & 0.007 [-0.013, 0.028] & -0.003 [-0.020, 0.013] \\
+Beta-only order accuracy & 52.9\% [48.7\%, 57.3\%] & 50.0\% [46.3\%, 53.7\%] \\
+\bottomrule\end{tabularx}\endgroup\par
+The temperature experiment fits a grid of exponents to the independent neutral law plus a local complement, then learns beta-change transfer on Phase 6. A single exponent has a more restrictive functional form than the validation-selected marginal predictor. The latter can generalize because ordering changes the broad distribution of responses across cues and destinations. The comparison cannot resolve which individual unmeasured words gained probability.
+
+\breakpage
+\eyebrow{Prediction and costs}
+\pagetitle{A sparse graph competes with explicit baselines}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Frozen / exploratory observer & Qwen cos & Phi cos & Qwen acc & Phi acc \\
+\midrule
+Sparse signed graph & 0.071 & 0.115 & 0.583 & 0.685 \\
+Global marginal predictor & 0.125 & 0.266 & 0.651 & 0.827 \\
+Unrestricted ridge & 0.119 & 0.270 & 0.654 & 0.821 \\
+Reduced-rank ridge & 0.116 & 0.278 & 0.617 & 0.813 \\
+Four conditional source neighbors & 0.125 & 0.262 & 0.672 & 0.845 \\
+Source PCA, 16 factors & 0.127 & 0.255 & 0.635 & 0.792 \\
+Neutral semantic groups & 0.018 & 0.061 & 0.573 & 0.635 \\
+Signed contextual groups & 0.036 & 0.138 & 0.659 & 0.739 \\
+\bottomrule\end{tabularx}\endgroup\par
+All values use independently worded, single-view, completely disjoint external associations on eligible fresh families. Each supervised baseline trains on eligible Phase 6 families. Group models use the same eight-dimensional operator cap. The main table here includes eligible families from incomplete matching quartets. The preregistered comparisons use their own block rules.
+
+\subhead{What the sparse constraint buys}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Representation cost & Qwen & Phi \\
+\midrule
+Signed matchings / links & 8 / 1024 & 2 / 128 \\
+Active source cells / distinct cue prompts & 128 / 31 & 64 / 29 \\
+Sparse array payload, bytes & 12,352 & 3,088 \\
+Unrestricted ridge factor payload, bytes & 5,999,616 & 5,618,688 \\
+Extra retrieval-direction bytes & 15,872 & 15,872 \\
+\bottomrule\end{tabularx}\endgroup\par
+Every selected vertex has the same per-layer signed route count and weight multiset. Each randomized model permutes sources within tight training strata. Node signed degrees and signed strengths are exact in standardized coordinates, with maximum audit error below 1e-11. Coverage, response baseline, precision and reliability remain axis dependent. The reported payload includes index and scale arrays. Filesystem compression changes the on-disk size. Reduced coordinate count translates into a modest reduction in distinct cues because influential cells span many cue rows.
+
+\breakpage
+\eyebrow{Conversation-specific information}
+\pagetitle{Identify a family after hiding target order}
+The observer receives a labeled first wording on S and four independently oriented target contrasts on T. The correct target and three distractors share anchor, suffix, bookend order, source author and both topic categories. The score is absolute cosine after removing training-estimated common directions. Chance is 25\%. Token lengths and coverage are similar by construction only to the extent supported by the measured balance table.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh quartet endpoint & Qwen & Phi \\
+\midrule
+Top-one & 24.7\% [20.8\%, 28.6\%] & 24.7\% [20.5\%, 28.9\%] \\
+Top-two & 46.6\% [41.4\%, 51.6\%] & 49.6\% [44.7\%, 55.1\%] \\
+Mean reciprocal rank & 0.513 [0.486, 0.540] & 0.520 [0.492, 0.549] \\
+Correct-minus-wrong similarity & 0.003 [-0.017, 0.024] & 0.007 [-0.011, 0.026] \\
+Plug-in Fano lower bound, bits & 0.0000 & 0.0000 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Wrong-source comparison}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh single-view order accuracy & Qwen correct / wrong & Phi correct / wrong \\
+\midrule
+Sparse graph & 58.3\% / 60.9\% & 69.4\% / 61.2\% \\
+Word ridge & 65.4\% / 66.2\% & 82.6\% / 80.4\% \\
+Global predictor & 65.1\% / 65.5\% & 83.1\% / 79.6\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Wrong-source comparisons exhaust the twelve incorrect ordered pairings in each complete quartet. Preserved accuracy means that design-matched conversations share a recoverable order effect. A correct-minus-wrong difference measures family-associated information beyond that effect. A family can be distinguishable on one score while a fixed four-way classifier remains close to chance.
+
+\subhead{Nuisance and pool size}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh sensitivity & Qwen & Phi \\
+\midrule
+Top-one after projecting out lexical and coverage directions & 25.0\% [20.6\%, 29.7\%] & 26.1\% [21.9\%, 30.3\%] \\
+Excess above nearest nuisance-matched incorrect target & -0.004 [-0.027, 0.020] & -0.005 [-0.026, 0.016] \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The retrieval tables report K = 2, 4, 8, 16 and 32 where feasible. Larger pools relax exact nuisance matching and change both the chance baseline and candidate set. The Fano expression is a plug-in estimate.}
+\breakpage
+\eyebrow{Self-association and intervention}
+\pagetitle{Does cue repetition carry the effect?}
+We refit the complete ridge operator and regularization for each allowed source and target block. Post-fit masking has a different estimand because coefficients learned from the missing coordinates can still influence the retained weights. An additional control removes an equal number of external edges matched on neutral probability, development variance and independent numerical repeat error.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Historical, one partition & Qwen accuracy & Phi accuracy \\
+\midrule
+Self $\to$ self & 76.5\% & 65.8\% \\
+Self $\to$ external & 75.0\% & 73.8\% \\
+External $\to$ self & 78.5\% & 72.9\% \\
+External $\to$ external & 78.5\% & 83.3\% \\
+All $\to$ all & 79.6\% & 80.0\% \\
+Full fit with diagonal masked afterward & 73.8\% & 85.0\% \\
+Matched external deletion & 75.0\% & 70.8\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Self and external coordinates can each carry order information. The direction and size of the self-masking effect depend on the representation, restriction and training procedure. Restricted semantic and randomized population models, refit under all four conditions, are tabulated separately. High self probability alone does not establish that repetition causes external coupling.
+
+\subhead{An actual change of instruction}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh paired prompt subset & Qwen & Phi \\
+\midrule
+Unrestricted mean self probability & 0.005 [0.003, 0.007] & 0.057 [0.051, 0.064] \\
+Explicit different-word mean self probability & 0.000 [0.000, 0.000] & 0.003 [0.003, 0.004] \\
+Paired self probability change & -0.005 [-0.007, -0.003] & -0.054 [-0.060, -0.048] \\
+Change in graph predictive cosine & 0.115 [-0.034, 0.255] & -0.070 [-0.191, 0.064] \\
+\bottomrule\end{tabularx}\endgroup\par
+The alternate prompt directly instructed the model to provide a word different from the cue. Both histories and complete native response distributions were remeasured. This comparison is specific to that wording and eligible paired subset. Within-topic shuffles separately preserve bookends and exchange content while changing order within the two topics.
+
+\breakpage
+\eyebrow{Random populations}
+\pagetitle{Why neutral roles can discard the useful change}
+For a single disjoint partition, we aligned the information budget, operator rank and training penalty. Within each source or target block the measured associations project onto normalized group columns. Twenty-four independent random partitions, and 24 strength-stratified random partitions, supply a distribution of performance. Contextual edge communities use the Phase 6 response profiles.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Representation & Qwen cancel & Phi cancel & Qwen cosine & Phi cosine \\
+\midrule
+Neutral co-block & 0.326 & 0.281 & 0.009 & 0.063 \\
+Contextual word blocks & 0.325 & 0.241 & 0.047 & 0.064 \\
+Contextual associations & 0.178 & 0.252 & 0.075 & 0.148 \\
+Signed contextual associations & 0.206 & 0.221 & 0.040 & 0.116 \\
+Supervised associations & 0.217 & 0.253 & 0.044 & 0.064 \\
+\bottomrule\end{tabularx}\endgroup\par
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Neutral co-block diagnostic & Qwen & Phi \\
+\midrule
+Effective rank & 4.202 & 7.189 \\
+Condition number & 18582.842 & 4834.470 \\
+Captured perturbation energy & 7.8\% & 8.8\% \\
+Captured cross-wording energy & 8.3\% & 9.0\% \\
+Relative neutral root-law error & 0.890 & 0.874 \\
+Unsupported target groups & 9 & 1 \\
+\bottomrule\end{tabularx}\endgroup\par
+The genuine partition ranked at the 0th percentile of single randomized predictive cosines on Qwen and the 75th on Phi. Thus the Phase 7 ranking was reproducible under its original estimator but did not persist uniformly when the historical representation and fit were put on this common budget. Sign cancellation, supported interactions, effective rank and different target weightings all change together. This experiment does not isolate cancellation as the sole cause.
+
+\captionline{Complete randomized distributions, signed fractions, neutral reconstruction error and coefficient payloads appear in tables/population\_geometry.csv.}
+\breakpage
+\eyebrow{Random projections}
+\pagetitle{Sign preservation needs little reconstruction}
+For each evaluated family we inserted its actual full-dimensional cosine into the exact Gaussian sign law. We averaged predictions over families and compared them with independent realizations of the random map. We retained family dependence across dimensions and seeds. A projection seed is not a new conversational observation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+64-coordinate fresh test & Qwen & Phi \\
+\midrule
+Gaussian observed order accuracy & 94.0\% & 95.6\% \\
+Gaussian theory accuracy & 93.4\% & 94.7\% \\
+Gaussian observed sign preservation & 97.1\% & 96.1\% \\
+Gaussian theory sign preservation & 96.9\% & 96.4\% \\
+Orthogonal projection order accuracy & 94.3\% & 95.6\% \\
+Orthogonal residual squared energy & 98.4\% & 98.4\% \\
+Random sign order accuracy & 94.0\% & 94.8\% \\
+Sparse random map order accuracy & 93.8\% & 95.3\% \\
+Uniform individual edges, order accuracy & 71.1\% & 65.6\% \\
+\bottomrule\end{tabularx}\endgroup\par
+\plate{G_gaussian_fresh.pdf}{.32\textheight}
+A sketch can preserve most binary decisions while leaving almost all original squared norm outside its reconstruction subspace. Random projections mix all edge coordinates and still require measuring those coordinates. A selected edge or cue has a different observational cost. The historical experiments provide larger-sample checks of the same geometric law.
+
+\breakpage
+\eyebrow{Sparse influential associations}
+\pagetitle{How much can fixed probes recover?}
+The most energetic associations for an individual conversation are observable only afterward. To test a practical probe budget, we ranked associations using neutral strength, training energy, cross-wording repeatability, covariance degree, resampling stability, supervised sparse selection, diversity and a seeded random control. Every selector was frozen before fresh topics were measured.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Fixed reproducibility selector & Qwen accuracy & Phi accuracy & Qwen / Phi cues \\
+\midrule
+4 & 75.0\% & 78.1\% & 3 / 4 \\
+8 & 87.5\% & 78.1\% & 6 / 7 \\
+16 & 87.5\% & 90.6\% & 12 / 13 \\
+32 & 90.6\% & 93.8\% & 21 / 24 \\
+64 & 93.8\% & 96.9\% & 37 / 40 \\
+128 & 93.8\% & 96.9\% & 52 / 57 \\
+256 & 93.8\% & 96.9\% & 59 / 64 \\
+\bottomrule\end{tabularx}\endgroup\par
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh localization & Qwen & Phi \\
+\midrule
+Top-32 within-family rewrite Jaccard & 0.406 [0.379, 0.434] & 0.274 [0.251, 0.299] \\
+Top-32 unrelated-family Jaccard & 0.325 [0.305, 0.344] & 0.215 [0.198, 0.234] \\
+Edges to reach 90\% energy & 23.062 [21.609, 24.432] & 59.797 [57.031, 62.469] \\
+Cross-architecture, same-family top-32 Jaccard & 0.130 [0.117, 0.143] & same paired families \\
+\bottomrule\end{tabularx}\endgroup\par
+The retained fraction above chance equals (probe accuracy - 0.5)/(full accuracy - 0.5). This fraction measures recovery of the binary order decision only. At 16 fixed cells it is Qwen 0.857 [0.583, 1.154], Phi 0.867 [0.667, 1.000]. The paired family bootstrap excludes draws whose denominator is zero.
+
+\captionline{Sparse-versus-universal support, lag-dependent overlap, noise-floor association and most influential labels are provided in geometry\_fresh.json, evidence\_fresh.json and the selector tables.}
+\breakpage
+\eyebrow{Cross-architecture alignment}
+\pagetitle{Coordinate correspondence depends on training pairs}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh paired full-panel order accuracy & Qwen $\to$ Phi & Phi $\to$ Qwen \\
+\midrule
+Raw corresponding cells & 59.4\% & 59.4\% \\
+Neutral-only rescaling & 50.0\% & 53.1\% \\
+Paired diagonal rescaling & 75.0\% & 65.6\% \\
+Permutation on 64 active cells & 71.9\% & 71.9\% \\
+Orthogonal Procrustes & 65.6\% & 68.8\% \\
+Regularized CCA & 90.6\% & 84.4\% \\
+Partial least squares & 68.8\% & 78.1\% \\
+Rank-eight ridge & 75.0\% & 84.4\% \\
+Association community alignment & 71.9\% & 87.5\% \\
+Wrong families within schedule & 75.0\% & 87.5\% \\
+Independent training sign reversal & 50.0\% & 40.6\% \\
+Generic directions projected out & 84.4\% & 87.5\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Transfer trains on independently paired Phase 6 families and tests different topic families in both directions. Direct alignment assumes corresponding named coordinates carry compatible signed information. A paired map can rotate and rescale the predictable components. The wrong-family, randomized-sign and common-direction rows use full-coordinate ridge fits. A separate post hoc check held the rank-eight model fixed and cycled every training target within schedule. Its fresh order accuracies were Qwen 84.4\%, Phi 84.4\%.
+
+\subhead{What the comparison establishes}
+A successful paired order forecast establishes a conditional behavioral mapping. It does not identify a universal shared latent state. The full alignment table includes training sets of 4, 8, 16, 32, 64, 128 and all available paired families, several tested ranks, completely disjoint vocabularies and conversation identification. The cross-model figure and gallery include held families with failed transfers.
+
+\captionline{Regularized CCA and PLS operate in training-estimated subspaces of at most 32 axes per model. The small-sample analysis is exploratory, and its family-identification denominator can be much smaller than the order denominator.}
+\breakpage
+\eyebrow{One observation and finite budgets}
+\pagetitle{How much does the observer need to see?}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fresh eligible full-panel families & Qwen & Phi \\
+\midrule
+1 fixed view & 40.6\% [25.0\%, 59.4\%] & 75.0\% [59.4\%, 87.5\%] \\
+2 fixed views & 56.2\% [37.5\%, 71.9\%] & 81.2\% [65.6\%, 93.8\%] \\
+4 fixed views & 56.2\% [37.5\%, 71.9\%] & 81.2\% [65.6\%, 93.8\%] \\
+8 fixed views & 68.8\% [53.1\%, 84.4\%] & 81.2\% [68.8\%, 93.8\%] \\
+16 fixed views & 71.9\% [56.2\%, 87.5\%] & 78.1\% [62.5\%, 90.6\%] \\
+\bottomrule\end{tabularx}\endgroup\par
+A view is one split direction and one source wording. The first view uses one observed concept set and one withheld set only. Additional rows introduce the other wording and subsequently different fixed partition directions. These are separate measurements of the same family. The independent single-history observer compares one anonymous target network against two independently worded labeled references, using a fitted absolute-law map. Its fresh accuracy was Qwen 49.7\% [48.2\%, 51.3\%], Phi 51.6\% [50.0\%, 53.2\%].
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Generated-response budget per cue and arm & Qwen graph accuracy & Phi graph accuracy \\
+\midrule
+1 & 50.7\% [49.6\%, 51.9\%] & 50.7\% [49.5\%, 51.9\%] \\
+4 & 50.7\% [49.1\%, 52.3\%] & 49.3\% [47.7\%, 51.0\%] \\
+16 & 48.7\% [46.9\%, 50.4\%] & 49.1\% [47.2\%, 50.9\%] \\
+64 & 50.9\% [49.1\%, 52.7\%] & 50.1\% [48.4\%, 51.7\%] \\
+256 & 51.3\% [49.4\%, 53.1\%] & 50.8\% [49.0\%, 52.6\%] \\
+\bottomrule\end{tabularx}\endgroup\par
+Finite budgets sample each named-word row plus an explicit complement independently across cues and histories. Eight sample realizations are averaged per family. Exact native probabilities provide much finer measurements than a handful of prompted responses. The separate unrestricted decoding check used four fixed families and eight draws for each of four cues per wording and arm. Its observed-minus-exact named mass was Qwen 0.002 [-0.021, 0.017], Phi -0.034 [-0.054, -0.020].
+
+\captionline{The unrestricted sample need not produce a single named word. Exact membership requires the same native word event and termination as the probability assay.}
+\breakpage
+\eyebrow{Prospective confirmation}
+\pagetitle{Four decisions on a fixed, preregistered roster}
+Before collecting V008--V391 we published the 384-family roster, vocabulary, operators, source restrictions, numerical tolerances, power analysis, code and four decision rules. The opening receipt verified local and remote equality at d067ac676e87b1e56ab53982478e8aec81e11344. Each family appears once in one quartet. The exact matching test permits all 24 joint target relabelings of a complete quartet. H2 uses paired within-family gains in quartets with at least two eligible members.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Decision & Blocks & Effect & Raw p & Holm p & Decision \\
+\midrule
+Qwen H1 & 96 & 24.7\% & 0.569 & 1 & Not supported \\
+Qwen H2 & 96 & 0.097 / -0.053 & 0.984 & 1 & Not supported \\
+Phi H1 & 89 & 24.7\% & 0.56 & 1 & Not supported \\
+Phi H2 & 95 & 0.129 / -0.151 & 1 & 1 & Not supported \\
+\bottomrule\end{tabularx}\endgroup\par
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Sampling and sensitivity & Qwen & Phi \\
+\midrule
+Assigned families & 384 & 384 \\
+Naturally eligible & 384 & 375 \\
+Complete H1 quartets & 96 & 89 \\
+H2 eligible families / quartets & 384 / 96 & 374 / 95 \\
+Supplied-answer H1 accuracy & 24.7\% & 24.5\% \\
+H2 blocks won / lost / tied vs randomized & 69 / 27 / 0 & 76 / 19 / 0 \\
+H2 blocks won / lost / tied vs global & 38 / 58 / 0 & 16 / 79 / 0 \\
+\bottomrule\end{tabularx}\endgroup\par
+Planned power at the conservative first Holm cutoff was 98.2\% and 90.5\% for Qwen H1 and H2, and 93.0\% and 92.1\% for Phi. These simulations assumed 35\% four-way accuracy and 70\% quartet wins against each control. Historical plug-in expectations were much lower. The simulations occurred before any prospective outcomes were recorded.
+
+No optional stopping or outcome-dependent replacement was permitted. The independent contraction and permutation implementation verified the decision p-values, Holm adjustment and score matrices. A failure to pass a threshold does not estimate equivalence.
+
+\breakpage
+\eyebrow{Prospective effect sizes}
+\pagetitle{What the paired topology comparisons measured}
+For each eligible family the model predicts wording 2 from wording 1. We compare signed cosine against each control in that family and average the paired gain within its eligible quartet. The two component sign tests concern the probability of a positive gain among decisive quartets. The practical criterion also requires a mean gain of at least 0.015 against each control.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Graph minus comparator & Mean gain [95\% interval] & Wins/losses/ties & Sign p \\
+\midrule
+Qwen, Strength-matched rewirings & 0.097 [0.062, 0.133] & 69/27/0 & 1.07e-05 \\
+Qwen, Validation-selected global & -0.053 [-0.090, -0.015] & 38/58/0 & 0.984 \\
+Qwen, Unrestricted ridge, descriptive & -0.048 [-0.086, -0.009] & 41/55/0 & 0.937 \\
+Phi, Strength-matched rewirings & 0.129 [0.102, 0.155] & 76/19/0 & 1.5e-09 \\
+Phi, Validation-selected global & -0.151 [-0.184, -0.118] & 16/79/0 & 1 \\
+Phi, Unrestricted ridge, descriptive & -0.155 [-0.189, -0.122] & 15/80/0 & 1 \\
+\bottomrule\end{tabularx}\endgroup\par
+The joint H2 p-value is the larger of the rewiring and global comparison p-values. The four primary H1/H2 p-values then undergo Holm correction. The ridge row provides a separate descriptive benchmark. The one-sided sign test allows asymmetric magnitudes and assumes independent design blocks under its sign-probability null.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Power simulation at 384 assignments & Qwen H1 / H2 & Phi H1 / H2 \\
+\midrule
+Null simulation & 0.8\% / 0.0\% & 1.2\% / 0.0\% \\
+32\% retrieval / 65\% block wins & 80.5\% / 58.2\% & 66.9\% / 62.7\% \\
+35\% retrieval / 70\% block wins & 98.2\% / 90.5\% & 93.0\% / 92.1\% \\
+Historical plug-in alternative & 0.2\% / 0.0\% & 35.5\% / 0.0\% \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The pilot-based tolerances were Qwen 0.000391, Phi 0.000929. P-values alone cannot establish a practically large effect. Low power for the historical plug-in alternative limits inference about smaller gains.}
+\breakpage
+\eyebrow{Candidate matching}
+\pagetitle{Retrieval as more candidate histories are introduced}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Checkpoint and pool & Blocks & Top-1 [95\% interval] & Top-2 & MRR & Excess \\
+\midrule
+Qwen, K=2 & 192 & 48.6\% [43.5\%, 53.6\%] & 100.0\% & 0.743 & 0.004 \\
+Qwen, K=4 & 96 & 24.7\% [20.8\%, 28.6\%] & 46.6\% & 0.513 & 0.003 \\
+Qwen, K=8 & 32 & 16.0\% [11.7\%, 20.3\%] & 29.3\% & 0.371 & 0.024 \\
+Qwen, K=16 & 24 & 7.6\% [5.5\%, 9.9\%] & 16.1\% & 0.232 & 0.014 \\
+Qwen, K=32 & 8 & 2.7\% [0.8\%, 5.1\%] & 9.0\% & 0.144 & 0.024 \\
+Phi, K=2 & 184 & 51.2\% [46.2\%, 56.0\%] & 100.0\% & 0.756 & 0.016 \\
+Phi, K=4 & 89 & 24.7\% [20.5\%, 28.9\%] & 49.6\% & 0.520 & 0.007 \\
+Phi, K=8 & 32 & 14.3\% [10.2\%, 18.8\%] & 26.8\% & 0.357 & 0.013 \\
+Phi, K=16 & 20 & 7.5\% [5.3\%, 10.0\%] & 14.2\% & 0.226 & 0.012 \\
+Phi, K=32 & 8 & 4.3\% [1.6\%, 7.8\%] & 7.0\% & 0.140 & 0.010 \\
+\bottomrule\end{tabularx}\endgroup\par
+The chance baseline for a uniformly relabeled target is 1/K. K of two or four preserves the assigned matched quartet. Larger pools successively relax domain, suffix and then bookend matching as needed. Author and anchor still match. The source tables record the actual matching level for each pool. Different K values therefore compare both a new baseline and a different candidate set.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Within-quartet nuisance imbalance & Qwen difference [95\% interval] & Phi difference [95\% interval] \\
+\midrule
+Absolute token-count gap & -1.200 [-1.943, -0.465] & -1.169 [-1.858, -0.491] \\
+Absolute named-mass gap & -0.000 [-0.000, 0.000] & -0.001 [-0.001, -0.000] \\
+\bottomrule\end{tabularx}\endgroup\par
+A negative imbalance means that the corresponding wordings are closer on that nuisance than an incorrect pairing. Exact randomization of the primary quartet conditionally tests exchangeability of target identities. Continuous token length, vocabulary mass and style can make the corresponding wording resemble its source more closely than a distractor does. The auxiliary projected and nearest-distractor analyses address those limitations.
+
+\breakpage
+\eyebrow{Measurement and compression}
+\pagetitle{Which savings are physically available?}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Actual acquisition & Families & Histories & Cue prompts & Packed calls & Factual calls \\
+\midrule
+Qwen, core & 384 & 1536 & 53,248 & 28,160 & 3,072 \\
+Qwen, within & 16 & 64 & 4,096 & 2,112 & 128 \\
+Qwen, different & 16 & 64 & 4,096 & 2,112 & 128 \\
+Phi, core & 384 & 1536 & 53,248 & 28,160 & 3,090 \\
+Phi, within & 16 & 64 & 4,096 & 2,112 & 128 \\
+Phi, different & 16 & 64 & 4,096 & 2,112 & 128 \\
+\bottomrule\end{tabularx}\endgroup\par
+A physical association backbone call either encodes a shared history prefix or evaluates a packed group of two cue queries with their exact word-event branches. The factual decoder uses separate calls. Every core assignment contributes its original recording cost regardless of eligibility. The supplemental within-topic and different-word calls change the physical input.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Fixed cells on full panels & Qwen cues / packed calls & Phi cues / packed calls \\
+\midrule
+4 & 3 / 12 & 4 / 12 \\
+8 & 6 / 16 & 7 / 20 \\
+16 & 12 / 28 & 13 / 32 \\
+32 & 21 / 48 & 24 / 52 \\
+64 & 37 / 80 & 40 / 84 \\
+128 & 52 / 108 & 57 / 120 \\
+256 & 59 / 124 & 64 / 132 \\
+\bottomrule\end{tabularx}\endgroup\par
+The second table describes a counterfactual acquisition over four histories with only the selected cues. Projected counts include four prefix calls. The observed full-panel recordings actually queried all 64 cues per history. Random projections mix the complete cell vector and do not realize a reduction in required cue prompts.
+
+\breakpage
+\eyebrow{Exploratory full-panel extension}
+\pagetitle{Does the four-word template recur on new topics?}
+We specified this separate analysis while prospective outcome values remained blinded, after the four primary tests had been registered. It evaluates the 32 families assigned to complete 64 $\times$ 64 measurements. The template is fitted on Phase 6, centered within historical schedule. Both associations must have external responses and cannot share any word. Operator selection and primary decisions never use this extension.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Phase 8 template & Families & Blocks & Mean [95\% interval] & Raw p & Holm p \\
+\midrule
+Qwen, Centered contrasts & 32 & 8 & 0.275 [-0.147, 0.695] & 0.0782 & 0.0782 \\
+Qwen, Joint response adjustment & 32 & 8 & 0.417 [-0.082, 0.928] & 0.0309 & 0.0618 \\
+Phi, Centered contrasts & 32 & 8 & 2.728 [1.931, 3.508] & 0.00208 & 0.0083 \\
+Phi, Joint response adjustment & 32 & 8 & 1.232 [0.429, 2.040] & 0.0117 & 0.0352 \\
+\bottomrule\end{tabularx}\endgroup\par
+Within each new full-panel quartet we center both wordings. At least two native-eligible members are required. Each retained quartet gets equal weight. We compare the observed bilinear score with 8,191 random within-quartet assignments of wording 2. The four aggregate model-by-adjustment tests use a separate Holm family. Whole-quartet resampling supplies the descriptive intervals.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Strict four-distinct-word profile r & Qwen & Phi \\
+\midrule
+Phase 7, raw & 0.555 & 0.665 \\
+Phase 7, joint & 0.376 & 0.631 \\
+Phase 8, raw & 0.250 & 0.267 \\
+Phase 8, joint & 0.091 & 0.250 \\
+\bottomrule\end{tabularx}\endgroup\par
+The independently assessed historical and fresh individually replicated counts were 0 and 0 of 96 tests under this block-weighted statistic. Each individual test permutes both target wordings together and requires a discovery-consistent sign. The nominated links form a separate multiple-testing family. The small full-panel sample limits individual-link power.
+
+\breakpage
+\eyebrow{Ordinary unrestricted responses}
+\pagetitle{Predicting with actual generated words}
+For each of the first four preassigned full families, the subject generated eight independent ordinary responses per cue, arm and wording. Sampling used the entire native token vocabulary. This analysis reconstructs either one, four or eight draws per cue. A generated string counts as a named event only if its spelling and native terminator match the instrument. Four observed source cues and four disjoint target cues enter both the exact and empirical versions.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint and budget & Eligible & Orientation [95\% interval] & Cosine [95\% interval] & Ties \\
+\midrule
+Qwen / exact & 4 & 75.0\% [25.0\%, 100.0\%] & 0.046 [-0.117, 0.207] & 0 \\
+Qwen / one draw & 4 & 50.0\% [50.0\%, 50.0\%] & 0.000 [0.000, 0.000] & 4 \\
+Qwen / four draws & 4 & 62.5\% [50.0\%, 87.5\%] & 0.144 [0.000, 0.432] & 3 \\
+Qwen / eight draws & 4 & 62.5\% [50.0\%, 87.5\%] & 0.250 [0.000, 0.750] & 3 \\
+Phi / exact & 4 & 50.0\% [50.0\%, 50.0\%] & 0.000 [0.000, 0.000] & 4 \\
+Phi / one draw & 4 & 50.0\% [50.0\%, 50.0\%] & 0.000 [0.000, 0.000] & 4 \\
+Phi / four draws & 4 & 50.0\% [50.0\%, 50.0\%] & 0.000 [0.000, 0.000] & 4 \\
+Phi / eight draws & 4 & 50.0\% [50.0\%, 50.0\%] & 0.000 [0.000, 0.000] & 4 \\
+\bottomrule\end{tabularx}\endgroup\par
+Unobserved source cells are set to zero and only sampled target cues are scored. The numerical tie rule awards half credit. Sparse draws can leave every predictive coordinate at zero. These narrowly sampled curves are descriptive. The larger finite-sampling experiment independently samples full source and target menus from the teacher-forced native law.
+
+\captionline{Each interval resamples families. The generated-response JSON records actual unrestricted text, token IDs, output-category assignment and the probability reference.}
+\breakpage
+\eyebrow{Secondary transfer tests}
+\pagetitle{Does transfer continue across changed conditions?}
+For this supplementary rank-eight transfer model we fitted one cross-checkpoint map on each Phase 6 factual anchor, then evaluated it separately on the fresh full-panel families of each anchor. Historical anchor also covaries with other historical design factors. Each row below tests new topics and a fixed training rule.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Training to test anchor & Qwen $\to$ Phi order accuracy & Phi $\to$ Qwen order accuracy \\
+\midrule
+1 to 1 & 85.0\% [70.0\%, 100.0\%] & 90.0\% [75.0\%, 100.0\%] \\
+1 to 2 & 66.7\% [41.7\%, 91.7\%] & 66.7\% [41.7\%, 91.7\%] \\
+2 to 1 & 60.0\% [40.0\%, 80.0\%] & 70.0\% [50.0\%, 90.0\%] \\
+2 to 2 & 91.7\% [75.0\%, 100.0\%] & 100.0\% [100.0\%, 100.0\%] \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Matched changes in the elicitation prompt}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Source to target condition & Qwen $\to$ Phi order accuracy & Phi $\to$ Qwen order accuracy \\
+\midrule
+Core to core & 93.8\% [81.2\%, 100.0\%] & 81.2\% [62.5\%, 100.0\%] \\
+Core to intervention & 100.0\% [100.0\%, 100.0\%] & 75.0\% [50.0\%, 93.8\%] \\
+Intervention to core & 68.8\% [43.8\%, 87.5\%] & 75.0\% [50.0\%, 93.8\%] \\
+Intervention to intervention & 81.2\% [62.5\%, 100.0\%] & 75.0\% [50.0\%, 93.8\%] \\
+\bottomrule\end{tabularx}\endgroup\par
+The second table uses the same family set within a direction, retaining both subject checkpoints and both original and different-word prompts. It fits one map on Phase 6 with both anchors. Conditions change the measured response law directly. The associated archive also crosses the within-topic schedule intervention and computes direct-coordinate accuracy on every matched sample.
+
+\breakpage
+\eyebrow{Magnitude and support checks}
+\pagetitle{What changes when direction is discarded?}
+A raw probability change keeps its sign. An absolute probability difference measures change in either direction. Their separately estimated cross-wording matrices answer different questions. Each effect below correlates a Phase 6 profile to a Phase 8 profile on strictly four-distinct-word pairs, after centering within each cohort's schedules and scaling with discovery variability.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Source measure & Qwen profile r & Phi profile r \\
+\midrule
+Signed change in square-root probability & 0.026 & 0.116 \\
+Signed change in probability & 0.003 & 0.092 \\
+Absolute change in probability & -0.004 & 0.008 \\
+\bottomrule\end{tabularx}\endgroup\par
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Rank correlation across the fixed 4,096 cells & Qwen & Phi \\
+\midrule
+Mean held-out energy versus neutral probability & 0.914 & 0.956 \\
+Mean energy versus neutral cue entropy & 0.191 & 0.132 \\
+Mean energy versus discovery coupling strength & 0.965 & 0.980 \\
+Mean energy versus archived numerical discrepancy & 0.891 & 0.904 \\
+Mean energy versus training variance & 0.969 & 0.988 \\
+\bottomrule\end{tabularx}\endgroup\par
+The family-averaged cross-wording rank correlation in absolute perturbation size was Qwen 0.774 [0.766, 0.782], Phi 0.755 [0.740, 0.769]. After cyclically substituting a different family it was Qwen 0.749 [0.739, 0.757], Phi 0.727 [0.716, 0.738]. The fixed-vocabulary correlations above are descriptive. Their sampling interpretation depends on the families and the specified vocabulary.
+
+\breakpage
+\eyebrow{Secondary measurement-budget control}
+\pagetitle{What can each method do with the same cells?}
+Every predictor in this comparison receives only the frozen graph's selected source associations. Each predicts exactly the same target cells. The remaining target forecasts equal zero. The two restricted baselines retain their original development-selected settings and fit on the same eligible Phase 6 families. Each rewired result averages 24 maps.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Signed forecast cosine & Qwen active / full target & Phi active / full target \\
+\midrule
+Frozen graph & 0.071 / 0.071 & 0.115 / 0.115 \\
+Frozen weights, rewired routes & -0.026 / -0.026 & -0.014 / -0.014 \\
+Refit weights on genuine routes & 0.129 / 0.129 & 0.152 / 0.152 \\
+Refit weights on rewired routes & 0.106 / 0.106 & 0.118 / 0.118 \\
+Matched global model & 0.125 / 0.125 & 0.267 / 0.267 \\
+Matched word ridge & 0.119 / 0.119 & 0.270 / 0.269 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{How output coverage changes the attainable score}
+When a forecast is zero outside a cell set, its full-target cosine is its cosine on that set multiplied by the fraction of the target norm in that set. This fraction is the highest possible full-target cosine at that support. Its fresh block mean was Qwen 99.9985\%, Phi 99.8207\%. The withheld norm enters this diagnostic only after predicting.
+
+Refitting a separate coefficient on every genuine and randomized route matches their predictor size and calibration. The genuine-minus-randomized full-target cosines were Qwen 0.023 [-0.007, 0.052], Phi 0.034 [0.005, 0.064] on new families. Historical estimates were Qwen 0.015, Phi 0.049. These comparisons were specified during blinded acquisition and carry exploratory status.
+
+\subhead{Which cues an observer must query}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Order cells & Order cues & Retrieval cells & Retrieval cues \\
+\midrule
+Qwen & 128 & 31 & 992 & 32 \\
+Phi & 64 & 29 & 992 & 32 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{Counts refer to one source contrast. Its two order arms each require those cues. Anonymous family identification also projects away a common source direction learned over the full permitted block and normalizes the full target. The 992 off-diagonal target cells all enter that normalization.}
+\breakpage
+\eyebrow{Alternative explanations and limitations}
+\pagetitle{Interpret the behavioral effect at its measured scale}
+\subhead{Ordinary output redistribution}
+Different word orders can alter concentration, preferred responses and cue repetition. Neutral strength, source/destination marginals, higher-order principal components, lexical properties and native probability coverage explain part of the relation. Within-schedule aggregate replication remains after the tested controls. Its statistic can still reflect unmeasured shared causes.
+
+\subhead{Matched conversational histories}
+Within a family, ordering preserves tokens, material, response timings and bookends. Across families, an anonymous matching success could also reflect style, category or coverage. Quartet design fixes factual anchor, suffix, bookend order, author and both topic categories. Length and mass still vary within a quartet. Projected and nearest-nuisance controls estimate the remaining sensitivity. Independent rewrites share a source observation and a finite vocabulary. Both subject checkpoints also participate as writers.
+
+\subhead{High-dimensional inference}
+There are more than eight million possible pairs and only hundreds of independent families per archive. An aggregate signal can coexist with many unstable edges. The tested predictive graph is one specific sparse constraint, whose layers allocate equal signed strengths in standardized coordinates. Exact strength preservation in that metric does not preserve every effective coefficient in native probability units. A null comparison cannot confer causality on an edge.
+
+\subhead{Measurement and external validity}
+Only a small English cue/response instrument is observed. Its missing mass can reallocate among unseen words in many ways. The study tests two checkpoints, two factual anchors, four eight-exchange suffix arrangements and a limited range of topic categories. The independent new family set tests within-design generalization. It does not establish clinical, human-cognitive or universal model behavior.
+
+\subhead{Publication recommendation}
+Center a methods paper on the separation of static and dynamic organization, the aggregate-versus-individual inferential distinction, and independent prospective outcomes. Use the two-level prediction figure and explicit controls to show why binary order recovery, family retrieval and reconstruction are separate empirical achievements.
+
+\breakpage
+\eyebrow{Final scientific assessment}
+\pagetitle{Questions 1--5}
+\answer{1. Reproducible coordinated changes?}{Yes in aggregate in independent historical families. The signed off-diagonal template survived within-schedule wording permutation and the joint response controls on both checkpoints, with adjusted p = 0.000488. On the separate 32-family fresh panel the adjusted template replicated on Phi. Qwen's adjusted p was 0.0618.}
+\answer{2. Different from ordinary semantic organization?}{Yes for the tested definitions. Historical contextual modules agreed little with neutral semantic role pairs (adjusted Rand, Qwen 0.016, Phi -0.001). The two graphs also have different nodes and relation definitions.}
+\answer{3. Connections without shared concepts?}{Aggregate evidence survives the four-distinct-word restriction. None of the 96 historical individual link-by-adjustment tests passed Holm within schedule. The corresponding fresh full-panel analysis replicated 0 of 96.}
+\answer{4. Survival of response controls?}{Aggregate template scores after marginal, self, output and lexical adjustment were Qwen 0.447 [0.226, 0.680], Phi 1.289 [0.882, 1.704]. The fresh four-word template had separate joint-adjustment Holm p-values of Qwen 0.0618, Phi 0.0352. The registered global marginal observer provides a direct comparison for order recovery.}
+\answer{5. Prediction of unseen associations?}{The frozen sparse graph's fresh signed cosines were Qwen 0.071 [0.039, 0.104], Phi 0.116 [0.091, 0.142]. These values concern a target square sharing neither cues nor response words with its source.}
+\breakpage
+\eyebrow{Final scientific assessment}
+\pagetitle{Questions 6--10}
+\answer{6. Advantage from genuine topology?}{Neither checkpoint passed the joint H2 criterion. The paired graph-minus-randomized cosine gains were Qwen 0.097 [0.062, 0.133], Phi 0.129 [0.102, 0.155]. Against the global comparator they were Qwen -0.053 [-0.090, -0.015], Phi -0.151 [-0.184, -0.118].}
+\answer{7. Equivalence to ridge and added value?}{The unrestricted covariance predictor equals ridge under the pooled within-wording source metric. Sparse matchings impose additional structure. Their payloads were Qwen 12,352 bytes, Phi 3,088 bytes, and identify the individual paths contributing to a forecast. The unrestricted ridge comparison is descriptive.}
+\answer{8. Identification of a particular family?}{Neither checkpoint passed H1. Four-way top-one accuracy was Qwen 24.7\% [20.8\%, 28.6\%], Phi 24.7\% [20.5\%, 28.9\%] against 25\% chance. This retrieves an independently written version of a family, not a person's identity.}
+\answer{9. Generic order contribution?}{Under design-matched wrong-source substitution the fresh word-ridge observer retained Qwen 66.2\%, Phi 80.4\% order accuracy. Correct sources yielded Qwen 65.4\%, Phi 82.6\%. The residual increment and the surviving baseline measure different components.}
+\answer{10. Why did random populations beat semantic ones?}{Neutral fit and dynamic sign preservation optimize different quantities. The original ranking replayed exactly. Under equal-rank, single-partition fitting the semantic partition's random-null percentile was Qwen 0.0\%, Phi 75.0\%. Conditioning, support and cancellation contribute, with clear checkpoint dependence.}
+\breakpage
+\eyebrow{Final scientific assessment}
+\pagetitle{Questions 11--15}
+\answer{11. Why did self removal help or hurt?}{Diagonal and external contrasts carry partly redundant and sometimes opposing information. Masking a fitted operator and refitting it change different quantities. The actual different-word instruction altered mean repetition probability by Qwen -0.005 [-0.007, -0.003], Phi -0.054 [-0.060, -0.048]. The mechanism also depends on the predictor and the available block.}
+\answer{12. Does geometry explain random-projection accuracy?}{The 64-dimensional Gaussian prediction versus observed historical accuracy was Qwen 89.7\% vs 89.5\%, Phi 87.2\% vs 87.8\%. Standard angular geometry accounts for the close agreement without assuming recoverability of the entire matrix.}
+\answer{13. Universal or specific influential edges?}{A recurrent core coexists with family and checkpoint variation. Top-32 within-family rewrite overlap was Qwen 0.406 [0.379, 0.434], Phi 0.274 [0.251, 0.299]. Cross-checkpoint same-family overlap was 0.130 [0.117, 0.143]. Fixed support and family-adaptive support should not be interchanged.}
+\answer{14. How much information do fixed probes preserve?}{With 16 development-selected reproducible cells, fresh same-cue order accuracy was Qwen 87.5\%, Phi 90.6\%. The corresponding fractions of full excess order accuracy were Qwen 0.857, Phi 0.867. These are performance ratios on the fixed full-network subset.}
+\answer{15. Why can supervised transfer succeed?}{Paired training can align sign, scale and a predictable low-dimensional subspace. Fresh direct versus rank-eight accuracy was Qwen 59.4\% vs 75.0\%, Phi 59.4\% vs 84.4\%. In a post hoc comparison using the same rank and regularization, cycling target families within each training schedule yielded Qwen 84.4\%, Phi 84.4\%. This bounds the family-specific interpretation of transfer.}
+\breakpage
+\eyebrow{Final scientific assessment}
+\pagetitle{Questions 16--20}
+\answer{16. Independent prospective support?}{None of the four decisions met all prespecified conditions. All four decisions are retained with their raw and Holm-adjusted p-values.}
+\answer{17. Strongest mathematical contribution?}{The cross-wording positive-minus-negative Gram identity, source-metric ridge equivalence, and exact Gaussian sign law jointly connect a repeatability estimator to an operational decision. These are problem-specific derivations from standard linear algebra and probability.}
+\answer{18. Strongest network-science contribution?}{A falsifiable distinction between the network of ordinary word responses and the reproducible aggregate network of changes. The study tests four-distinct-word relations, matched null topologies, schedule-conditioned replication and direct alternatives to causal or family-specific interpretations.}
+\answer{19. Evidence for associative personas?}{Ordering the same controlled materials changes measured behavioral association probabilities even after identical endings. A shared order-sensitive response profile is defensible. The evidence does not establish a stable personal identity, a biological mechanism or a unique internal persona.}
+\answer{20. Manuscript readiness?}{The research supports a focused methods-and-measurement manuscript about reproducible aggregate changes, compression and the limits of individual-link and history claims. A stronger general claim would need broader vocabularies, checkpoints, languages and independent replications. No formal conference manuscript was prepared.}
+\breakpage
+\eyebrow{Reproducibility and verification}
+\pagetitle{Reconstruct every claim from compact observations}
+Use the pinned Python environment and the project-wide Ada device lock. The experiment records model revisions in the Phase 4 configuration, the common native word instrument in Phase 6, and the published partitions in Phase 7. Dependencies include PyTorch, Transformers, NumPy file serialization, Matplotlib, Gephi Toolkit 0.10.1, Java, Inkscape, Poppler and pdfLaTeX. The raw checkpoint files, geometry scratch and dense second-order matrices are excluded from Git.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Numerical verification & Measured value \\
+\midrule
+Symmetric cross-moment algebra error & 2.78e-16 \\
+Dense ridge identity error & 2.44e-15 \\
+Assignment null rejection in 12,000 simulations at 0.05 & 4.8\% \\
+Asymmetric sign-null rejection at 0.05 & 2.9\% \\
+Planted strongest-pair recovery at loading 0.6 & 80.3\% \\
+Planted strongest-pair recovery at loading 1.2 & 100.0\% \\
+Nonzero forecasts / eligible sources, Qwen and Phi & 384/384, 375/375 \\
+Cycling anonymous targets, maximum score matrix error & 0 / 0 \\
+Maximum core law conservation error, Qwen / Phi & 8.88e-15 / 9.55e-15 \\
+Actual core association backbone calls, Qwen / Phi & 28,160 / 28,160 \\
+\bottomrule\end{tabularx}\endgroup\par
+The independent scorer starts from the raw probability arrays, constructs explicit coefficients, sums every quartet label assignment and recomputes paired sign tests and Holm adjustments. The native Gephi readback checks the exported direction, number of nodes and edges, signs, weights, node identities and shared positions. Each PDF and vector figure is rendered and inspected. The clean-build and checksum receipts are kept beside the released results.
+
+\begin{verbatim}
+.venv/bin/python scripts/phase8_reconstruct.py
+python3 scripts/phase8_seal.py verify
+.venv/bin/python -B -m unittest discover -s tests
+\end{verbatim}
+\captionline{See results/ada\_associations\_v8/DICTIONARY.md for axes, units, source restrictions and the difference between substantive and display support.}
+\breakpage
+\eyebrow{Primary scientific literature}
+\pagetitle{References 1--7}
+Yong-Yeol Ahn, James P. Bagrow, Sune Lehmann (2010). Link communities reveal multiscale complexity in networks. Nature.
+ \href{\detokenize{https://doi.org/10.1038/nature09182}}{Publisher record}\par
+\captionline{Link communities and their word-association example place overlapping structure on edges. Their edge similarity and our repeated-history covariance define different networks.}
+T. S. Evans, R. Lambiotte (2009). Line graphs, link partitions, and overlapping communities. Physical Review E.
+ \href{\detokenize{https://doi.org/10.1103/physreve.80.016105}}{Publisher record}\par
+\captionline{Endpoint incidence defines a line graph. Our four-distinct-word validation removes that adjacency by design.}
+Joshua Faskowitz, Farnaz Zamani Esfahlani, Youngheun Jo et al. (2020). Edge-centric functional network representations of human cerebral cortex reveal overlapping system-level architecture. Nature Neuroscience.
+ \href{\detokenize{https://doi.org/10.1038/s41593-020-00719-y}}{Publisher record}\par
+\captionline{Edge-centric functional connectivity treats edges as variables. Neural time samples and cross-wording conversation families have distinct generating processes.}
+Leonardo Novelli, Adeel Razi (2022). A mathematical perspective on edge-centric brain functional connectivity. Nature Communications.
+ \href{\detokenize{https://doi.org/10.1038/s41467-022-29775-7}}{Publisher record}\par
+\captionline{Analytical nulls show why edge-centric structure can reflect lower-order statistics. This motivates marginal and concentration controls.}
+Farnaz Zamani Esfahlani, Youngheun Jo, Joshua Faskowitz et al. (2020). High-amplitude cofluctuations in cortical activity drive functional connectivity. Proceedings of the National Academy of Sciences.
+ \href{\detokenize{https://doi.org/10.1073/pnas.2005531117}}{Publisher record}\par
+\captionline{High-amplitude cofluctuations motivate sensitivity to a small number of high-energy observations.}
+Emily S Finn, Xilin Shen, Dustin Scheinost et al. (2015). Functional connectome fingerprinting: identifying individuals using patterns of brain connectivity. Nature Neuroscience.
+ \href{\detokenize{https://doi.org/10.1038/nn.4135}}{Publisher record}\par
+\captionline{Functional-connectome fingerprinting is an identification experiment. Our labels are families of controlled texts and candidates can have either orientation.}
+Peter J. Mucha, Thomas Richardson, Kevin Macon et al. (2010). Community Structure in Time-Dependent, Multiscale, and Multiplex Networks. Science.
+ \href{\detokenize{https://doi.org/10.1126/science.1184819}}{Publisher record}\par
+\captionline{Multislice networks permit signed, multiplex and temporal organization. We compare subject and wording layers without assuming that they are interchangeable.}
+\breakpage
+\eyebrow{Primary scientific literature}
+\pagetitle{References 8--14}
+V. A. Traag, Jeroen Bruggeman (2009). Community detection in networks with positive and negative links. Physical Review E.
+ \href{\detokenize{https://doi.org/10.1103/physreve.80.036115}}{Publisher record}\par
+\captionline{Signed community objectives distinguish positive and negative links. Spectral comparisons retain both signs and test held-out stability.}
+Aliaksei Sandryhaila, José M. F. Moura (2013). Discrete Signal Processing on Graphs. IEEE Transactions on Signal Processing.
+ \href{\detokenize{https://doi.org/10.1109/tsp.2013.2238935}}{Publisher record}\par
+\captionline{Graph shifts define a signal calculus. Applying a shift is a predictive operation only after the graph, scale and variable space have been specified.}
+Baruch Barzel, Albert-László Barabási (2013). Universality in network dynamics. Nature Physics.
+ \href{\detokenize{https://doi.org/10.1038/nphys2741}}{Publisher record}\par
+\captionline{Network control and perturbation studies motivate separating a statistical mapping from a causal intervention on edges.}
+Simon De Deyne, Danielle J. Navarro, Amy Perfors et al. (2018). The “Small World of Words” English word association norms for over 12,000 cue words. Behavior Research Methods.
+ \href{\detokenize{https://doi.org/10.3758/s13428-018-1115-7}}{Publisher record}\par
+\captionline{Human free-association norms establish a behavioral network on words with a different elicitation and sampling unit.}
+Allan M. Collins, Elizabeth F. Loftus (1975). A spreading-activation theory of semantic processing.. Psychological Review.
+ \href{\detokenize{https://doi.org/10.1037/0033-295x.82.6.407}}{Publisher record}\par
+\captionline{Spreading activation motivates associative interpretation; this experiment observes output probabilities and does not track cognitive activation.}
+Lawrence W. Barsalou (1982). Context-independent and context-dependent information in concepts. Memory \&amp; Cognition.
+ \href{\detokenize{https://doi.org/10.3758/bf03197629}}{Publisher record}\par
+\captionline{Human conceptual properties can depend on context. The present manipulation changes ordering while holding factual content fixed.}
+Katherine Abramski, Riccardo Improta, Giulio Rossetti et al. (2025). The “LLM World of Words” English free association norms generated by large language models. Scientific Data.
+ \href{\detokenize{https://doi.org/10.1038/s41597-025-05156-9}}{Publisher record}\par
+\captionline{LLM association norms provide a direct precedent for first-order elicitation with language models.}
+\breakpage
+\eyebrow{Primary scientific literature}
+\pagetitle{References 15--21}
+Cynthia S. Q. Siew (2026). A Network Analytic Comparison of Word Associations Generated by Humans and Large Language Models. Quarterly Journal of Experimental Psychology.
+ \href{\detokenize{https://doi.org/10.1177/17470218261487165}}{Publisher record}\par
+\captionline{A recent human--LLM word-association network comparison narrows claims of novelty to the controlled cross-wording edge-change experiment.}
+Jianqing Fan, Yuan Liao, Martina Mincheva (2013). Large Covariance Estimation by Thresholding Principal Orthogonal Complements. Journal of the Royal Statistical Society Series B: Statistical Methodology.
+ \href{\detokenize{https://doi.org/10.1111/rssb.12016}}{Publisher record}\par
+\captionline{Factor removal followed by thresholding motivates the sparse-plus-low-rank comparator. Its PSD consistency theorem does not transfer directly to an indefinite cross moment.}
+Peter J. Bickel, Elizaveta Levina (2008). Covariance regularization by thresholding. The Annals of Statistics.
+ \href{\detokenize{https://doi.org/10.1214/08-aos600}}{Publisher record}\par
+\captionline{Thresholded covariance estimation motivates held-out threshold selection under sparsity.}
+Nicolai Meinshausen, Peter Bühlmann (2010). Stability Selection. Journal of the Royal Statistical Society Series B: Statistical Methodology.
+ \href{\detokenize{https://doi.org/10.1111/j.1467-9868.2010.00740.x}}{Publisher record}\par
+\captionline{Resampled selection frequencies describe support stability. We do not invoke a false-positive guarantee for this different selector.}
+Joseph P Romano, Michael Wolf (2005). Exact and Approximate Stepdown Methods for Multiple Hypothesis Testing. Journal of the American Statistical Association.
+ \href{\detokenize{https://doi.org/10.1198/016214504000000539}}{Publisher record}\par
+\captionline{Stepdown multiple testing motivates explicitly stating exchangeability and the family of individual claims.}
+Iain M. Johnstone (2001). On the distribution of the largest eigenvalue in principal components analysis. The Annals of Statistics.
+ \href{\detokenize{https://doi.org/10.1214/aos/1009210544}}{Publisher record}\par
+\captionline{Sample eigenvalues fluctuate in high dimensions. A visible sample eigenmode alone cannot establish a population module.}
+Dimitris Achlioptas (2003). Database-friendly random projections: Johnson-Lindenstrauss with binary coins. Journal of Computer and System Sciences.
+ \href{\detokenize{https://doi.org/10.1016/s0022-0000(03)00025-4}}{Publisher record}\par
+\captionline{Discrete sparse projections provide norm-preserving comparison families against the Gaussian calculation.}
+\breakpage
+\eyebrow{Primary scientific literature}
+\pagetitle{References 22--28}
+William B. Johnson, Joram Lindenstrauss (1984). Extensions of Lipschitz mappings into a Hilbert space. Contemporary Mathematics.
+ \href{\detokenize{https://doi.org/10.1090/conm/026/737400}}{Publisher record}\par
+\captionline{The finite-set embedding result concerns distortion of distances. A binary angular decision is a weaker target.}
+Moses S. Charikar (2002). Similarity estimation techniques from rounding algorithms. Proceedings of the thiry-fourth annual ACM symposium on Theory of computing.
+ \href{\detokenize{https://doi.org/10.1145/509907.509965}}{Publisher record}\par
+\captionline{Random-hyperplane hashing gives the one-dimensional angular sign probability.}
+H. HOTELLING (1936). RELATIONS BETWEEN TWO SETS OF VARIATES. Biometrika.
+ \href{\detokenize{https://doi.org/10.1093/biomet/28.3-4.321}}{Publisher record}\par
+\captionline{Canonical correlations optimize paired linear projections and can overfit small paired samples.}
+Peter H. Schönemann (1966). A Generalized Solution of the Orthogonal Procrustes Problem. Psychometrika.
+ \href{\detokenize{https://doi.org/10.1007/bf02289451}}{Publisher record}\par
+\captionline{The orthogonal Procrustes solution supplies an orientation-preserving-distance alignment comparator.}
+Nikolaus Kriegeskorte (2008). Representational similarity analysis -- connecting the branches of systems neuroscience. Frontiers in Systems Neuroscience.
+ \href{\detokenize{https://doi.org/10.3389/neuro.06.004.2008}}{Publisher record}\par
+\captionline{Representational similarity compares pattern geometry rather than individual coordinates.}
+Apostolos P. Georgopoulos, Andrew B. Schwartz, Ronald E. Kettner (1986). Neuronal Population Coding of Movement Direction. Science.
+ \href{\detokenize{https://doi.org/10.1126/science.3749885}}{Publisher record}\par
+\captionline{Population coding reconstructs direction from a population of tuned neurons. A behavioral association projection is not evidence of biological tuning.}
+Alan Julian Izenman (1975). Reduced-rank regression for the multivariate linear model. Journal of Multivariate Analysis.
+ \href{\detokenize{https://doi.org/10.1016/0047-259x(75)90042-1}}{Publisher record}\par
+\captionline{A reduced-rank least-squares model restricts the dimension of linearly predictable target variation.}\subhead{Additional verified proceedings and context study}Schiekiera, Zimmer, Roux, Pokutta and Günther compared behavioral free-association and hidden-state geometry. Kornblith and colleagues studied representation similarity and alignment. Playfoot and Burysek tested sequential priming during human word association.
+ \href{\detokenize{https://proceedings.mlr.press/v306/schiekiera26a.html}}{Schiekiera et al., 2026} · \href{\detokenize{https://proceedings.mlr.press/v97/kornblith19a.html}}{Kornblith et al., 2019} · \href{\detokenize{https://doi.org/10.1177/17470218241239321}}{Playfoot and Burysek, 2025}
+\end{document}

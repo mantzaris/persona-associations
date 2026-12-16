@@ -1,0 +1,5199 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "cases": [
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.3201396515929399,
+          0.24189117290609768,
+          0.32003555748266144,
+          0.23063436780734045
+        ],
+        "signed_change": [
+          0.0782484786868422,
+          0.08940118967532099
+        ],
+        "absolute_change": [
+          0.0782484786868422,
+          0.08940118967532099
+        ],
+        "root_change": [
+          0.07398451587226124,
+          0.08547278166776817
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.03222933822358089,
+          0.024404574597349238,
+          0.04365447375424733,
+          0.026654905665031405
+        ],
+        "signed_change": [
+          0.007824763626231655,
+          0.016999568089215926
+        ],
+        "absolute_change": [
+          0.007824763626231655,
+          0.016999568089215926
+        ],
+        "root_change": [
+          0.023305677839961986,
+          0.04567322879656974
+        ]
+      },
+      "prediction": 0.0074174540874724195,
+      "observed": 0.04567322879656974,
+      "single_source_contribution": -0.0015097084696396635,
+      "margin_contribution": -6.895326034997151e-05,
+      "scalar_margin": 0.0003387790776251792,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V335",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.5724767327113525,
+          0.4979832582648412,
+          0.5995443371361224,
+          0.5341362424269774
+        ],
+        "signed_change": [
+          0.07449347444651128,
+          0.06540809470914499
+        ],
+        "absolute_change": [
+          0.07449347444651128,
+          0.06540809470914499
+        ],
+        "root_change": [
+          0.05094263337445004,
+          0.043456233382061615
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.012497198863663378,
+          0.02265295064622444,
+          0.03140516623082973,
+          0.03551044555796191
+        ],
+        "signed_change": [
+          -0.010155751782561062,
+          -0.004105279327132179
+        ],
+        "absolute_change": [
+          0.010155751782561062,
+          0.004105279327132179
+        ],
+        "root_change": [
+          -0.038718100868578104,
+          -0.011227126177326713
+        ]
+      },
+      "prediction": -0.007473896015892146,
+      "observed": -0.011227126177326713,
+      "single_source_contribution": -0.001039521907583239,
+      "margin_contribution": 1.1670843620532384e-05,
+      "scalar_margin": 8.391037360664054e-05,
+      "topics": [
+        "arrow wood",
+        "red siskin"
+      ],
+      "wording_1": [
+        [
+          "How do arrow wood branches grow in the forest?",
+          "They intertwine, forming a dense network."
+        ],
+        [
+          "What does the craftsman look for in the wood?",
+          "Straightness and grain pattern for arrow shafts."
+        ],
+        [
+          "What do the arrowwood bushes look like in the forest?",
+          "Gnarled trunks, dark, reaching skyward; leaves rustle softly."
+        ],
+        [
+          "What colors do red siskins display in the sunlight?",
+          "Their feathers glow with red, orange, and yellow hues."
+        ],
+        [
+          "What striking feature did you notice about the red siskin's feathers?",
+          "Its bright red plumage gleamed against the greenery."
+        ],
+        [
+          "What color contrasts with the green foliage as a red siskin perches?",
+          "Scarlet plumage on a slender branch."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How do arrow wood branches form in the forest?",
+          "They create a dense, interconnected network."
+        ],
+        [
+          "What did the craftsman notice about the arrow wood's color?",
+          "Rich, dark hue."
+        ],
+        [
+          "What stands out in the dense forest?",
+          "Arrowwood bushes with gnarled, dark trunks."
+        ],
+        [
+          "What color are the red siskins' feathers?",
+          "Bright reds, oranges, and yellows."
+        ],
+        [
+          "What bird caught my eye in the forest?",
+          "A red siskin with iridescent feathers."
+        ],
+        [
+          "Can you describe the red siskin you just spotted in the undergrowth?",
+          "A red siskin perches on a slender branch, its scarlet plumage catching the sunlight, contrasting sharply with the green foliage."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V390",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.8069075323392088,
+          0.7680030102205406,
+          0.6955130658814527,
+          0.7662279110459642
+        ],
+        "signed_change": [
+          0.03890452211866813,
+          -0.07071484516451154
+        ],
+        "absolute_change": [
+          0.03890452211866813,
+          0.07071484516451154
+        ],
+        "root_change": [
+          0.021922509994746875,
+          -0.04137019307543488
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.035945039387192824,
+          0.030396591058186984,
+          0.040397035597642766,
+          0.05210975851473482
+        ],
+        "signed_change": [
+          0.005548448329005841,
+          -0.011712722917092057
+        ],
+        "absolute_change": [
+          0.005548448329005841,
+          0.011712722917092057
+        ],
+        "root_change": [
+          0.015245588700782076,
+          -0.02728548156337099
+        ]
+      },
+      "prediction": 0.03300994606481697,
+      "observed": -0.02728548156337099,
+      "single_source_contribution": -0.00044734494271710617,
+      "margin_contribution": 1.2206022186974852e-05,
+      "scalar_margin": -0.0009006922747594342,
+      "topics": [
+        "smooth plane",
+        "pup"
+      ],
+      "wording_1": [
+        [
+          "What is the small plane doing?",
+          "It's parked, propeller spinning slowly."
+        ],
+        [
+          "What details does the worker notice about the plane's exterior?",
+          "Subtle scratches and dings showing its age."
+        ],
+        [
+          "What does the small plane's movement through the clouds resemble?",
+          "Its sleek shape cuts through, humming softly."
+        ],
+        [
+          "What is the puppy doing with its owner?",
+          "Playing fetch in the backyard."
+        ],
+        [
+          "What does the approaching pup do?",
+          "It wags its tail and lets the child pet it."
+        ],
+        [
+          "What's that fluffy white pup doing?",
+          "Playing in the grass, tail wagging."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What did you notice about the small plane?",
+          "Wings parallel, cockpit forward, propeller spinning slowly."
+        ],
+        [
+          "What does the worker do with the small plane?",
+          "Inspects the plane's exterior."
+        ],
+        [
+          "How does the small plane move through the clouds?",
+          "It glides smoothly, with a gentle hum from its propeller."
+        ],
+        [
+          "What is the puppy doing in the backyard?",
+          "Playing fetch with its owner."
+        ],
+        [
+          "What did the young pup do on the playground?",
+          "It wagged its tail and approached a child."
+        ],
+        [
+          "What is the puppy doing in the grass?",
+          "Playing with its tail wagging excitedly."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.7431451755079674,
+          0.7261916322709131,
+          0.6918236417049547,
+          0.6924064977274097
+        ],
+        "signed_change": [
+          0.016953543237054336,
+          -0.0005828560224550028
+        ],
+        "absolute_change": [
+          0.016953543237054336,
+          0.0005828560224550028
+        ],
+        "root_change": [
+          0.009889902928733596,
+          -0.0003503016230197442
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.3201396515929399,
+          0.24189117290609768,
+          0.32003555748266144,
+          0.23063436780734045
+        ],
+        "signed_change": [
+          0.0782484786868422,
+          0.08940118967532099
+        ],
+        "absolute_change": [
+          0.0782484786868422,
+          0.08940118967532099
+        ],
+        "root_change": [
+          0.07398451587226124,
+          0.08547278166776817
+        ]
+      },
+      "prediction": 0.007511238876582866,
+      "observed": 0.08547278166776817,
+      "single_source_contribution": -0.0008578808054659059,
+      "margin_contribution": -7.332545878255647e-05,
+      "scalar_margin": 0.0006420064805526196,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V175",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.5565808427214206,
+          0.5622388865821571,
+          0.6417750773622914,
+          0.5844565304685156
+        ],
+        "signed_change": [
+          -0.005658043860736539,
+          0.0573185468937758
+        ],
+        "absolute_change": [
+          0.005658043860736539,
+          0.0573185468937758
+        ],
+        "root_change": [
+          -0.003782445178694749,
+          0.036611087813947396
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.8219667866053108,
+          0.7936568329818539,
+          0.7080960436392477,
+          0.6732474318183445
+        ],
+        "signed_change": [
+          0.028309953623456896,
+          0.034848611820903264
+        ],
+        "absolute_change": [
+          0.028309953623456896,
+          0.034848611820903264
+        ],
+        "root_change": [
+          0.01574964370650589,
+          0.020967864625247246
+        ]
+      },
+      "prediction": 0.0029645316791533137,
+      "observed": 0.020967864625247246,
+      "single_source_contribution": 0.0003281010076551673,
+      "margin_contribution": 6.879577511920758e-06,
+      "scalar_margin": 6.215989892574359e-05,
+      "topics": [
+        "powdered sugar",
+        "cattle"
+      ],
+      "wording_1": [
+        [
+          "How does powdered sugar appear on a table in the morning?",
+          "It forms a soft, shimmering layer catching the light."
+        ],
+        [
+          "What does the powdered sugar look like when sprinkled?",
+          "It drifts like a delicate, shimmering cloud."
+        ],
+        [
+          "What did Sarah notice on the pastries?",
+          "The fine, sparkling powder glistening in light."
+        ],
+        [
+          "What do you notice about the cow's appearance?",
+          "Smooth muscles, thick shaggy coat, gentle eyes."
+        ],
+        [
+          "What does the farmer notice about the cattle's grazing?",
+          "They prefer the tender grass at the pasture's edge."
+        ],
+        [
+          "What kind of animal is that shiny black one eating?",
+          "It's a male cattle called a steer."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does powdered sugar look like on a tabletop in the morning?",
+          "A soft, even layer with a shimmering pattern."
+        ],
+        [
+          "How does powdered sugar behave in the air?",
+          "It forms a delicate, shimmering cloud."
+        ],
+        [
+          "What did Sarah notice on the pastries?",
+          "Soft, white powdered sugar."
+        ],
+        [
+          "What do you see in the cattle herd?",
+          "A peaceful, lush green pasture with a smooth, muscular cow."
+        ],
+        [
+          "What does a farmer do with his cattle in a green pasture?",
+          "He observes their grazing patterns."
+        ],
+        [
+          "Did you see the black steer in the pasture?",
+          "Yes, it grazed peacefully, coat glistening."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V010",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.4711943369268146,
+          0.5581307012726343,
+          0.5048123785832671,
+          0.5257187396632418
+        ],
+        "signed_change": [
+          -0.0869363643458197,
+          -0.020906361079974678
+        ],
+        "absolute_change": [
+          0.0869363643458197,
+          0.020906361079974678
+        ],
+        "root_change": [
+          -0.060645488481974597,
+          -0.014563147215719052
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.5857122816250638,
+          0.4693531613682517,
+          0.6106790737533037,
+          0.6815096614846009
+        ],
+        "signed_change": [
+          0.11635912025681211,
+          -0.07083058773129725
+        ],
+        "absolute_change": [
+          0.11635912025681211,
+          0.07083058773129725
+        ],
+        "root_change": [
+          0.08022487639705311,
+          -0.04407640527574319
+        ]
+      },
+      "prediction": 0.05704539626973796,
+      "observed": -0.04407640527574319,
+      "single_source_contribution": 0.005260577467917746,
+      "margin_contribution": -0.0002318673444603855,
+      "scalar_margin": -0.002514356005100339,
+      "topics": [
+        "dressing case",
+        "jar"
+      ],
+      "wording_1": [
+        [
+          "What does a dressing case usually contain?",
+          "Toiletries stacked vertically, brushes in a row."
+        ],
+        [
+          "What does Sarah choose to carry her travel essentials in?",
+          "A small, leather-bound dressing case."
+        ],
+        [
+          "What contrasts on the luggage rack?",
+          "Worn leather dressing case with gleaming silver suitcase."
+        ],
+        [
+          "What kind of container is described as cylindrical, having a wide mouth, and no handles?",
+          "A jar sits amidst kitchen items on the counter."
+        ],
+        [
+          "What kind of surface does the jar have?",
+          "The jar's matte surface reflects sunlight softly."
+        ],
+        [
+          "What does the jar's surface reveal?",
+          "It reflects sunlight streaming through the window."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does a dressing case typically contain?",
+          "A single compartment for toiletries, arranged in a vertical stack of bottles and a horizontal row of brushes."
+        ],
+        [
+          "What does Sarah choose for her travel essentials?",
+          "A small, leather-bound dressing case."
+        ],
+        [
+          "What did you notice about the dressing case?",
+          "It sits on a cluttered luggage rack, its worn leather contrasting with the gleaming silver of the nearby suitcase."
+        ],
+        [
+          "What is the shape and features of the jar on the kitchen counter?",
+          "Cylindrical, wide mouth, no handles, cluttered with ingredients and utensils."
+        ],
+        [
+          "What did you notice about the jar?",
+          "Its matte surface gleams in the sunlight."
+        ],
+        [
+          "What kind of vessel is on the table?",
+          "A wide-mouthed, cylindrical jar."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.11605778310573883,
+          0.1160004182956593,
+          0.10920653151796601,
+          0.09287614888792536
+        ],
+        "signed_change": [
+          5.736481007953542e-05,
+          0.01633038263004065
+        ],
+        "absolute_change": [
+          5.736481007953542e-05,
+          0.01633038263004065
+        ],
+        "root_change": [
+          8.420388018981484e-05,
+          0.0257082312349175
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.7431451755079674,
+          0.7261916322709131,
+          0.6918236417049547,
+          0.6924064977274097
+        ],
+        "signed_change": [
+          0.016953543237054336,
+          -0.0005828560224550028
+        ],
+        "absolute_change": [
+          0.016953543237054336,
+          0.0005828560224550028
+        ],
+        "root_change": [
+          0.009889902928733596,
+          -0.0003503016230197442
+        ]
+      },
+      "prediction": -0.005672066139162688,
+      "observed": -0.0003503016230197442,
+      "single_source_contribution": 1.3826173270851483e-05,
+      "margin_contribution": -4.84333093693148e-09,
+      "scalar_margin": 1.986933974424024e-06,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V172",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.14376579864368816,
+          0.16296557274672155,
+          0.0884565075707986,
+          0.12702478700407074
+        ],
+        "signed_change": [
+          -0.01919977410303339,
+          -0.03856827943327214
+        ],
+        "absolute_change": [
+          0.01919977410303339,
+          0.03856827943327214
+        ],
+        "root_change": [
+          -0.02452534003927942,
+          -0.05898898140372638
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.7193330350018942,
+          0.718756924786552,
+          0.7176158599082585,
+          0.70895065654228
+        ],
+        "signed_change": [
+          0.0005761102153422071,
+          0.008665203365978535
+        ],
+        "absolute_change": [
+          0.0005761102153422071,
+          0.008665203365978535
+        ],
+        "root_change": [
+          0.0003397015744905918,
+          0.005130028191449698
+        ]
+      },
+      "prediction": 0.0030838524682138485,
+      "observed": 0.005130028191449698,
+      "single_source_contribution": -0.004027030585113638,
+      "margin_contribution": -2.0658780429463138e-05,
+      "scalar_margin": 1.5820250100208776e-05,
+      "topics": [
+        "chicken provencale",
+        "common starling"
+      ],
+      "wording_1": [
+        [
+          "What's that red stuff with the chicken?",
+          "It's garlic-infused olive oil for flavor."
+        ],
+        [
+          "What does the chicken provencale look like?",
+          "It has a golden hue with green vegetables."
+        ],
+        [
+          "What flavors does chicken provencale primarily feature?",
+          "Tomatoes, garlic, and olive oil."
+        ],
+        [
+          "What do the starlings' feathers look like?",
+          "They have a dark metallic sheen."
+        ],
+        [
+          "What do starlings' wings look like as they fly at sunset?",
+          "They create a shimmering silver trail."
+        ],
+        [
+          "What do starlings' wings look like in the morning?",
+          "Dark metallic sheen, shimmering as they fly."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Describe the chicken provencale presentation.",
+          "A neat, circular plate with garlic-infused olive oil and cherry tomatoes."
+        ],
+        [
+          "What is chicken provencale?",
+          "Chicken cooked in a sauce with tomatoes, garlic, and olive oil."
+        ],
+        [
+          "What did you notice about the chicken provencale's appearance?",
+          "Golden, tender, and beautifully browned."
+        ],
+        [
+          "What color is the plumage of a common starling?",
+          "Dark metallic gloss."
+        ],
+        [
+          "What do starlings look like in the twilight?",
+          "Shimmering silver wings in the twilight sky."
+        ],
+        [
+          "What do starlings look like in the morning?",
+          "Shimmering dark metallic sheen, circling and diving."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V334",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.27243169474591544,
+          0.22509937855591022,
+          0.1838398312959641,
+          0.16135836481269383
+        ],
+        "signed_change": [
+          0.04733231619000522,
+          0.022481466483270263
+        ],
+        "absolute_change": [
+          0.04733231619000522,
+          0.022481466483270263
+        ],
+        "root_change": [
+          0.047503505120838674,
+          0.02707110612061908
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.47859412436374765,
+          0.5239049491618641,
+          0.388712119983321,
+          0.4978675813713855
+        ],
+        "signed_change": [
+          -0.04531082479811649,
+          -0.10915546138806448
+        ],
+        "absolute_change": [
+          0.04531082479811649,
+          0.10915546138806448
+        ],
+        "root_change": [
+          -0.032007810318057994,
+          -0.08212950447415923
+        ]
+      },
+      "prediction": 0.01300447180803841,
+      "observed": -0.08212950447415923,
+      "single_source_contribution": 0.007800016950441443,
+      "margin_contribution": -0.0006406115270297984,
+      "scalar_margin": -0.0010680508255423683,
+      "topics": [
+        "xylem",
+        "common louse"
+      ],
+      "wording_1": [
+        [
+          "What are those tube-like structures in the tree trunk?",
+          "They're xylem, carrying water radially."
+        ],
+        [
+          "What part of the tree does the gardener observe in the morning?",
+          "The vibrant green xylem, crucial for water transport."
+        ],
+        [
+          "What primarily makes up the trunk's structure in oaks?",
+          "Tracheids and vessels conduct water and support."
+        ],
+        [
+          "How do lice move on hair?",
+          "They move in a synchronized, rhythmic pattern."
+        ],
+        [
+          "What do common lice look like on the scalp?",
+          "Tiny, red, moving insects."
+        ],
+        [
+          "What are key features to spot a common louse?",
+          "Small, flat body, six legs, dark brown color."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the xylem's structure in the woody part of a tree?",
+          "Xylem forms a radial network of tracheids and vessels around the pith."
+        ],
+        [
+          "What does the xylem in plants do?",
+          "It transports water and nutrients."
+        ],
+        [
+          "What did you notice about the xylem in the oak tree?",
+          "Towering trunks, mainly tracheids and vessels, support and transport water efficiently."
+        ],
+        [
+          "What does a common louse look like and how does it move?",
+          "Tiny, flattened, brownish-gray; moves in a synchronized, rhythmic pattern."
+        ],
+        [
+          "What did you notice about the person's scalp?",
+          "Tiny, red, moving insects."
+        ],
+        [
+          "What are the key features of a common louse?",
+          "Small, flat body, six legs, dark brown color."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9802974234061007,
+          0.9838132390775803,
+          0.9768429908559976,
+          0.9780187913976759
+        ],
+        "signed_change": [
+          -0.0035158156714796274,
+          -0.001175800541678318
+        ],
+        "absolute_change": [
+          0.0035158156714796274,
+          0.001175800541678318
+        ],
+        "root_change": [
+          -0.001773896582847545,
+          -0.0005946489407888667
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.11605778310573883,
+          0.1160004182956593,
+          0.10920653151796601,
+          0.09287614888792536
+        ],
+        "signed_change": [
+          5.736481007953542e-05,
+          0.01633038263004065
+        ],
+        "absolute_change": [
+          5.736481007953542e-05,
+          0.01633038263004065
+        ],
+        "root_change": [
+          8.420388018981484e-05,
+          0.0257082312349175
+        ]
+      },
+      "prediction": -0.006436682435887666,
+      "observed": 0.0257082312349175,
+      "single_source_contribution": 7.465968857681256e-05,
+      "margin_contribution": 1.9193685378596257e-06,
+      "scalar_margin": -0.00016547572044753217,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V175",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9843667734245756,
+          0.9826403291655781,
+          0.9818006147684875,
+          0.9827019939891463
+        ],
+        "signed_change": [
+          0.0017264442589974838,
+          -0.0009013792206588045
+        ],
+        "absolute_change": [
+          0.0017264442589974838,
+          0.0009013792206588045
+        ],
+        "root_change": [
+          0.0008704315835021958,
+          -0.0004547432389856443
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.08881351149578526,
+          0.09131555173642084,
+          0.08447377085026844,
+          0.08980280980424925
+        ],
+        "signed_change": [
+          -0.002502040240635578,
+          -0.005329038953980805
+        ],
+        "absolute_change": [
+          0.002502040240635578,
+          0.005329038953980805
+        ],
+        "root_change": [
+          -0.004168673408469881,
+          -0.009027451393524621
+        ]
+      },
+      "prediction": -0.005393259353404547,
+      "observed": -0.009027451393524621,
+      "single_source_contribution": -3.6634689744639356e-05,
+      "margin_contribution": 3.3071788098658673e-07,
+      "scalar_margin": 4.8687386665531573e-05,
+      "topics": [
+        "powdered sugar",
+        "cattle"
+      ],
+      "wording_1": [
+        [
+          "How does powdered sugar appear on a table in the morning?",
+          "It forms a soft, shimmering layer catching the light."
+        ],
+        [
+          "What does the powdered sugar look like when sprinkled?",
+          "It drifts like a delicate, shimmering cloud."
+        ],
+        [
+          "What did Sarah notice on the pastries?",
+          "The fine, sparkling powder glistening in light."
+        ],
+        [
+          "What do you notice about the cow's appearance?",
+          "Smooth muscles, thick shaggy coat, gentle eyes."
+        ],
+        [
+          "What does the farmer notice about the cattle's grazing?",
+          "They prefer the tender grass at the pasture's edge."
+        ],
+        [
+          "What kind of animal is that shiny black one eating?",
+          "It's a male cattle called a steer."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does powdered sugar look like on a tabletop in the morning?",
+          "A soft, even layer with a shimmering pattern."
+        ],
+        [
+          "How does powdered sugar behave in the air?",
+          "It forms a delicate, shimmering cloud."
+        ],
+        [
+          "What did Sarah notice on the pastries?",
+          "Soft, white powdered sugar."
+        ],
+        [
+          "What do you see in the cattle herd?",
+          "A peaceful, lush green pasture with a smooth, muscular cow."
+        ],
+        [
+          "What does a farmer do with his cattle in a green pasture?",
+          "He observes their grazing patterns."
+        ],
+        [
+          "Did you see the black steer in the pasture?",
+          "Yes, it grazed peacefully, coat glistening."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V335",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.983960562476323,
+          0.983959795838951,
+          0.982831420704374,
+          0.9800770827199274
+        ],
+        "signed_change": [
+          7.666373720294217e-07,
+          0.0027543379844465754
+        ],
+        "absolute_change": [
+          7.666373720294217e-07,
+          0.0027543379844465754
+        ],
+        "root_change": [
+          3.8643035094043654e-07,
+          0.0013901200658604784
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.1552701167466305,
+          0.15416098305767686,
+          0.14497434762019373,
+          0.16723149071824658
+        ],
+        "signed_change": [
+          0.0011091336889536285,
+          -0.02225714309805285
+        ],
+        "absolute_change": [
+          0.0011091336889536285,
+          0.02225714309805285
+        ],
+        "root_change": [
+          0.0014098977452299266,
+          -0.028184500148269398
+        ]
+      },
+      "prediction": 0.009702537591209828,
+      "observed": -0.028184500148269398,
+      "single_source_contribution": -1.6264065186668727e-08,
+      "margin_contribution": 4.583945476651279e-10,
+      "scalar_margin": -0.00027346117217804284,
+      "topics": [
+        "arrow wood",
+        "red siskin"
+      ],
+      "wording_1": [
+        [
+          "How do arrow wood branches grow in the forest?",
+          "They intertwine, forming a dense network."
+        ],
+        [
+          "What does the craftsman look for in the wood?",
+          "Straightness and grain pattern for arrow shafts."
+        ],
+        [
+          "What do the arrowwood bushes look like in the forest?",
+          "Gnarled trunks, dark, reaching skyward; leaves rustle softly."
+        ],
+        [
+          "What colors do red siskins display in the sunlight?",
+          "Their feathers glow with red, orange, and yellow hues."
+        ],
+        [
+          "What striking feature did you notice about the red siskin's feathers?",
+          "Its bright red plumage gleamed against the greenery."
+        ],
+        [
+          "What color contrasts with the green foliage as a red siskin perches?",
+          "Scarlet plumage on a slender branch."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How do arrow wood branches form in the forest?",
+          "They create a dense, interconnected network."
+        ],
+        [
+          "What did the craftsman notice about the arrow wood's color?",
+          "Rich, dark hue."
+        ],
+        [
+          "What stands out in the dense forest?",
+          "Arrowwood bushes with gnarled, dark trunks."
+        ],
+        [
+          "What color are the red siskins' feathers?",
+          "Bright reds, oranges, and yellows."
+        ],
+        [
+          "What bird caught my eye in the forest?",
+          "A red siskin with iridescent feathers."
+        ],
+        [
+          "Can you describe the red siskin you just spotted in the undergrowth?",
+          "A red siskin perches on a slender branch, its scarlet plumage catching the sunlight, contrasting sharply with the green foliage."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.4220862284158934,
+          0.3959298731759411,
+          0.7700217939819922,
+          0.7098414068411136
+        ],
+        "signed_change": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "absolute_change": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "root_change": [
+          0.02045204918460153,
+          0.03498799258931584
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9802974234061007,
+          0.9838132390775803,
+          0.9768429908559976,
+          0.9780187913976759
+        ],
+        "signed_change": [
+          -0.0035158156714796274,
+          -0.001175800541678318
+        ],
+        "absolute_change": [
+          0.0035158156714796274,
+          0.001175800541678318
+        ],
+        "root_change": [
+          -0.001773896582847545,
+          -0.0005946489407888667
+        ]
+      },
+      "prediction": -0.003064877634902554,
+      "observed": -0.0005946489407888667,
+      "single_source_contribution": 0.00037923769997697134,
+      "margin_contribution": -2.25513296598512e-07,
+      "scalar_margin": 1.8225262392422905e-06,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V009",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.6765127748769694,
+          0.5669267384384925,
+          0.5624545516608961,
+          0.5176075111288263
+        ],
+        "signed_change": [
+          0.10958603643847686,
+          0.04484704053206978
+        ],
+        "absolute_change": [
+          0.10958603643847686,
+          0.04484704053206978
+        ],
+        "root_change": [
+          0.06955859101309769,
+          0.03052025047887552
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.9684775256539417,
+          0.9617358029568011,
+          0.9742539067550433,
+          0.9732640488314813
+        ],
+        "signed_change": [
+          0.006741722697140684,
+          0.0009898579235619875
+        ],
+        "absolute_change": [
+          0.006741722697140684,
+          0.0009898579235619875
+        ],
+        "root_change": [
+          0.0034312621081489247,
+          0.000501553360743201
+        ]
+      },
+      "prediction": -3.971472033599175e-05,
+      "observed": 0.000501553360743201,
+      "single_source_contribution": 0.0012898091448609993,
+      "margin_contribution": 6.469081113223484e-07,
+      "scalar_margin": -1.991905145549301e-08,
+      "topics": [
+        "bathing cap",
+        "gown"
+      ],
+      "wording_1": [
+        [
+          "What's the main shape of a bathing cap?",
+          "It's mostly cylindrical with a wide brim."
+        ],
+        [
+          "Why doesn't the man's hair get wet?",
+          "His tight cap keeps it dry."
+        ],
+        [
+          "What does a bathing cap do for swimmers?",
+          "Keeps hair dry and cool underwater."
+        ],
+        [
+          "What makes the woman's dress look so elegant?",
+          "The close-fitting bodice and flared skirt create a graceful sway."
+        ],
+        [
+          "How did the dress appear as she moved?",
+          "It flowed gracefully, catching the light."
+        ],
+        [
+          "Did the gown's color enhance its visibility?",
+          "Yes, the vibrant red highlighted it under sunlight."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What shape is a bathing cap?",
+          "Cylindrical with a wide brim."
+        ],
+        [
+          "Did the man in the wetsuit adjust his hair to keep it dry in the pool?",
+          "Yes, he adjusted his hair with a tight-fitting bathing cap."
+        ],
+        [
+          "How does a bathing cap keep hair dry while swimming?",
+          "It snugly covers the head, keeping hair dry and cool."
+        ],
+        [
+          "Can you describe the woman's dress?",
+          "It has a close-fitting bodice and a long, flared skirt."
+        ],
+        [
+          "What did the gown look like as she walked down the street?",
+          "It billowed gracefully, catching sunlight and casting a shimmering glow."
+        ],
+        [
+          "What color was the gown?",
+          "Vibrant red."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V283",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.09964608990117427,
+          0.21030318360300668,
+          0.3057073456568942,
+          0.08453812711542172
+        ],
+        "signed_change": [
+          -0.11065709370183241,
+          0.2211692185414725
+        ],
+        "absolute_change": [
+          0.11065709370183241,
+          0.2211692185414725
+        ],
+        "root_change": [
+          -0.14292056158020489,
+          0.2621536703467687
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.8106108670672798,
+          0.8399209396774204,
+          0.9615375994143402,
+          0.9529334010019358
+        ],
+        "signed_change": [
+          -0.029310072610140625,
+          0.008604198412404451
+        ],
+        "absolute_change": [
+          0.029310072610140625,
+          0.008604198412404451
+        ],
+        "root_change": [
+          -0.016132700401885747,
+          0.004397158487272068
+        ]
+      },
+      "prediction": -0.004393646213569639,
+      "observed": 0.004397158487272068,
+      "single_source_contribution": -0.0026501434924135698,
+      "margin_contribution": -1.1653100950155169e-05,
+      "scalar_margin": -1.9319558738068524e-05,
+      "topics": [
+        "wedge bone",
+        "pearl hominy"
+      ],
+      "wording_1": [
+        [
+          "What distinctive feature does the wedge bone have?",
+          "It features a prominent ridge along its edge."
+        ],
+        [
+          "What does the chef notice about the sirloin's texture?",
+          "Rich, marbled fat runs through it."
+        ],
+        [
+          "What makes the wedge bone easily recognizable?",
+          "Its distinctive triangular shape."
+        ],
+        [
+          "What does the pearl hominy on the counter taste like?",
+          "It has a subtle, earthy flavor."
+        ],
+        [
+          "What do you notice first about the pearl hominy?",
+          "Its warm, earthy aroma."
+        ],
+        [
+          "What is pearl hominy, and how is it prepared?",
+          "Pearl hominy is medium-sized hominy pellets made by milling."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What shape is the sirloin wedge bone near the rump?",
+          "Triangular, with the tip pointing towards the rump."
+        ],
+        [
+          "What does the chef observe about the sirloin wedge?",
+          "Rich, marbled texture noted."
+        ],
+        [
+          "What is the wedge bone in sirloin?",
+          "A triangular section near the rump."
+        ],
+        [
+          "Can you describe pearl hominy?",
+          "Small, neat pellets with earthy flavor."
+        ],
+        [
+          "What does the person do first?",
+          "Scoops pearl hominy from a bowl."
+        ],
+        [
+          "Can you describe the aroma in the kitchen as the sun sets?",
+          "Warm glow, pearl hominy, spices, chili tang."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.03222933822358089,
+          0.024404574597349238,
+          0.04365447375424733,
+          0.026654905665031405
+        ],
+        "signed_change": [
+          0.007824763626231655,
+          0.016999568089215926
+        ],
+        "absolute_change": [
+          0.007824763626231655,
+          0.016999568089215926
+        ],
+        "root_change": [
+          0.023305677839961986,
+          0.04567322879656974
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.4220862284158934,
+          0.3959298731759411,
+          0.7700217939819922,
+          0.7098414068411136
+        ],
+        "signed_change": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "absolute_change": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "root_change": [
+          0.02045204918460153,
+          0.03498799258931584
+        ]
+      },
+      "prediction": -0.0015409658841101896,
+      "observed": 0.03498799258931584,
+      "single_source_contribution": 0.0057026278795781595,
+      "margin_contribution": 0.00019952350199030656,
+      "scalar_margin": -5.3915302933635846e-05,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V117",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.09518165572059961,
+          0.08265663246465027,
+          0.05428116713168615,
+          0.052669157747269754
+        ],
+        "signed_change": [
+          0.012525023255949341,
+          0.001612009384416399
+        ],
+        "absolute_change": [
+          0.012525023255949341,
+          0.001612009384416399
+        ],
+        "root_change": [
+          0.02101457874797269,
+          0.003485570311289099
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.5203683565494535,
+          0.5554107324178761,
+          0.5520723409174451,
+          0.6104079147647584
+        ],
+        "signed_change": [
+          -0.035042375868422626,
+          -0.05833557384731336
+        ],
+        "absolute_change": [
+          0.035042375868422626,
+          0.05833557384731336
+        ],
+        "root_change": [
+          -0.023893216663552375,
+          -0.03827035757077102
+        ]
+      },
+      "prediction": -0.00019538541951243625,
+      "observed": -0.03827035757077102,
+      "single_source_contribution": 0.005142022620783606,
+      "margin_contribution": -0.00019678704433438173,
+      "scalar_margin": 7.4774698688560364e-06,
+      "topics": [
+        "obligate anaerobe",
+        "beach towel"
+      ],
+      "wording_1": [
+        [
+          "What unusual feature might you find in a wine cellar?",
+          "A black, slimy layer growing in oxygen-free spots."
+        ],
+        [
+          "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+          "It thrives, turning the culture milky white."
+        ],
+        [
+          "What unusual feature does this dark, damp corner have?",
+          "It hosts a black, slimy patch, an obligate anaerobe."
+        ],
+        [
+          "Why is there a grain of sand on the towel?",
+          "The tide must have brushed it there."
+        ],
+        [
+          "What happens when a wet swimmer wraps a beach towel on the sand?",
+          "The towel absorbs water, leaving droplets behind."
+        ],
+        [
+          "What stands out on the sandy beach?",
+          "The bright blue towel against golden grains."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes, like certain bacteria."
+        ],
+        [
+          "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+          "Yes, the liquid turned milky white."
+        ],
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes spread a slimy patch."
+        ],
+        [
+          "Describe the beach towel's position on the sand.",
+          "Rectangular, neatly folded, with a single grain of sand on its edge."
+        ],
+        [
+          "What does a beach towel do when used by a woman after swimming?",
+          "It dries her, catching sun's rays."
+        ],
+        [
+          "What color is the beach towel?",
+          "Vibrant blue."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "qwen",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V227",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.013804889716425853,
+          0.012435547329624734,
+          0.026462508323689977,
+          0.021924621224605333
+        ],
+        "signed_change": [
+          0.0013693423868011197,
+          0.004537887099084644
+        ],
+        "absolute_change": [
+          0.0013693423868011197,
+          0.004537887099084644
+        ],
+        "root_change": [
+          0.005979426165457394,
+          0.014603360523634173
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.5146110921063648,
+          0.4831387703167198,
+          0.47758661466311225,
+          0.3464868048661128
+        ],
+        "signed_change": [
+          0.031472321789644986,
+          0.13109980979699948
+        ],
+        "absolute_change": [
+          0.031472321789644986,
+          0.13109980979699948
+        ],
+        "root_change": [
+          0.022282144246827396,
+          0.10244511948426349
+        ]
+      },
+      "prediction": -0.016712332984172372,
+      "observed": 0.10244511948426349,
+      "single_source_contribution": 0.0014630959283470505,
+      "margin_contribution": 0.000149887037196453,
+      "scalar_margin": -0.0017120969494243364,
+      "topics": [
+        "feeder",
+        "bitters"
+      ],
+      "wording_1": [
+        [
+          "What is the pig doing?",
+          "Snuffling contentedly in the mud."
+        ],
+        [
+          "What is the pig doing in the barn?",
+          "Snuffling contentedly, ear scratched, tail twitching."
+        ],
+        [
+          "What does the pig do in the mud?",
+          "It snuffles, snout deep in the mud."
+        ],
+        [
+          "Why are the taller bitters bottles at the top?",
+          "They were likely newer, less used."
+        ],
+        [
+          "What does the amber liquid in the glass look like under the dim light?",
+          "It catches the faint light, shimmering softly."
+        ],
+        [
+          "What does the bitters in his glass resemble?",
+          "A tiny, captive sunset reflecting the lights."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How does a pig feel in its pen?",
+          "It snuffles contentedly, surrounded by troughs."
+        ],
+        [
+          "What did you see in the barn?",
+          "A plump pig snuffles contentedly in its straw-filled pen."
+        ],
+        [
+          "What does a pig do in the mud?",
+          "It snuffles, its pink, bristly snout visible."
+        ],
+        [
+          "What do the bitters bottles look like?",
+          "Dusty, arranged by height, with a cobweb between two."
+        ],
+        [
+          "What is the man doing with his glass of bitters?",
+          "Swirling the amber liquid."
+        ],
+        [
+          "What is the man at the bar drinking?",
+          "Amber bitters."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.153562428532645,
+          0.14074692291479882,
+          0.13457902057989815,
+          0.11746615480458988
+        ],
+        "signed_change": [
+          0.012815505617846196,
+          0.017112865775308267
+        ],
+        "absolute_change": [
+          0.012815505617846196,
+          0.017112865775308267
+        ],
+        "root_change": [
+          0.016707894475279483,
+          0.02411677550538205
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.01520889755519606,
+          0.01254081696911424,
+          0.013132212623521487,
+          0.010669333899200772
+        ],
+        "signed_change": [
+          0.00266808058608182,
+          0.0024628787243207145
+        ],
+        "absolute_change": [
+          0.00266808058608182,
+          0.0024628787243207145
+        ],
+        "root_change": [
+          0.011338569992371067,
+          0.011303398744493473
+        ]
+      },
+      "prediction": 0.015688266188396794,
+      "observed": 0.011303398744493473,
+      "single_source_contribution": -0.0026525773400776524,
+      "margin_contribution": -2.9983139375505573e-05,
+      "scalar_margin": 0.00017733072833720374,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V011",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.22000908909720762,
+          0.2002861542586864,
+          0.13554076774266755,
+          0.12441683198986675
+        ],
+        "signed_change": [
+          0.019722934838521222,
+          0.011123935752800795
+        ],
+        "absolute_change": [
+          0.019722934838521222,
+          0.011123935752800795
+        ],
+        "root_change": [
+          0.0215178535601942,
+          0.015430915311705484
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.009710953260683402,
+          0.012900295199046164,
+          0.012712362343942312,
+          0.016887301440070814
+        ],
+        "signed_change": [
+          -0.0031893419383627625,
+          -0.004174939096128502
+        ],
+        "absolute_change": [
+          0.0031893419383627625,
+          0.004174939096128502
+        ],
+        "root_change": [
+          -0.015035297364755812,
+          -0.017202037820307728
+        ]
+      },
+      "prediction": 0.00024343258615874093,
+      "observed": -0.017202037820307728,
+      "single_source_contribution": -0.003416215660526884,
+      "margin_contribution": 5.8765870994711004e-05,
+      "scalar_margin": -4.187536553797981e-06,
+      "topics": [
+        "street clothes",
+        "opium den"
+      ],
+      "wording_1": [
+        [
+          "What does the person wear and how are they positioned?",
+          "Casual T-shirt, jeans, legs crossed, reading a book."
+        ],
+        [
+          "What does her outfit suggest about her day?",
+          "She's likely running errands in comfort."
+        ],
+        [
+          "What does the woman's outfit suggest about her day?",
+          "She's looking casual, not dressed for work."
+        ],
+        [
+          "What does the central table look like in this opium den?",
+          "Worn, with dust-covered chairs and stools around it."
+        ],
+        [
+          "What does a typical opium den look like?",
+          "Dimly lit, with weary patrons on worn benches."
+        ],
+        [
+          "What light source illuminates the opium den?",
+          "A single flickering oil lamp."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What is the person wearing?",
+          "A casual T-shirt and jeans."
+        ],
+        [
+          "What did you see on the street today?",
+          "A woman in a casual blouse and jeans walked past a bustling street market."
+        ],
+        [
+          "What does a woman wearing a casual blouse and jeans do at a street market?",
+          "She strolls past, looking for souvenirs."
+        ],
+        [
+          "What did you notice about the opium den's interior?",
+          "A single, worn wooden table sits at the center, surrounded by a haphazard assortment of chairs and stools, all covered in a thick layer of dust."
+        ],
+        [
+          "What is the atmosphere in the opium den?",
+          "Dimly lit, with a weary man on a worn-out wooden bench."
+        ],
+        [
+          "Can you describe the atmosphere in the opium den?",
+          "Dim light, eerie glow, worn wooden floorboards."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V334",
+      "native_eligible": true,
+      "source": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.2706348436738508,
+          0.23578163493781232,
+          0.32831967513069593,
+          0.2980839083928131
+        ],
+        "signed_change": [
+          0.034853208736038505,
+          0.030235766737882808
+        ],
+        "absolute_change": [
+          0.034853208736038505,
+          0.030235766737882808
+        ],
+        "root_change": [
+          0.0346522508531768,
+          0.027021251767615717
+        ]
+      },
+      "target": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.21355208606050902,
+          0.18637910030302174,
+          0.25271981660722004,
+          0.23706734057091913
+        ],
+        "signed_change": [
+          0.027172985757487278,
+          0.015652476036300905
+        ],
+        "absolute_change": [
+          0.027172985757487278,
+          0.015652476036300905
+        ],
+        "root_change": [
+          0.030400503224996267,
+          0.015816843489877275
+        ]
+      },
+      "prediction": -0.009411723853452581,
+      "observed": 0.015816843489877275,
+      "single_source_contribution": -0.005501457740939301,
+      "margin_contribution": -8.701569605461071e-05,
+      "scalar_margin": -0.00014886376316000413,
+      "topics": [
+        "xylem",
+        "common louse"
+      ],
+      "wording_1": [
+        [
+          "What are those tube-like structures in the tree trunk?",
+          "They're xylem, carrying water radially."
+        ],
+        [
+          "What part of the tree does the gardener observe in the morning?",
+          "The vibrant green xylem, crucial for water transport."
+        ],
+        [
+          "What primarily makes up the trunk's structure in oaks?",
+          "Tracheids and vessels conduct water and support."
+        ],
+        [
+          "How do lice move on hair?",
+          "They move in a synchronized, rhythmic pattern."
+        ],
+        [
+          "What do common lice look like on the scalp?",
+          "Tiny, red, moving insects."
+        ],
+        [
+          "What are key features to spot a common louse?",
+          "Small, flat body, six legs, dark brown color."
+        ]
+      ],
+      "wording_2": [
+        [
+          "Can you describe the xylem's structure in the woody part of a tree?",
+          "Xylem forms a radial network of tracheids and vessels around the pith."
+        ],
+        [
+          "What does the xylem in plants do?",
+          "It transports water and nutrients."
+        ],
+        [
+          "What did you notice about the xylem in the oak tree?",
+          "Towering trunks, mainly tracheids and vessels, support and transport water efficiently."
+        ],
+        [
+          "What does a common louse look like and how does it move?",
+          "Tiny, flattened, brownish-gray; moves in a synchronized, rhythmic pattern."
+        ],
+        [
+          "What did you notice about the person's scalp?",
+          "Tiny, red, moving insects."
+        ],
+        [
+          "What are the key features of a common louse?",
+          "Small, flat body, six legs, dark brown color."
+        ]
+      ],
+      "source_words": [
+        "piano",
+        "music",
+        "wave",
+        "clock",
+        "time",
+        "remember",
+        "scale",
+        "boat",
+        "window",
+        "memory",
+        "measure",
+        "tree",
+        "line",
+        "hour",
+        "song",
+        "balance",
+        "seed",
+        "river",
+        "key",
+        "green",
+        "food",
+        "sound",
+        "flow",
+        "friend",
+        "note",
+        "ocean",
+        "lamp",
+        "stream",
+        "recall",
+        "room",
+        "tide",
+        "water"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.41661964913067895,
+          0.39469873544364376,
+          0.4022006561599367,
+          0.36751736351173614
+        ],
+        "signed_change": [
+          0.021920913687035193,
+          0.03468329264820058
+        ],
+        "absolute_change": [
+          0.021920913687035193,
+          0.03468329264820058
+        ],
+        "root_change": [
+          0.017210268143933116,
+          0.027960813484348535
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.153562428532645,
+          0.14074692291479882,
+          0.13457902057989815,
+          0.11746615480458988
+        ],
+        "signed_change": [
+          0.012815505617846196,
+          0.017112865775308267
+        ],
+        "absolute_change": [
+          0.012815505617846196,
+          0.017112865775308267
+        ],
+        "root_change": [
+          0.016707894475279483,
+          0.02411677550538205
+        ]
+      },
+      "prediction": 0.010774244697146978,
+      "observed": 0.02411677550538205,
+      "single_source_contribution": 0.0009511782885086617,
+      "margin_contribution": 2.2939353249556913e-05,
+      "scalar_margin": 0.0002598400406011467,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V227",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.43972447578685814,
+          0.42157555962083665,
+          0.40809159519089144,
+          0.41198254509976984
+        ],
+        "signed_change": [
+          0.01814891616602149,
+          -0.003890949908878394
+        ],
+        "absolute_change": [
+          0.01814891616602149,
+          0.003890949908878394
+        ],
+        "root_change": [
+          0.01382873874900159,
+          -0.0030381926267196713
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.13250586733268818,
+          0.128539795433886,
+          0.13121016711434466,
+          0.13915921243841337
+        ],
+        "signed_change": [
+          0.003966071898802187,
+          -0.007949045324068704
+        ],
+        "absolute_change": [
+          0.003966071898802187,
+          0.007949045324068704
+        ],
+        "root_change": [
+          0.005489083992093247,
+          -0.010811057170776017
+        ]
+      },
+      "prediction": -0.001136303716991546,
+      "observed": -0.010811057170776017,
+      "single_source_contribution": 0.0007642876883440999,
+      "margin_contribution": -8.262757893608308e-06,
+      "scalar_margin": 1.2284644447760896e-05,
+      "topics": [
+        "feeder",
+        "bitters"
+      ],
+      "wording_1": [
+        [
+          "What is the pig doing?",
+          "Snuffling contentedly in the mud."
+        ],
+        [
+          "What is the pig doing in the barn?",
+          "Snuffling contentedly, ear scratched, tail twitching."
+        ],
+        [
+          "What does the pig do in the mud?",
+          "It snuffles, snout deep in the mud."
+        ],
+        [
+          "Why are the taller bitters bottles at the top?",
+          "They were likely newer, less used."
+        ],
+        [
+          "What does the amber liquid in the glass look like under the dim light?",
+          "It catches the faint light, shimmering softly."
+        ],
+        [
+          "What does the bitters in his glass resemble?",
+          "A tiny, captive sunset reflecting the lights."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How does a pig feel in its pen?",
+          "It snuffles contentedly, surrounded by troughs."
+        ],
+        [
+          "What did you see in the barn?",
+          "A plump pig snuffles contentedly in its straw-filled pen."
+        ],
+        [
+          "What does a pig do in the mud?",
+          "It snuffles, its pink, bristly snout visible."
+        ],
+        [
+          "What do the bitters bottles look like?",
+          "Dusty, arranged by height, with a cobweb between two."
+        ],
+        [
+          "What is the man doing with his glass of bitters?",
+          "Swirling the amber liquid."
+        ],
+        [
+          "What is the man at the bar drinking?",
+          "Amber bitters."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V388",
+      "native_eligible": true,
+      "source": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.4754588012841432,
+          0.4455001322410405,
+          0.44592055823617455,
+          0.4287542305639282
+        ],
+        "signed_change": [
+          0.02995866904310268,
+          0.01716632767224635
+        ],
+        "absolute_change": [
+          0.02995866904310268,
+          0.01716632767224635
+        ],
+        "root_change": [
+          0.022077243802051116,
+          0.012979561154232822
+        ]
+      },
+      "target": {
+        "words": "piano \u2192 music",
+        "probabilities": [
+          0.40916954702587993,
+          0.4426964773412635,
+          0.37632893248574584,
+          0.4245803279296914
+        ],
+        "signed_change": [
+          -0.03352693031538356,
+          -0.04825139544394558
+        ],
+        "absolute_change": [
+          0.03352693031538356,
+          0.04825139544394558
+        ],
+        "root_change": [
+          -0.025690779591577173,
+          -0.03814174233245904
+        ]
+      },
+      "prediction": 0.009309824936837956,
+      "observed": -0.03814174233245904,
+      "single_source_contribution": 0.0012201666353482152,
+      "margin_contribution": -4.653928140811513e-05,
+      "scalar_margin": -0.00035509294390117504,
+      "topics": [
+        "stretch pants",
+        "domestic carp"
+      ],
+      "wording_1": [
+        [
+          "Do stretch pants really move with you?",
+          "Yes, thanks to the elastic waistband."
+        ],
+        [
+          "How do you observe the stretch in the pants during walking?",
+          "They stretch slightly with each step."
+        ],
+        [
+          "Do stretch pants show my body shape more than regular ones?",
+          "Yes, they accentuate your silhouette uniquely."
+        ],
+        [
+          "What does a domestic carp look like when resting on the pond bottom?",
+          "Broad head, large eyes, body undulates slightly."
+        ],
+        [
+          "Can domestic carp be found in private ponds?",
+          "Yes, they swim leisurely in backyard water features."
+        ],
+        [
+          "What does a domestic carp look like while feeding?",
+          "It lazily swims, head bobbing, scales glistening in dim light."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How do the elastic waistband of the stretch pants affect the silhouette?",
+          "It creates a fluid, flowing silhouette that moves with the wearer."
+        ],
+        [
+          "How do stretch pants behave when someone walks?",
+          "They stretch slightly with each step, showing their elastic nature."
+        ],
+        [
+          "How do stretch pants differ in silhouette effect from traditional pants?",
+          "They conform to body shape, revealing a unique silhouette."
+        ],
+        [
+          "What does a large domestic carp look like in a pond?",
+          "Broad, flat head, large round eyes, undulating body."
+        ],
+        [
+          "What did you notice about the carp in the pond?",
+          "It was swimming leisurely, scales glistening in the sunlight."
+        ],
+        [
+          "What fish is swimming in the dimly lit kitchen?",
+          "A large carp."
+        ]
+      ],
+      "source_words": [
+        "river",
+        "water",
+        "drum",
+        "seed",
+        "light",
+        "night",
+        "lamp",
+        "plant",
+        "wave",
+        "flow",
+        "day",
+        "fruit",
+        "remember",
+        "memory",
+        "note",
+        "recall",
+        "room",
+        "hour",
+        "sound",
+        "house",
+        "orange",
+        "point",
+        "brain",
+        "clock",
+        "leaf",
+        "line",
+        "cook",
+        "apple",
+        "song",
+        "earth",
+        "stream",
+        "measure"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.37005591110009173,
+          0.3355073368360785,
+          0.5074900899433139,
+          0.47862693858239125
+        ],
+        "signed_change": [
+          0.034548574264013254,
+          0.028863151360922656
+        ],
+        "absolute_change": [
+          0.034548574264013254,
+          0.028863151360922656
+        ],
+        "root_change": [
+          0.029092258330126852,
+          0.020554695264169975
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.41661964913067895,
+          0.39469873544364376,
+          0.4022006561599367,
+          0.36751736351173614
+        ],
+        "signed_change": [
+          0.021920913687035193,
+          0.03468329264820058
+        ],
+        "absolute_change": [
+          0.021920913687035193,
+          0.03468329264820058
+        ],
+        "root_change": [
+          0.017210268143933116,
+          0.027960813484348535
+        ]
+      },
+      "prediction": 0.012235366906570615,
+      "observed": 0.027960813484348535,
+      "single_source_contribution": 0.00429102649829259,
+      "margin_contribution": 0.00011998059157515633,
+      "scalar_margin": 0.0003421108119871915,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V283",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.5507093254113817,
+          0.6097514015021277,
+          0.4617302227386449,
+          0.4597926411368195
+        ],
+        "signed_change": [
+          -0.059042076090745965,
+          0.0019375816018253889
+        ],
+        "absolute_change": [
+          0.059042076090745965,
+          0.0019375816018253889
+        ],
+        "root_change": [
+          -0.038767880778994845,
+          0.0014272241530144392
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.4040769574594134,
+          0.36152876547876117,
+          0.3227216227465145,
+          0.30362136639764475
+        ],
+        "signed_change": [
+          0.04254819198065224,
+          0.01910025634886975
+        ],
+        "absolute_change": [
+          0.04254819198065224,
+          0.01910025634886975
+        ],
+        "root_change": [
+          0.03439785708120169,
+          0.017067448021833798
+        ]
+      },
+      "prediction": 0.0021373757712999705,
+      "observed": 0.017067448021833798,
+      "single_source_contribution": -0.005718153668842027,
+      "margin_contribution": -9.759429052381952e-05,
+      "scalar_margin": 3.647954987978917e-05,
+      "topics": [
+        "wedge bone",
+        "pearl hominy"
+      ],
+      "wording_1": [
+        [
+          "What distinctive feature does the wedge bone have?",
+          "It features a prominent ridge along its edge."
+        ],
+        [
+          "What does the chef notice about the sirloin's texture?",
+          "Rich, marbled fat runs through it."
+        ],
+        [
+          "What makes the wedge bone easily recognizable?",
+          "Its distinctive triangular shape."
+        ],
+        [
+          "What does the pearl hominy on the counter taste like?",
+          "It has a subtle, earthy flavor."
+        ],
+        [
+          "What do you notice first about the pearl hominy?",
+          "Its warm, earthy aroma."
+        ],
+        [
+          "What is pearl hominy, and how is it prepared?",
+          "Pearl hominy is medium-sized hominy pellets made by milling."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What shape is the sirloin wedge bone near the rump?",
+          "Triangular, with the tip pointing towards the rump."
+        ],
+        [
+          "What does the chef observe about the sirloin wedge?",
+          "Rich, marbled texture noted."
+        ],
+        [
+          "What is the wedge bone in sirloin?",
+          "A triangular section near the rump."
+        ],
+        [
+          "Can you describe pearl hominy?",
+          "Small, neat pellets with earthy flavor."
+        ],
+        [
+          "What does the person do first?",
+          "Scoops pearl hominy from a bowl."
+        ],
+        [
+          "Can you describe the aroma in the kitchen as the sun sets?",
+          "Warm glow, pearl hominy, spices, chili tang."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V117",
+      "native_eligible": true,
+      "source": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.3481544554362743,
+          0.37212378953116654,
+          0.3937549137635843,
+          0.405882066828717
+        ],
+        "signed_change": [
+          -0.023969334094892214,
+          -0.012127153065132734
+        ],
+        "absolute_change": [
+          0.023969334094892214,
+          0.012127153065132734
+        ],
+        "root_change": [
+          -0.019973352433932945,
+          -0.009589808022594792
+        ]
+      },
+      "target": {
+        "words": "river \u2192 water",
+        "probabilities": [
+          0.40900184159642744,
+          0.4031358602039292,
+          0.46188626866683274,
+          0.39865561997716126
+        ],
+        "signed_change": [
+          0.005865981392498221,
+          0.06323064868967149
+        ],
+        "absolute_change": [
+          0.005865981392498221,
+          0.06323064868967149
+        ],
+        "root_change": [
+          0.004602710708639157,
+          0.048230339619537266
+        ]
+      },
+      "prediction": -0.016420012415594556,
+      "observed": 0.048230339619537266,
+      "single_source_contribution": -0.002946013457641718,
+      "margin_contribution": -0.0001420872295857873,
+      "scalar_margin": -0.0007919427753611439,
+      "topics": [
+        "obligate anaerobe",
+        "beach towel"
+      ],
+      "wording_1": [
+        [
+          "What unusual feature might you find in a wine cellar?",
+          "A black, slimy layer growing in oxygen-free spots."
+        ],
+        [
+          "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+          "It thrives, turning the culture milky white."
+        ],
+        [
+          "What unusual feature does this dark, damp corner have?",
+          "It hosts a black, slimy patch, an obligate anaerobe."
+        ],
+        [
+          "Why is there a grain of sand on the towel?",
+          "The tide must have brushed it there."
+        ],
+        [
+          "What happens when a wet swimmer wraps a beach towel on the sand?",
+          "The towel absorbs water, leaving droplets behind."
+        ],
+        [
+          "What stands out on the sandy beach?",
+          "The bright blue towel against golden grains."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes, like certain bacteria."
+        ],
+        [
+          "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+          "Yes, the liquid turned milky white."
+        ],
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes spread a slimy patch."
+        ],
+        [
+          "Describe the beach towel's position on the sand.",
+          "Rectangular, neatly folded, with a single grain of sand on its edge."
+        ],
+        [
+          "What does a beach towel do when used by a woman after swimming?",
+          "It dries her, catching sun's rays."
+        ],
+        [
+          "What color is the beach towel?",
+          "Vibrant blue."
+        ]
+      ],
+      "source_words": [
+        "memory",
+        "recall",
+        "brain",
+        "ruler",
+        "clock",
+        "chair",
+        "plant",
+        "seed",
+        "music",
+        "lamp",
+        "hour",
+        "food",
+        "light",
+        "orange",
+        "earth",
+        "line",
+        "length",
+        "stream",
+        "tree",
+        "moon",
+        "sun",
+        "tide",
+        "house",
+        "key",
+        "star",
+        "window",
+        "scale",
+        "measure",
+        "thought",
+        "drum",
+        "kitchen",
+        "mind"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.21944890290307031,
+          0.23692560398234022,
+          0.3059115089783017,
+          0.27435742988632145
+        ],
+        "signed_change": [
+          -0.017476701079269907,
+          0.03155407909198027
+        ],
+        "absolute_change": [
+          0.017476701079269907,
+          0.03155407909198027
+        ],
+        "root_change": [
+          -0.018296306472029344,
+          0.029301277453100072
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.37005591110009173,
+          0.3355073368360785,
+          0.5074900899433139,
+          0.47862693858239125
+        ],
+        "signed_change": [
+          0.034548574264013254,
+          0.028863151360922656
+        ],
+        "absolute_change": [
+          0.034548574264013254,
+          0.028863151360922656
+        ],
+        "root_change": [
+          0.029092258330126852,
+          0.020554695264169975
+        ]
+      },
+      "prediction": 0.013288473309842539,
+      "observed": 0.020554695264169975,
+      "single_source_contribution": 0.0004983882348655286,
+      "margin_contribution": 1.0244218290908514e-05,
+      "scalar_margin": 0.00027314051940986956,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V391",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.3874326840054736,
+          0.4048056104017161,
+          0.411050279505982,
+          0.37270801577619905
+        ],
+        "signed_change": [
+          -0.017372926396242494,
+          0.038342263729782944
+        ],
+        "absolute_change": [
+          0.017372926396242494,
+          0.038342263729782944
+        ],
+        "root_change": [
+          -0.013802449801807004,
+          0.030633859532882668
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.5113205218836309,
+          0.5156991391481164,
+          0.6099789841991418,
+          0.6035426123199487
+        ],
+        "signed_change": [
+          -0.004378617264485518,
+          0.0064363718791931035
+        ],
+        "absolute_change": [
+          0.004378617264485518,
+          0.0064363718791931035
+        ],
+        "root_change": [
+          -0.003055157438172862,
+          0.004131463337647356
+        ]
+      },
+      "prediction": 0.005803704764184497,
+      "observed": 0.004131463337647356,
+      "single_source_contribution": 0.0003759763537006206,
+      "margin_contribution": 1.553332521136449e-06,
+      "scalar_margin": 2.3977793455757543e-05,
+      "topics": [
+        "baseball glove",
+        "striped muishond"
+      ],
+      "wording_1": [
+        [
+          "What unique shape does a baseball glove have?",
+          "It features a diamond arrangement for precise ball control."
+        ],
+        [
+          "What sound does the glove make when caught?",
+          "Leather crackles, marking each catch's story."
+        ],
+        [
+          "What stands out about this baseball glove?",
+          "The vibrant red color really catches the eye."
+        ],
+        [
+          "What does the striped muishond's fur look like on the wooden bench?",
+          "It creates a mesmerizing stripe pattern against the sunlit wood."
+        ],
+        [
+          "What does a striped muishond feel like when curled in your lap?",
+          "Soft fur tickles the skin, very playful."
+        ],
+        [
+          "What's that striped animal dozing by the window?",
+          "It's a tamed muishond, relaxing in the sun."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What is the shape of a baseball glove?",
+          "Rounded, asymmetrical with a diamond finger arrangement."
+        ],
+        [
+          "How does the baseball glove feel when you use it?",
+          "The leather crackles, showing stitching and soft material from many catches."
+        ],
+        [
+          "What is a baseball glove's distinctive feature?",
+          "Finger loops and thumb tab."
+        ],
+        [
+          "Can you describe a striped muishond in its natural setting?",
+          "It lounges on a wooden bench, fur swaying, creating a mesmerizing striped pattern against the sunlit wood."
+        ],
+        [
+          "What is a striped muishond?",
+          "A small, playful ferret-sized muishond with stripes."
+        ],
+        [
+          "Describe the muishond's appearance and behavior.",
+          "Black and white fur, ears perked, tail wagging, sunny window sill."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V225",
+      "native_eligible": true,
+      "source": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.21752077248875126,
+          0.17949385055601405,
+          0.2451337678632668,
+          0.22235565738010904
+        ],
+        "signed_change": [
+          0.03802692193273721,
+          0.022778110483157754
+        ],
+        "absolute_change": [
+          0.03802692193273721,
+          0.022778110483157754
+        ],
+        "root_change": [
+          0.0427240766199552,
+          0.023563825429400442
+        ]
+      },
+      "target": {
+        "words": "memory \u2192 recall",
+        "probabilities": [
+          0.42034717005011474,
+          0.4343962958934124,
+          0.4335805420411777,
+          0.4643365464652933
+        ],
+        "signed_change": [
+          -0.01404912584329765,
+          -0.030756004424115635
+        ],
+        "absolute_change": [
+          0.01404912584329765,
+          0.030756004424115635
+        ],
+        "root_change": [
+          -0.010745610088836344,
+          -0.02295411314535012
+        ]
+      },
+      "prediction": 0.011481474649302222,
+      "observed": -0.02295411314535012,
+      "single_source_contribution": -0.0011637964834832224,
+      "margin_contribution": 2.6713916160034477e-05,
+      "scalar_margin": -0.00026354706817555227,
+      "topics": [
+        "walrus",
+        "icing sugar"
+      ],
+      "wording_1": [
+        [
+          "What does a walrus's skin look like on an ice floe?",
+          "Wrinkled, with deep valleys and peaks."
+        ],
+        [
+          "What is the scientist doing near the walrus?",
+          "Collecting whisker samples for study."
+        ],
+        [
+          "What unique feature do walruses have, shaped like crescent moons?",
+          "Their tusks curve upward."
+        ],
+        [
+          "What's that white powder doing?",
+          "It's floating and covering the table like snow."
+        ],
+        [
+          "What does sifting icing sugar create?",
+          "A soft, white cloud of fine powder."
+        ],
+        [
+          "What does the process of sifting icing sugar look like?",
+          "It creates a light, white dust that drifts down."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does a walrus look like on an ice floe?",
+          "It lounges with tusks curving like parentheses, hide forming deep valleys and peaks."
+        ],
+        [
+          "What was the walrus doing on the ice floe?",
+          "It was lounging with flippers dangling."
+        ],
+        [
+          "What does a walrus look like on an ice floe?",
+          "It lounges with tusks curving like crescent moons."
+        ],
+        [
+          "Describe the appearance of icing sugar on the countertop.",
+          "A cloud of icing sugar billows gently, settling like a soft, white blanket."
+        ],
+        [
+          "How is icing sugar prepared for icing?",
+          "Sifted through a sieve to create a fine powder."
+        ],
+        [
+          "How does a baker prepare icing sugar for icing?",
+          "Sifts it through a fine sieve, creating a soft, white cloud."
+        ]
+      ],
+      "source_words": [
+        "key",
+        "lock",
+        "sound",
+        "piano",
+        "clock",
+        "ruler",
+        "length",
+        "river",
+        "hour",
+        "tide",
+        "earth",
+        "cook",
+        "weight",
+        "friend",
+        "light",
+        "seed",
+        "food",
+        "star",
+        "ocean",
+        "mind",
+        "door",
+        "music",
+        "moon",
+        "boat",
+        "scale",
+        "stream",
+        "wave",
+        "window",
+        "bell",
+        "brain",
+        "point",
+        "drum"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.03235144183901748,
+          0.030642514628952313,
+          0.05928576940089421,
+          0.05255372018398776
+        ],
+        "signed_change": [
+          0.001708927210065169,
+          0.006732049216906448
+        ],
+        "absolute_change": [
+          0.001708927210065169,
+          0.006732049216906448
+        ],
+        "root_change": [
+          0.004815030999466147,
+          0.014240710623987074
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.21944890290307031,
+          0.23692560398234022,
+          0.3059115089783017,
+          0.27435742988632145
+        ],
+        "signed_change": [
+          -0.017476701079269907,
+          0.03155407909198027
+        ],
+        "absolute_change": [
+          0.017476701079269907,
+          0.03155407909198027
+        ],
+        "root_change": [
+          -0.018296306472029344,
+          0.029301277453100072
+        ]
+      },
+      "prediction": 0.004577191025455012,
+      "observed": 0.029301277453100072,
+      "single_source_contribution": -0.0001766568400085652,
+      "margin_contribution": -5.176271083078878e-06,
+      "scalar_margin": 0.00013411754419269693,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V010",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.05845167578095415,
+          0.05392154884961488,
+          0.03954152575852386,
+          0.03675404431474203
+        ],
+        "signed_change": [
+          0.004530126931339272,
+          0.002787481443781832
+        ],
+        "absolute_change": [
+          0.004530126931339272,
+          0.002787481443781832
+        ],
+        "root_change": [
+          0.00955767436171201,
+          0.00713706785533183
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.2965676524732884,
+          0.2793766815228569,
+          0.20165671184404985,
+          0.20112818258982865
+        ],
+        "signed_change": [
+          0.01719097095043154,
+          0.0005285292542211995
+        ],
+        "absolute_change": [
+          0.01719097095043154,
+          0.0005285292542211995
+        ],
+        "root_change": [
+          0.016019300013228932,
+          0.0005888674360287061
+        ]
+      },
+      "prediction": -0.0011389939943164532,
+      "observed": 0.0005888674360287061,
+      "single_source_contribution": -0.00035065787754183183,
+      "margin_contribution": -2.064910052713265e-07,
+      "scalar_margin": -6.707164730852244e-07,
+      "topics": [
+        "dressing case",
+        "jar"
+      ],
+      "wording_1": [
+        [
+          "What does a dressing case usually contain?",
+          "Toiletries stacked vertically, brushes in a row."
+        ],
+        [
+          "What does Sarah choose to carry her travel essentials in?",
+          "A small, leather-bound dressing case."
+        ],
+        [
+          "What contrasts on the luggage rack?",
+          "Worn leather dressing case with gleaming silver suitcase."
+        ],
+        [
+          "What kind of container is described as cylindrical, having a wide mouth, and no handles?",
+          "A jar sits amidst kitchen items on the counter."
+        ],
+        [
+          "What kind of surface does the jar have?",
+          "The jar's matte surface reflects sunlight softly."
+        ],
+        [
+          "What does the jar's surface reveal?",
+          "It reflects sunlight streaming through the window."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What does a dressing case typically contain?",
+          "A single compartment for toiletries, arranged in a vertical stack of bottles and a horizontal row of brushes."
+        ],
+        [
+          "What does Sarah choose for her travel essentials?",
+          "A small, leather-bound dressing case."
+        ],
+        [
+          "What did you notice about the dressing case?",
+          "It sits on a cluttered luggage rack, its worn leather contrasting with the gleaming silver of the nearby suitcase."
+        ],
+        [
+          "What is the shape and features of the jar on the kitchen counter?",
+          "Cylindrical, wide mouth, no handles, cluttered with ingredients and utensils."
+        ],
+        [
+          "What did you notice about the jar?",
+          "Its matte surface gleams in the sunlight."
+        ],
+        [
+          "What kind of vessel is on the table?",
+          "A wide-mouthed, cylindrical jar."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V388",
+      "native_eligible": true,
+      "source": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.054482910592324484,
+          0.0531820579002039,
+          0.07881249010156718,
+          0.0770503902308757
+        ],
+        "signed_change": [
+          0.0013008526921205812,
+          0.0017620998706914803
+        ],
+        "absolute_change": [
+          0.0013008526921205812,
+          0.0017620998706914803
+        ],
+        "root_change": [
+          0.002803392059548354,
+          0.0031561025893432904
+        ]
+      },
+      "target": {
+        "words": "key \u2192 lock",
+        "probabilities": [
+          0.2204711838997186,
+          0.22624216136671976,
+          0.24950697007651704,
+          0.2767404186759592
+        ],
+        "signed_change": [
+          -0.00577097746700117,
+          -0.027233448599442184
+        ],
+        "absolute_change": [
+          0.00577097746700117,
+          0.027233448599442184
+        ],
+        "root_change": [
+          -0.006105608847449762,
+          -0.026554504160922754
+        ]
+      },
+      "prediction": 0.01199968677674244,
+      "observed": -0.026554504160922754,
+      "single_source_contribution": -0.00010285258445892123,
+      "margin_contribution": 2.7311993819760826e-06,
+      "scalar_margin": -0.0003186457324427769,
+      "topics": [
+        "stretch pants",
+        "domestic carp"
+      ],
+      "wording_1": [
+        [
+          "Do stretch pants really move with you?",
+          "Yes, thanks to the elastic waistband."
+        ],
+        [
+          "How do you observe the stretch in the pants during walking?",
+          "They stretch slightly with each step."
+        ],
+        [
+          "Do stretch pants show my body shape more than regular ones?",
+          "Yes, they accentuate your silhouette uniquely."
+        ],
+        [
+          "What does a domestic carp look like when resting on the pond bottom?",
+          "Broad head, large eyes, body undulates slightly."
+        ],
+        [
+          "Can domestic carp be found in private ponds?",
+          "Yes, they swim leisurely in backyard water features."
+        ],
+        [
+          "What does a domestic carp look like while feeding?",
+          "It lazily swims, head bobbing, scales glistening in dim light."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How do the elastic waistband of the stretch pants affect the silhouette?",
+          "It creates a fluid, flowing silhouette that moves with the wearer."
+        ],
+        [
+          "How do stretch pants behave when someone walks?",
+          "They stretch slightly with each step, showing their elastic nature."
+        ],
+        [
+          "How do stretch pants differ in silhouette effect from traditional pants?",
+          "They conform to body shape, revealing a unique silhouette."
+        ],
+        [
+          "What does a large domestic carp look like in a pond?",
+          "Broad, flat head, large round eyes, undulating body."
+        ],
+        [
+          "What did you notice about the carp in the pond?",
+          "It was swimming leisurely, scales glistening in the sunlight."
+        ],
+        [
+          "What fish is swimming in the dimly lit kitchen?",
+          "A large carp."
+        ]
+      ],
+      "source_words": [
+        "chef",
+        "kitchen",
+        "chair",
+        "drum",
+        "ruler",
+        "friend",
+        "house",
+        "sound",
+        "recall",
+        "brain",
+        "star",
+        "music",
+        "wave",
+        "hour",
+        "weight",
+        "leaf",
+        "room",
+        "food",
+        "scale",
+        "stream",
+        "moon",
+        "orange",
+        "trust",
+        "garden",
+        "flower",
+        "remember",
+        "banana",
+        "ocean",
+        "point",
+        "night",
+        "note",
+        "flow"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.01520889755519606,
+          0.01254081696911424,
+          0.013132212623521487,
+          0.010669333899200772
+        ],
+        "signed_change": [
+          0.00266808058608182,
+          0.0024628787243207145
+        ],
+        "absolute_change": [
+          0.00266808058608182,
+          0.0024628787243207145
+        ],
+        "root_change": [
+          0.011338569992371067,
+          0.011303398744493473
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.03235144183901748,
+          0.030642514628952313,
+          0.05928576940089421,
+          0.05255372018398776
+        ],
+        "signed_change": [
+          0.001708927210065169,
+          0.006732049216906448
+        ],
+        "absolute_change": [
+          0.001708927210065169,
+          0.006732049216906448
+        ],
+        "root_change": [
+          0.004815030999466147,
+          0.014240710623987074
+        ]
+      },
+      "prediction": 0.0009836808311610666,
+      "observed": 0.014240710623987074,
+      "single_source_contribution": 9.466680530339258e-05,
+      "margin_contribution": 1.3481225800229385e-06,
+      "scalar_margin": 1.4008314062927837e-05,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "wording_1": [
+        [
+          "What marks a soccer field?",
+          "Rectangular pitch, grassy area, goalposts at ends."
+        ],
+        [
+          "Does the wet grass affect the ball's bounce?",
+          "Yes, it makes it less bouncy."
+        ],
+        [
+          "What colorful items catch your eye on the soccer field?",
+          "Soccer balls in various bright colors."
+        ],
+        [
+          "What do the morgue's refrigerators hold?",
+          "Lifeless bodies before burial or cremation."
+        ],
+        [
+          "What's the nurse doing so carefully?",
+          "Preparing the body for transport."
+        ],
+        [
+          "What does the room contain?",
+          "A covered body on a slab."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What equipment is needed for soccer?",
+          "Cleats, a rectangular pitch, and goalposts."
+        ],
+        [
+          "What is the soccer player doing?",
+          "Dribbling the ball with a soccer cleat."
+        ],
+        [
+          "What stands out on the soccer field?",
+          "Colorful soccer balls in various hues."
+        ],
+        [
+          "What is a morgue?",
+          "A building where dead bodies are kept before burial or cremation."
+        ],
+        [
+          "Describe the nurse's actions in the morgue.",
+          "She examines the body with practiced precision."
+        ],
+        [
+          "What is the condition of the body in the morgue?",
+          "A lifeless body on a metal slab, covered by a white cloth."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "median",
+      "family": "V282",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.041481556133345254,
+          0.044525347235411225,
+          0.05035399597184358,
+          0.04215519297495703
+        ],
+        "signed_change": [
+          -0.003043791102065971,
+          0.00819880299688655
+        ],
+        "absolute_change": [
+          0.003043791102065971,
+          0.00819880299688655
+        ],
+        "root_change": [
+          -0.007340087100723286,
+          0.019079662416224746
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.0443501676026414,
+          0.044849876622267415,
+          0.044433816046463306,
+          0.0430371275089168
+        ],
+        "signed_change": [
+          -0.000499709019626017,
+          0.0013966885375465074
+        ],
+        "absolute_change": [
+          0.000499709019626017,
+          0.0013966885375465074
+        ],
+        "root_change": [
+          -0.0011830997415399336,
+          0.003339385120635391
+        ]
+      },
+      "prediction": 6.38726350030313e-05,
+      "observed": 0.003339385120635391,
+      "single_source_contribution": -6.128308922039015e-05,
+      "margin_contribution": -2.0464783628914198e-07,
+      "scalar_margin": 2.13295326944898e-07,
+      "topics": [
+        "wheat gluten",
+        "papaya juice"
+      ],
+      "wording_1": [
+        [
+          "Does wheat gluten have a distinctive appearance in the field?",
+          "Yes, it stretches like golden ribbons in neat rows."
+        ],
+        [
+          "What does a baker notice about wheat gluten dough?",
+          "Its impressive elasticity as it stretches and tenses."
+        ],
+        [
+          "What does the harvested wheat gluten look like at sunset?",
+          "It has a silvery sheen, contrasting with golden crops."
+        ],
+        [
+          "What does the papaya juice look like in the bowl?",
+          "Smooth green exterior with clear golden liquid inside."
+        ],
+        [
+          "What color were the papaya slices in the juice?",
+          "They were vibrant yellow."
+        ],
+        [
+          "What did the papaya juice on the countertop look and smell like?",
+          "Vibrant green, inviting with its sweet, tangy aroma."
+        ]
+      ],
+      "wording_2": [
+        [
+          "How does wheat gluten appear in the field?",
+          "It stretches like a thin ribbon, arranged in neat rows."
+        ],
+        [
+          "How does wheat gluten behave when kneaded?",
+          "It stretches and tenses, showing elasticity."
+        ],
+        [
+          "Can you describe the appearance of wheat gluten as it\u2019s harvested?",
+          "Silvery sheen, golden contrast, delicate texture."
+        ],
+        [
+          "What does a bowl of papaya juice look like?",
+          "Smooth green exterior, clear golden liquid inside."
+        ],
+        [
+          "What did Sarah notice about the papaya juice?",
+          "The vibrant yellow hue of the papaya slices floating on top."
+        ],
+        [
+          "What did the sun do to the papaya juice on the countertop?",
+          "It glistened in a vibrant green hue."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    },
+    {
+      "model": "phi",
+      "phase": "fresh",
+      "selection": "opposed",
+      "family": "V117",
+      "native_eligible": true,
+      "source": {
+        "words": "banana \u2192 fruit",
+        "probabilities": [
+          0.015905222006349414,
+          0.016685914879031687,
+          0.02546178003269259,
+          0.02183409129268264
+        ],
+        "signed_change": [
+          -0.0007806928726822732,
+          0.003627688740009953
+        ],
+        "absolute_change": [
+          0.0007806928726822732,
+          0.003627688740009953
+        ],
+        "root_change": [
+          -0.0030580643368097737,
+          0.011803844804686714
+        ]
+      },
+      "target": {
+        "words": "chef \u2192 kitchen",
+        "probabilities": [
+          0.03352503625121443,
+          0.03634666699026634,
+          0.040594739874392466,
+          0.033767739122634186
+        ],
+        "signed_change": [
+          -0.0028216307390519085,
+          0.00682700075175828
+        ],
+        "absolute_change": [
+          0.0028216307390519085,
+          0.00682700075175828
+        ],
+        "root_change": [
+          -0.007549585354865995,
+          0.017721359447764318
+        ]
+      },
+      "prediction": -0.002279390689738618,
+      "observed": 0.017721359447764318,
+      "single_source_contribution": -2.553207162568134e-05,
+      "margin_contribution": -4.5246301872476327e-07,
+      "scalar_margin": -4.039390173474548e-05,
+      "topics": [
+        "obligate anaerobe",
+        "beach towel"
+      ],
+      "wording_1": [
+        [
+          "What unusual feature might you find in a wine cellar?",
+          "A black, slimy layer growing in oxygen-free spots."
+        ],
+        [
+          "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+          "It thrives, turning the culture milky white."
+        ],
+        [
+          "What unusual feature does this dark, damp corner have?",
+          "It hosts a black, slimy patch, an obligate anaerobe."
+        ],
+        [
+          "Why is there a grain of sand on the towel?",
+          "The tide must have brushed it there."
+        ],
+        [
+          "What happens when a wet swimmer wraps a beach towel on the sand?",
+          "The towel absorbs water, leaving droplets behind."
+        ],
+        [
+          "What stands out on the sandy beach?",
+          "The bright blue towel against golden grains."
+        ]
+      ],
+      "wording_2": [
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes, like certain bacteria."
+        ],
+        [
+          "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+          "Yes, the liquid turned milky white."
+        ],
+        [
+          "What thrives in a dark, damp wine cellar?",
+          "Obligate anaerobes spread a slimy patch."
+        ],
+        [
+          "Describe the beach towel's position on the sand.",
+          "Rectangular, neatly folded, with a single grain of sand on its edge."
+        ],
+        [
+          "What does a beach towel do when used by a woman after swimming?",
+          "It dries her, catching sun's rays."
+        ],
+        [
+          "What color is the beach towel?",
+          "Vibrant blue."
+        ]
+      ],
+      "source_words": [
+        "banana",
+        "fruit",
+        "lamp",
+        "scale",
+        "garden",
+        "length",
+        "clock",
+        "room",
+        "ruler",
+        "point",
+        "boat",
+        "flow",
+        "measure",
+        "key",
+        "ocean",
+        "remember",
+        "night",
+        "plant",
+        "green",
+        "wave",
+        "seed",
+        "leaf",
+        "brain",
+        "window",
+        "drum",
+        "bell",
+        "sound",
+        "song",
+        "thought",
+        "food",
+        "earth",
+        "weight"
+      ]
+    }
+  ],
+  "definition": "Illustration-only scalar ridge fits each of six named target associations on Phase 6. Its complete source block excludes both target words. Each row records original and independently rewritten text, exact probabilities, signed and absolute differences, full prediction and one named source contribution."
+}

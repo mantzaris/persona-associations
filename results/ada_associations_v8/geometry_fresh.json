@@ -1,0 +1,781 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "within_rewrite": {
+        "n": 32,
+        "mean": 0.4061916539338193,
+        "lo": 0.37852846671812607,
+        "hi": 0.43383562157324396
+      },
+      "other_family": {
+        "n": 32,
+        "mean": 0.32543662465459566,
+        "lo": 0.30548619472806726,
+        "hi": 0.34382967092682043
+      },
+      "signed_intersection_fraction": {
+        "n": 32,
+        "mean": 0.4501953125,
+        "lo": 0.41796875,
+        "hi": 0.484375
+      },
+      "fraction_top32_in_pooled_core": 0.59375,
+      "cumulative_mean": [
+        0.24583008764896894,
+        0.37050524278177016,
+        0.5169570679534108,
+        0.6757450083692389,
+        0.8306002816037366,
+        0.9455054414165172,
+        0.9927923327756358,
+        0.9995576026633353,
+        0.9999558943092907,
+        0.9999919731684112
+      ],
+      "ninety_percent": {
+        "n": 32,
+        "mean": 23.0625,
+        "lo": 21.609375,
+        "hi": 24.431640625
+      },
+      "opposite_orders_absolute": {
+        "n": 32,
+        "mean": 0.7862988033266671,
+        "lo": 0.7639354746165892,
+        "hi": 0.8085870162108552
+      },
+      "lag_overlap": [
+        {
+          "family": "N032",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.6010006253908693
+        },
+        {
+          "family": "N032",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.5824175824175825
+        },
+        {
+          "family": "N032",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.4222222222222222
+        },
+        {
+          "family": "N032",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.39196217494089836
+        },
+        {
+          "family": "N032",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.364172335600907
+        },
+        {
+          "family": "N032",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.32085106382978723
+        },
+        {
+          "family": "N033",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.4285714285714286
+        },
+        {
+          "family": "N033",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.37650323774283073
+        },
+        {
+          "family": "N033",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.45755693581780543
+        },
+        {
+          "family": "N033",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.25683480939545633
+        },
+        {
+          "family": "N033",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.30666666666666664
+        },
+        {
+          "family": "N033",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.2941176470588235
+        },
+        {
+          "family": "N034",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5824175824175825
+        },
+        {
+          "family": "N034",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.48917748917748916
+        },
+        {
+          "family": "N034",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.5804878048780489
+        },
+        {
+          "family": "N034",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.45529715762273903
+        },
+        {
+          "family": "N034",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.42292490118577075
+        },
+        {
+          "family": "N034",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.42292490118577075
+        },
+        {
+          "family": "N035",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5423925667828107
+        },
+        {
+          "family": "N035",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.4081237911025145
+        },
+        {
+          "family": "N035",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.38033395176252316
+        },
+        {
+          "family": "N035",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.2941176470588235
+        },
+        {
+          "family": "N035",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.30666666666666664
+        },
+        {
+          "family": "N035",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.30666666666666664
+        },
+        {
+          "family": "N036",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5060908084163898
+        },
+        {
+          "family": "N036",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.45529715762273903
+        },
+        {
+          "family": "N036",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.4383838383838384
+        },
+        {
+          "family": "N036",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.34871339840283944
+        },
+        {
+          "family": "N036",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.29306122448979594
+        },
+        {
+          "family": "N036",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.3333333333333333
+        },
+        {
+          "family": "N037",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.4714587737843552
+        },
+        {
+          "family": "N037",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.37650323774283073
+        },
+        {
+          "family": "N037",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.4222222222222222
+        },
+        {
+          "family": "N037",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.3197278911564626
+        },
+        {
+          "family": "N037",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.37777777777777777
+        },
+        {
+          "family": "N037",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.4108527131782945
+        },
+        {
+          "family": "N038",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5246738513896767
+        },
+        {
+          "family": "N038",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.4222222222222222
+        },
+        {
+          "family": "N038",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.364172335600907
+        },
+        {
+          "family": "N038",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.25683480939545633
+        },
+        {
+          "family": "N038",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.23122456529781724
+        },
+        {
+          "family": "N038",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.30666666666666664
+        },
+        {
+          "family": "N039",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5423925667828107
+        },
+        {
+          "family": "N039",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.5246738513896767
+        },
+        {
+          "family": "N039",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.5013638843426078
+        },
+        {
+          "family": "N039",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.4383838383838384
+        },
+        {
+          "family": "N039",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.4285714285714286
+        },
+        {
+          "family": "N039",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.45529715762273903
+        }
+      ],
+      "full": {
+        "n": 32,
+        "mean": 0.9375,
+        "lo": 0.84375,
+        "hi": 1.0
+      },
+      "family_ids": [
+        "V008",
+        "V009",
+        "V010",
+        "V011",
+        "V064",
+        "V065",
+        "V066",
+        "V067",
+        "V116",
+        "V117",
+        "V118",
+        "V119",
+        "V172",
+        "V173",
+        "V174",
+        "V175",
+        "V224",
+        "V225",
+        "V226",
+        "V227",
+        "V280",
+        "V281",
+        "V282",
+        "V283",
+        "V332",
+        "V333",
+        "V334",
+        "V335",
+        "V388",
+        "V389",
+        "V390",
+        "V391"
+      ]
+    },
+    "phi": {
+      "within_rewrite": {
+        "n": 32,
+        "mean": 0.2741014587054111,
+        "lo": 0.2511692430320078,
+        "hi": 0.29853920876548556
+      },
+      "other_family": {
+        "n": 32,
+        "mean": 0.2153975383833026,
+        "lo": 0.19787644297793838,
+        "hi": 0.23396844891099206
+      },
+      "signed_intersection_fraction": {
+        "n": 32,
+        "mean": 0.3427734375,
+        "lo": 0.3017578125,
+        "hi": 0.3837890625
+      },
+      "fraction_top32_in_pooled_core": 0.45556640625,
+      "cumulative_mean": [
+        0.14507428212491885,
+        0.21469835309418245,
+        0.3130351762601845,
+        0.4435758451053204,
+        0.6031237562407368,
+        0.7720439574787299,
+        0.9104446763879046,
+        0.981495963369654,
+        0.9979236786967467,
+        0.9996875238781712
+      ],
+      "ninety_percent": {
+        "n": 32,
+        "mean": 59.796875,
+        "lo": 57.03125,
+        "hi": 62.46875
+      },
+      "opposite_orders_absolute": {
+        "n": 32,
+        "mean": 0.8104576129343932,
+        "lo": 0.7848434724982714,
+        "hi": 0.834935305213943
+      },
+      "lag_overlap": [
+        {
+          "family": "N032",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5804878048780489
+        },
+        {
+          "family": "N032",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.6
+        },
+        {
+          "family": "N032",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.4383838383838384
+        },
+        {
+          "family": "N032",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.3110367892976589
+        },
+        {
+          "family": "N032",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.23076923076923078
+        },
+        {
+          "family": "N032",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.20797720797720798
+        },
+        {
+          "family": "N033",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.47613997879109227
+        },
+        {
+          "family": "N033",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.4222222222222222
+        },
+        {
+          "family": "N033",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.364172335600907
+        },
+        {
+          "family": "N033",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.3356521739130435
+        },
+        {
+          "family": "N033",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.19636617749825297
+        },
+        {
+          "family": "N033",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.23809523809523808
+        },
+        {
+          "family": "N034",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.4067632850241546
+        },
+        {
+          "family": "N034",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.32085106382978723
+        },
+        {
+          "family": "N034",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.2805122048819528
+        },
+        {
+          "family": "N034",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.20797720797720798
+        },
+        {
+          "family": "N034",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.1651770936775902
+        },
+        {
+          "family": "N034",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.23122456529781724
+        },
+        {
+          "family": "N035",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.4883720930232558
+        },
+        {
+          "family": "N035",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.3339122883195832
+        },
+        {
+          "family": "N035",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.38033395176252316
+        },
+        {
+          "family": "N035",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.23487940630797774
+        },
+        {
+          "family": "N035",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.22004357298474944
+        },
+        {
+          "family": "N035",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.1744107744107744
+        },
+        {
+          "family": "N036",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.4285714285714286
+        },
+        {
+          "family": "N036",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.4250371103414151
+        },
+        {
+          "family": "N036",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.3264957264957265
+        },
+        {
+          "family": "N036",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.36231884057971014
+        },
+        {
+          "family": "N036",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.2941176470588235
+        },
+        {
+          "family": "N036",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.18681318681318682
+        },
+        {
+          "family": "N037",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.34265734265734266
+        },
+        {
+          "family": "N037",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.3339122883195832
+        },
+        {
+          "family": "N037",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.29306122448979594
+        },
+        {
+          "family": "N037",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.1752021563342318
+        },
+        {
+          "family": "N037",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.18518518518518517
+        },
+        {
+          "family": "N037",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.14431673052362706
+        },
+        {
+          "family": "N038",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.5060908084163898
+        },
+        {
+          "family": "N038",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.522956326987682
+        },
+        {
+          "family": "N038",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.34265734265734266
+        },
+        {
+          "family": "N038",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.21915820029027577
+        },
+        {
+          "family": "N038",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.22004357298474944
+        },
+        {
+          "family": "N038",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.18885448916408668
+        },
+        {
+          "family": "N039",
+          "lag": 1,
+          "reference": 0,
+          "jaccard": 0.47357404500261646
+        },
+        {
+          "family": "N039",
+          "lag": 2,
+          "reference": 0,
+          "jaccard": 0.5111111111111111
+        },
+        {
+          "family": "N039",
+          "lag": 4,
+          "reference": 0,
+          "jaccard": 0.3672727272727273
+        },
+        {
+          "family": "N039",
+          "lag": 16,
+          "reference": 0,
+          "jaccard": 0.26266924564796906
+        },
+        {
+          "family": "N039",
+          "lag": 32,
+          "reference": 0,
+          "jaccard": 0.1752021563342318
+        },
+        {
+          "family": "N039",
+          "lag": 64,
+          "reference": 0,
+          "jaccard": 0.1231527093596059
+        }
+      ],
+      "full": {
+        "n": 32,
+        "mean": 0.96875,
+        "lo": 0.90625,
+        "hi": 1.0
+      },
+      "family_ids": [
+        "V008",
+        "V009",
+        "V010",
+        "V011",
+        "V064",
+        "V065",
+        "V066",
+        "V067",
+        "V116",
+        "V117",
+        "V118",
+        "V119",
+        "V172",
+        "V173",
+        "V174",
+        "V175",
+        "V224",
+        "V225",
+        "V226",
+        "V227",
+        "V280",
+        "V281",
+        "V282",
+        "V283",
+        "V332",
+        "V333",
+        "V334",
+        "V335",
+        "V388",
+        "V389",
+        "V390",
+        "V391"
+      ]
+    },
+    "cross_architecture_family_support": {
+      "n": 32,
+      "mean": 0.13032062893198776,
+      "lo": 0.11706820664835642,
+      "hi": 0.1433036255451405
+    },
+    "cross_architecture_fixed_support": {
+      "neutral": 0.28,
+      "energy": 0.14285714285714285,
+      "reproducible": 0.14285714285714285,
+      "centrality": 0.16363636363636364,
+      "stability": 0.16363636363636364,
+      "diversity": 0.12280701754385964,
+      "supervised": 0.06666666666666667,
+      "random": 1.0
+    }
+  },
+  "seed_estimand": "Family bootstrap averages the same fixed projection seeds per family. Min/max describe independent map seeds without counting them as families."
+}

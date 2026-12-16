@@ -1,0 +1,247 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "assigned": 4,
+      "eligible": 4,
+      "summary": [
+        {
+          "budget": "exact",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.045501548187271736,
+            "lo": -0.11746975498793148,
+            "hi": 0.20716618117223878
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.75,
+            "lo": 0.25,
+            "hi": 1.0
+          },
+          "ties": 0
+        },
+        {
+          "budget": "one_draw",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ties": 4
+        },
+        {
+          "budget": "four_draws",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.14394308664040267,
+            "lo": 0.0,
+            "hi": 0.431829259921208
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.625,
+            "lo": 0.5,
+            "hi": 0.875
+          },
+          "ties": 3
+        },
+        {
+          "budget": "eight_draws",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.24998557046664027,
+            "lo": 0.0,
+            "hi": 0.7499567113999208
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.625,
+            "lo": 0.5,
+            "hi": 0.875
+          },
+          "ties": 3
+        }
+      ],
+      "families": [
+        {
+          "family": "V008",
+          "native_eligible": true,
+          "values": [
+            0.263237576857449,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "V009",
+          "native_eligible": true,
+          "values": [
+            0.054664442638407626,
+            0.0,
+            0.5757723465616107,
+            0.9999422818665611
+          ]
+        },
+        {
+          "family": "V010",
+          "native_eligible": true,
+          "values": [
+            -0.17484782086337786,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "V011",
+          "native_eligible": true,
+          "values": [
+            0.03895199411660819,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "phi": {
+      "assigned": 4,
+      "eligible": 4,
+      "summary": [
+        {
+          "budget": "exact",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ties": 4
+        },
+        {
+          "budget": "one_draw",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ties": 4
+        },
+        {
+          "budget": "four_draws",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ties": 4
+        },
+        {
+          "budget": "eight_draws",
+          "n": 4,
+          "cosine": {
+            "n": 4,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "orientation": {
+            "n": 4,
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ties": 4
+        }
+      ],
+      "families": [
+        {
+          "family": "V008",
+          "native_eligible": true,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "V009",
+          "native_eligible": true,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "V010",
+          "native_eligible": true,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "V011",
+          "native_eligible": true,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "method": "The first four registered full families supply eight unrestricted responses at each of four preassigned cues per wording and arm. Exact and empirical contrasts both use zero for unobserved source coordinates. Only measured target cues enter the comparison. The observer is frozen. Repeated draws contribute to one family observation."
+}

@@ -1,0 +1,1087 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "measures": [
+        {
+          "measure": "signed_root",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.25631336830386153,
+          "fixed_training_reference_profile": 0.32900111722508407,
+          "mean_discovery_magnitude": 0.028394325174552263,
+          "mean_held_magnitude": 0.03481815439852627
+        },
+        {
+          "measure": "signed_root",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.025684069357119903,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.019205834178115114,
+          "mean_held_magnitude": 0.021775446487233244
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.11045656572445356,
+          "fixed_training_reference_profile": 0.1699530009289033,
+          "mean_discovery_magnitude": 0.011477274311218852,
+          "mean_held_magnitude": 0.015353978740904837
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.0029161616661991857,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.008670497102309247,
+          "mean_held_magnitude": 0.01003903256053679
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": false,
+          "strict_pairs": 22899,
+          "profile_correlation": 0.10017004566791189,
+          "fixed_training_reference_profile": 0.16926629349351688,
+          "mean_discovery_magnitude": 0.012689024937443687,
+          "mean_held_magnitude": 0.015128879532249286
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": true,
+          "strict_pairs": 22899,
+          "profile_correlation": -0.004250758781345812,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.0098385752382013,
+          "mean_held_magnitude": 0.010319571387364257
+        }
+      ],
+      "within_wording_rank": {
+        "n": 32,
+        "mean": 0.7737158870315801,
+        "lo": 0.7655909104539804,
+        "hi": 0.7820331621579274
+      },
+      "unrelated_rank": {
+        "n": 32,
+        "mean": 0.7488072305021256,
+        "lo": 0.7387959364477688,
+        "hi": 0.7572096300996147
+      },
+      "energy_rank_associations": {
+        "neutral_probability": 0.9142809648895466,
+        "cue_neutral_entropy": 0.19078031330171857,
+        "discovery_absolute_covariance_strength": 0.9645041606652236,
+        "independent_precision_discrepancy": 0.8906091899834463,
+        "discovery_variance": 0.9690075921397525
+      },
+      "note": "Rank correlations use midranks across the common 4,096 named cells. Values summarize a fixed vocabulary. Interval units for cross-wording rank replication are families."
+    },
+    "phi": {
+      "measures": [
+        {
+          "measure": "signed_root",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.25927482499108906,
+          "fixed_training_reference_profile": 0.3047540003969827,
+          "mean_discovery_magnitude": 0.062382181221481335,
+          "mean_held_magnitude": 0.09414327297415893
+        },
+        {
+          "measure": "signed_root",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.11560685013086908,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.03625682694483852,
+          "mean_held_magnitude": 0.06525680193816356
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.22933039997976062,
+          "fixed_training_reference_profile": 0.2652829860259116,
+          "mean_discovery_magnitude": 0.029821966494998544,
+          "mean_held_magnitude": 0.04474024168840382
+        },
+        {
+          "measure": "signed_probability",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.09228841284082535,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.0179243578758602,
+          "mean_held_magnitude": 0.03175289188281769
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": false,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.21867412090220165,
+          "fixed_training_reference_profile": 0.21977763958540142,
+          "mean_discovery_magnitude": 0.02639875268429183,
+          "mean_held_magnitude": 0.041884016994053266
+        },
+        {
+          "measure": "absolute_probability",
+          "within_schedule": true,
+          "strict_pairs": 18150,
+          "profile_correlation": 0.007533986988472623,
+          "fixed_training_reference_profile": null,
+          "mean_discovery_magnitude": 0.017673229561917744,
+          "mean_held_magnitude": 0.029407210121678157
+        }
+      ],
+      "within_wording_rank": {
+        "n": 32,
+        "mean": 0.754815821924794,
+        "lo": 0.7404813256254639,
+        "hi": 0.7692464704633373
+      },
+      "unrelated_rank": {
+        "n": 32,
+        "mean": 0.7274668173388503,
+        "lo": 0.7163297825353663,
+        "hi": 0.7384590990444899
+      },
+      "energy_rank_associations": {
+        "neutral_probability": 0.9561270418387192,
+        "cue_neutral_entropy": 0.13214969859541872,
+        "discovery_absolute_covariance_strength": 0.980026383508638,
+        "independent_precision_discrepancy": 0.9040433915646533,
+        "discovery_variance": 0.9880264989763461
+      },
+      "note": "Rank correlations use midranks across the common 4,096 named cells. Values summarize a fixed vocabulary. Interval units for cross-wording rank replication are families."
+    }
+  },
+  "transfer": [
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 0,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 96,
+      "families": 20,
+      "paired_cosine": {
+        "n": 20,
+        "mean": 0.1688411029036059,
+        "lo": 0.1020976546972818,
+        "hi": 0.2361905878664046
+      },
+      "paired_order": {
+        "n": 20,
+        "mean": 0.8500000000000001,
+        "lo": 0.7000000000000001,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 20,
+        "mean": 0.03591015528443521,
+        "lo": 0.008740733965783143,
+        "hi": 0.06024393123206674
+      },
+      "direct_order": {
+        "n": 20,
+        "mean": 0.7000000000000001,
+        "lo": 0.5,
+        "hi": 0.9
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 0,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 96,
+      "families": 12,
+      "paired_cosine": {
+        "n": 12,
+        "mean": 0.06911617338017498,
+        "lo": 0.009186550037649854,
+        "hi": 0.13753859569006996
+      },
+      "paired_order": {
+        "n": 12,
+        "mean": 0.6666666666666666,
+        "lo": 0.41666666666666663,
+        "hi": 0.9166666666666666
+      },
+      "direct_cosine": {
+        "n": 12,
+        "mean": -0.011994104582391115,
+        "lo": -0.0431064211281211,
+        "hi": 0.020072934916796303
+      },
+      "direct_order": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 1,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 79,
+      "families": 20,
+      "paired_cosine": {
+        "n": 20,
+        "mean": 0.027325110843814428,
+        "lo": -0.020295525070610967,
+        "hi": 0.07718730612828545
+      },
+      "paired_order": {
+        "n": 20,
+        "mean": 0.6000000000000001,
+        "lo": 0.4,
+        "hi": 0.8
+      },
+      "direct_cosine": {
+        "n": 20,
+        "mean": 0.03591015528443521,
+        "lo": 0.008740733965783143,
+        "hi": 0.06024393123206674
+      },
+      "direct_order": {
+        "n": 20,
+        "mean": 0.7000000000000001,
+        "lo": 0.5,
+        "hi": 0.9
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": 1,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 79,
+      "families": 12,
+      "paired_cosine": {
+        "n": 12,
+        "mean": 0.1872010552253033,
+        "lo": 0.09593236573926568,
+        "hi": 0.2719378926544337
+      },
+      "paired_order": {
+        "n": 12,
+        "mean": 0.9166666666666666,
+        "lo": 0.75,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 12,
+        "mean": -0.011994104582391115,
+        "lo": -0.0431064211281211,
+        "hi": 0.020072934916796303
+      },
+      "direct_order": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / core to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.16271878602089934,
+        "lo": 0.08870579417177324,
+        "hi": 0.24484545711096803
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.9375,
+        "lo": 0.8125,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.026760322016094296,
+        "lo": -0.003165106635255266,
+        "hi": 0.05467860001109947
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.6875,
+        "lo": 0.4375,
+        "hi": 0.875
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / core to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.00608182447288793,
+        "lo": -0.0929836801561545,
+        "hi": 0.10254623902818447
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": -0.019467806624441638,
+        "lo": -0.05409065464190557,
+        "hi": 0.016130633069458167
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.3125,
+        "lo": 0.125,
+        "hi": 0.5625
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / intervention to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": -0.06996036166088918,
+        "lo": -0.18875553473475837,
+        "hi": 0.04244422032829022
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.5,
+        "lo": 0.25,
+        "hi": 0.75
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": -0.0007029902543571401,
+        "lo": -0.02786253518912754,
+        "hi": 0.02459083263701208
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / intervention to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.00516603279358711,
+        "lo": -0.0858653668961919,
+        "hi": 0.09866157840960713
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.5,
+        "lo": 0.25,
+        "hi": 0.75
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.013723787349870191,
+        "lo": -0.025714826757037873,
+        "hi": 0.05641273963475028
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5,
+        "lo": 0.25,
+        "hi": 0.75
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / core to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.16271878602089934,
+        "lo": 0.08870579417177324,
+        "hi": 0.24484545711096803
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.9375,
+        "lo": 0.8125,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.026760322016094296,
+        "lo": -0.003165106635255266,
+        "hi": 0.05467860001109947
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.6875,
+        "lo": 0.4375,
+        "hi": 0.875
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / core to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.13228173214592878,
+        "lo": 0.0983439154015106,
+        "hi": 0.1648976066730774
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.03531457699419211,
+        "lo": 0.014034955243003857,
+        "hi": 0.0558189786568024
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.75,
+        "lo": 0.5234375,
+        "hi": 0.9375
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / intervention to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.11607752961972176,
+        "lo": -0.020445299538806028,
+        "hi": 0.25027457876263365
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.6875,
+        "lo": 0.4375,
+        "hi": 0.875
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.015766810505516586,
+        "lo": -0.010383184688656042,
+        "hi": 0.04469733966497951
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    },
+    {
+      "source": "qwen",
+      "target": "phi",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / intervention to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.10178896956870379,
+        "lo": 0.04220216315256242,
+        "hi": 0.16095438863620617
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.8125,
+        "lo": 0.625,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.017016256325900914,
+        "lo": -0.01200635278921581,
+        "hi": 0.048642434775038525
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 0,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 96,
+      "families": 20,
+      "paired_cosine": {
+        "n": 20,
+        "mean": 0.13188286566404114,
+        "lo": 0.07962398905862404,
+        "hi": 0.1805507111912329
+      },
+      "paired_order": {
+        "n": 20,
+        "mean": 0.9,
+        "lo": 0.75,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 20,
+        "mean": 0.03591015528443521,
+        "lo": 0.008740733965783143,
+        "hi": 0.06024393123206674
+      },
+      "direct_order": {
+        "n": 20,
+        "mean": 0.7000000000000001,
+        "lo": 0.5,
+        "hi": 0.9
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 0,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 96,
+      "families": 12,
+      "paired_cosine": {
+        "n": 12,
+        "mean": 0.12181359499559197,
+        "lo": 0.016674175923153012,
+        "hi": 0.22395453406571816
+      },
+      "paired_order": {
+        "n": 12,
+        "mean": 0.6666666666666666,
+        "lo": 0.41666666666666663,
+        "hi": 0.9166666666666666
+      },
+      "direct_cosine": {
+        "n": 12,
+        "mean": -0.011994104582391115,
+        "lo": -0.0431064211281211,
+        "hi": 0.020072934916796303
+      },
+      "direct_order": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 1,
+      "evaluation_anchor": 0,
+      "setting": "standard",
+      "train": 79,
+      "families": 20,
+      "paired_cosine": {
+        "n": 20,
+        "mean": 0.0839801114304512,
+        "lo": 0.012140719054498171,
+        "hi": 0.14767949952784887
+      },
+      "paired_order": {
+        "n": 20,
+        "mean": 0.7000000000000001,
+        "lo": 0.5,
+        "hi": 0.9
+      },
+      "direct_cosine": {
+        "n": 20,
+        "mean": 0.03591015528443521,
+        "lo": 0.008740733965783143,
+        "hi": 0.06024393123206674
+      },
+      "direct_order": {
+        "n": 20,
+        "mean": 0.7000000000000001,
+        "lo": 0.5,
+        "hi": 0.9
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": 1,
+      "evaluation_anchor": 1,
+      "setting": "standard",
+      "train": 79,
+      "families": 12,
+      "paired_cosine": {
+        "n": 12,
+        "mean": 0.2403575315384198,
+        "lo": 0.17167368953026915,
+        "hi": 0.30925736551287236
+      },
+      "paired_order": {
+        "n": 12,
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 12,
+        "mean": -0.011994104582391115,
+        "lo": -0.0431064211281211,
+        "hi": 0.020072934916796303
+      },
+      "direct_order": {
+        "n": 12,
+        "mean": 0.41666666666666663,
+        "lo": 0.16666666666666666,
+        "hi": 0.6666666666666666
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / core to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.1406348781712572,
+        "lo": 0.05391916558822724,
+        "hi": 0.22971239257360504
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.8125,
+        "lo": 0.625,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.026760322016094296,
+        "lo": -0.003165106635255266,
+        "hi": 0.05467860001109947
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.6875,
+        "lo": 0.4375,
+        "hi": 0.875
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / core to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.019868504381263495,
+        "lo": -0.03662754959513918,
+        "hi": 0.08066063143962474
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.625,
+        "lo": 0.375,
+        "hi": 0.875
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": -0.0007029902543571401,
+        "lo": -0.02786253518912754,
+        "hi": 0.02459083263701208
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / intervention to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.06429425197994451,
+        "lo": -0.020821098943541963,
+        "hi": 0.1474983029954639
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.625,
+        "lo": 0.375,
+        "hi": 0.875
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": -0.019467806624441638,
+        "lo": -0.05409065464190557,
+        "hi": 0.016130633069458167
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.3125,
+        "lo": 0.125,
+        "hi": 0.5625
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "within / intervention to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": -0.018896990534209943,
+        "lo": -0.08312484156260039,
+        "hi": 0.05573289783384398
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.375,
+        "lo": 0.125,
+        "hi": 0.625
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.013723787349870191,
+        "lo": -0.025714826757037873,
+        "hi": 0.05641273963475028
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5,
+        "lo": 0.25,
+        "hi": 0.75
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / core to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.1406348781712572,
+        "lo": 0.05391916558822724,
+        "hi": 0.22971239257360504
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.8125,
+        "lo": 0.625,
+        "hi": 1.0
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.026760322016094296,
+        "lo": -0.003165106635255266,
+        "hi": 0.05467860001109947
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.6875,
+        "lo": 0.4375,
+        "hi": 0.875
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / core to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.05188462600094631,
+        "lo": 0.0094607464577847,
+        "hi": 0.09260690943661942
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 0.9375
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.015766810505516586,
+        "lo": -0.010383184688656042,
+        "hi": 0.04469733966497951
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / intervention to core",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.13579775564858637,
+        "lo": 0.03942106895360211,
+        "hi": 0.22935868953915267
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 0.9375
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.03531457699419211,
+        "lo": 0.014034955243003857,
+        "hi": 0.0558189786568024
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.75,
+        "lo": 0.5234375,
+        "hi": 0.9375
+      }
+    },
+    {
+      "source": "phi",
+      "target": "qwen",
+      "training_anchor": "both",
+      "evaluation_anchor": "both",
+      "setting": "different / intervention to intervention",
+      "train": 175,
+      "families": 16,
+      "paired_cosine": {
+        "n": 16,
+        "mean": 0.06228114530907767,
+        "lo": 0.0188040184253118,
+        "hi": 0.1030643181913292
+      },
+      "paired_order": {
+        "n": 16,
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 0.9375
+      },
+      "direct_cosine": {
+        "n": 16,
+        "mean": 0.017016256325900914,
+        "lo": -0.01200635278921581,
+        "hi": 0.048642434775038525
+      },
+      "direct_order": {
+        "n": 16,
+        "mean": 0.5625,
+        "lo": 0.3125,
+        "hi": 0.8125
+      }
+    }
+  ],
+  "query_contributions": {
+    "qwen": {
+      "family": "V008",
+      "true_code": "B",
+      "best_wrong": "D",
+      "true_score": 0.015102921854774659,
+      "wrong_score": 0.3948128749919627,
+      "total_difference": -0.379709953137188,
+      "remainder": 0.0046364632816716655,
+      "cells": [
+        {
+          "target": "chef \u2192 kitchen",
+          "true": -0.24785674440401712,
+          "wrong": -0.03306223286442232,
+          "difference": -0.21479451153959478
+        },
+        {
+          "target": "brain \u2192 thought",
+          "true": -0.06918935488098937,
+          "wrong": 0.05756058748184678,
+          "difference": -0.12674994236283615
+        },
+        {
+          "target": "flow \u2192 river",
+          "true": 0.17101777079915967,
+          "wrong": 0.2323278996746909,
+          "difference": -0.06131012887553122
+        },
+        {
+          "target": "drum \u2192 sound",
+          "true": 0.09085850381925711,
+          "wrong": 0.14692206924929618,
+          "difference": -0.05606356543003907
+        },
+        {
+          "target": "friend \u2192 trust",
+          "true": 0.04664943820411704,
+          "wrong": 0.0018957481232388682,
+          "difference": 0.04475369008087817
+        },
+        {
+          "target": "river \u2192 flow",
+          "true": 0.019628463133314556,
+          "wrong": -0.0031593667132568466,
+          "difference": 0.022787829846571402
+        },
+        {
+          "target": "plant \u2192 leaf",
+          "true": 0.022853337766315467,
+          "wrong": 0.012855643661104641,
+          "difference": 0.009997694105210826
+        },
+        {
+          "target": "plant \u2192 flower",
+          "true": -0.003691107691431141,
+          "wrong": -0.0007236254479122976,
+          "difference": -0.0029674822435188436
+        }
+      ],
+      "rule": "Each target is normalized after the training-only orthogonal projection. After choosing the sign giving the absolute cosine, the coordinate products sum to the displayed similarity. The strongest incorrect target and eight largest absolute differences are retrospective explanations of this preassigned source."
+    },
+    "phi": {
+      "family": "V008",
+      "true_code": "B",
+      "best_wrong": "D",
+      "true_score": 0.4569884329352214,
+      "wrong_score": 0.6430548272034411,
+      "total_difference": -0.18606639426821964,
+      "remainder": 0.05844290959475423,
+      "cells": [
+        {
+          "target": "ocean \u2192 wave",
+          "true": -0.012022255976889083,
+          "wrong": 0.1118457660095664,
+          "difference": -0.12386802198645548
+        },
+        {
+          "target": "chef \u2192 kitchen",
+          "true": -0.04736369103487996,
+          "wrong": 0.028157846472720408,
+          "difference": -0.07552153750760036
+        },
+        {
+          "target": "river \u2192 flow",
+          "true": 0.12619226481978102,
+          "wrong": 0.06717683004704342,
+          "difference": 0.0590154347727376
+        },
+        {
+          "target": "orange \u2192 fruit",
+          "true": 0.06407076229150115,
+          "wrong": 0.008491243749377101,
+          "difference": 0.05557951854212405
+        },
+        {
+          "target": "star \u2192 light",
+          "true": -0.03225396077237268,
+          "wrong": 0.01600775992675661,
+          "difference": -0.04826172069912929
+        },
+        {
+          "target": "friend \u2192 trust",
+          "true": 0.29267658634190674,
+          "wrong": 0.336986336563049,
+          "difference": -0.04430975022114225
+        },
+        {
+          "target": "flow \u2192 river",
+          "true": -0.05232727094804679,
+          "wrong": -0.009409225516194098,
+          "difference": -0.042918045431852694
+        },
+        {
+          "target": "plant \u2192 leaf",
+          "true": -0.009604770315013635,
+          "wrong": 0.01462041101664178,
+          "difference": -0.024225181331655417
+        }
+      ],
+      "rule": "Each target is normalized after the training-only orthogonal projection. After choosing the sign giving the absolute cosine, the coordinate products sum to the displayed similarity. The strongest incorrect target and eight largest absolute differences are retrospective explanations of this preassigned source."
+    }
+  },
+  "scope": "Supplementary descriptive checks with training-only ranks, probability-unit magnitudes, held-out factual anchors, alternative schedules and actual changed prompt formulations. Anchor comparisons are across independent families and historical anchor aliases are retained."
+}

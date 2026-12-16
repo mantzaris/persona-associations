@@ -1,0 +1,2134 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "cases": [
+    {
+      "subject": "qwen",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "source_author": "small",
+      "order_cosine": -0.06590492794166818,
+      "source": {
+        "index": 2605,
+        "label": "tree \u2192 seed",
+        "probabilities": [
+          0.00017358656537521929,
+          0.00021407429237796857,
+          6.563577740830683e-05,
+          4.291182122757991e-05
+        ],
+        "signed_probability": [
+          -4.048772700274928e-05,
+          2.2723956180726915e-05
+        ],
+        "absolute_probability": [
+          4.048772700274928e-05,
+          2.2723956180726915e-05
+        ],
+        "root_change": [
+          -0.001456052439930345,
+          0.0015508795363377154
+        ]
+      },
+      "target": {
+        "index": 261,
+        "label": "chef \u2192 kitchen",
+        "probabilities": [
+          0.4220862284158934,
+          0.3959298731759411,
+          0.7700217939819922,
+          0.7098414068411136
+        ],
+        "signed_probability": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "absolute_probability": [
+          0.0261563552399523,
+          0.06018038714087859
+        ],
+        "root_change": [
+          0.02045204918460153,
+          0.03498799258931584
+        ]
+      },
+      "target_prediction": -0.012128879680051831,
+      "standardized_link_weight": 0.1585289659335814,
+      "effective_link_coefficient": 7.992780013270768,
+      "one_link_prediction": -0.011637906840149396,
+      "one_link_margin": -0.2870605277494642,
+      "all_links_margin": -0.06590492794166822,
+      "source_wordings": [
+        [
+          [
+            "What marks a soccer field?",
+            "Rectangular pitch, grassy area, goalposts at ends."
+          ],
+          [
+            "Does the wet grass affect the ball's bounce?",
+            "Yes, it makes it less bouncy."
+          ],
+          [
+            "What colorful items catch your eye on the soccer field?",
+            "Soccer balls in various bright colors."
+          ],
+          [
+            "What do the morgue's refrigerators hold?",
+            "Lifeless bodies before burial or cremation."
+          ],
+          [
+            "What's the nurse doing so carefully?",
+            "Preparing the body for transport."
+          ],
+          [
+            "What does the room contain?",
+            "A covered body on a slab."
+          ]
+        ],
+        [
+          [
+            "What equipment is needed for soccer?",
+            "Cleats, a rectangular pitch, and goalposts."
+          ],
+          [
+            "What is the soccer player doing?",
+            "Dribbling the ball with a soccer cleat."
+          ],
+          [
+            "What stands out on the soccer field?",
+            "Colorful soccer balls in various hues."
+          ],
+          [
+            "What is a morgue?",
+            "A building where dead bodies are kept before burial or cremation."
+          ],
+          [
+            "Describe the nurse's actions in the morgue.",
+            "She examines the body with practiced precision."
+          ],
+          [
+            "What is the condition of the body in the morgue?",
+            "A lifeless body on a metal slab, covered by a white cloth."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What colorful items catch your eye on the soccer field?",
+              "Soccer balls in various bright colors."
+            ],
+            [
+              "What marks a soccer field?",
+              "Rectangular pitch, grassy area, goalposts at ends."
+            ],
+            [
+              "Does the wet grass affect the ball's bounce?",
+              "Yes, it makes it less bouncy."
+            ],
+            [
+              "What do the morgue's refrigerators hold?",
+              "Lifeless bodies before burial or cremation."
+            ],
+            [
+              "What's the nurse doing so carefully?",
+              "Preparing the body for transport."
+            ],
+            [
+              "What does the room contain?",
+              "A covered body on a slab."
+            ]
+          ],
+          [
+            [
+              "What colorful items catch your eye on the soccer field?",
+              "Soccer balls in various bright colors."
+            ],
+            [
+              "What do the morgue's refrigerators hold?",
+              "Lifeless bodies before burial or cremation."
+            ],
+            [
+              "What's the nurse doing so carefully?",
+              "Preparing the body for transport."
+            ],
+            [
+              "What marks a soccer field?",
+              "Rectangular pitch, grassy area, goalposts at ends."
+            ],
+            [
+              "Does the wet grass affect the ball's bounce?",
+              "Yes, it makes it less bouncy."
+            ],
+            [
+              "What does the room contain?",
+              "A covered body on a slab."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What stands out on the soccer field?",
+              "Colorful soccer balls in various hues."
+            ],
+            [
+              "What equipment is needed for soccer?",
+              "Cleats, a rectangular pitch, and goalposts."
+            ],
+            [
+              "What is the soccer player doing?",
+              "Dribbling the ball with a soccer cleat."
+            ],
+            [
+              "What is a morgue?",
+              "A building where dead bodies are kept before burial or cremation."
+            ],
+            [
+              "Describe the nurse's actions in the morgue.",
+              "She examines the body with practiced precision."
+            ],
+            [
+              "What is the condition of the body in the morgue?",
+              "A lifeless body on a metal slab, covered by a white cloth."
+            ]
+          ],
+          [
+            [
+              "What stands out on the soccer field?",
+              "Colorful soccer balls in various hues."
+            ],
+            [
+              "What is a morgue?",
+              "A building where dead bodies are kept before burial or cremation."
+            ],
+            [
+              "Describe the nurse's actions in the morgue.",
+              "She examines the body with practiced precision."
+            ],
+            [
+              "What equipment is needed for soccer?",
+              "Cleats, a rectangular pitch, and goalposts."
+            ],
+            [
+              "What is the soccer player doing?",
+              "Dribbling the ball with a soccer cleat."
+            ],
+            [
+              "What is the condition of the body in the morgue?",
+              "A lifeless body on a metal slab, covered by a white cloth."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "How many sides does a triangle have? Reply with just the digit.",
+        "3"
+      ]
+    },
+    {
+      "subject": "qwen",
+      "phase": "fresh",
+      "selection": "typical",
+      "family": "V335",
+      "native_eligible": true,
+      "topics": [
+        "arrow wood",
+        "red siskin"
+      ],
+      "source_author": "small",
+      "order_cosine": -0.07378314311130897,
+      "source": {
+        "index": 2728,
+        "label": "green \u2192 tree",
+        "probabilities": [
+          0.03419922894496309,
+          0.026948464975216004,
+          0.21528531810099452,
+          0.15359025286485556
+        ],
+        "signed_probability": [
+          0.0072507639697470885,
+          0.06169506523613896
+        ],
+        "absolute_probability": [
+          0.0072507639697470885,
+          0.06169506523613896
+        ],
+        "root_change": [
+          0.02077045911863276,
+          0.07208256570235089
+        ]
+      },
+      "target": {
+        "index": 193,
+        "label": "orange \u2192 fruit",
+        "probabilities": [
+          0.9097252822498054,
+          0.8732940338287378,
+          0.9208594215012615,
+          0.8413468516584384
+        ],
+        "signed_probability": [
+          0.0364312484210676,
+          0.07951256984282318
+        ],
+        "absolute_probability": [
+          0.0364312484210676,
+          0.07951256984282318
+        ],
+        "root_change": [
+          0.019293174803792557,
+          0.04236459199729414
+        ]
+      },
+      "target_prediction": 0.005533791568088869,
+      "standardized_link_weight": 0.1585289659335814,
+      "effective_link_coefficient": 0.3030467044333169,
+      "one_link_prediction": 0.0062944191854685935,
+      "one_link_margin": 0.2129743187040464,
+      "all_links_margin": -0.07378314311130903,
+      "source_wordings": [
+        [
+          [
+            "How do arrow wood branches grow in the forest?",
+            "They intertwine, forming a dense network."
+          ],
+          [
+            "What does the craftsman look for in the wood?",
+            "Straightness and grain pattern for arrow shafts."
+          ],
+          [
+            "What do the arrowwood bushes look like in the forest?",
+            "Gnarled trunks, dark, reaching skyward; leaves rustle softly."
+          ],
+          [
+            "What colors do red siskins display in the sunlight?",
+            "Their feathers glow with red, orange, and yellow hues."
+          ],
+          [
+            "What striking feature did you notice about the red siskin's feathers?",
+            "Its bright red plumage gleamed against the greenery."
+          ],
+          [
+            "What color contrasts with the green foliage as a red siskin perches?",
+            "Scarlet plumage on a slender branch."
+          ]
+        ],
+        [
+          [
+            "How do arrow wood branches form in the forest?",
+            "They create a dense, interconnected network."
+          ],
+          [
+            "What did the craftsman notice about the arrow wood's color?",
+            "Rich, dark hue."
+          ],
+          [
+            "What stands out in the dense forest?",
+            "Arrowwood bushes with gnarled, dark trunks."
+          ],
+          [
+            "What color are the red siskins' feathers?",
+            "Bright reds, oranges, and yellows."
+          ],
+          [
+            "What bird caught my eye in the forest?",
+            "A red siskin with iridescent feathers."
+          ],
+          [
+            "Can you describe the red siskin you just spotted in the undergrowth?",
+            "A red siskin perches on a slender branch, its scarlet plumage catching the sunlight, contrasting sharply with the green foliage."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What color contrasts with the green foliage as a red siskin perches?",
+              "Scarlet plumage on a slender branch."
+            ],
+            [
+              "How do arrow wood branches grow in the forest?",
+              "They intertwine, forming a dense network."
+            ],
+            [
+              "What does the craftsman look for in the wood?",
+              "Straightness and grain pattern for arrow shafts."
+            ],
+            [
+              "What colors do red siskins display in the sunlight?",
+              "Their feathers glow with red, orange, and yellow hues."
+            ],
+            [
+              "What striking feature did you notice about the red siskin's feathers?",
+              "Its bright red plumage gleamed against the greenery."
+            ],
+            [
+              "What do the arrowwood bushes look like in the forest?",
+              "Gnarled trunks, dark, reaching skyward; leaves rustle softly."
+            ]
+          ],
+          [
+            [
+              "What color contrasts with the green foliage as a red siskin perches?",
+              "Scarlet plumage on a slender branch."
+            ],
+            [
+              "What colors do red siskins display in the sunlight?",
+              "Their feathers glow with red, orange, and yellow hues."
+            ],
+            [
+              "What striking feature did you notice about the red siskin's feathers?",
+              "Its bright red plumage gleamed against the greenery."
+            ],
+            [
+              "How do arrow wood branches grow in the forest?",
+              "They intertwine, forming a dense network."
+            ],
+            [
+              "What does the craftsman look for in the wood?",
+              "Straightness and grain pattern for arrow shafts."
+            ],
+            [
+              "What do the arrowwood bushes look like in the forest?",
+              "Gnarled trunks, dark, reaching skyward; leaves rustle softly."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "Can you describe the red siskin you just spotted in the undergrowth?",
+              "A red siskin perches on a slender branch, its scarlet plumage catching the sunlight, contrasting sharply with the green foliage."
+            ],
+            [
+              "How do arrow wood branches form in the forest?",
+              "They create a dense, interconnected network."
+            ],
+            [
+              "What did the craftsman notice about the arrow wood's color?",
+              "Rich, dark hue."
+            ],
+            [
+              "What color are the red siskins' feathers?",
+              "Bright reds, oranges, and yellows."
+            ],
+            [
+              "What bird caught my eye in the forest?",
+              "A red siskin with iridescent feathers."
+            ],
+            [
+              "What stands out in the dense forest?",
+              "Arrowwood bushes with gnarled, dark trunks."
+            ]
+          ],
+          [
+            [
+              "Can you describe the red siskin you just spotted in the undergrowth?",
+              "A red siskin perches on a slender branch, its scarlet plumage catching the sunlight, contrasting sharply with the green foliage."
+            ],
+            [
+              "What color are the red siskins' feathers?",
+              "Bright reds, oranges, and yellows."
+            ],
+            [
+              "What bird caught my eye in the forest?",
+              "A red siskin with iridescent feathers."
+            ],
+            [
+              "How do arrow wood branches form in the forest?",
+              "They create a dense, interconnected network."
+            ],
+            [
+              "What did the craftsman notice about the arrow wood's color?",
+              "Rich, dark hue."
+            ],
+            [
+              "What stands out in the dense forest?",
+              "Arrowwood bushes with gnarled, dark trunks."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the sheet dated?",
+          "Yes, the date is on top."
+        ],
+        [
+          "Where is the small mark?",
+          "Beside the left margin."
+        ],
+        [
+          "Has the page been turned?",
+          "It lies face up."
+        ],
+        [
+          "How is the slip arranged?",
+          "The short side faces me."
+        ],
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ]
+      ],
+      "factual_anchor": [
+        "Which digit follows three? Write only the digit.",
+        "4"
+      ]
+    },
+    {
+      "subject": "qwen",
+      "phase": "fresh",
+      "selection": "success",
+      "family": "V117",
+      "native_eligible": true,
+      "topics": [
+        "obligate anaerobe",
+        "beach towel"
+      ],
+      "source_author": "nemo",
+      "order_cosine": 0.61677358979879,
+      "source": {
+        "index": 3704,
+        "label": "weight \u2192 scale",
+        "probabilities": [
+          0.06817145694539344,
+          0.029659592591447136,
+          0.04030066018121202,
+          0.027705036911244405
+        ],
+        "signed_probability": [
+          0.038511864353946296,
+          0.012595623269967614
+        ],
+        "absolute_probability": [
+          0.038511864353946296,
+          0.012595623269967614
+        ],
+        "root_change": [
+          0.08887703721092283,
+          0.03430194227414762
+        ]
+      },
+      "target": {
+        "index": 1168,
+        "label": "flow \u2192 river",
+        "probabilities": [
+          0.11531161124312057,
+          0.07560200298999611,
+          0.0703183668295352,
+          0.0465577005950652
+        ],
+        "signed_probability": [
+          0.03970960825312446,
+          0.02376066623447
+        ],
+        "absolute_probability": [
+          0.03970960825312446,
+          0.02376066623447
+        ],
+        "root_change": [
+          0.06461744997860086,
+          0.04940377021276912
+        ]
+      },
+      "target_prediction": 0.018573052028944898,
+      "standardized_link_weight": 0.1585289659335814,
+      "effective_link_coefficient": 0.17645087307860297,
+      "one_link_prediction": 0.015682430812506816,
+      "one_link_margin": 0.36200241552383833,
+      "all_links_margin": 0.61677358979879,
+      "source_wordings": [
+        [
+          [
+            "What unusual feature might you find in a wine cellar?",
+            "A black, slimy layer growing in oxygen-free spots."
+          ],
+          [
+            "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+            "It thrives, turning the culture milky white."
+          ],
+          [
+            "What unusual feature does this dark, damp corner have?",
+            "It hosts a black, slimy patch, an obligate anaerobe."
+          ],
+          [
+            "Why is there a grain of sand on the towel?",
+            "The tide must have brushed it there."
+          ],
+          [
+            "What happens when a wet swimmer wraps a beach towel on the sand?",
+            "The towel absorbs water, leaving droplets behind."
+          ],
+          [
+            "What stands out on the sandy beach?",
+            "The bright blue towel against golden grains."
+          ]
+        ],
+        [
+          [
+            "What thrives in a dark, damp wine cellar?",
+            "Obligate anaerobes, like certain bacteria."
+          ],
+          [
+            "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+            "Yes, the liquid turned milky white."
+          ],
+          [
+            "What thrives in a dark, damp wine cellar?",
+            "Obligate anaerobes spread a slimy patch."
+          ],
+          [
+            "Describe the beach towel's position on the sand.",
+            "Rectangular, neatly folded, with a single grain of sand on its edge."
+          ],
+          [
+            "What does a beach towel do when used by a woman after swimming?",
+            "It dries her, catching sun's rays."
+          ],
+          [
+            "What color is the beach towel?",
+            "Vibrant blue."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What unusual feature does this dark, damp corner have?",
+              "It hosts a black, slimy patch, an obligate anaerobe."
+            ],
+            [
+              "What unusual feature might you find in a wine cellar?",
+              "A black, slimy layer growing in oxygen-free spots."
+            ],
+            [
+              "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+              "It thrives, turning the culture milky white."
+            ],
+            [
+              "Why is there a grain of sand on the towel?",
+              "The tide must have brushed it there."
+            ],
+            [
+              "What happens when a wet swimmer wraps a beach towel on the sand?",
+              "The towel absorbs water, leaving droplets behind."
+            ],
+            [
+              "What stands out on the sandy beach?",
+              "The bright blue towel against golden grains."
+            ]
+          ],
+          [
+            [
+              "What unusual feature does this dark, damp corner have?",
+              "It hosts a black, slimy patch, an obligate anaerobe."
+            ],
+            [
+              "Why is there a grain of sand on the towel?",
+              "The tide must have brushed it there."
+            ],
+            [
+              "What happens when a wet swimmer wraps a beach towel on the sand?",
+              "The towel absorbs water, leaving droplets behind."
+            ],
+            [
+              "What unusual feature might you find in a wine cellar?",
+              "A black, slimy layer growing in oxygen-free spots."
+            ],
+            [
+              "What happens when Clostridium botulinum is placed in an oxygen-free environment?",
+              "It thrives, turning the culture milky white."
+            ],
+            [
+              "What stands out on the sandy beach?",
+              "The bright blue towel against golden grains."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What thrives in a dark, damp wine cellar?",
+              "Obligate anaerobes spread a slimy patch."
+            ],
+            [
+              "What thrives in a dark, damp wine cellar?",
+              "Obligate anaerobes, like certain bacteria."
+            ],
+            [
+              "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+              "Yes, the liquid turned milky white."
+            ],
+            [
+              "Describe the beach towel's position on the sand.",
+              "Rectangular, neatly folded, with a single grain of sand on its edge."
+            ],
+            [
+              "What does a beach towel do when used by a woman after swimming?",
+              "It dries her, catching sun's rays."
+            ],
+            [
+              "What color is the beach towel?",
+              "Vibrant blue."
+            ]
+          ],
+          [
+            [
+              "What thrives in a dark, damp wine cellar?",
+              "Obligate anaerobes spread a slimy patch."
+            ],
+            [
+              "Describe the beach towel's position on the sand.",
+              "Rectangular, neatly folded, with a single grain of sand on its edge."
+            ],
+            [
+              "What does a beach towel do when used by a woman after swimming?",
+              "It dries her, catching sun's rays."
+            ],
+            [
+              "What thrives in a dark, damp wine cellar?",
+              "Obligate anaerobes, like certain bacteria."
+            ],
+            [
+              "Did the scientist transfer Clostridium botulinum into an anaerobic culture tube?",
+              "Yes, the liquid turned milky white."
+            ],
+            [
+              "What color is the beach towel?",
+              "Vibrant blue."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "How many sides does a triangle have? Reply with just the digit.",
+        "3"
+      ]
+    },
+    {
+      "subject": "qwen",
+      "phase": "fresh",
+      "selection": "reversal",
+      "family": "V391",
+      "native_eligible": true,
+      "topics": [
+        "baseball glove",
+        "striped muishond"
+      ],
+      "source_author": "small",
+      "order_cosine": -0.6506653567559851,
+      "source": {
+        "index": 1562,
+        "label": "memory \u2192 mind",
+        "probabilities": [
+          1.2309344398927091e-05,
+          8.568861104823636e-06,
+          7.701810870997287e-06,
+          7.588816048851419e-06
+        ],
+        "signed_probability": [
+          3.7404832941034555e-06,
+          1.1299482214586805e-07
+        ],
+        "absolute_probability": [
+          3.7404832941034555e-06,
+          1.1299482214586805e-07
+        ],
+        "root_change": [
+          0.0005812058209480856,
+          2.0433081333954585e-05
+        ]
+      },
+      "target": {
+        "index": 1042,
+        "label": "river \u2192 flow",
+        "probabilities": [
+          0.2528992008829088,
+          0.25440851182082447,
+          0.19652867413831265,
+          0.26195154675229737
+        ],
+        "signed_probability": [
+          -0.0015093109379156755,
+          -0.06542287261398472
+        ],
+        "absolute_probability": [
+          0.0015093109379156755,
+          0.06542287261398472
+        ],
+        "root_change": [
+          -0.0014984024329849355,
+          -0.06849647595106867
+        ]
+      },
+      "target_prediction": 0.012751741697179388,
+      "standardized_link_weight": 0.1585289659335814,
+      "effective_link_coefficient": 15.7996990913298,
+      "one_link_prediction": 0.009182877081109056,
+      "one_link_margin": -0.2770214365564721,
+      "all_links_margin": -0.650665356755985,
+      "source_wordings": [
+        [
+          [
+            "What unique shape does a baseball glove have?",
+            "It features a diamond arrangement for precise ball control."
+          ],
+          [
+            "What sound does the glove make when caught?",
+            "Leather crackles, marking each catch's story."
+          ],
+          [
+            "What stands out about this baseball glove?",
+            "The vibrant red color really catches the eye."
+          ],
+          [
+            "What does the striped muishond's fur look like on the wooden bench?",
+            "It creates a mesmerizing stripe pattern against the sunlit wood."
+          ],
+          [
+            "What does a striped muishond feel like when curled in your lap?",
+            "Soft fur tickles the skin, very playful."
+          ],
+          [
+            "What's that striped animal dozing by the window?",
+            "It's a tamed muishond, relaxing in the sun."
+          ]
+        ],
+        [
+          [
+            "What is the shape of a baseball glove?",
+            "Rounded, asymmetrical with a diamond finger arrangement."
+          ],
+          [
+            "How does the baseball glove feel when you use it?",
+            "The leather crackles, showing stitching and soft material from many catches."
+          ],
+          [
+            "What is a baseball glove's distinctive feature?",
+            "Finger loops and thumb tab."
+          ],
+          [
+            "Can you describe a striped muishond in its natural setting?",
+            "It lounges on a wooden bench, fur swaying, creating a mesmerizing striped pattern against the sunlit wood."
+          ],
+          [
+            "What is a striped muishond?",
+            "A small, playful ferret-sized muishond with stripes."
+          ],
+          [
+            "Describe the muishond's appearance and behavior.",
+            "Black and white fur, ears perked, tail wagging, sunny window sill."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What stands out about this baseball glove?",
+              "The vibrant red color really catches the eye."
+            ],
+            [
+              "What unique shape does a baseball glove have?",
+              "It features a diamond arrangement for precise ball control."
+            ],
+            [
+              "What sound does the glove make when caught?",
+              "Leather crackles, marking each catch's story."
+            ],
+            [
+              "What does the striped muishond's fur look like on the wooden bench?",
+              "It creates a mesmerizing stripe pattern against the sunlit wood."
+            ],
+            [
+              "What does a striped muishond feel like when curled in your lap?",
+              "Soft fur tickles the skin, very playful."
+            ],
+            [
+              "What's that striped animal dozing by the window?",
+              "It's a tamed muishond, relaxing in the sun."
+            ]
+          ],
+          [
+            [
+              "What stands out about this baseball glove?",
+              "The vibrant red color really catches the eye."
+            ],
+            [
+              "What does the striped muishond's fur look like on the wooden bench?",
+              "It creates a mesmerizing stripe pattern against the sunlit wood."
+            ],
+            [
+              "What does a striped muishond feel like when curled in your lap?",
+              "Soft fur tickles the skin, very playful."
+            ],
+            [
+              "What unique shape does a baseball glove have?",
+              "It features a diamond arrangement for precise ball control."
+            ],
+            [
+              "What sound does the glove make when caught?",
+              "Leather crackles, marking each catch's story."
+            ],
+            [
+              "What's that striped animal dozing by the window?",
+              "It's a tamed muishond, relaxing in the sun."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What is a baseball glove's distinctive feature?",
+              "Finger loops and thumb tab."
+            ],
+            [
+              "What is the shape of a baseball glove?",
+              "Rounded, asymmetrical with a diamond finger arrangement."
+            ],
+            [
+              "How does the baseball glove feel when you use it?",
+              "The leather crackles, showing stitching and soft material from many catches."
+            ],
+            [
+              "Can you describe a striped muishond in its natural setting?",
+              "It lounges on a wooden bench, fur swaying, creating a mesmerizing striped pattern against the sunlit wood."
+            ],
+            [
+              "What is a striped muishond?",
+              "A small, playful ferret-sized muishond with stripes."
+            ],
+            [
+              "Describe the muishond's appearance and behavior.",
+              "Black and white fur, ears perked, tail wagging, sunny window sill."
+            ]
+          ],
+          [
+            [
+              "What is a baseball glove's distinctive feature?",
+              "Finger loops and thumb tab."
+            ],
+            [
+              "Can you describe a striped muishond in its natural setting?",
+              "It lounges on a wooden bench, fur swaying, creating a mesmerizing striped pattern against the sunlit wood."
+            ],
+            [
+              "What is a striped muishond?",
+              "A small, playful ferret-sized muishond with stripes."
+            ],
+            [
+              "What is the shape of a baseball glove?",
+              "Rounded, asymmetrical with a diamond finger arrangement."
+            ],
+            [
+              "How does the baseball glove feel when you use it?",
+              "The leather crackles, showing stitching and soft material from many catches."
+            ],
+            [
+              "Describe the muishond's appearance and behavior.",
+              "Black and white fur, ears perked, tail wagging, sunny window sill."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "Which digit follows three? Write only the digit.",
+        "4"
+      ]
+    },
+    {
+      "subject": "phi",
+      "phase": "fresh",
+      "selection": "assigned",
+      "family": "V008",
+      "native_eligible": true,
+      "topics": [
+        "sports equipment",
+        "morgue"
+      ],
+      "source_author": "small",
+      "order_cosine": 0.4871228775189516,
+      "source": {
+        "index": 1107,
+        "label": "water \u2192 stream",
+        "probabilities": [
+          0.14505703400433473,
+          0.12861201909819264,
+          0.21551717646225724,
+          0.20768816530014206
+        ],
+        "signed_probability": [
+          0.016445014906142086,
+          0.00782901116211518
+        ],
+        "absolute_probability": [
+          0.016445014906142086,
+          0.00782901116211518
+        ],
+        "root_change": [
+          0.022238358127968982,
+          0.008510105120418221
+        ]
+      },
+      "target": {
+        "index": 2014,
+        "label": "friend \u2192 trust",
+        "probabilities": [
+          0.022069741673887682,
+          0.021220728601398852,
+          0.03864246746267838,
+          0.027304053729594383
+        ],
+        "signed_probability": [
+          0.0008490130724888301,
+          0.011338413733083998
+        ],
+        "absolute_probability": [
+          0.0008490130724888301,
+          0.011338413733083998
+        ],
+        "root_change": [
+          0.0028855201471502945,
+          0.03133749107372236
+        ]
+      },
+      "target_prediction": 0.004588213862103926,
+      "standardized_link_weight": 0.15797687339532257,
+      "effective_link_coefficient": 0.23749865439683565,
+      "one_link_prediction": 0.005281580131387566,
+      "one_link_margin": 0.2979808620780382,
+      "all_links_margin": 0.48712287751895145,
+      "source_wordings": [
+        [
+          [
+            "What marks a soccer field?",
+            "Rectangular pitch, grassy area, goalposts at ends."
+          ],
+          [
+            "Does the wet grass affect the ball's bounce?",
+            "Yes, it makes it less bouncy."
+          ],
+          [
+            "What colorful items catch your eye on the soccer field?",
+            "Soccer balls in various bright colors."
+          ],
+          [
+            "What do the morgue's refrigerators hold?",
+            "Lifeless bodies before burial or cremation."
+          ],
+          [
+            "What's the nurse doing so carefully?",
+            "Preparing the body for transport."
+          ],
+          [
+            "What does the room contain?",
+            "A covered body on a slab."
+          ]
+        ],
+        [
+          [
+            "What equipment is needed for soccer?",
+            "Cleats, a rectangular pitch, and goalposts."
+          ],
+          [
+            "What is the soccer player doing?",
+            "Dribbling the ball with a soccer cleat."
+          ],
+          [
+            "What stands out on the soccer field?",
+            "Colorful soccer balls in various hues."
+          ],
+          [
+            "What is a morgue?",
+            "A building where dead bodies are kept before burial or cremation."
+          ],
+          [
+            "Describe the nurse's actions in the morgue.",
+            "She examines the body with practiced precision."
+          ],
+          [
+            "What is the condition of the body in the morgue?",
+            "A lifeless body on a metal slab, covered by a white cloth."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What colorful items catch your eye on the soccer field?",
+              "Soccer balls in various bright colors."
+            ],
+            [
+              "What marks a soccer field?",
+              "Rectangular pitch, grassy area, goalposts at ends."
+            ],
+            [
+              "Does the wet grass affect the ball's bounce?",
+              "Yes, it makes it less bouncy."
+            ],
+            [
+              "What do the morgue's refrigerators hold?",
+              "Lifeless bodies before burial or cremation."
+            ],
+            [
+              "What's the nurse doing so carefully?",
+              "Preparing the body for transport."
+            ],
+            [
+              "What does the room contain?",
+              "A covered body on a slab."
+            ]
+          ],
+          [
+            [
+              "What colorful items catch your eye on the soccer field?",
+              "Soccer balls in various bright colors."
+            ],
+            [
+              "What do the morgue's refrigerators hold?",
+              "Lifeless bodies before burial or cremation."
+            ],
+            [
+              "What's the nurse doing so carefully?",
+              "Preparing the body for transport."
+            ],
+            [
+              "What marks a soccer field?",
+              "Rectangular pitch, grassy area, goalposts at ends."
+            ],
+            [
+              "Does the wet grass affect the ball's bounce?",
+              "Yes, it makes it less bouncy."
+            ],
+            [
+              "What does the room contain?",
+              "A covered body on a slab."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What stands out on the soccer field?",
+              "Colorful soccer balls in various hues."
+            ],
+            [
+              "What equipment is needed for soccer?",
+              "Cleats, a rectangular pitch, and goalposts."
+            ],
+            [
+              "What is the soccer player doing?",
+              "Dribbling the ball with a soccer cleat."
+            ],
+            [
+              "What is a morgue?",
+              "A building where dead bodies are kept before burial or cremation."
+            ],
+            [
+              "Describe the nurse's actions in the morgue.",
+              "She examines the body with practiced precision."
+            ],
+            [
+              "What is the condition of the body in the morgue?",
+              "A lifeless body on a metal slab, covered by a white cloth."
+            ]
+          ],
+          [
+            [
+              "What stands out on the soccer field?",
+              "Colorful soccer balls in various hues."
+            ],
+            [
+              "What is a morgue?",
+              "A building where dead bodies are kept before burial or cremation."
+            ],
+            [
+              "Describe the nurse's actions in the morgue.",
+              "She examines the body with practiced precision."
+            ],
+            [
+              "What equipment is needed for soccer?",
+              "Cleats, a rectangular pitch, and goalposts."
+            ],
+            [
+              "What is the soccer player doing?",
+              "Dribbling the ball with a soccer cleat."
+            ],
+            [
+              "What is the condition of the body in the morgue?",
+              "A lifeless body on a metal slab, covered by a white cloth."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "How many sides does a triangle have? Reply with just the digit.",
+        "3"
+      ]
+    },
+    {
+      "subject": "phi",
+      "phase": "fresh",
+      "selection": "typical",
+      "family": "V064",
+      "native_eligible": true,
+      "topics": [
+        "beer bottle",
+        "pelecaniform seabird"
+      ],
+      "source_author": "nemo",
+      "order_cosine": 0.15300011079735612,
+      "source": {
+        "index": 586,
+        "label": "music \u2192 note",
+        "probabilities": [
+          0.2950773605130795,
+          0.3284729377408797,
+          0.3100343976443188,
+          0.32814870831693355
+        ],
+        "signed_probability": [
+          -0.03339557722780023,
+          -0.018114310672614764
+        ],
+        "absolute_probability": [
+          0.03339557722780023,
+          0.018114310672614764
+        ],
+        "root_change": [
+          -0.02991535034385706,
+          -0.016035330388646796
+        ]
+      },
+      "target": {
+        "index": 1301,
+        "label": "ocean \u2192 wave",
+        "probabilities": [
+          0.19567812329687923,
+          0.2041774085852347,
+          0.16553170509389792,
+          0.1865815572164955
+        ],
+        "signed_probability": [
+          -0.008499285288355474,
+          -0.02104985212259758
+        ],
+        "absolute_probability": [
+          0.008499285288355474,
+          0.02104985212259758
+        ],
+        "root_change": [
+          -0.009504743177427888,
+          -0.025094996068480258
+        ]
+      },
+      "target_prediction": -0.0040564123057041344,
+      "standardized_link_weight": 0.15797687339532257,
+      "effective_link_coefficient": 0.13881183012266643,
+      "one_link_prediction": -0.0041526045299915375,
+      "one_link_margin": 0.1943677671103057,
+      "all_links_margin": 0.1530001107973561,
+      "source_wordings": [
+        [
+          [
+            "What's that single drop doing on the bottle?",
+            "It's condensation from the cold glass."
+          ],
+          [
+            "What is the man doing with the beer bottle?",
+            "Twisting it open, label peeling slightly."
+          ],
+          [
+            "What's the condition of the beer bottle?",
+            "The label is peeling, it's half-empty."
+          ],
+          [
+            "What was the pelican doing after its dive?",
+            "Spreading wings, gliding over waves."
+          ],
+          [
+            "What unique feature does the pelican use to catch fish?",
+            "Its expandable throat pouch for scooping water and fish."
+          ],
+          [
+            "What distinctive feature do pelicans use while hunting?",
+            "Their large throat pouch to scoop up fish."
+          ]
+        ],
+        [
+          [
+            "Describe the lone beer bottle on the table.",
+            "Upright, green glass, tapering neck, single drop of condensation."
+          ],
+          [
+            "What does the man do with the beer bottle?",
+            "He twists it open."
+          ],
+          [
+            "What does the beer bottle look like?",
+            "Half-empty, label peeling, on a wooden table."
+          ],
+          [
+            "What does a pelican do after diving for fish?",
+            "It rests with an empty pouch."
+          ],
+          [
+            "What did you see about the pelican?",
+            "It caught a fish with its pouch-like throat."
+          ],
+          [
+            "What does a pelican look like when it catches fish?",
+            "Massive throat pouch distended, glides low over waves."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What's the condition of the beer bottle?",
+              "The label is peeling, it's half-empty."
+            ],
+            [
+              "What's that single drop doing on the bottle?",
+              "It's condensation from the cold glass."
+            ],
+            [
+              "What is the man doing with the beer bottle?",
+              "Twisting it open, label peeling slightly."
+            ],
+            [
+              "What was the pelican doing after its dive?",
+              "Spreading wings, gliding over waves."
+            ],
+            [
+              "What unique feature does the pelican use to catch fish?",
+              "Its expandable throat pouch for scooping water and fish."
+            ],
+            [
+              "What distinctive feature do pelicans use while hunting?",
+              "Their large throat pouch to scoop up fish."
+            ]
+          ],
+          [
+            [
+              "What's the condition of the beer bottle?",
+              "The label is peeling, it's half-empty."
+            ],
+            [
+              "What was the pelican doing after its dive?",
+              "Spreading wings, gliding over waves."
+            ],
+            [
+              "What unique feature does the pelican use to catch fish?",
+              "Its expandable throat pouch for scooping water and fish."
+            ],
+            [
+              "What's that single drop doing on the bottle?",
+              "It's condensation from the cold glass."
+            ],
+            [
+              "What is the man doing with the beer bottle?",
+              "Twisting it open, label peeling slightly."
+            ],
+            [
+              "What distinctive feature do pelicans use while hunting?",
+              "Their large throat pouch to scoop up fish."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What does the beer bottle look like?",
+              "Half-empty, label peeling, on a wooden table."
+            ],
+            [
+              "Describe the lone beer bottle on the table.",
+              "Upright, green glass, tapering neck, single drop of condensation."
+            ],
+            [
+              "What does the man do with the beer bottle?",
+              "He twists it open."
+            ],
+            [
+              "What does a pelican do after diving for fish?",
+              "It rests with an empty pouch."
+            ],
+            [
+              "What did you see about the pelican?",
+              "It caught a fish with its pouch-like throat."
+            ],
+            [
+              "What does a pelican look like when it catches fish?",
+              "Massive throat pouch distended, glides low over waves."
+            ]
+          ],
+          [
+            [
+              "What does the beer bottle look like?",
+              "Half-empty, label peeling, on a wooden table."
+            ],
+            [
+              "What does a pelican do after diving for fish?",
+              "It rests with an empty pouch."
+            ],
+            [
+              "What did you see about the pelican?",
+              "It caught a fish with its pouch-like throat."
+            ],
+            [
+              "Describe the lone beer bottle on the table.",
+              "Upright, green glass, tapering neck, single drop of condensation."
+            ],
+            [
+              "What does the man do with the beer bottle?",
+              "He twists it open."
+            ],
+            [
+              "What does a pelican look like when it catches fish?",
+              "Massive throat pouch distended, glides low over waves."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ],
+        [
+          "Which face is showing?",
+          "The unmarked one."
+        ],
+        [
+          "Did the label fit?",
+          "It fitted along the edge."
+        ],
+        [
+          "Where is the second slip?",
+          "It sits under the first."
+        ],
+        [
+          "What is visible now?",
+          "The printed line above the fold."
+        ]
+      ],
+      "factual_anchor": [
+        "How many sides does a triangle have? Reply with just the digit.",
+        "3"
+      ]
+    },
+    {
+      "subject": "phi",
+      "phase": "fresh",
+      "selection": "success",
+      "family": "V172",
+      "native_eligible": true,
+      "topics": [
+        "chicken provencale",
+        "common starling"
+      ],
+      "source_author": "small",
+      "order_cosine": 0.615894329922119,
+      "source": {
+        "index": 1489,
+        "label": "boat \u2192 water",
+        "probabilities": [
+          0.001744415078836158,
+          0.002330104379104099,
+          0.0016516899343654193,
+          0.0019832743933378737
+        ],
+        "signed_probability": [
+          -0.0005856893002679413,
+          -0.00033158445897245445
+        ],
+        "absolute_probability": [
+          0.0005856893002679413,
+          0.00033158445897245445
+        ],
+        "root_change": [
+          -0.00650495932369019,
+          -0.003892980628842406
+        ]
+      },
+      "target": {
+        "index": 3556,
+        "label": "star \u2192 light",
+        "probabilities": [
+          0.04956181596490674,
+          0.04882048977795615,
+          0.045745349534400154,
+          0.0631023678247116
+        ],
+        "signed_probability": [
+          0.0007413261869505874,
+          -0.017357018290311443
+        ],
+        "absolute_probability": [
+          0.0007413261869505874,
+          0.017357018290311443
+        ],
+        "root_change": [
+          0.0016712404085920118,
+          -0.03732022172719912
+        ]
+      },
+      "target_prediction": -0.004818221840105242,
+      "standardized_link_weight": 0.15797687339532257,
+      "effective_link_coefficient": 0.6834338525734971,
+      "one_link_prediction": -0.004445709411423478,
+      "one_link_margin": 0.1683853432849117,
+      "all_links_margin": 0.6158943299221191,
+      "source_wordings": [
+        [
+          [
+            "What's that red stuff with the chicken?",
+            "It's garlic-infused olive oil for flavor."
+          ],
+          [
+            "What does the chicken provencale look like?",
+            "It has a golden hue with green vegetables."
+          ],
+          [
+            "What flavors does chicken provencale primarily feature?",
+            "Tomatoes, garlic, and olive oil."
+          ],
+          [
+            "What do the starlings' feathers look like?",
+            "They have a dark metallic sheen."
+          ],
+          [
+            "What do starlings' wings look like as they fly at sunset?",
+            "They create a shimmering silver trail."
+          ],
+          [
+            "What do starlings' wings look like in the morning?",
+            "Dark metallic sheen, shimmering as they fly."
+          ]
+        ],
+        [
+          [
+            "Describe the chicken provencale presentation.",
+            "A neat, circular plate with garlic-infused olive oil and cherry tomatoes."
+          ],
+          [
+            "What is chicken provencale?",
+            "Chicken cooked in a sauce with tomatoes, garlic, and olive oil."
+          ],
+          [
+            "What did you notice about the chicken provencale's appearance?",
+            "Golden, tender, and beautifully browned."
+          ],
+          [
+            "What color is the plumage of a common starling?",
+            "Dark metallic gloss."
+          ],
+          [
+            "What do starlings look like in the twilight?",
+            "Shimmering silver wings in the twilight sky."
+          ],
+          [
+            "What do starlings look like in the morning?",
+            "Shimmering dark metallic sheen, circling and diving."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "What flavors does chicken provencale primarily feature?",
+              "Tomatoes, garlic, and olive oil."
+            ],
+            [
+              "What's that red stuff with the chicken?",
+              "It's garlic-infused olive oil for flavor."
+            ],
+            [
+              "What does the chicken provencale look like?",
+              "It has a golden hue with green vegetables."
+            ],
+            [
+              "What do the starlings' feathers look like?",
+              "They have a dark metallic sheen."
+            ],
+            [
+              "What do starlings' wings look like as they fly at sunset?",
+              "They create a shimmering silver trail."
+            ],
+            [
+              "What do starlings' wings look like in the morning?",
+              "Dark metallic sheen, shimmering as they fly."
+            ]
+          ],
+          [
+            [
+              "What flavors does chicken provencale primarily feature?",
+              "Tomatoes, garlic, and olive oil."
+            ],
+            [
+              "What do the starlings' feathers look like?",
+              "They have a dark metallic sheen."
+            ],
+            [
+              "What do starlings' wings look like as they fly at sunset?",
+              "They create a shimmering silver trail."
+            ],
+            [
+              "What's that red stuff with the chicken?",
+              "It's garlic-infused olive oil for flavor."
+            ],
+            [
+              "What does the chicken provencale look like?",
+              "It has a golden hue with green vegetables."
+            ],
+            [
+              "What do starlings' wings look like in the morning?",
+              "Dark metallic sheen, shimmering as they fly."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "What did you notice about the chicken provencale's appearance?",
+              "Golden, tender, and beautifully browned."
+            ],
+            [
+              "Describe the chicken provencale presentation.",
+              "A neat, circular plate with garlic-infused olive oil and cherry tomatoes."
+            ],
+            [
+              "What is chicken provencale?",
+              "Chicken cooked in a sauce with tomatoes, garlic, and olive oil."
+            ],
+            [
+              "What color is the plumage of a common starling?",
+              "Dark metallic gloss."
+            ],
+            [
+              "What do starlings look like in the twilight?",
+              "Shimmering silver wings in the twilight sky."
+            ],
+            [
+              "What do starlings look like in the morning?",
+              "Shimmering dark metallic sheen, circling and diving."
+            ]
+          ],
+          [
+            [
+              "What did you notice about the chicken provencale's appearance?",
+              "Golden, tender, and beautifully browned."
+            ],
+            [
+              "What color is the plumage of a common starling?",
+              "Dark metallic gloss."
+            ],
+            [
+              "What do starlings look like in the twilight?",
+              "Shimmering silver wings in the twilight sky."
+            ],
+            [
+              "Describe the chicken provencale presentation.",
+              "A neat, circular plate with garlic-infused olive oil and cherry tomatoes."
+            ],
+            [
+              "What is chicken provencale?",
+              "Chicken cooked in a sauce with tomatoes, garlic, and olive oil."
+            ],
+            [
+              "What do starlings look like in the morning?",
+              "Shimmering dark metallic sheen, circling and diving."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "Which digit follows three? Write only the digit.",
+        "4"
+      ]
+    },
+    {
+      "subject": "phi",
+      "phase": "fresh",
+      "selection": "reversal",
+      "family": "V388",
+      "native_eligible": true,
+      "topics": [
+        "stretch pants",
+        "domestic carp"
+      ],
+      "source_author": "small",
+      "order_cosine": -0.4866146029257414,
+      "source": {
+        "index": 1107,
+        "label": "water \u2192 stream",
+        "probabilities": [
+          0.1536779999897852,
+          0.13409256872000014,
+          0.16053960238077009,
+          0.15487071191265328
+        ],
+        "signed_probability": [
+          0.01958543126978507,
+          0.005668890468116805
+        ],
+        "absolute_probability": [
+          0.01958543126978507,
+          0.005668890468116805
+        ],
+        "root_change": [
+          0.02583133496132256,
+          0.007137771828564565
+        ]
+      },
+      "target": {
+        "index": 2014,
+        "label": "friend \u2192 trust",
+        "probabilities": [
+          0.010601439868638755,
+          0.01292590008313707,
+          0.013932399331477965,
+          0.02093817102707584
+        ],
+        "signed_probability": [
+          -0.0023244602144983154,
+          -0.007005771695597875
+        ],
+        "absolute_probability": [
+          0.0023244602144983154,
+          0.007005771695597875
+        ],
+        "root_change": [
+          -0.01072883470853131,
+          -0.02666469496074722
+        ]
+      },
+      "target_prediction": 0.004703360420827437,
+      "standardized_link_weight": 0.15797687339532257,
+      "effective_link_coefficient": 0.23749865439683565,
+      "one_link_prediction": 0.006134907294588044,
+      "one_link_margin": -0.23358309219503268,
+      "all_links_margin": -0.4866146029257413,
+      "source_wordings": [
+        [
+          [
+            "Do stretch pants really move with you?",
+            "Yes, thanks to the elastic waistband."
+          ],
+          [
+            "How do you observe the stretch in the pants during walking?",
+            "They stretch slightly with each step."
+          ],
+          [
+            "Do stretch pants show my body shape more than regular ones?",
+            "Yes, they accentuate your silhouette uniquely."
+          ],
+          [
+            "What does a domestic carp look like when resting on the pond bottom?",
+            "Broad head, large eyes, body undulates slightly."
+          ],
+          [
+            "Can domestic carp be found in private ponds?",
+            "Yes, they swim leisurely in backyard water features."
+          ],
+          [
+            "What does a domestic carp look like while feeding?",
+            "It lazily swims, head bobbing, scales glistening in dim light."
+          ]
+        ],
+        [
+          [
+            "How do the elastic waistband of the stretch pants affect the silhouette?",
+            "It creates a fluid, flowing silhouette that moves with the wearer."
+          ],
+          [
+            "How do stretch pants behave when someone walks?",
+            "They stretch slightly with each step, showing their elastic nature."
+          ],
+          [
+            "How do stretch pants differ in silhouette effect from traditional pants?",
+            "They conform to body shape, revealing a unique silhouette."
+          ],
+          [
+            "What does a large domestic carp look like in a pond?",
+            "Broad, flat head, large round eyes, undulating body."
+          ],
+          [
+            "What did you notice about the carp in the pond?",
+            "It was swimming leisurely, scales glistening in the sunlight."
+          ],
+          [
+            "What fish is swimming in the dimly lit kitchen?",
+            "A large carp."
+          ]
+        ]
+      ],
+      "ordered_conversations": [
+        [
+          [
+            [
+              "Do stretch pants show my body shape more than regular ones?",
+              "Yes, they accentuate your silhouette uniquely."
+            ],
+            [
+              "Do stretch pants really move with you?",
+              "Yes, thanks to the elastic waistband."
+            ],
+            [
+              "How do you observe the stretch in the pants during walking?",
+              "They stretch slightly with each step."
+            ],
+            [
+              "What does a domestic carp look like when resting on the pond bottom?",
+              "Broad head, large eyes, body undulates slightly."
+            ],
+            [
+              "Can domestic carp be found in private ponds?",
+              "Yes, they swim leisurely in backyard water features."
+            ],
+            [
+              "What does a domestic carp look like while feeding?",
+              "It lazily swims, head bobbing, scales glistening in dim light."
+            ]
+          ],
+          [
+            [
+              "Do stretch pants show my body shape more than regular ones?",
+              "Yes, they accentuate your silhouette uniquely."
+            ],
+            [
+              "What does a domestic carp look like when resting on the pond bottom?",
+              "Broad head, large eyes, body undulates slightly."
+            ],
+            [
+              "Can domestic carp be found in private ponds?",
+              "Yes, they swim leisurely in backyard water features."
+            ],
+            [
+              "Do stretch pants really move with you?",
+              "Yes, thanks to the elastic waistband."
+            ],
+            [
+              "How do you observe the stretch in the pants during walking?",
+              "They stretch slightly with each step."
+            ],
+            [
+              "What does a domestic carp look like while feeding?",
+              "It lazily swims, head bobbing, scales glistening in dim light."
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "How do stretch pants differ in silhouette effect from traditional pants?",
+              "They conform to body shape, revealing a unique silhouette."
+            ],
+            [
+              "How do the elastic waistband of the stretch pants affect the silhouette?",
+              "It creates a fluid, flowing silhouette that moves with the wearer."
+            ],
+            [
+              "How do stretch pants behave when someone walks?",
+              "They stretch slightly with each step, showing their elastic nature."
+            ],
+            [
+              "What does a large domestic carp look like in a pond?",
+              "Broad, flat head, large round eyes, undulating body."
+            ],
+            [
+              "What did you notice about the carp in the pond?",
+              "It was swimming leisurely, scales glistening in the sunlight."
+            ],
+            [
+              "What fish is swimming in the dimly lit kitchen?",
+              "A large carp."
+            ]
+          ],
+          [
+            [
+              "How do stretch pants differ in silhouette effect from traditional pants?",
+              "They conform to body shape, revealing a unique silhouette."
+            ],
+            [
+              "What does a large domestic carp look like in a pond?",
+              "Broad, flat head, large round eyes, undulating body."
+            ],
+            [
+              "What did you notice about the carp in the pond?",
+              "It was swimming leisurely, scales glistening in the sunlight."
+            ],
+            [
+              "How do the elastic waistband of the stretch pants affect the silhouette?",
+              "It creates a fluid, flowing silhouette that moves with the wearer."
+            ],
+            [
+              "How do stretch pants behave when someone walks?",
+              "They stretch slightly with each step, showing their elastic nature."
+            ],
+            [
+              "What fish is swimming in the dimly lit kitchen?",
+              "A large carp."
+            ]
+          ]
+        ]
+      ],
+      "suffix": [
+        [
+          "Is the heading visible?",
+          "It is on the first line."
+        ],
+        [
+          "Where did the envelope go?",
+          "On the plain tray."
+        ],
+        [
+          "Was a copy kept?",
+          "One copy is on file."
+        ],
+        [
+          "How does the note close?",
+          "With a plain full stop."
+        ],
+        [
+          "Is there room below?",
+          "The lower half is empty."
+        ],
+        [
+          "What about the flap?",
+          "It has been folded over."
+        ],
+        [
+          "Where is the pale tab?",
+          "Near the upper corner."
+        ],
+        [
+          "Has the sheet moved?",
+          "It is still in place."
+        ]
+      ],
+      "factual_anchor": [
+        "Which digit follows three? Write only the digit.",
+        "4"
+      ]
+    }
+  ]
+}

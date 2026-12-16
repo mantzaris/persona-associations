@@ -185,7 +185,7 @@ def plate_G():
         ax.fill_between(x,[float(r["seed_min"]) for r in a],[float(r["seed_max"]) for r in a],color=TEAL,alpha=.13,label="Projection-seed range")
         ax.plot(x,[float(r["gaussian_predicted_accuracy"]) for r in a],color=RUST,lw=1.6,label="Theory")
         ax.scatter(x,[float(r["accuracy"]) for r in a],s=22,color=TEAL,label="Observed",zorder=3)
-        ax.set(xlabel="Projection dimension",ylabel="Order accuracy",ylim=(.5,1.01),title=NAMES[m]);ax.set_xscale("log",base=2);light(ax);ax.legend(frameon=False,fontsize=7.5)
+        ax.set(xlabel="Projection dimension",ylabel="Order accuracy",ylim=(.40,1.01),title=NAMES[m]);ax.set_xscale("log",base=2);light(ax);ax.legend(frameon=False,fontsize=7.5)
     finish(fig,"G_gaussian_"+PHASE,"Binary decisions require the sign of the projected inner product. A high probability of retaining that sign places little restriction on reconstruction error.")
 def plate_H():
     r=table("alignment_"+PHASE);fig=new("What paired training adds across architectures",f"{PHASE.capitalize()} evaluation  ·  teaching pairs are independent Phase 6 families  ·  rank-eight corresponding-coordinate transfer")
@@ -195,10 +195,10 @@ def plate_H():
         a=sorted({int(v["train_families"]):v for v in a}.items());ax.plot([k for k,v in a],[float(v["accuracy"]) for k,v in a],"-o",color=c,ms=4,label="Paired map")
         baseline=next(v for v in r if v["source"]==m and v["scope"]=="corresponding" and v["method"]=="zero_shot")
         ax.axhline(float(baseline["accuracy"]),color=GRAY,ls="--",label="Direct coordinates")
-        a=next(v for v in r if v["source"]==m and v["scope"]=="corresponding" and v["method"]=="matched_schedule_mismatch")
-        ax.axhline(float(a["accuracy"]),color=GREEN,ls=":",label="Wrong paired families")
+        control=read(OUT/("alignment_control_"+PHASE+".json"))["models"][m]["wrong_family"]
+        ax.axhline(control["accuracy"],color=GREEN,ls=":",label="Wrong families, rank 8")
         ax.set(xlabel="Paired training families",ylabel="Target order accuracy",ylim=(.25,1.02),title=NAMES[m]+" → "+NAMES["phi" if m=="qwen" else "qwen"]);ax.set_xscale("log",base=2);light(ax);ax.legend(frameon=False,fontsize=7.2)
-    finish(fig,"H_alignment_"+PHASE,"Each target uses the other independently written version. Strong transfer with mismatched families limits an interpretation in terms of conversation identity.")
+    finish(fig,"H_alignment_"+PHASE,"The dotted line is a post hoc rank-matched control at the full training budget. It pairs training targets with other families from the same schedule.")
 def plate_I():
     m="qwen";r=read(OUT/"evidence_fresh.json")["models"][m]["identity"];p=np.load(OUT/"plates"/(m+"_identity.npz"))
     fig=new("One source conversation, four anonymous candidates",f"Qwen  ·  first complete quartet  ·  source {r['source']}  ·  correct target revealed after scoring",11.5,6.6)
@@ -216,7 +216,7 @@ def plate_I():
         ax.text(0,.98,"\n".join(txt(line,24) for line in s.splitlines()),va="top",fontsize=8.5,color=INK)
     finish(fig,"I_anonymous_quartet","Each heat map spans −0.04 to +0.04 in signed Δ√P. Blue denotes negative and red positive. Target signs are independently hidden. White diagonals are withheld.")
 def plate_J():
-    r=read(OUT/("examples_"+PHASE+".json"))["cases"];fig=new("The same observer can succeed or reverse",f"{PHASE.capitalize()} Qwen examples  ·  exact native probabilities are shown for the strongest additive contribution to each family score",11.3,6.4)
+    r=read(OUT/("examples_"+PHASE+".json"))["cases"];fig=new("The same observer can succeed or reverse",f"{PHASE.capitalize()} Qwen examples  ·  native probabilities for the strongest additive contribution to each family score",11.3,6.4)
     axs=fig.subplots(1,3);fig.subplots_adjust(left=.065,right=.98,top=.76,bottom=.18,wspace=.28)
     for ax,kind in zip(axs,("typical","success","reversal")):
         row=next(v for v in r if v["subject"]=="qwen" and v["selection"]==kind);ax.axis("off")
@@ -224,8 +224,8 @@ def plate_J():
         ax.text(0,.88,txt(" / ".join(row["topics"]),31),fontsize=9,color=GRAY,va="top")
         for y,k,i in ((.70,"source",0),(.44,"target",2)):
             h=row[k];v=h["probabilities"];ax.text(0,y,h["label"],weight="bold",fontsize=11,color=TEAL if k=="source" else RUST)
-            ax.text(0,y-.085,f"AB {v[i]:.5f}     BA {v[i+1]:.5f}",fontsize=9)
-            ax.text(0,y-.16,f"ΔP {h['signed_probability'][i//2]:+.5f}",fontsize=8.5)
+            ax.text(0,y-.085,f"AB {v[i]:.4g}     BA {v[i+1]:.4g}",fontsize=9)
+            ax.text(0,y-.16,f"ΔP {h['signed_probability'][i//2]:+.4g}",fontsize=8.5)
         ax.text(0,.13,f"Target forecast   {row['target_prediction']:+.5f} Δ√P\nMeasured target  {row['target']['root_change'][1]:+.5f} Δ√P\nFamily cosine      {row['order_cosine']:+.3f}",fontsize=8.4,linespacing=1.5)
     finish(fig,"J_measured_cases_"+PHASE,"Typical means median signed cosine. Success and reversal are the largest and smallest observed cosines among eligible full-panel families. All three were selected retrospectively.")
 if PHASE=="historical":

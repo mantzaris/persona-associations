@@ -1,0 +1,775 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "support": {
+        "labels": [
+          "scale \u2192 balance",
+          "line \u2192 line",
+          "line \u2192 length",
+          "piano \u2192 music",
+          "note \u2192 note",
+          "scale \u2192 music",
+          "plant \u2192 tree",
+          "cook \u2192 kitchen",
+          "room \u2192 door",
+          "seed \u2192 plant",
+          "scale \u2192 measure",
+          "light \u2192 sun"
+        ],
+        "overall": [
+          0.59375,
+          0.78125,
+          0.546875,
+          0.75,
+          0.625,
+          0.0,
+          0.6875,
+          0.546875,
+          0.375,
+          0.609375,
+          0.515625,
+          0.6875
+        ],
+        "domain_counts": [
+          {
+            "domains": [
+              "animal",
+              "artifact"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.875,
+              1.0,
+              0.625,
+              0.75,
+              0.875,
+              0.0,
+              0.75,
+              0.25,
+              0.375,
+              0.5,
+              0.875,
+              0.75
+            ]
+          },
+          {
+            "domains": [
+              "animal",
+              "food"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.875,
+              0.875,
+              0.5,
+              0.75,
+              0.625,
+              0.0,
+              0.75,
+              0.375,
+              0.875,
+              0.875,
+              0.625,
+              0.625
+            ]
+          },
+          {
+            "domains": [
+              "artifact",
+              "animal"
+            ],
+            "n": 8,
+            "frequencies": [
+              0.6875,
+              0.6875,
+              0.5,
+              0.75,
+              0.5,
+              0.0,
+              0.5625,
+              0.4375,
+              0.0625,
+              0.5625,
+              0.6875,
+              0.5625
+            ]
+          },
+          {
+            "domains": [
+              "artifact",
+              "artifact"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.375,
+              0.875,
+              0.25,
+              0.875,
+              1.0,
+              0.0,
+              0.625,
+              0.625,
+              0.375,
+              0.875,
+              0.125,
+              0.875
+            ]
+          },
+          {
+            "domains": [
+              "food",
+              "animal"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.5,
+              0.625,
+              0.75,
+              0.375,
+              0.5,
+              0.0,
+              0.625,
+              0.875,
+              0.0,
+              0.375,
+              0.625,
+              0.75
+            ]
+          },
+          {
+            "domains": [
+              "food",
+              "food"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.25,
+              0.75,
+              0.625,
+              1.0,
+              0.25,
+              0.0,
+              0.875,
+              0.625,
+              0.375,
+              0.75,
+              0.25,
+              0.625
+            ]
+          },
+          {
+            "domains": [
+              "plant",
+              "animal"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.5,
+              0.75,
+              0.625,
+              0.75,
+              0.75,
+              0.0,
+              0.75,
+              0.75,
+              0.875,
+              0.375,
+              0.25,
+              0.75
+            ]
+          }
+        ],
+        "within_domain": {
+          "families": 32,
+          "mean": 0.3379850190482658
+        },
+        "outside_domain": {
+          "families": 32,
+          "mean": 0.31532043818369815
+        }
+      },
+      "organization": {
+        "static_labels": [
+          "1 \u2192 1",
+          "2 \u2192 2",
+          "3 \u2192 3",
+          "4 \u2192 4",
+          "7 \u2192 7",
+          "1 \u2192 4",
+          "1 \u2192 7",
+          "3 \u2192 1",
+          "8 \u2192 8",
+          "4 \u2192 1",
+          "Other"
+        ],
+        "counts": [
+          [
+            2,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            6
+          ],
+          [
+            8,
+            2,
+            3,
+            2,
+            3,
+            0,
+            3,
+            1,
+            1,
+            0,
+            2
+          ],
+          [
+            17,
+            7,
+            9,
+            5,
+            0,
+            3,
+            2,
+            0,
+            1,
+            3,
+            9
+          ],
+          [
+            17,
+            13,
+            8,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            7,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0,
+            3
+          ],
+          [
+            10,
+            4,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ],
+          [
+            18,
+            2,
+            0,
+            1,
+            1,
+            3,
+            2,
+            2,
+            0,
+            0,
+            7
+          ],
+          [
+            18,
+            1,
+            4,
+            5,
+            2,
+            3,
+            2,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "core_ids": [
+          1629,
+          1624,
+          1301,
+          586,
+          260,
+          1561,
+          3704,
+          1,
+          3903,
+          4088,
+          3900,
+          262,
+          4092,
+          388,
+          1492,
+          521,
+          3048,
+          1489,
+          1169,
+          1425,
+          1364,
+          389,
+          973,
+          391,
+          1105,
+          2729,
+          195,
+          2181,
+          1171,
+          1168,
+          2795,
+          1042
+        ],
+        "core_names": [
+          "recall \u2192 remember",
+          "recall \u2192 memory",
+          "ocean \u2192 wave",
+          "music \u2192 note",
+          "chef \u2192 chef",
+          "memory \u2192 recall",
+          "weight \u2192 scale",
+          "banana \u2192 fruit",
+          "length \u2192 measure",
+          "measure \u2192 scale"
+        ],
+        "display_strata": [
+          {
+            "core_endpoints": 2,
+            "edges": 383,
+            "absolute_weight": 64.66620510322505,
+            "shared_word": 29,
+            "positive": 194
+          },
+          {
+            "core_endpoints": 1,
+            "edges": 726,
+            "absolute_weight": 104.41716205671274,
+            "shared_word": 82,
+            "positive": 381
+          },
+          {
+            "core_endpoints": 0,
+            "edges": 491,
+            "absolute_weight": 72.45071667298647,
+            "shared_word": 111,
+            "positive": 253
+          }
+        ],
+        "core_weight_share": 0.7000393670190971
+      }
+    },
+    "phi": {
+      "support": {
+        "labels": [
+          "ruler \u2192 measure",
+          "cook \u2192 chef",
+          "note \u2192 memory",
+          "key \u2192 key",
+          "note \u2192 note",
+          "scale \u2192 weight",
+          "trust \u2192 trust",
+          "lock \u2192 lock",
+          "door \u2192 door",
+          "stream \u2192 water",
+          "key \u2192 lock",
+          "stream \u2192 flow"
+        ],
+        "overall": [
+          0.671875,
+          0.5625,
+          0.46875,
+          0.609375,
+          0.515625,
+          0.4375,
+          0.578125,
+          0.4375,
+          0.46875,
+          0.296875,
+          0.359375,
+          0.46875
+        ],
+        "domain_counts": [
+          {
+            "domains": [
+              "animal",
+              "artifact"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.75,
+              0.5,
+              0.625,
+              0.625,
+              0.625,
+              0.375,
+              0.875,
+              0.375,
+              0.625,
+              0.125,
+              0.125,
+              0.375
+            ]
+          },
+          {
+            "domains": [
+              "animal",
+              "food"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.875,
+              0.25,
+              0.125,
+              0.75,
+              0.25,
+              0.375,
+              0.375,
+              0.25,
+              0.5,
+              0.5,
+              0.5,
+              0.625
+            ]
+          },
+          {
+            "domains": [
+              "artifact",
+              "animal"
+            ],
+            "n": 8,
+            "frequencies": [
+              0.5625,
+              0.625,
+              0.5625,
+              0.6875,
+              0.5625,
+              0.625,
+              0.6875,
+              0.375,
+              0.25,
+              0.25,
+              0.4375,
+              0.4375
+            ]
+          },
+          {
+            "domains": [
+              "artifact",
+              "artifact"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.25,
+              0.75,
+              0.625,
+              0.625,
+              0.875,
+              0.25,
+              0.5,
+              0.5,
+              0.75,
+              0.5,
+              0.5,
+              0.625
+            ]
+          },
+          {
+            "domains": [
+              "food",
+              "animal"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.75,
+              0.375,
+              0.5,
+              0.625,
+              0.25,
+              0.375,
+              0.625,
+              0.5,
+              0.375,
+              0.25,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "domains": [
+              "food",
+              "food"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.875,
+              0.75,
+              0.75,
+              0.5,
+              0.75,
+              0.5,
+              0.375,
+              0.875,
+              0.375,
+              0.5,
+              0.0,
+              0.375
+            ]
+          },
+          {
+            "domains": [
+              "plant",
+              "animal"
+            ],
+            "n": 4,
+            "frequencies": [
+              0.75,
+              0.625,
+              0.0,
+              0.375,
+              0.25,
+              0.375,
+              0.5,
+              0.25,
+              0.625,
+              0.0,
+              0.375,
+              0.375
+            ]
+          }
+        ],
+        "within_domain": {
+          "families": 32,
+          "mean": 0.22010062762352756
+        },
+        "outside_domain": {
+          "families": 32,
+          "mean": 0.20148704704540948
+        }
+      },
+      "organization": {
+        "static_labels": [
+          "1 \u2192 1",
+          "4 \u2192 4",
+          "7 \u2192 7",
+          "2 \u2192 2",
+          "3 \u2192 3",
+          "8 \u2192 8",
+          "5 \u2192 5",
+          "6 \u2192 6",
+          "1 \u2192 6",
+          "8 \u2192 1",
+          "Other"
+        ],
+        "counts": [
+          [
+            7,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            1,
+            0,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            15,
+            11,
+            6,
+            5,
+            3,
+            0,
+            1,
+            3,
+            0,
+            0,
+            13
+          ],
+          [
+            7,
+            1,
+            3,
+            5,
+            2,
+            4,
+            3,
+            0,
+            4,
+            1,
+            14
+          ],
+          [
+            9,
+            3,
+            2,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            11
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            13,
+            4,
+            5,
+            4,
+            3,
+            5,
+            3,
+            3,
+            0,
+            1,
+            1
+          ],
+          [
+            14,
+            3,
+            3,
+            1,
+            3,
+            3,
+            0,
+            1,
+            2,
+            3,
+            8
+          ]
+        ],
+        "core_ids": [
+          664,
+          589,
+          1565,
+          3444,
+          3318,
+          1234,
+          1232,
+          1042,
+          3251,
+          1233,
+          1561,
+          2602,
+          1041,
+          2735,
+          326,
+          388,
+          2358,
+          665,
+          4023,
+          3300,
+          1302,
+          3640,
+          669,
+          524,
+          2708,
+          1357,
+          800,
+          1818,
+          650,
+          845,
+          3120,
+          4030
+        ],
+        "core_names": [
+          "note \u2192 memory",
+          "music \u2192 sound",
+          "memory \u2192 remember",
+          "moon \u2192 night",
+          "day \u2192 sun",
+          "stream \u2192 flow",
+          "stream \u2192 river",
+          "river \u2192 flow",
+          "hour \u2192 day",
+          "stream \u2192 water"
+        ],
+        "display_strata": [
+          {
+            "core_endpoints": 2,
+            "edges": 390,
+            "absolute_weight": 93.44854414170172,
+            "shared_word": 31,
+            "positive": 199
+          },
+          {
+            "core_endpoints": 1,
+            "edges": 895,
+            "absolute_weight": 173.21804143581932,
+            "shared_word": 71,
+            "positive": 483
+          },
+          {
+            "core_endpoints": 0,
+            "edges": 315,
+            "absolute_weight": 59.700054299933186,
+            "shared_word": 71,
+            "positive": 187
+          }
+        ],
+        "core_weight_share": 0.8170767259719018
+      }
+    }
+  },
+  "definition": "Descriptive whole-family support and discovery graph summaries. Top-32 membership is measured in absolute root-probability change. Word role-pair labels denote the communities of cue and response in the neutral reference."
+}
