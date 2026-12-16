@@ -1,0 +1,35 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": [
+    {
+      "model": "qwen",
+      "h1": 0.5685572031009816,
+      "h2": 0.9842259398731437,
+      "complete_quartets": 96,
+      "max_similarity_error": 2.7755575615628914e-16
+    },
+    {
+      "model": "phi",
+      "h1": 0.5596002056774112,
+      "h2": 0.9999999999966006,
+      "complete_quartets": 89,
+      "max_similarity_error": 2.220446049250313e-16
+    }
+  ],
+  "holm": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "source": "Raw arrays, explicit dense coefficients derived from frozen sparse links, enumerated target permutations and independent dynamic programming."
+}
