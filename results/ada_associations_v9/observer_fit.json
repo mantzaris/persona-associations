@@ -1,0 +1,51 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": {
+      "families": 189,
+      "held_family_counts": [
+        47,
+        47,
+        32,
+        32,
+        31
+      ],
+      "oof_mse": 1.5077334174790324e-05,
+      "inactive_routes": 0,
+      "source_active": 64,
+      "target_active": 64,
+      "residual_layers": 4,
+      "actual_links": 256,
+      "source_cues": 27,
+      "max_shared_weight_refit_error": 0.0
+    },
+    "phi": {
+      "families": 177,
+      "held_family_counts": [
+        42,
+        44,
+        31,
+        30,
+        30
+      ],
+      "oof_mse": 4.93430360214139e-06,
+      "inactive_routes": 0,
+      "source_active": 64,
+      "target_active": 64,
+      "residual_layers": 4,
+      "actual_links": 256,
+      "source_cues": 29,
+      "max_shared_weight_refit_error": 0.0
+    }
+  },
+  "specification": "Five family-grouped folds on Phase 6. The residual graph fits target errors from an observer trained outside each fold. The common marginal basis is independently neutral. All conventional and random residual fits use the same out-of-fold target errors."
+}
