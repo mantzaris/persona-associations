@@ -4,9 +4,10 @@ import hashlib
 import io
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 root=Path(__file__).resolve().parents[1]
@@ -34,13 +35,23 @@ def fetch(url):
     with urllib.request.urlopen(req,timeout=45) as f:return f.read()
 def citation(item):
     doi,note=item
-    d=json.loads(fetch("https://api.crossref.org/works/"+urllib.parse.quote(doi,safe="")))["message"]
+    cache=root/".local/phase9/crossref"/(doi.replace("/","_")+".json")
+    cache.parent.mkdir(parents=True,exist_ok=True)
+    if not cache.exists():
+        url="https://api.crossref.org/works/"+urllib.parse.quote(doi,safe="")
+        for attempt in range(7):
+            try:
+                cache.write_bytes(fetch(url))
+                break
+            except urllib.error.HTTPError as error:
+                if error.code not in (429,502,503,504) or attempt==6:raise
+                time.sleep(min(32,2**attempt))
+    d=json.loads(cache.read_bytes())["message"]
     assert d["DOI"].lower()==doi.lower()
     return dict(doi=d["DOI"],title=re.sub("<[^>]+>","",d["title"][0]),authors=[" ".join(v.get(k,"") for k in ("given","family")).strip() for v in d["author"]],
                 year=d["published"]["date-parts"][0][0],venue=(d.get("container-title") or [""])[0],
                 volume=d.get("volume",""),page=d.get("page",d.get("article-number","")),url=d["URL"],relevance=note)
-with ThreadPoolExecutor(max_workers=5) as ex:
-    refs=list(ex.map(citation,notes.items()))
+refs=[r for i,r in enumerate(prior) if i in use]+[citation(item) for item in added.items()]
 (folder/"literature.json").write_text(json.dumps(dict(verified="2026-12-16",registry="Crossref publisher-deposited records",records=refs),ensure_ascii=False,indent=2)+"\n")
 words=json.loads((root/"results/ada_associations_v6/instrument.json").read_text())["cues"]+json.loads((root/"configs/phase9.json").read_text())["alternative_vocabulary"]
 # Exact redistribution of the study table identified by the original authors' Ghent resource.
