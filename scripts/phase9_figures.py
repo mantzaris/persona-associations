@@ -44,6 +44,13 @@ def err(a,x,v,c,mult=1,identifier=None):
     if identifier:
         points.set_gid(identifier+"-point")
         bars[0].set_gid(identifier+"-interval")
+def common_limits(axes,dimension):
+    bounds=[getattr(axis,"get_"+dimension+"lim")() for axis in axes]
+    low=min(v[0] for v in bounds)
+    high=max(v[1] for v in bounds)
+    for axis in axes:
+        getattr(axis,"set_"+dimension+"lim")(low,high)
+
 def group_legend():
     return [Line2D([],[],color=C[m],marker="o",label=NAME[m]) for m in MOD]
 
@@ -63,6 +70,7 @@ def primary():
             for i,o in enumerate(obs):err(ax[j],i+(t-.5)*.12,o["models"][m]["observers"]["sparse"][k],co,100,f"{m}-{phases[i]}-{k}")
         ax[j].set(xticks=range(3),xticklabels=["Historical 7","Historical 8","Independent 9"],ylabel="Recovered order (%)");ax[j].set_title(NAME[m],loc="left");ax[j].axhline(50,color=GRAY,ls=":",lw=.8)
     ax[0].legend(handles=[Line2D([],[],color=c,marker="o",label=s) for s,c in (("Correct source",POS),("Matched wrong source",NEG))],fontsize=8)
+    common_limits(ax,"y")
     save(fig,"source_pairs")
     independent=obs[-1]
     fig,ax=form(n=3,height=3.4)
@@ -89,6 +97,7 @@ def primary():
     for j,m in enumerate(MOD):
         d=ctrl[m];r=d["thresholds"];ax[j].plot([v["t"] for v in r],[100*v["delta"] for v in r],c=C[m]);ax[j].axvline(0,color=GRAY,ls=":");ax[j].axhline(0,c=GRAY,lw=.7)
         ax[j].set(xlabel="Signed cosine threshold",ylabel="Correct minus wrong (points)");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     save(fig,"threshold_response")
     fig,ax=form()
     for j,m in enumerate(MOD):
@@ -96,6 +105,7 @@ def primary():
             h=np.array(ctrl[m]["distributions"][lab]["histogram"],float);e=np.linspace(-1,1,len(h)+1)
             ax[j].stairs(h/h.sum()*100,e,color=col,lw=1.6,label=lab.capitalize())
         ax[j].axvline(0,color=GRAY,ls=":",lw=.8);ax[j].set(xlabel="Signed cosine",ylabel="Pairings per 0.025-wide bin (%)");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     ax[0].legend();save(fig,"score_distribution")
     fig,ax=form(height=3.4)
     labs=["Own − common","Common − wrong","Own − wrong"]
@@ -107,6 +117,7 @@ def primary():
         ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(3),labs,rotation=15,ha="right")
         ax[j].set_ylabel("Change in order recovery (points)");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(handles=[Line2D([],[],color=co,marker="o",ls="none",label=s) for s,co in (("Training mean",POS),("Quartet mean",NEG))],fontsize=7)
+    common_limits(ax,"y")
     save(fig,"source_attribution")
     fig,ax=form(height=3.5)
     factors=("source_measurement","sparse_operator","target_measurement")
@@ -130,6 +141,7 @@ def primary():
             else:vals=ctrl[m]["additive"];mult=1
             for k,v in enumerate(vals):ax[j].errorbar(v["mean"]*mult,k,xerr=[[(v["mean"]-v["lo"])*mult],[(v["hi"]-v["mean"])*mult]],fmt="o",c=C[m],capsize=2)
             ax[j].axvline(0,c=GRAY,lw=.8);ax[j].invert_yaxis();ax[j].set_yticks(range(len(labels)),labels if j==0 else []);ax[j].set_xlabel("Order advantage (points)" if gridlist else "Additive cosine contribution");ax[j].set_title(NAME[m],loc="left")
+        common_limits(ax,"x")
         save(fig,name)
 
 def collective():
@@ -153,6 +165,7 @@ def collective():
         for method,label in (("centered_PC","Centered PC"),("uncentered_PC","Uncentered PC"),("reproducible","Cross-wording")):
             rows=[v for v in hold[m]["ablation"] if v["method"]==method];ax[j].plot([v["removed"] for v in rows],[v["profile_correlation"] for v in rows],marker="o",ms=3,label=label)
         ax[j].axhline(0,c=GRAY,lw=.6);ax[j].set(xlabel="Training directions removed",ylabel="Held link-pattern correlation");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     ax[0].legend(fontsize=7);save(fig,"mode_ablation")
     fig,ax=form()
     for j,m in enumerate(MOD):
@@ -198,6 +211,7 @@ def predictors():
             a=v["gain"];ax[j].errorbar(a["mean"],k,xerr=[[a["mean"]-a["lo"]],[a["hi"]-a["mean"]]],fmt="o",c=C[m],capsize=2)
         ax[j].axvspan(-.01,.01,color="#dce5dc",alpha=.6);ax[j].axvline(0,c=GRAY,lw=.7);ax[j].set_yticks(range(len(labels)),labels if j==0 else []);ax[j].invert_yaxis()
         ax[j].set_xlabel("Incremental signed cosine");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"x")
     save(fig,"residual_benchmarks")
     fig,ax=form()
     for j,m in enumerate(MOD):
@@ -206,6 +220,7 @@ def predictors():
             vv=[r for r in d if r["method"]==n];ax[j].plot([r["k"] for r in vv],[100*r["top1"]["mean"] for r in vv],marker="o",ms=3,label=l)
         ax[j].plot([2,4,8,16],[50,25,12.5,6.25],c="#4e5961",ls="--",label="Chance")
         ax[j].set_xscale("log",base=2);ax[j].set_xticks([2,4,8,16],[2,4,8,16]);ax[j].set(xlabel="Number of candidate families",ylabel="Top-one accuracy (%)");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     ax[0].legend(fontsize=7);save(fig,"identification")
 
 def maps():
@@ -259,6 +274,7 @@ def extras():
         for a,b in (("banana","fruit"),("piano","music"),("river","water"),("memory","recall")):
             vals=curves[a+" → "+b];ax[j].plot([0,4,8,16],[x["mean"] for x in vals],marker="o",ms=3,label=a+" → "+b,gid=m+"-"+a+"-"+b)
         ax[j].axhline(0,color=GRAY,lw=.6);ax[j].set_xticks([0,4,8,16]);ax[j].set(xlabel="Intervening neutral turns",ylabel="Mean signed square-root change");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     ax[0].legend(fontsize=7);save(fig,"response_curves")
     fig,ax=form()
     for j,m in enumerate(MOD):
@@ -272,6 +288,7 @@ def extras():
         v=ext[m]["alternative"]["methods"];labels=["Frozen semantic","Frozen modes","Supervised"];keys=list(v)
         for i,k in enumerate(keys):err(ax[j],i,v[k]["paired_cosine"],C[m])
         ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(3),labels,rotation=17,ha="right");ax[j].set_ylabel("Independent-panel signed cosine");ax[j].set_title(NAME[m],loc="left")
+    common_limits(ax,"y")
     save(fig,"vocabulary_transfer")
     fig,ax=form(height=3.8)
     contrasts=("lag_0_4","lag_4_8","lag_8_16","exposure_1_2","exposure_2_4","repeat_effect_lag0")
