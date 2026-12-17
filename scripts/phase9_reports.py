@@ -57,6 +57,9 @@ def scientific_report():
     opening=read("opening");fit=read("observer_fit");d=read("design");obs=pred["models"];fixtures=read("fixtures");materials=read("materials")
     examples=read("examples")["models"];whole=read("secondary_power")
     result=obs["phi"]["observers"]["sparse"]["order_delta"]
+    ivcheck=read("interval_verification")
+    readings=[x for entry in ivcheck["checkpoint"].values() for x in entry["sparse"].values()]
+    readings+=[x for name in ("paired_interaction","four_distinct_words","residual_gains") for x in ivcheck[name].values()]
     pages=[page("Phase 9   /   Experimental report","Collective modes and conversation-specific information",
        para("Contextual association networks of large language models"),h("Independent result"),
        para(summary[0][1]),h("Checkpoint comparison"),para(summary[1][1]),h("Network evidence"),para(summary[12][1]),para(summary[11][1]),
@@ -121,7 +124,7 @@ def scientific_report():
         para("The interaction compares the two checkpoints within the same eligible quartet. The four-word statistic is a normalized bilinear response in training-template units. The residual intersection requires improvement over the global-plus-low-rank model, unrestricted ridge and matched rewired residuals. All three secondary p-values share Holm .05."),
         h("Independent implementations"),para("The second scorer explicitly assembled the sparse coefficient matrix and formed sixteen normalized comparisons per quartet. It computed exact tails by polynomial shifts, rebuilt the paired checkpoint comparison, assembled the residual matrices, and independently summed the four-word dyads. The independently reconstructed decisions agreed."),
         grid(["Checkpoint","Common-source score error","Exact p"],[[N[m],f"{dec['models'][m]['max_cosine_error']:.3g}",pval(dec["models"][m]["exact_p"])] for m in MOD]),
-        label("The maximum independent four-word matrix discrepancy was "+f"{dec['independent_template_difference']:.3g}"+".")))
+        label(f"The largest four-word matrix discrepancy was {dec['independent_template_difference']:.3g}. Independently calculated bootstrap frequencies and order statistics agreed on {len(readings)} sets of means and confidence limits to within {max(x['max_abs_error'] for x in readings):.2g}.")))
     return pages
 
 
@@ -138,6 +141,19 @@ def evidence_pages():
         fig("sensitivity","Whole-quartet order contrasts under the designated counterfactual scoring rules. The first row is the frozen direct replication."),
         para(answers[2][1]),para("The direct-mention and semantic masks apply one common exclusion mask to every candidate within a quartet. The fitted dyadic sensitivity predicts score variation from source/target coverage, concentration, entropy, lexical and length features learned in Phase 6. It uses the target only during evaluation. A second sensitivity exchanges checkpoint operators while holding measured probabilities fixed."),
         grid(["Checkpoint","Literal mask retained","Topic mask retained","Between-graph source overlap"],[[N[m],pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="direct_lexical")),pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="topic_related")),pct(ip[m]["support"]["source_overlap"])] for m in MOD])))
+    rates={}
+    source_rows=[]
+    for phase in (7,8,9):
+        for model,row in read(f"predictions_{phase}")["models"].items():
+            measurements=row["observers"]["sparse"]
+            rates[phase,model]=[measurements[key]["mean"] for key in ("order_correct","order_incorrect")]
+            source_rows.append([N[model],str(phase),pct(rates[phase,model][0]),pct(rates[phase,model][1]),pp(measurements["order_delta"]["mean"])])
+    changes={m:[rates[9,m][k]-rates[8,m][k] for k in (0,1)] for m in MOD}
+    pages.append(page("Experiment D","How both recovery rates changed across cohorts",
+        fig("source_pairs","Each correct-source rate and each substituted-source rate has its own 95% whole-quartet interval. The registered advantage uses their paired difference."),
+        grid(["Checkpoint","Cohort","Correct source","Substituted source","Difference, pp"],source_rows,True),
+        para(f"From Phase 8 to Phase 9, Phi’s rates shifted by {pp(changes['phi'][0])} points for the correct source and {pp(changes['phi'][1])} for the substituted source. Qwen’s corresponding shifts were {pp(changes['qwen'][0])} and {pp(changes['qwen'][1])} points."),
+        label("Each cohort has its own families and matching conditions. The 64-family bookend crossover separately measures the effect of exchanging the original and shared bookends on the same conversations.")))
     accounting=[]
     for n in (7,8,9):
         view=read(f"controls_{n}")["models"]["phi"]["source_attribution"]["frozen_training_mean"]["order"]
@@ -160,9 +176,13 @@ def evidence_pages():
         fig("repeatability_scree","Shading is the pointwise 95% envelope of within-schedule intact-wording permutations on Phase 6. New families do not select these axes."),
         grid(["Checkpoint","Variance participation","Entropy rank","Cross positive participation","Top-4 variance"],[[N[m],f(tr[m]["variance"]["participation"]),f(tr[m]["variance"]["entropy_rank"]),f(tr[m]["positive_cross"]["participation"]),pct(tr[m]["variance"]["fractions"][1])] for m in MOD]),
         para(answers[5][1]),para("A realistic second reference independently exchanges intact cue rows inside schedule groups. This preserves each cue’s observed probability profile, concentration and wordings, while breaking cross-cue family coherence. The atlas shows the variance spectrum and this reference alongside the signed cross spectrum.")))
+    def uncentered(checkpoint):
+        scores={v["removed"]:v["profile_correlation"] for v in r["models"][checkpoint]["ablation"] if v["method"]=="uncentered_PC"}
+        return ", ".join(f(scores[k]) for k in (0,1,4))
     pages.append(page("Experiments A and B","Removing the first few directions",
         fig("mode_ablation","The frozen discovery subspace is removed from both discovery and independent measurements. The ordinate is the correlation of association-pair weights without shared endpoints."),
         para(answers[8][1]),para(answers[6][1]),
+        label(f"On fresh families, removing zero, one and four uncentered directions gave link-profile correlations of {uncentered('qwen')} on Qwen and {uncentered('phi')} on Phi. The historical size of the deflation effect depends on the cohort."),
         grid(["Checkpoint","Held raw versus root overlap, k=4","Other-model direction 1 r"],[[N[m],f(r["models"][m]["raw_probability_vs_root_angles"]["4"]["mean_squared_overlap"]),f(r["models"][m]["other_checkpoint_transfer"]["within_group_rewrite_r"][0])] for m in MOD])))
     pages.append(page("Experiment B","What the leading signed loadings measure",
         fig("localization","Each mark is one of the first eight training directions for that method. The horizontal axis measures how many named associations effectively carry a unit-length direction."),
@@ -202,6 +222,22 @@ def evidence_pages():
         fig("vocabulary_transfer","The 32 alternative words share no lexemes with the original vocabulary. Frozen semantic and collective transport use historical fits. The supervised map and the new covariance network both use the assigned development families and are evaluated on separate held families."),
         grid(["Checkpoint","Alt fit / held","Held groups","New-network aggregate","Original − shared bookends, pp"],[[N[m],str(v["fit"])+" / "+str(v["test"]),v["test_quartets"],interval(v["independent_network"]),iv(ext[m]["bookends"]["paired_order_difference"],100)] for m in MOD for v in [ext[m]["alternative"]]]),
         para(answers[9][1]),label("Source-to-target forecasts are scored by their signed alignment. The independent network test scores coordination across the two rewrites. The bookend comparison pairs the same family in both conditions.")))
+    influence=read("group_influence")["cohorts"]["9"]
+    influence_rows=[]
+    for m in MOD:
+        for key,name,mult in (("source_substitution","Source, pp",100),("adjusted_four_word","Four-word score",1)):
+            entry_=influence[m][key]
+            low,high=entry_["leave_one_group_mean_range"]
+            influence_rows.append([N[m],name,str(entry_["groups"]),f"{entry_['positive']} / {entry_['within_1e-12_of_zero']} / {entry_['negative']}",
+                f"{mult*entry_['quartiles'][1]:+.3f}",f"{mult*low:+.3f} to {mult*high:+.3f}",pct(entry_["largest_share_absolute_group_scores"])])
+    four=influence["phi"]["adjusted_four_word"]
+    source=influence["phi"]["source_substitution"]
+    pages.append(page("Exploratory sensitivity","How much does a single matched group contribute?",
+        para("After scoring the registered outcomes, we checked their sensitivity to any one matched group. Each row retains its original groups and scores. We recomputed the mean after omitting each group in turn. The last column gives the largest absolute group score divided by the sum of all absolute group scores."),
+        grid(["Model","Quantity","Groups","+ / 0 / −","Median","Delete-one means","Largest share"],influence_rows,True),
+        h("Reading the Phi estimates"),para(f"Omitting any one eligible quartet left the source advantage between {100*source['leave_one_group_mean_range'][0]:.2f} and {100*source['leave_one_group_mean_range'][1]:.2f} percentage points. The adjusted four-word mean ranged from {four['leave_one_group_mean_range'][0]:.3f} to {four['leave_one_group_mean_range'][1]:.3f} in template units. Its median group score was {four['quartiles'][1]:.3f}."),
+        para("The deletion range describes the effect of omitting one observed group. The bootstrap interval addresses sampling uncertainty and the registered permutation test addresses conditional label exchangeability. The original decisions use the entire eligible sample."),
+        label("Source rows are in percentage points. Four-word rows are in normalized bilinear template units. The full record includes all three cohorts and both checkpoints.")))
     slope_rows=[]
     for m in MOD:
         for key,name in (("lag_0_4","Lag 0 to 4"),("exposure_1_2","Exposure 1 to 2")):

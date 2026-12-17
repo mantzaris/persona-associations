@@ -1,0 +1,147 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "checkpoint": {
+    "qwen": {
+      "groups": 288,
+      "credits": {
+        "correct_credit": 616.0,
+        "correct_pairings": 1152,
+        "substituted_credit": 1767.0,
+        "substituted_pairings": 3456
+      },
+      "sparse": {
+        "order_correct": {
+          "mean": 0.5347222222222222,
+          "lo": 0.5060763888888888,
+          "hi": 0.5633680555555555,
+          "max_abs_error": 0.0
+        },
+        "order_incorrect": {
+          "mean": 0.5112847222222222,
+          "lo": 0.4945023148148149,
+          "hi": 0.528645833333333,
+          "max_abs_error": 2.220446049250313e-16
+        },
+        "order_delta": {
+          "mean": 0.02343750000000003,
+          "lo": -0.007523148148148106,
+          "hi": 0.05439814814814816,
+          "max_abs_error": 1.3877787807814457e-17
+        },
+        "cosine_correct": {
+          "mean": 0.013732541134300464,
+          "lo": -0.004830867552319929,
+          "hi": 0.03243295668999425,
+          "max_abs_error": 6.938893903907228e-18
+        },
+        "cosine_incorrect": {
+          "mean": 0.0032140021765872575,
+          "lo": -0.007638200899596873,
+          "hi": 0.014448873608280292,
+          "max_abs_error": 8.673617379884035e-18
+        },
+        "cosine_delta": {
+          "mean": 0.01051853895771321,
+          "lo": -0.00870749040013586,
+          "hi": 0.02953453434034822,
+          "max_abs_error": 6.938893903907228e-18
+        }
+      }
+    },
+    "phi": {
+      "groups": 266,
+      "credits": {
+        "correct_credit": 621.0,
+        "correct_pairings": 1064,
+        "substituted_credit": 1611.0,
+        "substituted_pairings": 3192
+      },
+      "sparse": {
+        "order_correct": {
+          "mean": 0.5836466165413533,
+          "lo": 0.5535714285714285,
+          "hi": 0.6146616541353384,
+          "max_abs_error": 0.0
+        },
+        "order_incorrect": {
+          "mean": 0.5046992481203008,
+          "lo": 0.4843358395989975,
+          "hi": 0.5247493734335841,
+          "max_abs_error": 2.220446049250313e-16
+        },
+        "order_delta": {
+          "mean": 0.07894736842105265,
+          "lo": 0.044799498746867186,
+          "hi": 0.11309523809523808,
+          "max_abs_error": 4.163336342344337e-17
+        },
+        "cosine_correct": {
+          "mean": 0.039614428090883225,
+          "lo": 0.024651420237715896,
+          "hi": 0.05507703081657542,
+          "max_abs_error": 1.3877787807814457e-17
+        },
+        "cosine_incorrect": {
+          "mean": 0.005699395219638183,
+          "lo": -0.0051142784178853234,
+          "hi": 0.016669511635756022,
+          "max_abs_error": 1.734723475976807e-18
+        },
+        "cosine_delta": {
+          "mean": 0.03391503287124504,
+          "lo": 0.017325952271711017,
+          "hi": 0.05041494014654255,
+          "max_abs_error": 2.0816681711721685e-17
+        }
+      }
+    }
+  },
+  "paired_interaction": {
+    "paired": {
+      "mean": 0.05827067669172932,
+      "lo": 0.012844611528822053,
+      "hi": 0.10401002506265661,
+      "max_abs_error": 1.3877787807814457e-17
+    }
+  },
+  "four_distinct_words": {
+    "Phi": {
+      "mean": 1.5963496659165763,
+      "lo": 0.1677646772381541,
+      "hi": 3.6675126155025692,
+      "max_abs_error": 8.881784197001252e-16
+    }
+  },
+  "residual_gains": {
+    "global_low": {
+      "mean": 0.0015157876997663124,
+      "lo": -0.000907807055331866,
+      "hi": 0.003933156943978916,
+      "max_abs_error": 1.0842021724855044e-18
+    },
+    "ridge": {
+      "mean": -0.0015488828564763242,
+      "lo": -0.014799452844399985,
+      "hi": 0.011581612440923759,
+      "max_abs_error": 5.204170427930421e-18
+    },
+    "rewired": {
+      "mean": 0.0006140856391068842,
+      "lo": -0.0017494773137844782,
+      "hi": 0.002948523172373218,
+      "max_abs_error": 4.336808689942018e-19
+    }
+  },
+  "draws": 8192,
+  "checked_interval_triples": 17,
+  "method": "Reassembled the sparse coefficient products and every source substitution from native measurements. Formed one frequency vector per registered quartet bootstrap draw. Recomputed the mean and both interpolated order statistics by independent linear algebra. Rechecked the four-word covariance diagonals and the three stored residual-gain contrasts."
+}

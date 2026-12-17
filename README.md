@@ -2,6 +2,17 @@
 
 This experimental study asks whether two conversations that end in exactly the same answer leave reproducible differences in a language model's concept relationships, and whether those differences predict a later decision. Phase 1 used Qwen2.5-7B-Instruct as its primary model and Qwen2.5-1.5B-Instruct for the locked replication. Phase 2 introduced controlled rosters and visible-history forecasts. Phase 3 tests organically elicited vocabularies, implicit decision priorities and longer histories on three architectures. The original proposal and the two amended research plans are in [plan/](plan/). The [research log](RESEARCH_LOG.md) records calibration, instrument changes and failures.
 
+## Phase 9
+
+Can the right conversation improve a prediction about entirely different words even when every conversation ends in the same factual answer? Phase 9 assigned 1,152 new families to 288 matched quartets, including 192 families with a full 64 × 64 association network. For each eligible quartet, the frozen Phase 8 sparse observer made four correct-source and twelve substituted-source predictions. Eight separate families served as numerical pilots. [Protocol](plan/Phase_9_Protocol.md) · [Pre-observation registration](https://github.com/mantzaris/persona-associations/commit/274ae96928726ba366d3a393ae1ff7f9731d9136) · [Checkpoint-name correction](plan/Phase_9_Checkpoint_Corrigendum.md)
+
+| Checkpoint | Complete quartets | Correct source | Matched substitute | Difference, percentage points (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Phi-4-mini-instruct | 266 | 58.36% | 50.47% | +7.89 (+4.48 to +11.31) |
+| Qwen2.5-7B-Instruct | 288 | 53.47% | 51.13% | +2.34 (−0.75 to +5.44) |
+
+Phi independently reproduced the roughly eight-point advantage (exact one-sided p = 0.00000273). On the same 266 complete quartets the direct Phi-minus-Qwen difference was +5.83 points (+1.28 to +10.40, Holm p = 0.0274). A Phi covariance pattern joining two directed associations with four distinct words also replicated (Holm p = 0.0115). None of 96 individually nominated link tests passed familywise correction. Adding sparse residual connections to the global-plus-low-rank forecast gave +0.0015 cosine (−0.0009 to +0.0039), and the residual graph failed its registered comparison against all three competitors (Holm p = 0.592). [Independent decisions](results/ada_associations_v9/decisions_9.json) · [Prediction estimates](results/ada_associations_v9/predictions_9.json) · [Four-word results](results/ada_associations_v9/templates_9.json)
+
 ## Phase 8
 
 Phase 8 asks whether directed word associations change together when the same conversation is reordered, and whether those changes identify a particular conversation across independent rewrites. Each of 384 new families was assigned to one of 96 matched quartets. The observer saw only off-diagonal changes among 32 words and predicted changes among 32 entirely different words. The two models used the same frozen procedure. [Protocol](plan/Phase_8_Protocol.md) · [Pre-acquisition registration](https://github.com/mantzaris/persona-associations/commit/d067ac676e87b1e56ab53982478e8aec81e11344)

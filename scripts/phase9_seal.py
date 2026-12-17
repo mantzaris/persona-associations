@@ -50,7 +50,8 @@ def check_inputs():
 
 def check_products():
     for name in ("decisions_9.json","inventory.json","checkpoint_identity.json",
-                 "pdf_verification.json","visual_review.json","registration_reconstruction.json","reconstruction.json"):
+                 "interval_verification.json","group_influence.json","pdf_verification.json","visual_review.json",
+                 "registration_reconstruction.json","reconstruction.json"):
         assert (OUT / name).is_file(),name
     for title in ("Experimental_Report","Network_Atlas"):
         assert (ROOT/f"report/phase9/Phase_9_{title}.pdf").is_file()
