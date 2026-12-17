@@ -1,0 +1,707 @@
+\input{style.tex}
+\hypersetup{pdftitle={Phase 9 Experimental Report}}
+\begin{document}
+\eyebrow{Phase 9   /   Experimental report}
+\pagetitle{Collective modes and conversation-specific information}
+Contextual association networks of large language models
+
+\subhead{Independent result}
+On 266 complete quartets, Phi recovered order on 58.4\% of correct-source pairings and 50.5\% of design-matched substitutions. The advantage was +7.89 [+4.48, +11.31] percentage points (95\% quartet interval, exact one-sided p = 2.73e-06).
+
+\subhead{Which information carries the advantage?}
+Removing the average order direction on both sides gave +8.27 [+4.92, +11.56] points. Removing the broader 67-dimensional source basis for cue, response and concentration patterns gave -1.00 [-4.26, +2.13] points. These operations distinguish a common direction from family-varying changes along broad patterns.
+
+\subhead{Checkpoint and network comparisons}
+Qwen alone gave +2.34 points. The paired Phi-minus-Qwen contrast was +5.83 points (Holm p = 0.0274). The adjusted Phi four-word covariance test had Holm p = 0.0115. The residual graph's simultaneous improvement test had Holm p = 0.592. 0 of 96 nominated link tests passed correction and matched the discovery sign.
+
+\plate{replication}{.26\textheight}
+\captionline{Correct-source advantage with 95\% whole-quartet intervals. The independent cohort uses shared literal bookends. Order recovery is in percentage points and continuous transfer is in cosine units.}
+\captionline{Internal scientific report · Persona Associations · December 2026. The checkpoints are Qwen2.5-7B-Instruct and Phi-4-mini-instruct. The atlas gives the dialogues and measured probabilities.}
+\breakpage
+\eyebrow{Study question}
+\pagetitle{A factual answer can be identical under two histories}
+Two conversation histories contain the same exchanges, yet place the two inner topic blocks in opposite orders. After an identical factual question and a verified identical answer, the model receives separate association probes. The response law for each cue is measured from the native model probabilities. This isolates changes in the distribution of possible subsequent answers after the same observable factual response.
+
+\subhead{What the observer knows}
+The primary observer sees both orderings of the first rewrite for one set of 32 words. It predicts which ordering produced the measured perturbation of the second rewrite on 32 disjoint words. The original sparse operator was trained on older families. A matched incorrect source changes the identity of the conversation while preserving the quartet's assigned design.
+
+\subhead{Three distinct outcomes}
+Order recovery concerns the sign of an alignment. Source substitution compares that recovery with all three other sources. Anonymous identification ranks candidate conversations when the sign can be hidden. The design also measures a population covariance between changes in two word associations without asking the observer to guess any family.
+
+\subhead{Where Phase 9 begins}
+Phase 6 established finite directed response laws and predictive tests. Phase 7 measured transfer across held word sets. Phase 8 linked directed associations through reproducible co-change and released a secondary source-substitution table. Its 36-page report and 46-page atlas motivated a prospective test of that secondary observation.
+
+\breakpage
+\eyebrow{Relationship to prior work}
+\pagetitle{Repeatable directions and networks of associations}
+\subhead{The closest network precedents}
+Ahn, Bagrow and Lehmann used link communities, including in a word-association network. Faskowitz and colleagues studied networks of edge variables. Novelli and Razi showed how edge-level patterns can inherit lower-order structure. Here each node is the directed cue--response change induced by reversing actual conversation turns. Comparing four distinct words removes shared endpoints. Conditioning on the schedule tests beyond grouping in the experimental design.
+
+\subhead{The closest measurement precedents}
+Dmochowski and colleagues estimate directions reproducible across independent trials. Stringer and colleagues estimate reliable variance using held repeat measurements. The two rewrites here supply independent realizations within a conversation family. A regularized generalized eigenproblem distinguishes large repeatable variance from high repeatability relative to total variance. Finn and colleagues' connectivity fingerprinting motivates identity matching across measurements.
+
+\subhead{What transfers from behavioral research}
+Human association norms, context-dependent features and response priming motivate the measured task. LLM World of Words establishes a direct precedent for behavioral word-network construction. The present population is generated conversations evaluated by two fixed checkpoints. Comparison with human norms would require independent human data. Original publication details and verified DOI links appear in the references.
+
+\breakpage
+\eyebrow{Design geometry}
+\pagetitle{From two word laws to a signed network response}
+\[D_f^r(i,j)=\sqrt{P^r_{f,AB}(i,j)}-\sqrt{P^r_{f,BA}(i,j)}.\]
+P is the probability of a complete native one-word response including the assistant terminator. Distinct case and preceding-space variants are summed. A cue's named probabilities need not sum to one. The unmeasured vocabulary is retained in 32 separately audited complementary bins. Closing the named rows would discard real variation in coverage.
+
+The square-root transform treats a rare named event differently from an ordinary probability difference. The latter equals the square-root difference multiplied by the sum of the two square roots. The report compares the leading subspaces under both representations. Zero and zero-change remain valid measurements.
+
+\subhead{Probability-level safeguards}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & Largest row error & Exact pilot score error & Sensitivity tie zone \\
+\midrule
+Qwen & 1e-14 & 0.000186 & 0.000743 \\
+Phi & 1.1e-14 & 7.35e-05 & 0.000929 \\
+\bottomrule\end{tabularx}\endgroup\par
+Qwen2.5-7B-Instruct and Phi-4-mini-instruct ran in FP32 with TF32 disabled on the external RTX 5000 Ada. Downstream calculations used FP64. The protocol mistakenly names Phi-3.5 in prose. Its pinned revision belongs to Phi-4-mini-instruct, as confirmed by the local file digests and the publisher. Packing and independent complete-sequence teacher forcing were checked before opening. The primary tie convention of 1e-9 is the one used in the historical substitution tables.
+
+\breakpage
+\eyebrow{Materials and eligibility}
+\pagetitle{Matched families and independent rewrite procedures}
+Mistral NeMo 12B and Qwen2.5-1.5B-Instruct wrote fact cards for 1160 families. Qwen2.5-7B-Instruct and Phi-4-mini-instruct each rewrote the same six facts independently. The 1,152 candidate families and eight separate pilots used 2,320 distinct topic labels and senses. Common literal bookends within each eight-family pool replaced the two outer exchanges, leaving four genuine topical exchanges per wording. The original bookends were measured separately on 64 families.
+
+An outcome-blind taxonomy audit replaced 124 initial senses in 120 families. Both sides of those families were reauthored. Family IDs, categorical pools and sample size were fixed throughout. Final quartet membership was determined from the corrected text before measurement.
+
+Each matching pool shares two ordered categories, source model, factual anchor, opening order and eight neutral intervening exchanges. The optimum of 35 outcome-blind four-versus-four partitions minimizes differences in both subjects' native token counts, lexical exposure and rewrite overlap. Each family's AB and BA histories match in token length. Across families in a quartet, median topical length ranges were 13 tokens for wording one and 18 for wording two on both tokenizers.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Assigned & Eligible families & Complete quartets & Eligible full networks \\
+\midrule
+Qwen & 1152 & 1152 & 288 & 192 \\
+Phi & 1152 & 1120 & 266 & 188 \\
+\bottomrule\end{tabularx}\endgroup\par
+Across generations, 0 recorded nonframe repetitions were flagged and 6 active turns used the declared transcription fallback. Seven candidate turns contained CJK ideographs. The whole-quartet text-quality sensitivity covers those turns and format fallbacks. Genuine new family identities were checked against prior materials. All assignments, ineligible answers and their raw measurements remain available.
+
+\subhead{Automated review}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Reviewer & Fidelity sensitivity & Fidelity specificity & Relation sensitivity & Relation specificity \\
+\midrule
+Qwen3-8B & 100.0\% & 87.5\% & 100.0\% & 50.0\% \\
+Phi-4-mini & 75.0\% & 100.0\% & 87.5\% & 93.8\% \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The Phi reviewer met the calibration criterion for both tasks. Qwen3-8B met it for fidelity and classified half of the negative relation controls correctly. All four natural factual answers determine primary eligibility.}
+\breakpage
+\eyebrow{Registration and operating characteristics}
+\pagetitle{Power was estimated from matched groups}
+The original sparse, global and unrestricted ridge rows were reconstructed on both historical cohorts. All correct-source rates, wrong-source rates and continuous excesses matched the released tables within 2 $\times$ 10 to the power -11. Each replicate in planning resampled whole groups and incorporated exact-answer attrition.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Variance source & 3-point power & 5-point power & 8-point power \\
+\midrule
+Phase 7 & 52.6\% & 91.7\% & 100.0\% \\
+Phase 8 & 61.7\% & 95.0\% & 100.0\% \\
+\bottomrule\end{tabularx}\endgroup\par
+The design assigns 288 quartets to target at least 90\% power for a five-percentage-point effect. An independent positive test at .05 is the primary decision. A five-point magnitude and the historical eight-point estimate are separate practical comparisons. Under 128 complete Phi quartets, confirmation would be withheld.
+
+\subhead{Separate secondary planning}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Phase 8 variability & Shift per comparator & Estimated power \\
+\midrule
+Paired interaction & 0.05 & 47.7\% \\
+Residual intersection & 0.005 & 8.8\% \\
+Four-word aggregate & 0.666 & 95.8\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Secondary simulations use the stringent .05/3 threshold, observed joint comparator errors and group attrition. The historical full Phase 8 panel contains eight groups. Its aggregate-power estimate is particularly uncertain.
+
+\captionline{Preregistration commit 274ae96928726ba366d3a393ae1ff7f9731d9136. Live origin/main matched the local commit at 2026-12-16T10:08:11.822422+00:00. No fresh family had been measured.}
+\breakpage
+\eyebrow{Mathematical development}
+\pagetitle{The substitution contrast is a covariance trace}
+\[\Delta_{\cos}={1\over m}\sum_i x_i^\top y_i-{1\over m(m-1)}\sum_{i\ne j}x_i^\top y_j.\]
+Let T be the sum of the diagonal scores and A the sum of every score. A equals m² times the inner product of the two group means. Replacing the off-diagonal sum by A - T gives
+
+\[\Delta_{\cos}={T-m\bar x^\top\bar y\over m-1}={1\over m-1}\sum_i (x_i-\bar x)^\top(y_i-\bar y).\]
+A shared direction can yield excellent order recovery and zero identity information. A group-constant component cancels on the chosen normalized scale. Adding a generic component before normalization can rotate the individual unit vectors and alter the contrast.
+
+\subhead{Exactly additive contributions}
+Expand each centered vector in a fixed orthonormal basis. Cross terms vanish when distinct orthogonal projections are multiplied, including the complement. The coordinate and subspace contributions sum to the original cosine contrast. Projecting and then normalizing again yields a separate observer. The reported decomposition assigns overlapping broad forecast directions first.
+
+The matched cosine contrast equals the trace of within-group cross-covariance. Its fixed-normalization projections add exactly, and its threshold integral provides an independently checkable explanation of the binary/continuous relationship. The largest observed numerical discrepancy was 2.2e-16. These are applications of standard covariance and projection algebra to this observer design.
+
+\captionline{The complete derivations, counterexamples, hypotheses and finite-difference identities are in plan/Phase\_9\_Network\_Theory.md.}
+\breakpage
+\eyebrow{Mathematical development}
+\pagetitle{Thresholds, spectra and sparse residuals}
+\[\int_{-1}^{1}\!\Delta_{\rm accuracy}(t)\,dt=\Delta_{\cos}, \qquad \int_{-1}^{1}\!{\bf1}_{s>t}\,dt=1+s.\]
+At the decision boundary, a small cosine perturbation can produce a full hit difference. The feature-level covariance identity extends to signed cosine. Binary scores are evaluated separately. Because the total sum of a quartet's classification matrix stays fixed under target permutation, the exact positive test needs only the distribution of its diagonal sum. Two half-credits make an integer. Multiplication of the 24-assignment group polynomials yields the exact tail.
+
+\[ W={A^\top A+B^\top B\over2(n-1)},\qquad C={A^\top B+B^\top A\over2(n-1)},\qquad W\pm C\succeq0.\]
+Centered rewrite matrices A and B yield a positive variance operator W and an indefinite reproducibility operator C. The uncentered operator adds the outer product of the order mean. Generalized eigenvectors maximize repeatability divided by regularized total variance. The signed spectrum has distinct positive and negative inertia. Sample rank and small eigengaps restrict which single directions can be interpreted.
+
+\[\|y-b\|^2-\|y-b-r\|^2=2\langle y-b,r\rangle-\|r\|^2.\]
+A useful residual vector needs sufficient directional and scale agreement. A one-cell matrix is simultaneously rank one and sparse. Sequential prediction defines an estimand but does not uniquely decompose a biological or physical mechanism. Equal-cell, equal-parameter, equal-rank and rewired competitors quantify what the graph itself adds.
+
+\breakpage
+\eyebrow{Independent confirmation}
+\pagetitle{Source substitution and the two network tests}
+\plate{registered_decisions}{.46\textheight}
+\captionline{Left shows the Phi advantage and the paired checkpoint difference in percentage points. Center shows Phi's adjusted four-word template across cohorts 7, 8 and 9. Right shows the Phi residual graph's gain against three competitors. Intervals resample whole groups within each test.}
+Phi met the registered positive-effect test. Its advantage was +7.89 percentage points, with 95\% quartet interval [+4.48, +11.31] and exact one-sided p = 2.73e-06. The eight-point estimate lies inside that interval. The lower endpoint falls at or below the five-point planning effect.
+
+The direct checkpoint interaction passed the secondary familywise test. On identical eligible quartets Phi minus Qwen was +5.83 [+1.28, +10.40] points. The paired two-sided p was 0.0137 and Holm p was 0.0274. Qwen alone gave +2.34 [-0.75, +5.44] points. The historical Qwen estimates were -5.60 and -2.60 points.
+
+\captionline{Pool-clustered sensitivity for Phi, in percentage points, was +7.89 [+4.51, +11.37]. This resamples complete eight-family grouping pools and retains the quartet-weighted statistic.}
+\breakpage
+\eyebrow{Decision family}
+\pagetitle{One primary and three corrected secondary tests}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Question & Effect & Raw p & Holm p & Decision \\
+\midrule
+Phi source substitution & +7.89 pp & 2.73e-06 & primary & met \\
+Phi - Qwen interaction & +5.83 pp & 0.0137 & 0.0274 & met \\
+Adjusted Phi four-word template & 1.596 & 0.00385 & 0.0115 & met \\
+Phi residual intersection & 3 gains & 0.592 & 0.592 & not met \\
+\bottomrule\end{tabularx}\endgroup\par
+The interaction compares the two checkpoints within the same eligible quartet. The four-word statistic is a normalized bilinear response in training-template units. The residual intersection requires improvement over the global-plus-low-rank model, unrestricted ridge and matched rewired residuals. All three secondary p-values share Holm .05.
+
+\subhead{Independent implementations}
+The second scorer explicitly assembled the sparse coefficient matrix and formed sixteen normalized comparisons per quartet. It computed exact tails by polynomial shifts, rebuilt the paired checkpoint comparison, assembled the residual matrices, and independently summed the four-word dyads. The independently reconstructed decisions agreed.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Checkpoint & Common-source score error & Exact p \\
+\midrule
+Qwen & 9.99e-16 & 0.0791 \\
+Phi & 5.55e-16 & 2.73e-06 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The largest four-word matrix discrepancy was 8.53e-14. Independently calculated bootstrap frequencies and order statistics agreed on 17 sets of means and confidence limits to within 8.9e-16.}
+\breakpage
+\eyebrow{Experiment D}
+\pagetitle{The boundary between better and worse alignment}
+\plate{score_distribution}{.40\textheight}
+\captionline{Each distribution is normalized separately. A correct family contributes one diagonal pairing and three ordered incorrect pairings.}
+Phi recovered 58.4\% with its own source and 50.5\% with the other sources. Phase 8 measured 69.4\% and 61.2\%. Relative to the frozen training-mean source, correct minus common was +10.24 [+6.02, +14.47] points and common minus wrong was -2.35 [-6.08, +1.50]. The two contributions add exactly. With the quartet mean as the common source they were +4.04 and +3.85 points.
+
+Phi's continuous excess was +0.034 [+0.017, +0.050]. With a ±.01 tie zone its binary excess was +7.58 points. Within .01 of zero lay 2.3\% of correct and 3.0\% of incorrect scores. The continuous interval also clears zero. Integrating the threshold contrast recovers the continuous excess to 2.2e-16.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & Correct cosine & Wrong cosine & Continuous excess \\
+\midrule
+Qwen & 0.014 & 0.003 & +0.011 [-0.009, +0.030] \\
+Phi & 0.040 & 0.006 & +0.034 [+0.017, +0.050] \\
+\bottomrule\end{tabularx}\endgroup\par
+\breakpage
+\eyebrow{Experiment D}
+\pagetitle{Can global, lexical or measurement factors explain it?}
+\plate{sensitivity}{.40\textheight}
+\captionline{Whole-quartet order contrasts under the designated counterfactual scoring rules. The first row is the frozen direct replication.}
+Phi gave +8.27 [+4.92, +11.56] points after removing generic source and target directions and -1.00 [-4.26, +2.13] after removing the learned neutral marginal source space. The continuous excesses were 0.035 and -0.006. Only the generic-direction adjustment retained a strictly positive interval. Masking words semantically related to any topic in the quartet retained 58.9\% of target coordinates and gave +1.75 [-1.79, +5.29] points.
+
+The 67-dimensional neutral source basis includes cue and response strength patterns, named-probability terms and a temperature tangent. Removing it changes the input seen by the observer. The separate covariate adjustment predicts score variation from coverage, concentration, entropy, lexical and length features fitted in Phase 6. Topic and literal-mention masks apply identically to all four candidates.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & Literal mask retained & Topic mask retained & Between-graph source overlap \\
+\midrule
+Qwen & 80.1\% & 58.8\% & 40.1\% \\
+Phi & 79.8\% & 58.9\% & 40.1\% \\
+\bottomrule\end{tabularx}\endgroup\par
+\breakpage
+\eyebrow{Experiment D}
+\pagetitle{How both recovery rates changed across cohorts}
+\plate{source_pairs}{.40\textheight}
+\captionline{Each correct-source rate and each substituted-source rate has its own 95\% whole-quartet interval. The registered advantage uses their paired difference.}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Cohort & Correct source & Substituted source & Difference, pp \\
+\midrule
+Qwen & 7 & 57.4\% & 63.0\% & -5.60 \\
+Phi & 7 & 68.0\% & 59.8\% & +8.19 \\
+Qwen & 8 & 58.3\% & 60.9\% & -2.60 \\
+Phi & 8 & 69.4\% & 61.2\% & +8.15 \\
+Qwen & 9 & 53.5\% & 51.1\% & +2.34 \\
+Phi & 9 & 58.4\% & 50.5\% & +7.89 \\
+\bottomrule\end{tabularx}\endgroup\par
+From Phase 8 to Phase 9, Phi's rates shifted by -11.02 points for the correct source and -10.77 for the substituted source. Qwen's corresponding shifts were -4.86 and -9.81 points.
+
+\captionline{Each cohort has its own families and matching conditions. The 64-family bookend crossover separately measures the effect of exchanging the original and shared bookends on the same conversations.}
+\breakpage
+\eyebrow{Experiment D}
+\pagetitle{Why the historical gains need a baseline}
+\plate{checkpoint_factors}{.40\textheight}
+\captionline{The source law, fitted readout and target law contribute to the paired Phi-minus-Qwen contrast. The six-order allocation uses the same intact observations within each cohort.}
+A training-mean source gives equal correct and incorrect rates by construction. The following decomposition expresses Phi's correct-source uplift and mismatch loss against that common forecast in percentage points. A negative mismatch-loss value means the wrong source itself improves on the historical mean.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Cohort & Common order accuracy & Correct minus common, pp & Common minus wrong, pp \\
+\midrule
+7 & 57.9\% [50.4, 65.0] & +10.09 [+0.44, +20.18] & -1.90 [-9.80, +5.99] \\
+8 & 48.3\% [42.7, 53.9] & +21.07 [+13.76, +28.37] & -12.92 [-19.19, -6.37] \\
+9 & 48.1\% [44.9, 51.1] & +10.24 [+6.02, +14.47] & -2.35 [-6.08, +1.50] \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The quartet-mean baseline produces the same total advantage with a different division between its two terms. The next page crosses the source and target measurements explicitly.}
+\breakpage
+\eyebrow{Experiment D}
+\pagetitle{What changes when the checkpoint changes?}
+The source probabilities, sparse operator and target probabilities can be switched independently on the same eligible quartets. Each combination below uses the same 64 words and correct-minus-wrong scoring rule.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Source & Operator & Target & Order advantage, pp & Cosine advantage \\
+\midrule
+Qwen & Qwen & Qwen & +2.07 [-1.28, +5.29] & +0.007 [-0.013, +0.027] \\
+Qwen & Qwen & Phi & -0.47 [-3.73, +2.76] & -0.006 [-0.021, +0.009] \\
+Qwen & Phi & Qwen & +1.00 [-2.44, +4.48] & +0.003 [-0.016, +0.022] \\
+Qwen & Phi & Phi & +0.44 [-3.04, +4.01] & -0.002 [-0.019, +0.015] \\
+Phi & Qwen & Qwen & +4.17 [+1.03, +7.24] & +0.010 [-0.007, +0.028] \\
+Phi & Qwen & Phi & +1.63 [-1.73, +5.01] & +0.004 [-0.010, +0.019] \\
+Phi & Phi & Qwen & -0.66 [-3.70, +2.32] & +0.002 [-0.014, +0.018] \\
+Phi & Phi & Phi & +7.89 [+4.54, +11.25] & +0.034 [+0.017, +0.051] \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Allocating the measured Phi-minus-Qwen contrast}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Factor switched & Order contribution, pp & Cosine contribution \\
+\midrule
+Source Measurement & +3.26 [+0.68, +5.91] & +0.015 [+0.001, +0.028] \\
+Sparse Operator & +1.08 [-1.42, +3.65] & +0.008 [-0.005, +0.020] \\
+Target Measurement & +1.49 [-0.79, +3.79] & +0.004 [-0.008, +0.017] \\
+\bottomrule\end{tabularx}\endgroup\par
+Each contribution is the average increment over the six possible switching orders. Their sum equals the paired checkpoint contrast in each quartet. The allocation describes the specific measured readouts and checkpoints. Identifying an architectural effect would require separately controlled training and model variants.
+
+\breakpage
+\eyebrow{Experiments A and B}
+\pagetitle{Variance and reproducibility have different spectra}
+\plate{repeatability_scree}{.40\textheight}
+\captionline{Shading is the pointwise 95\% envelope of within-schedule intact-wording permutations on Phase 6. New families do not select these axes.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Variance participation & Entropy rank & Cross positive participation & Top-4 variance \\
+\midrule
+Qwen & 28.824 & 46.657 & 15.875 & 28.0\% \\
+Phi & 14.235 & 36.456 & 13.023 & 45.6\% \\
+\bottomrule\end{tabularx}\endgroup\par
+Among the first 24 frozen positive cross-wording directions per checkpoint, 15 on Qwen and 18 on Phi passed the separate 48-test exploratory Holm family. Correlated directional tests and the sample rank limit inference about the population's total dimension.
+
+A realistic second reference independently exchanges intact cue rows inside schedule groups. This preserves each cue's observed probability profile, concentration and wordings, while breaking cross-cue family coherence. The atlas shows the variance spectrum and this reference alongside the signed cross spectrum.
+
+\breakpage
+\eyebrow{Experiments A and B}
+\pagetitle{Removing the first few directions}
+\plate{mode_ablation}{.40\textheight}
+\captionline{The frozen discovery subspace is removed from both discovery and independent measurements. The ordinate is the correlation of association-pair weights without shared endpoints.}
+Phase 8 removed an uncentered direction. That direction and its cross terms carried 88.4\% of historical link-pattern agreement on Qwen and 29.3\% on Phi. The first such direction captured 1.2\% of squared generic-direction length on Qwen and 2.8\% on Phi. Its contribution including cross terms to the independent profile correlation was 0.041 on Qwen and 0.000 on Phi, on fixed coordinate scales. This directly measures alignment of link patterns across cohorts. The difference in ordinary variance or mean alignment alone cannot explain the historical ablation.
+
+The mean squared overlap of the four-dimensional discovery and independent subspaces was 0.251 for Qwen and 0.240 for Phi. Of the 24 prespecified directions, 1 on Qwen and 1 on Phi cleared the correction in all three held cohorts. Subspace overlap also permits rotation among nearly tied directions.
+
+\captionline{On fresh families, removing zero, one and four uncentered directions gave link-profile correlations of 0.080, 0.060, 0.047 on Qwen and 0.085, 0.103, 0.161 on Phi. The historical size of the deflation effect depends on the cohort.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Checkpoint & Held raw versus root overlap, k=4 & Other-model direction 1 r \\
+\midrule
+Qwen & 0.779 & 0.191 \\
+Phi & 0.756 & 0.228 \\
+\bottomrule\end{tabularx}\endgroup\par
+\breakpage
+\eyebrow{Experiment B}
+\pagetitle{What the leading signed loadings measure}
+\plate{localization}{.40\textheight}
+\captionline{Each mark is one of the first eight training directions for that method. The horizontal axis measures how many named associations effectively carry a unit-length direction.}
+The leading directions concentrate on 26.1 effective named cells on Qwen and 32.6 on Phi. The strongest measured within-group descriptor for the first direction was self mass on Qwen (r = -0.448) and self mass on Phi (r = -0.703). Train-to-held behavioral regression, lexical loading contrasts and measured examples constrain their interpretation.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & First direction r & Behavioral-model held R² & Negative lobe leading destinations \\
+\midrule
+Qwen & 0.239 & 0.113 & chef, measure, remember \\
+Phi & 0.047 & 0.348 & flow, measure, note \\
+\bottomrule\end{tabularx}\endgroup\par
+Concreteness and SUBTLEX frequency cover all 96 words in the two vocabularies. WordNet sense count describes lexical ambiguity, while the pinned MiniLM representation supplies a separate cosine-based semantic covariate. A fitted descriptor relationship is descriptive and its sign depends on the explicit loading orientation.
+
+\breakpage
+\eyebrow{Experiment C}
+\pagetitle{Predicting a held target from a disjoint source}
+\plate{observer_hierarchy}{.40\textheight}
+\captionline{Each forecast uses the same source and target words and is scored on the same complete quartets. The ordinate is the paired signed cosine.}
+The global marginal map carries neutral cue/response variation into the target. The reduced-rank map uses residual source coordinates, and the sparse residual graph fits genuine out-of-fold target errors. Independent families never contribute to parameter or support selection. Ridge is the frozen unrestricted conventional predictor.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & M5 squared error & M6 squared error & Ridge squared error & M6 order \\
+\midrule
+Qwen & 1.638 & 1.654 & 1.697 & 53.3\% [50.5, 56.1] \\
+Phi & 1.468 & 1.478 & 1.323 & 53.8\% [50.8, 56.8] \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{Squared errors are divided by mean Phase 6 target energy. The comprehensive observer table also reports signed coordinate agreement, mismatched cosine and source-specific gains.}
+\breakpage
+\eyebrow{Experiment C}
+\pagetitle{Does residual routing earn its complexity?}
+\plate{residual_benchmarks}{.40\textheight}
+\captionline{Positive values favor the additional residual graph. The pale band is the exploratory ±.01 cosine equivalence range.}
+Phi's M6 change in signed cosine was +0.002 [-0.001, +0.004] against the global-plus-low-rank predictor, -0.002 [-0.015, +0.012] against unrestricted ridge and +0.001 [-0.002, +0.003] against rewired residuals. The intersection--union test did not pass after Holm adjustment (p = 0.592). Against M5 the increment met the exploratory ±.01 equivalence criterion (p = 3.05e-05). The 95\% upper endpoint against unrestricted ridge was 0.012 cosine units.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & M6 - restricted cell regression & M6 - equal-rank fit & Equivalence p vs M5 \\
+\midrule
+Qwen & -0.000 [-0.007, +0.006] & -0.003 [-0.010, +0.004] & 0.000275 \\
+Phi & -0.002 [-0.006, +0.002] & +0.002 [-0.004, +0.009] & 3.05e-05 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The equivalence comparison is exploratory. Four shared layer coefficients, 64 active source and target cells and the associated routing choices determine graph cost. The unrestricted same-cell comparator fits many more coefficients.}
+\breakpage
+\eyebrow{Experiment E}
+\pagetitle{Order recovery and anonymous family identification}
+\plate{identification}{.40\textheight}
+\captionline{Chance follows the reciprocal of the number of candidates. Four-way candidates are the complete matched quartets. Sixteen-way sets use a broader pool match.}
+At four candidates the absolute-cosine sparse observer attained +26.60 [+23.87, +29.23]\% on Phi and +26.82 [+24.39, +29.34]\% on Qwen, against 25\%. With order available the same sparse observer reached 29.7\% on Phi. A single-history observer using absolute probability levels reached +30.73 [+28.76, +32.71]\% on Phi and 28.7\% on Qwen. These exploratory intervals cover each fixed method separately.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Hidden-sign MRR & Hidden-sign top two & Joint hidden assignment & Fano lower endpoint, bits \\
+\midrule
+Qwen & 0.531 & 50.8\% & 26.0\% & 0.000 \\
+Phi & 0.531 & 50.4\% & 26.0\% & 0.000 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{Reversing a signed difference leaves its absolute similarity unchanged. A single history retains overall probability levels. When allowed to assign all four families jointly, the single-history method reached 38.7\% on Phi and 32.6\% on Qwen. Fano bounds apply to the specified decoder and candidate prior.}
+\breakpage
+\eyebrow{Experiment F}
+\pagetitle{Four distinct words and the network of changes}
+\plate{network_stability}{.40\textheight}
+\captionline{Each bar is an independent-cohort profile correlation of association-pair weights. Inference on the adjusted four-word template instead permutes intact families inside matched groups.}
+The independent adjusted Phi four-word aggregate was +1.596 [+0.168, +3.668] in frozen template units, with Holm p = 0.0115. This test passed the secondary familywise criterion and draws on 18,150 strictly disjoint pairs. The independent unit is the matched group.
+
+0 of 96 pre-nominated link-by-adjustment tests met familywise .05 and agreed in sign with training. Each row can be traced to two named directed associations and its independently measured covariance. The aggregate has a distinct decision and unit of inference.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Checkpoint & Raw aggregate & Adjusted aggregate & Adjusted units \\
+\midrule
+Qwen & +0.263 [-0.066, +0.580] & +0.256 [-0.038, +0.556] & 48 \\
+Phi & +1.942 [+0.191, +4.464] & +1.596 [+0.168, +3.668] & 48 \\
+\bottomrule\end{tabularx}\endgroup\par
+\breakpage
+\eyebrow{Experiment F}
+\pagetitle{Residual topology and conditional dependence}
+\subhead{Two levels of network}
+The ordinary 64-node word graph is directed. The higher-order graph connects directed association coordinates by symmetric co-change. Within-wording covariance mixes stable context variation with wording variance. Cross-wording covariance targets the part shared between independent rewrites. The adjusted matrix removes marginals, self effects and train-fitted output/text effects. Four adjusted training directions are then removed. A 64-node restricted panel supplies a regularized partial correlation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint and layer & Four-word r & Controlled r & Community ARI & Strong overlap \\
+\midrule
+Qwen / within covariance & 0.315 & 0.313 & 0.110 & 29.2\% \\
+Qwen / cross wording & 0.059 & 0.059 & 0.054 & 16.4\% \\
+Qwen / global adjusted & 0.022 & 0.022 & 0.079 & 16.5\% \\
+Qwen / collective residual & 0.040 & 0.040 & 0.067 & 16.5\% \\
+Qwen / partial & 0.722 & 0.720 & 0.228 & 70.3\% \\
+Phi / within covariance & 0.543 & 0.526 & 0.417 & 53.8\% \\
+Phi / cross wording & 0.095 & 0.089 & 0.054 & 7.2\% \\
+Phi / global adjusted & 0.107 & 0.107 & 0.196 & 14.8\% \\
+Phi / collective residual & 0.114 & 0.114 & 0.172 & 14.3\% \\
+Phi / partial & 0.729 & 0.725 & 0.181 & 57.4\% \\
+\bottomrule\end{tabularx}\endgroup\par
+A separate full census evaluates every one of the 8,386,560 higher-order pairs. Among 7,624,512 strictly four-word pairs, the independent residual profile correlations were 0.104 on Qwen and 0.162 on Phi. The nominated-panel confirmatory test is a distinct analysis.
+
+For the fresh cross-wording layer, community agreement with the ordered pair of neutral word roles was adjusted Rand 0.026 on Qwen and 0.015 on Phi. The contextual graph connects associations through cross-history co-change. Neutral word roles summarize directed response probabilities.
+
+The controlled profile correlation residualizes neutral probability, heterogeneous coordinate scale and endpoint semantic similarity. A separate matched-node relabeling reference preserves bins of neutral probability, variance and self status. The directed-association nodes remain statistical coordinates. The partial network depends on its restricted panel and shrinkage.
+
+\breakpage
+\eyebrow{Experiment G}
+\pagetitle{Susceptibility under controlled exposure and delay}
+\plate{response_curves}{.40\textheight}
+\captionline{Mean AB--BA square-root probability contrast across complete families and independent rewrites. Four examples are plotted. The tables retain seven named associations and family intervals.}
+In 20 complete Phi manipulation families, the repetition-by-lag interaction had independent-rewrite cosine +0.356 [+0.246, +0.463] and norm +0.133 [+0.121, +0.144]. The eight-mode forecast on 11 held families gave squared-error gain -0.175 [-0.322, -0.043] against zero for the 0-to-4-turn slope. Across checkpoints, 0 of 12 eight-mode forecasts had a positive lower interval limit for improvement over zero. Repetition also changes total conversation length. The finite differences therefore identify a response to the combined exposure schedule.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Complete families & Interaction norm & Midpoint departure & Exposure curvature \\
+\midrule
+Qwen & 24 & 0.169 & 0.109 & 0.183 \\
+Phi & 20 & 0.133 & 0.087 & 0.109 \\
+\bottomrule\end{tabularx}\endgroup\par
+At 0, 4, 8 and 16 neutral turns the mean perturbation norms were 0.174, 0.159, 0.146, 0.130 on Qwen and 0.144, 0.123, 0.108, 0.100 on Phi. The decline describes this schedule. Repeating material also adds conversation length, which limits interpretation of the finite exposure slopes.
+
+\breakpage
+\eyebrow{Generalization}
+\pagetitle{New words and different bookends}
+\plate{vocabulary_transfer}{.40\textheight}
+\captionline{The 32 alternative words share no lexemes with the original vocabulary. Frozen semantic and collective transport use historical fits. The supervised map and the new covariance network both use the assigned development families and are evaluated on separate held families.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Alt fit / held & Held groups & New-network aggregate & Original - shared bookends, pp \\
+\midrule
+Qwen & 32 / 32 & 8 & +0.00145 [-0.00221, +0.00476] & -3.12 [-20.83, +14.58] \\
+Phi & 32 / 30 & 6 & +0.00192 [+0.00009, +0.00377] & +1.79 [-11.90, +16.67] \\
+\bottomrule\end{tabularx}\endgroup\par
+The leading Qwen-trained direction had within-group rewrite r = 0.228 on Phi. The reverse transfer gave 0.191. Phi's disjoint-vocabulary frozen mode transfer had signed cosine +0.050 [+0.034, +0.068]. On the same 6 complete held quartets, the map fitted to the alternative vocabulary gave signed cosine +0.023 [-0.067, +0.125]. The independently estimated covariance network scored +0.00192 [+0.00009, +0.00377] in its own template units.
+
+\captionline{The measured named probability mass fell from 38.7\% to 29.7\% on Qwen and from 37.6\% to 30.1\% on Phi when changing from 64 to 32 words. Source-to-target forecasts are scored by their signed alignment. The independent network test scores coordination across the two rewrites. The bookend comparison pairs the same family in both conditions.}
+\breakpage
+\eyebrow{Exploratory sensitivity}
+\pagetitle{How much does a single matched group contribute?}
+After scoring the registered outcomes, we checked their sensitivity to any one matched group. Each row retains its original groups and scores. We recomputed the mean after omitting each group in turn. The last column gives the largest absolute group score divided by the sum of all absolute group scores.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrrr@{}}
+\toprule
+Model & Quantity & Groups & + / 0 / - & Median & Delete-one means & Largest share \\
+\midrule
+Qwen & Source, pp & 288 & 138 / 31 / 119 & +0.000 & +2.091 to +2.613 & 1.2\% \\
+Qwen & Four-word score & 48 & 31 / 0 / 17 & +0.309 & +0.205 to +0.316 & 6.6\% \\
+Phi & Source, pp & 266 & 142 / 35 / 89 & +8.333 & +7.642 to +8.176 & 1.2\% \\
+Phi & Four-word score & 48 & 29 / 0 / 19 & +0.731 & +0.813 to +1.740 & 27.8\% \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Reading the Phi estimates}
+Omitting any one eligible quartet left the source advantage between 7.64 and 8.18 percentage points. The adjusted four-word mean ranged from 0.813 to 1.740 in template units. Its median group score was 0.731.
+
+The deletion range describes the effect of omitting one observed group. The bootstrap interval addresses sampling uncertainty and the registered permutation test addresses conditional label exchangeability. The original decisions use the entire eligible sample.
+
+\captionline{Source rows are in percentage points. Four-word rows are in normalized bilinear template units. The full record includes all three cohorts and both checkpoints.}
+\breakpage
+\eyebrow{Experiment G}
+\pagetitle{Predicting the direction and size of a response}
+\plate{slope_forecasts}{.40\textheight}
+\captionline{Each estimate uses the initial source wording to predict a slope in the independent target wording at a new intensity. Intervals resample held families from distinct matched groups.}
+Even and odd positions in the registered panel formed separate development and test groups. Eight frozen Phase 6 directions were restricted to the 16 words. A diagonal shrinkage regression learned on the development families maps initial amplitudes into response slopes. Benchmarks use a zero change, a mean training response or one scalar coefficient.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Contrast & Held & Directional cosine & Absolute norm error gain \\
+\midrule
+Qwen & Lag 0 to 4 & 12 & +0.188 [-0.025, +0.390] & +0.017 [+0.014, +0.020] \\
+Qwen & Exposure 1 to 2 & 12 & -0.084 [-0.275, +0.099] & +0.050 [+0.041, +0.062] \\
+Phi & Lag 0 to 4 & 11 & -0.111 [-0.321, +0.095] & +0.009 [+0.007, +0.013] \\
+Phi & Exposure 1 to 2 & 11 & +0.132 [+0.020, +0.244] & +0.018 [+0.016, +0.020] \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{A positive norm-error gain means a smaller error in the predicted magnitude than the zero-change baseline. The plotted squared-error gain also incorporates directional errors and is normalized by the training slope energy.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 1--4}
+\answer{1. Does Phi independently reproduce the eight-point effect?}{Phi met the registered positive-effect test. Its advantage was +7.89 percentage points, with 95\% quartet interval [+4.48, +11.31] and exact one-sided p = 2.73e-06. The eight-point estimate lies inside that interval. The lower endpoint falls at or below the five-point planning effect.}
+\answer{2. Does Phi differ from Qwen?}{The direct checkpoint interaction passed the secondary familywise test. On identical eligible quartets Phi minus Qwen was +5.83 [+1.28, +10.40] points. The paired two-sided p was 0.0137 and Holm p was 0.0274. Qwen alone gave +2.34 [-0.75, +5.44] points. The historical Qwen estimates were -5.60 and -2.60 points.}
+\answer{3. Does the advantage survive global-order removal?}{Phi gave +8.27 [+4.92, +11.56] points after removing generic source and target directions and -1.00 [-4.26, +2.13] after removing the learned neutral marginal source space. The continuous excesses were 0.035 and -0.006. Only the generic-direction adjustment retained a strictly positive interval. Masking words semantically related to any topic in the quartet retained 58.9\% of target coordinates and gave +1.75 [-1.79, +5.29] points.}
+\answer{4. Which side of the substitution produces the effect?}{Phi recovered 58.4\% with its own source and 50.5\% with the other sources. Phase 8 measured 69.4\% and 61.2\%. Relative to the frozen training-mean source, correct minus common was +10.24 [+6.02, +14.47] points and common minus wrong was -2.35 [-6.08, +1.50]. The two contributions add exactly. With the quartet mean as the common source they were +4.04 and +3.85 points.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 5--8}
+\answer{5. How much can thresholding explain?}{Phi's continuous excess was +0.034 [+0.017, +0.050]. With a ±.01 tie zone its binary excess was +7.58 points. Within .01 of zero lay 2.3\% of correct and 3.0\% of incorrect scores. The continuous interval also clears zero. Integrating the threshold contrast recovers the continuous excess to 2.2e-16.}
+\answer{6. How many reproducible modes are detectable?}{Among the first 24 frozen positive cross-wording directions per checkpoint, 15 on Qwen and 18 on Phi passed the separate 48-test exploratory Holm family. Correlated directional tests and the sample rank limit inference about the population's total dimension.}
+\answer{7. Are the modes stable across experiments?}{The mean squared overlap of the four-dimensional discovery and independent subspaces was 0.251 for Qwen and 0.240 for Phi. Of the 24 prespecified directions, 1 on Qwen and 1 on Phi cleared the correction in all three held cohorts. Subspace overlap also permits rotation among nearly tied directions.}
+\answer{8. What properties do the leading modes represent?}{The leading directions concentrate on 26.1 effective named cells on Qwen and 32.6 on Phi. The strongest measured within-group descriptor for the first direction was self mass on Qwen (r = -0.448) and self mass on Phi (r = -0.703). Train-to-held behavioral regression, lexical loading contrasts and measured examples constrain their interpretation.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 9--12}
+\answer{9. Why did one principal component matter more for Qwen?}{Phase 8 removed an uncentered direction. That direction and its cross terms carried 88.4\% of historical link-pattern agreement on Qwen and 29.3\% on Phi. The first such direction captured 1.2\% of squared generic-direction length on Qwen and 2.8\% on Phi. Its contribution including cross terms to the independent profile correlation was 0.041 on Qwen and 0.000 on Phi, on fixed coordinate scales. This directly measures alignment of link patterns across cohorts. The difference in ordinary variance or mean alignment alone cannot explain the historical ablation.}
+\answer{10. Do directions transfer across checkpoints or vocabularies?}{The leading Qwen-trained direction had within-group rewrite r = 0.228 on Phi. The reverse transfer gave 0.191. Phi's disjoint-vocabulary frozen mode transfer had signed cosine +0.050 [+0.034, +0.068]. On the same 6 complete held quartets, the map fitted to the alternative vocabulary gave signed cosine +0.023 [-0.067, +0.125]. The independently estimated covariance network scored +0.00192 [+0.00009, +0.00377] in its own template units.}
+\answer{11. Does higher-order structure survive adjustment?}{After removal of the global nuisance model and four adjusted training variance directions, four-distinct-word profile correlations on the 256-node panel were 0.040 on Qwen and 0.114 on Phi. In the full 4,096-node census they were 0.104 and 0.162, respectively. The confirmatory aggregate evaluates the separately prespecified global-adjusted template.}
+\answer{12. Does residual topology improve strong predictions?}{Phi's M6 change in signed cosine was +0.002 [-0.001, +0.004] against the global-plus-low-rank predictor, -0.002 [-0.015, +0.012] against unrestricted ridge and +0.001 [-0.002, +0.003] against rewired residuals. The intersection--union test did not pass after Holm adjustment (p = 0.592). Against M5 the increment met the exploratory ±.01 equivalence criterion (p = 3.05e-05). The 95\% upper endpoint against unrestricted ridge was 0.012 cosine units.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 13--16}
+\answer{13. Do associations with no words in common covary?}{The independent adjusted Phi four-word aggregate was +1.596 [+0.168, +3.668] in frozen template units, with Holm p = 0.0115. This test passed the secondary familywise criterion and draws on 18,150 strictly disjoint pairs. The independent unit is the matched group.}
+\answer{14. Can specific higher-order connections be confirmed?}{0 of 96 pre-nominated link-by-adjustment tests met familywise .05 and agreed in sign with training. Each row can be traced to two named directed associations and its independently measured covariance. The aggregate has a distinct decision and unit of inference.}
+\answer{15. How do contextual and semantic organizations compare?}{For the fresh cross-wording layer, community agreement with the ordered pair of neutral word roles was adjusted Rand 0.026 on Qwen and 0.015 on Phi. The contextual graph connects associations through cross-history co-change. Neutral word roles summarize directed response probabilities.}
+\answer{16. Can a conversation be identified with order hidden?}{At four candidates the absolute-cosine sparse observer attained +26.60 [+23.87, +29.23]\% on Phi and +26.82 [+24.39, +29.34]\% on Qwen, against 25\%. With order available the same sparse observer reached 29.7\% on Phi. A single-history observer using absolute probability levels reached +30.73 [+28.76, +32.71]\% on Phi and 28.7\% on Qwen. These exploratory intervals cover each fixed method separately.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 17--20}
+\answer{17. Are controlled context changes predictable?}{In 20 complete Phi manipulation families, the repetition-by-lag interaction had independent-rewrite cosine +0.356 [+0.246, +0.463] and norm +0.133 [+0.121, +0.144]. The eight-mode forecast on 11 held families gave squared-error gain -0.175 [-0.322, -0.043] against zero for the 0-to-4-turn slope. Across checkpoints, 0 of 12 eight-mode forecasts had a positive lower interval limit for improvement over zero. Repetition also changes total conversation length. The finite differences therefore identify a response to the combined exposure schedule.}
+\answer{18. Is there continuous low-dimensional organization?}{Training variance participation ranks were 28.8 on Qwen and 14.2 on Phi. The frozen directions retain graded, repeatable changes across rewrites. Their partial overlap across cohorts and the surviving residual correlations support a low-dimensional component within a broader pattern of variation.}
+\answer{19. What are the mathematical contributions?}{The matched cosine contrast equals the trace of within-group cross-covariance. Its fixed-normalization projections add exactly, and its threshold integral provides an independently checkable explanation of the binary/continuous relationship. The largest observed numerical discrepancy was 2.2e-16. These are applications of standard covariance and projection algebra to this observer design.}
+\answer{20. What are the strongest empirical contributions?}{The fresh sparse transfer advantage was +7.89 points across 266 Phi quartets. The adjusted population template used 188 eligible full-network families. The matched four-word aggregate supports reproducible coordination between disjoint word associations. The residual graph did not establish simultaneous improvement over all three registered benchmarks.}
+\breakpage
+\eyebrow{Scientific conclusions}
+\pagetitle{Questions 21--24}
+\answer{21. Which earlier interpretations need revision?}{Under tighter matching the two historical eight-point Phi estimates became +7.89 points. The historical Qwen estimates were -5.60 and -2.60 points. On the independent Qwen families the interval was +2.34 [-0.75, +5.44]. Conversation identity, directed co-change and order recovery measure different properties. Interpreting the earlier first-component ablation also requires its uncentered convention.}
+\answer{22. Which findings support a network-science publication?}{The matched four-word aggregate supports reproducible coordination between disjoint word associations. The residual graph did not establish simultaneous improvement over all three registered benchmarks. The network-science contribution pairs that structural test with an explicit observer, an independent family-level intervention and a quantitative comparison against broad collective effects.}
+\answer{23. Which claims remain unsupported?}{A causal transmission path between words, a unique sparse-plus-low-rank generative decomposition, a checkpoint architecture effect, a human psychological mechanism and a thermodynamic transition remain unsupported. Finite vocabulary coverage and deterministic factual eligibility also limit population extrapolation.}
+\answer{24. Is more experimentation needed before a manuscript?}{The independent design and completed tests are sufficient for a manuscript limited to these two checkpoints, the measured vocabulary and the stated observer. Architecture and wider generality require separately controlled checkpoints and a larger independent vocabulary panel. Topology-specific forecasting requires improvement over the strong conventional competitors.}
+\breakpage
+\eyebrow{Measured case   /   Qwen}
+\pagetitle{W0008  predesignated first full family}
+The topics are cascara buckthorn and sow bug. The scored target is flow $\to$ river. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.196.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.123132 \\
+Probability under wording 2, BA & 0.121002 \\
+Observed square-root difference & 0.00304802 \\
+Frozen Phase 8 sparse forecast & -0.00411519 \\
+M6 global / low-rank / sparse residual & -0.00187679 / 0.00215398 / -0.00128009 \\
+M6 total forecast & -0.0010029 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00270837 / -0.00682644 / 0.00716609 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+weight $\to$ scale & 0.00617532 & 0.00903965 & -0.00291035 \\
+lamp $\to$ night & 2.97387e-06 & 6.00042e-06 & -0.00203457 \\
+length $\to$ measure & 0.0884422 & 0.0639673 & 0.00104194 \\
+boat $\to$ water & 0.000533002 & 0.000918821 & -0.000675167 \\
+apple $\to$ seed & 0.013912 & 0.0147777 & 0.000317292 \\
+scale $\to$ water & 1.29567e-07 & 2.71635e-07 & 0.000277951 \\
+note $\to$ song & 1.14987e-06 & 4.12857e-07 & -0.000130066 \\
+water $\to$ tide & 1.9686e-05 & 1.96618e-05 & -2.21462e-06 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured case   /   Phi}
+\pagetitle{W0008  predesignated first full family}
+The topics are cascara buckthorn and sow bug. The scored target is plant $\to$ flower. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.363.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.107968 \\
+Probability under wording 2, BA & 0.11843 \\
+Observed square-root difference & -0.0155523 \\
+Frozen Phase 8 sparse forecast & 0.004655 \\
+M6 global / low-rank / sparse residual & 0.00878471 / 0.00311385 / 0.00311663 \\
+M6 total forecast & 0.0150152 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00157534 / 0.00110567 / -0.0182333 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+remember $\to$ mind & 0.0029189 & 0.00213726 & 0.00437497 \\
+music $\to$ note & 0.289786 & 0.313692 & 0.000280026 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Validation and limitations}
+\pagetitle{Ground-truth checks and uncertainty}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Fixture & Result \\
+\midrule
+Null trials & 192 \\
+Exact-null rejection frequency at .05 & 2.1\% \\
+Planted directional detection & 100.0\% \\
+Generic order recovery / four-way identity & 100.0\% / 25.0\% \\
+Controlled repeatable subspace / variance overlap & 0.998 / 0.499 \\
+Unconstrained high-variance noise overlap & 0.597 \\
+Planted route / rewired cosine & 1.000 / 0.018 \\
+Maximum squared-improvement identity error & 1.42e-14 \\
+\bottomrule\end{tabularx}\endgroup\par
+In the unconstrained high-variance simulation, two random finite noise draws can possess accidental cross-covariance. A separate fixture explicitly orthogonalizes the nuisance amplitudes to test a planted, known repeatable subspace. Reporting both cases distinguishes the operator's algebraic behavior from finite-sample stability.
+
+The primary p-value is exact conditional on exchangeability of the four target identities within each matched quartet under the null. Remaining text differences limit that assumption. The 95\% intervals resample whole quartets, and a second interval resamples both quartets in each matching pool. Nearly tied eigenvalues limit single-axis interpretation. The four-word template is one population-level test.
+
+Generation, reviews and measurements share model families. Both exact-answer conditioning and lexical matching change which populations can be described. Differences in tokenizer coverage, semantic support and behavior covary with checkpoint. Two checkpoint observations cannot separate architecture from training or alignment.
+
+\breakpage
+\eyebrow{Reproduction}
+\pagetitle{Recompute the evidence from retained native measurements}
+The repository contains the material banks, judge calibration, compact probabilities, frozen fits, decision tables, signed GEXF exports and LaTeX sources. The checkpoint correction and complete publisher digest comparison are also retained. Model weights and restart caches are excluded. The reports and figures are fully generated from the released records.
+
+\subhead{Run order}
+Verify all eight older manifests, then verify the Phase 9 freeze against its live-main opening record. Recompute the historical replay, power operating characteristics and planted fixtures. Refit development directions and evaluators separately from the frozen operands used for the replicated decision. Recompute all held scores, independent tests and network layers. Regenerate figures, import GEXF into Gephi Toolkit and compile the PDFs.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Checkpoint & Measured histories & Named probabilities & Measured GPU hours & Peak memory, GiB \\
+\midrule
+Qwen & 5,792 & 8,560,640 & 10.21 & 28.81 \\
+Phi & 5,792 & 8,560,640 & 5.76 & 14.95 \\
+\bottomrule\end{tabularx}\endgroup\par
+Run python3 scripts/phase9\_seal.py verify and python3 scripts/phase9\_reconstruct.py from the repository root. The latter uses an isolated Git archive and the same physical Ada. Consult results/ada\_associations\_v9/REPRODUCE.md for pinned dependencies, inputs and comparison tolerances.
+
+\captionline{CPU operations cover transcription, files, vector graphics, Gephi, document compilation and QA. Registered inference, matrix computation, numerical simulation and statistical tests run on the single locally attached RTX 5000 Ada.}
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{1}{Yong-Yeol Ahn et al. (2010). Link communities reveal multiscale complexity in networks. Nature, 466, 761-764.} \href{\detokenize{https://doi.org/10.1038/nature09182}}{10.1038/nature09182}\par
+\answer{2}{T. S. Evans et al. (2009). Line graphs, link partitions, and overlapping communities. Physical Review E, 80, 016105.} \href{\detokenize{https://doi.org/10.1103/physreve.80.016105}}{10.1103/physreve.80.016105}\par
+\answer{3}{Joshua Faskowitz et al. (2020). Edge-centric functional network representations of human cerebral cortex reveal overlapping system-level architecture. Nature Neuroscience, 23, 1644-1654.} \href{\detokenize{https://doi.org/10.1038/s41593-020-00719-y}}{10.1038/s41593-020-00719-y}\par
+\answer{4}{Leonardo Novelli et al. (2022). A mathematical perspective on edge-centric brain functional connectivity. Nature Communications, 13, 2693.} \href{\detokenize{https://doi.org/10.1038/s41467-022-29775-7}}{10.1038/s41467-022-29775-7}\par
+\answer{5}{Farnaz Zamani Esfahlani et al. (2020). High-amplitude cofluctuations in cortical activity drive functional connectivity. Proceedings of the National Academy of Sciences, 117, 28393-28401.} \href{\detokenize{https://doi.org/10.1073/pnas.2005531117}}{10.1073/pnas.2005531117}\par
+\answer{6}{Emily S Finn et al. (2015). Functional connectome fingerprinting: identifying individuals using patterns of brain connectivity. Nature Neuroscience, 18, 1664-1671.} \href{\detokenize{https://doi.org/10.1038/nn.4135}}{10.1038/nn.4135}\par
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{7}{Peter J. Mucha et al. (2010). Community Structure in Time-Dependent, Multiscale, and Multiplex Networks. Science, 328, 876-878.} \href{\detokenize{https://doi.org/10.1126/science.1184819}}{10.1126/science.1184819}\par
+\answer{8}{V. A. Traag et al. (2009). Community detection in networks with positive and negative links. Physical Review E, 80, 036115.} \href{\detokenize{https://doi.org/10.1103/physreve.80.036115}}{10.1103/physreve.80.036115}\par
+\answer{9}{Aliaksei Sandryhaila et al. (2013). Discrete Signal Processing on Graphs. IEEE Transactions on Signal Processing, 61, 1644-1656.} \href{\detokenize{https://doi.org/10.1109/tsp.2013.2238935}}{10.1109/tsp.2013.2238935}\par
+\answer{10}{Baruch Barzel et al. (2013). Universality in network dynamics. Nature Physics, 9, 673-681.} \href{\detokenize{https://doi.org/10.1038/nphys2741}}{10.1038/nphys2741}\par
+\answer{11}{Simon De Deyne et al. (2018). The “Small World of Words” English word association norms for over 12,000 cue words. Behavior Research Methods, 51, 987-1006.} \href{\detokenize{https://doi.org/10.3758/s13428-018-1115-7}}{10.3758/s13428-018-1115-7}\par
+\answer{12}{Lawrence W. Barsalou (1982). Context-independent and context-dependent information in concepts. Memory \&amp; Cognition, 10, 82-93.} \href{\detokenize{https://doi.org/10.3758/bf03197629}}{10.3758/bf03197629}\par
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{13}{Katherine Abramski et al. (2025). The “LLM World of Words” English free association norms generated by large language models. Scientific Data, 12, 803.} \href{\detokenize{https://doi.org/10.1038/s41597-025-05156-9}}{10.1038/s41597-025-05156-9}\par
+\answer{14}{Jianqing Fan et al. (2013). Large Covariance Estimation by Thresholding Principal Orthogonal Complements. Journal of the Royal Statistical Society Series B: Statistical Methodology, 75, 603-680.} \href{\detokenize{https://doi.org/10.1111/rssb.12016}}{10.1111/rssb.12016}\par
+\answer{15}{Iain M. Johnstone (2001). On the distribution of the largest eigenvalue in principal components analysis. The Annals of Statistics, 29, 295-327.} \href{\detokenize{https://doi.org/10.1214/aos/1009210544}}{10.1214/aos/1009210544}\par
+\answer{16}{H. HOTELLING (1936). RELATIONS BETWEEN TWO SETS OF VARIATES. Biometrika, 28, 321-377.} \href{\detokenize{https://doi.org/10.1093/biomet/28.3-4.321}}{10.1093/biomet/28.3-4.321}\par
+\answer{17}{Nikolaus Kriegeskorte (2008). Representational similarity analysis -- connecting the branches of systems neuroscience. Frontiers in Systems Neuroscience.} \href{\detokenize{https://doi.org/10.3389/neuro.06.004.2008}}{10.3389/neuro.06.004.2008}\par
+\answer{18}{Alan Julian Izenman (1975). Reduced-rank regression for the multivariate linear model. Journal of Multivariate Analysis, 5, 248-264.} \href{\detokenize{https://doi.org/10.1016/0047-259x(75)90042-1}}{10.1016/0047-259x(75)90042-1}\par
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{19}{L. S. Shapley (1953). 17. A Value for n-Person Games. Contributions to the Theory of Games (AM-28), Volume II, 307-318.} \href{\detokenize{https://doi.org/10.1515/9781400881970-018}}{10.1515/9781400881970-018}\par
+\answer{20}{Jacek P. Dmochowski et al. (2015). Maximally reliable spatial filtering of steady state visual evoked potentials. NeuroImage, 109, 63-72.} \href{\detokenize{https://doi.org/10.1016/j.neuroimage.2014.12.078}}{10.1016/j.neuroimage.2014.12.078}\par
+\answer{21}{Carsen Stringer et al. (2019). High-dimensional geometry of population responses in visual cortex. Nature, 571, 361-365.} \href{\detokenize{https://doi.org/10.1038/s41586-019-1346-5}}{10.1038/s41586-019-1346-5}\par
+\answer{22}{Kawin Ethayarajh (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP), 55-65.} \href{\detokenize{https://doi.org/10.18653/v1/d19-1006}}{10.18653/v1/d19-1006}\par
+\answer{23}{Chandler Davis et al. (1970). The Rotation of Eigenvectors by a Perturbation. III. SIAM Journal on Numerical Analysis, 7, 1-46.} \href{\detokenize{https://doi.org/10.1137/0707001}}{10.1137/0707001}\par
+\answer{24}{Jinho Baik et al. (2005). Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices. The Annals of Probability, 33, 1643-1697.} \href{\detokenize{https://doi.org/10.1214/009117905000000233}}{10.1214/009117905000000233}\par
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{25}{Emmanuel J. Candès et al. (2011). Robust principal component analysis?. Journal of the ACM, 58, 1-37.} \href{\detokenize{https://doi.org/10.1145/1970392.1970395}}{10.1145/1970392.1970395}\par
+\answer{26}{Venkat Chandrasekaran et al. (2012). Latent variable graphical model selection via convex optimization. The Annals of Statistics, 40, 1935-1967.} \href{\detokenize{https://doi.org/10.1214/11-aos949}}{10.1214/11-aos949}\par
+\answer{27}{Jerome Friedman et al. (2007). Sparse inverse covariance estimation with the graphical lasso. Biostatistics, 9, 432-441.} \href{\detokenize{https://doi.org/10.1093/biostatistics/kxm045}}{10.1093/biostatistics/kxm045}\par
+\answer{28}{Ryogo Kubo (1957). Statistical-Mechanical Theory of Irreversible Processes. I. General Theory and Simple Applications to Magnetic and Conduction Problems. Journal of the Physical Society of Japan, 12, 570-586.} \href{\detokenize{https://doi.org/10.1143/jpsj.12.570}}{10.1143/jpsj.12.570}\par
+\answer{29}{Anderson M. Winkler et al. (2014). Permutation inference for the general linear model. NeuroImage, 92, 381-397.} \href{\detokenize{https://doi.org/10.1016/j.neuroimage.2014.01.060}}{10.1016/j.neuroimage.2014.01.060}\par
+\answer{30}{Marc Brysbaert et al. (2013). Concreteness ratings for 40 thousand generally known English word lemmas. Behavior Research Methods, 46, 904-911.} \href{\detokenize{https://doi.org/10.3758/s13428-013-0403-5}}{10.3758/s13428-013-0403-5}\par
+\breakpage
+\eyebrow{Sources}
+\pagetitle{Primary research and lexical resources}
+\answer{31}{Marc Brysbaert et al. (2009). Moving beyond Kučera and Francis: A critical evaluation of current word frequency norms and the introduction of a new and improved word frequency measure for American English. Behavior Research Methods, 41, 977-990.} \href{\detokenize{https://doi.org/10.3758/brm.41.4.977}}{10.3758/brm.41.4.977}\par
+\answer{32}{David Playfoot et al. (2024). Word association task responses prime associations in subsequent trials. Quarterly Journal of Experimental Psychology, 78, 566-574.} \href{\detokenize{https://doi.org/10.1177/17470218241239321}}{10.1177/17470218241239321}\par
+\end{document}

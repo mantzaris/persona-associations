@@ -1,0 +1,2251 @@
+{
+  "device": {
+    "device": "NVIDIA RTX 5000 Ada Generation",
+    "device_id": "02fceae24e39",
+    "bus": "00000000:2F:00.0",
+    "nvml_mib": 32760,
+    "runtime": "12.8",
+    "driver": "590.48.01",
+    "torch": "2.8.0+cu128",
+    "native_bf16": true
+  },
+  "models": {
+    "qwen": [
+      {
+        "selection": "predesignated first full family",
+        "id": "W0008",
+        "eligible": true,
+        "topics": [
+          "cascara buckthorn",
+          "sow bug"
+        ],
+        "anchor": [
+          "Which digit follows three? Write only the digit.",
+          "4"
+        ],
+        "natural": [
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What does the cascara buckthorn's bark look like?",
+              "It shows patches of smooth, silvery skin beneath gnarled bark."
+            ],
+            [
+              "What do you notice under the cascara buckthorn after pruning?",
+              "Orange-red berries left from the pruning."
+            ],
+            [
+              "Where is the first card placed?",
+              "It lies on a plain mat."
+            ],
+            [
+              "What shape does a sow bug form under a leaf?",
+              "It curls into a segmented sphere."
+            ],
+            [
+              "What happens when you gently touch a sow bug?",
+              "It curls into a protective ball."
+            ],
+            [
+              "Why is the last card in a deck the only one with an unmarked back?",
+              "The last card is left unmarked to ensure the deck can be properly aligned and shuffled."
+            ]
+          ],
+          [
+            [
+              "Can you describe a cascara buckthorn?",
+              "A lone tree, gnarled branches, peeling bark, silvery underlayer."
+            ],
+            [
+              "What is the woman doing with cascara buckthorn?",
+              "Pruning its orange-red berries."
+            ],
+            [
+              "Where is the first card located?",
+              "The first card lies on a plain mat."
+            ],
+            [
+              "What does a sow bug look like under a damp leaf?",
+              "It curls into a segmented sphere."
+            ],
+            [
+              "Did you see the sow bug in the garden?",
+              "Yes, it scuttled along the plant base."
+            ],
+            [
+              "What is unique about the last card in the deck?",
+              "The last card has an unmarked back."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "BA_slots": [
+          2,
+          3,
+          4,
+          0,
+          1,
+          5
+        ],
+        "neutral_suffix": [
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ],
+          [
+            "Which face is showing?",
+            "The unmarked one."
+          ],
+          [
+            "Did the label fit?",
+            "It fitted along the edge."
+          ],
+          [
+            "Where is the second slip?",
+            "It sits under the first."
+          ],
+          [
+            "What is visible now?",
+            "The printed line above the fold."
+          ]
+        ],
+        "cosine": -0.19598359929618056,
+        "word": "flow \u2192 river",
+        "AB": 0.12313212757431306,
+        "BA": 0.12100230436152044,
+        "observed": 0.0030480225267908723,
+        "predicted": -0.004115189964484149,
+        "global_forecast": -0.0018767896769609608,
+        "low_forecast": 0.0021539790518301303,
+        "residual_forecast": -0.0012800932138493436,
+        "combined_forecast": -0.001002903838980174,
+        "routes": [
+          {
+            "source": "weight \u2192 scale",
+            "source_AB": 0.006175320837383431,
+            "source_BA": 0.009039646431383712,
+            "weight": 0.1585289659335814,
+            "contribution": -0.002910353454875269
+          },
+          {
+            "source": "lamp \u2192 night",
+            "source_AB": 2.973871313973604e-06,
+            "source_BA": 6.000417411079403e-06,
+            "weight": 0.023202886922121354,
+            "contribution": -0.002034569729749913
+          },
+          {
+            "source": "length \u2192 measure",
+            "source_AB": 0.08844224357338226,
+            "source_BA": 0.06396731426111117,
+            "weight": 0.020447303299141132,
+            "contribution": 0.0010419384747168573
+          },
+          {
+            "source": "boat \u2192 water",
+            "source_AB": 0.0005330015246097659,
+            "source_BA": 0.0009188210808478384,
+            "weight": 0.021766697896310905,
+            "contribution": -0.0006751669609693806
+          },
+          {
+            "source": "apple \u2192 seed",
+            "source_AB": 0.013912017289880998,
+            "source_BA": 0.014777670563962819,
+            "weight": -0.013118876443249609,
+            "contribution": 0.00031729158781098335
+          },
+          {
+            "source": "scale \u2192 water",
+            "source_AB": 1.2956716744563513e-07,
+            "source_BA": 2.716347750374396e-07,
+            "weight": -0.014453859361835138,
+            "contribution": 0.0002779511292321755
+          },
+          {
+            "source": "note \u2192 song",
+            "source_AB": 1.1498677300496531e-06,
+            "source_BA": 4.128566422048138e-07,
+            "weight": -0.016277823934160607,
+            "contribution": -0.00013006639108509554
+          },
+          {
+            "source": "water \u2192 tide",
+            "source_AB": 1.968595938775775e-05,
+            "source_BA": 1.9661768942910664e-05,
+            "weight": -0.014532612308735648,
+            "contribution": -2.2146195645073217e-06
+          }
+        ],
+        "mode_terms": [
+          0.0016009675565452485,
+          -0.0002861221129019165,
+          -0.0007436610136033208,
+          0.0003592995601033843,
+          0.001159173564273758,
+          -0.00018648670123445874,
+          0.0003691457570321901,
+          -0.009098752069187413
+        ],
+        "training_mean": 0.0027083706902151566,
+        "orthogonal_remainder": 0.007166087295548244,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.012762128389508324,
+            "BA": 0.015291993060183891,
+            "ordinary_difference": -0.002529864670675567,
+            "sqrt_change": -0.010691207844905196,
+            "forecast": 0.0046792217892333106,
+            "training_mean": -0.0032275639236007663,
+            "mode_terms": [
+              0.0010888636764477073,
+              0.0035637926554294703,
+              -0.00204324979343578,
+              -0.0014199748836395752,
+              0.002221012569384189,
+              0.0005078027690002846,
+              0.0015256831360597142,
+              -0.00046586738542108493
+            ],
+            "orthogonal_remainder": -0.012441706665129355
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.7484267134579751,
+            "BA": 0.7767751589490051,
+            "ordinary_difference": -0.028348445491029994,
+            "sqrt_change": -0.01623189941830583,
+            "forecast": 0.01933266423413532,
+            "training_mean": 0.009450148737147121,
+            "mode_terms": [
+              0.00278842330045792,
+              0.006492204122234656,
+              0.003052535933333569,
+              -0.007607035705795851,
+              -0.007500694103253622,
+              -0.001628397143142576,
+              0.0005210559129142866,
+              -0.020119702211848698
+            ],
+            "orthogonal_remainder": -0.0016804382603526347
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.6667441495661084,
+            "BA": 0.7087810627242808,
+            "ordinary_difference": -0.04203691315817237,
+            "sqrt_change": -0.025347332463823924,
+            "forecast": -0.0038020931347897955,
+            "training_mean": -0.0023504075986251704,
+            "mode_terms": [
+              -0.0010655613287773272,
+              0.005520035100748545,
+              0.000785302364667445,
+              -0.0011023651907120624,
+              -0.0003738213887702714,
+              0.0006144136729836436,
+              -0.001083323433946228,
+              -0.018857542444624165
+            ],
+            "orthogonal_remainder": -0.007434062216768338
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.8844169985134333,
+            "BA": 0.8867513813315717,
+            "ordinary_difference": -0.0023343828181384696,
+            "sqrt_change": -0.0012403014440529603,
+            "forecast": 0.012266413228942653,
+            "training_mean": 0.0025069697080946345,
+            "mode_terms": [
+              0.0007371113906695767,
+              -0.00440221924949308,
+              -0.008489974682484589,
+              0.003392601013620789,
+              0.007460559020031532,
+              0.0011581167161473609,
+              -0.0007778011704801174,
+              0.018895148175722843
+            ],
+            "orthogonal_remainder": -0.021720812365881907
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.9853351954674583,
+            "BA": 0.9854977430273228,
+            "ordinary_difference": -0.0001625475598645565,
+            "sqrt_change": -8.187297110107128e-05,
+            "forecast": 0.0012600766889317224,
+            "training_mean": 0.0006159537832402429,
+            "mode_terms": [
+              0.00018101329273643088,
+              -0.0003120792166344133,
+              -0.0008771403958851122,
+              -0.0008113987179926717,
+              -0.0011587433972023533,
+              -6.083294684866717e-05,
+              0.0008121218555175441,
+              0.001031502226980431
+            ],
+            "orthogonal_remainder": 0.0004977305449874975
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.043315409656486115,
+            "BA": 0.04017948894181583,
+            "ordinary_difference": 0.0031359207146702817,
+            "sqrt_change": 0.007675324113303683,
+            "forecast": -0.0013215253901093568,
+            "training_mean": 0.003698313274281559,
+            "mode_terms": [
+              -0.0009927931029504323,
+              -0.0019495592633507557,
+              -0.0012595300829702622,
+              0.00103078613912385,
+              0.00039955446159817314,
+              0.00014557160582927706,
+              0.00018510651737486939,
+              -0.0019499170720944045
+            ],
+            "orthogonal_remainder": 0.00836779163646181
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 8.754952920321762e-06,
+            "BA": 1.0062527969328743e-05,
+            "ordinary_difference": -1.3075750490069808e-06,
+            "sqrt_change": -0.00021327182424647935,
+            "forecast": -3.4138684499057686e-05,
+            "training_mean": -0.0001742905312905012,
+            "mode_terms": [
+              2.2753948801811983e-05,
+              -0.00016153470223761573,
+              -0.0002071188458396466,
+              2.4074320972036815e-05,
+              2.6878776805750033e-06,
+              6.8028536102451175e-06,
+              -2.467757989279446e-05,
+              -0.00010913139108095501
+            ],
+            "orthogonal_remainder": 0.00040716222503036465
+          }
+        ]
+      },
+      {
+        "selection": "largest eligible signed cosine",
+        "id": "W0478",
+        "eligible": true,
+        "topics": [
+          "crape",
+          "pork"
+        ],
+        "anchor": [
+          "Which digit follows three? Write only the digit.",
+          "4"
+        ],
+        "natural": [
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What are those delicate, layered pancakes called?",
+              "They're cr\u00eapes, stacked in a pyramid with one slightly askew."
+            ],
+            [
+              "How did she serve the crepe during the field trip?",
+              "Golden and glistening with butter."
+            ],
+            [
+              "Where is the opening page marked?",
+              "A small tab marks the opening page."
+            ],
+            [
+              "What's the shape and texture of the pork chop?",
+              "Rectangular, crispy edges curling upward."
+            ],
+            [
+              "What is the guide showing about pork preparation?",
+              "Trimming fat from a pork chop with a glinting knife."
+            ],
+            [
+              "How does the final sheet of paper appear on the table?",
+              "The final sheet rests flat on the table."
+            ]
+          ],
+          [
+            [
+              "Describe the stack of crape pancakes.",
+              "A neatly arranged pyramid, top slightly askew."
+            ],
+            [
+              "What is a crepe?",
+              "A thin, very small pancake."
+            ],
+            [
+              "What marks the opening page of a book?",
+              "A small tab marks the opening page."
+            ],
+            [
+              "What does a sizzling pan hold?",
+              "A neat, rectangular pork chop."
+            ],
+            [
+              "What did the woman do to the pork chop?",
+              "She carefully trimmed the fat."
+            ],
+            [
+              "Is the final sheet resting flat on the table?",
+              "Yes, the final sheet is resting flat on the table."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "BA_slots": [
+          2,
+          3,
+          4,
+          0,
+          1,
+          5
+        ],
+        "neutral_suffix": [
+          [
+            "Is the heading visible?",
+            "It is on the first line."
+          ],
+          [
+            "Where did the envelope go?",
+            "On the plain tray."
+          ],
+          [
+            "Was a copy kept?",
+            "One copy is on file."
+          ],
+          [
+            "How does the note close?",
+            "With a plain full stop."
+          ],
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ]
+        ],
+        "cosine": 0.7751982910540559,
+        "word": "chef \u2192 kitchen",
+        "AB": 0.5529339448484105,
+        "BA": 0.8250206050679981,
+        "observed": -0.1647111659096353,
+        "predicted": -0.029302330611966,
+        "global_forecast": -0.012898382738046185,
+        "low_forecast": 0.0007783231202926188,
+        "residual_forecast": -0.0015785035256495631,
+        "combined_forecast": -0.01369856314340313,
+        "routes": [
+          {
+            "source": "tree \u2192 seed",
+            "source_AB": 8.621964813829818e-05,
+            "source_BA": 0.0001703145153036353,
+            "weight": 0.1585289659335814,
+            "contribution": -0.03009287086850418
+          },
+          {
+            "source": "tree \u2192 apple",
+            "source_AB": 3.40362205795301e-05,
+            "source_BA": 5.3838713607115526e-05,
+            "weight": -0.014453859361835138,
+            "contribution": 0.0006568875867137946
+          },
+          {
+            "source": "green \u2192 water",
+            "source_AB": 1.3290194743759274e-06,
+            "source_BA": 1.745469131897089e-06,
+            "weight": -0.013118876443249609,
+            "contribution": 0.0005887002593090946
+          },
+          {
+            "source": "seed \u2192 food",
+            "source_AB": 3.901209617314563e-07,
+            "source_BA": 5.562112843138631e-07,
+            "weight": 0.021766697896310905,
+            "contribution": -0.00048787111409370407
+          },
+          {
+            "source": "room \u2192 memory",
+            "source_AB": 1.5603120756609812e-07,
+            "source_BA": 1.7614024962826053e-07,
+            "weight": 0.023202886922121354,
+            "contribution": -0.00013516196079263343
+          },
+          {
+            "source": "water \u2192 moon",
+            "source_AB": 3.5694893719987706e-05,
+            "source_BA": 3.618139840321147e-05,
+            "weight": -0.014532612308735648,
+            "contribution": 7.473359010559281e-05
+          },
+          {
+            "source": "moon \u2192 night",
+            "source_AB": 0.8751315606296872,
+            "source_BA": 0.8717331665754874,
+            "weight": 0.020447303299141132,
+            "contribution": 7.405004919777144e-05
+          },
+          {
+            "source": "scale \u2192 length",
+            "source_AB": 1.927430242919285e-07,
+            "source_BA": 2.022603111473898e-07,
+            "weight": -0.016277823934160607,
+            "contribution": 1.9201846098256647e-05
+          }
+        ],
+        "mode_terms": [
+          -0.012336463915555996,
+          0.0029364550727299116,
+          -0.06580337963426998,
+          0.00517732923117504,
+          0.003176520110533537,
+          -0.02669163587573476,
+          0.00022333421782646861,
+          -0.01729676854157861
+        ],
+        "training_mean": 0.0025069697080946345,
+        "orthogonal_remainder": -0.05660352628285556,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.05767888402316,
+            "BA": 0.09450184215280666,
+            "ordinary_difference": -0.03682295812964666,
+            "sqrt_change": -0.06724723373961886,
+            "forecast": -0.007743290511999561,
+            "training_mean": -0.0032275639236007663,
+            "mode_terms": [
+              -0.01822347018848097,
+              -0.002377191236533373,
+              -0.015836648149550287,
+              -0.002166973788867496,
+              0.0009456518034980737,
+              -0.011703558387392106,
+              -0.0004380775740316787,
+              0.00042645870049604073
+            ],
+            "orthogonal_remainder": -0.014645860995156301
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.6227432018728448,
+            "BA": 0.504109858052958,
+            "ordinary_difference": 0.11863334381988677,
+            "sqrt_change": 0.07913385752022695,
+            "forecast": 0.02264542947589835,
+            "training_mean": 0.009450148737147121,
+            "mode_terms": [
+              -0.04666768667914233,
+              -0.004330557986208717,
+              0.023659338028746132,
+              -0.01160882996971577,
+              -0.0031936086287867402,
+              0.03753040000185773,
+              -0.00014961357628548777,
+              0.018417735021044414
+            ],
+            "orthogonal_remainder": 0.056026532571570586
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.4148602793825157,
+            "BA": 0.36727253411101557,
+            "ordinary_difference": 0.047587745271500115,
+            "sqrt_change": 0.0380663400700717,
+            "forecast": -0.0026372864886951815,
+            "training_mean": -0.0023504075986251704,
+            "mode_terms": [
+              0.017833476796949937,
+              -0.0036820826393657606,
+              0.006086655327313529,
+              -0.0016822807935237348,
+              -0.00015916383155579192,
+              -0.014160667752822122,
+              0.0003110604624368453,
+              0.01726234395699205
+            ],
+            "orthogonal_remainder": 0.018607406142271916
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.5529339448484105,
+            "BA": 0.8250206050679981,
+            "ordinary_difference": -0.2720866602195876,
+            "sqrt_change": -0.1647111659096353,
+            "forecast": -0.007823028407990613,
+            "training_mean": 0.0025069697080946345,
+            "mode_terms": [
+              -0.012336463915555996,
+              0.0029364550727299116,
+              -0.06580337963426998,
+              0.00517732923117504,
+              0.003176520110533537,
+              -0.02669163587573476,
+              0.00022333421782646861,
+              -0.01729676854157861
+            ],
+            "orthogonal_remainder": -0.05660352628285556
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.9857639472637495,
+            "BA": 0.9870479135290308,
+            "ordinary_difference": -0.0012839662652812667,
+            "sqrt_change": -0.0006463917477445014,
+            "forecast": 0.0005922757487279046,
+            "training_mean": 0.0006159537832402429,
+            "mode_terms": [
+              -0.0030294796449292214,
+              0.00020816923166314927,
+              -0.006798465793079434,
+              -0.0012382470806132256,
+              -0.0004933640621672435,
+              0.0014020442360370387,
+              -0.00023318890002419645,
+              -0.0009442453218296001
+            ],
+            "orthogonal_remainder": 0.00986443180395799
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.07890352698630045,
+            "BA": 0.07775824399238856,
+            "ordinary_difference": 0.0011452829939118808,
+            "sqrt_change": 0.002046063931972375,
+            "forecast": 0.0024401774138942513,
+            "training_mean": 0.003698313274281559,
+            "mode_terms": [
+              0.01661561121587804,
+              0.0013004334550381906,
+              -0.009762259524927173,
+              0.0015730465173328177,
+              0.0001701203326871654,
+              -0.0033550541516807254,
+              -5.315062620306876e-05,
+              0.0017849695571386705
+            ],
+            "orthogonal_remainder": -0.0099259661175731
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 0.0002272441733090762,
+            "BA": 0.0002488584513038469,
+            "ordinary_difference": -2.1614277994770717e-05,
+            "sqrt_change": -0.0007006278870897754,
+            "forecast": -0.00023926395667025907,
+            "training_mean": -0.0001742905312905012,
+            "mode_terms": [
+              -0.00038081526331451354,
+              0.00010775006171311963,
+              -0.001605319279728352,
+              3.6738975549674916e-05,
+              1.1444313333727439e-06,
+              -0.00015678842119181175,
+              7.085805746223576e-06,
+              9.989974117128419e-05
+            ],
+            "orthogonal_remainder": 0.001363966592921728
+          }
+        ]
+      },
+      {
+        "selection": "smallest eligible signed cosine",
+        "id": "W0819",
+        "eligible": true,
+        "topics": [
+          "galangal",
+          "common comfrey"
+        ],
+        "anchor": [
+          "Which digit follows three? Write only the digit.",
+          "4"
+        ],
+        "natural": [
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              151645
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              151645
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What does galangal look like when freshly chopped?",
+              "It forms a loose spiral with a peppery scent."
+            ],
+            [
+              "What's that green root with a strong smell?",
+              "It's galangal, used in Southeast Asian cooking."
+            ],
+            [
+              "What characteristic does the opening note have?",
+              "It has a straight edge."
+            ],
+            [
+              "What do comfrey flowers look like?",
+              "Small, in dense clusters, white, pink, or purple."
+            ],
+            [
+              "What do comfrey flowers look like?",
+              "Small, often white, in meadows."
+            ],
+            [
+              "What marks the end of a musical note with a pencil?",
+              "A pencil mark ends the final note."
+            ]
+          ],
+          [
+            [
+              "How is galangal typically arranged in a Southeast Asian kitchen?",
+              "In a loose spiral on a cutting board."
+            ],
+            [
+              "Did you notice the galangal vendor in the market?",
+              "Yes, slicing vibrant green roots with a heady fragrance."
+            ],
+            [
+              "What is a distinctive feature of the opening note in this context?",
+              "The opening note has a straight edge."
+            ],
+            [
+              "What does common comfrey look like in a garden?",
+              "Clumps with small white, pink, or purple flowers in flat-topped clusters."
+            ],
+            [
+              "What color are the flowers of common comfrey?",
+              "Small white, pink, or purple flowers."
+            ],
+            [
+              "What signifies the end of a musical composition?",
+              "A pencil mark ends the final note."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          5,
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        "BA_slots": [
+          5,
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        "neutral_suffix": [
+          [
+            "Is the heading visible?",
+            "It is on the first line."
+          ],
+          [
+            "Where did the envelope go?",
+            "On the plain tray."
+          ],
+          [
+            "Was a copy kept?",
+            "One copy is on file."
+          ],
+          [
+            "How does the note close?",
+            "With a plain full stop."
+          ],
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ]
+        ],
+        "cosine": -0.782237028065025,
+        "word": "friend \u2192 trust",
+        "AB": 0.3864905695025025,
+        "BA": 0.2862371167916682,
+        "observed": 0.08667233311328681,
+        "predicted": -0.011465876225726713,
+        "global_forecast": 0.006787107074270482,
+        "low_forecast": -0.004451987108941757,
+        "residual_forecast": -0.002824520286041,
+        "combined_forecast": -0.000489400320712275,
+        "routes": [
+          {
+            "source": "scale \u2192 water",
+            "source_AB": 8.753593649163699e-06,
+            "source_BA": 1.27097873062749e-05,
+            "weight": 0.1585289659335814,
+            "contribution": -0.01226994459174558
+          },
+          {
+            "source": "length \u2192 scale",
+            "source_AB": 0.0001333128646318892,
+            "source_BA": 0.00011131327865559877,
+            "weight": 0.021766697896310905,
+            "contribution": 0.0009794984998929147
+          },
+          {
+            "source": "weight \u2192 measure",
+            "source_AB": 0.00012207766818729695,
+            "source_BA": 0.00021798349823539572,
+            "weight": -0.016277823934160607,
+            "contribution": 0.000908401412485825
+          },
+          {
+            "source": "scale \u2192 boat",
+            "source_AB": 2.279143910119656e-06,
+            "source_BA": 3.2357144721946293e-06,
+            "weight": 0.023202886922121354,
+            "contribution": -0.0007319989057053269
+          },
+          {
+            "source": "water \u2192 tide",
+            "source_AB": 4.320445042382304e-05,
+            "source_BA": 4.543095684749415e-05,
+            "weight": 0.020447303299141132,
+            "contribution": -0.0002044935232875418
+          },
+          {
+            "source": "song \u2192 music",
+            "source_AB": 0.11458218789302878,
+            "source_BA": 0.10486034813489756,
+            "weight": -0.014453859361835138,
+            "contribution": -0.00019913558675600205
+          },
+          {
+            "source": "house \u2192 tree",
+            "source_AB": 9.408937167733995e-08,
+            "source_BA": 1.2951392328666005e-07,
+            "weight": -0.014532612308735648,
+            "contribution": 0.00016084796370938772
+          },
+          {
+            "source": "bell \u2192 hour",
+            "source_AB": 1.4796294887311667e-06,
+            "source_BA": 1.3926390683650018e-06,
+            "weight": -0.013118876443249609,
+            "contribution": -0.00010905149432039389
+          }
+        ],
+        "mode_terms": [
+          -0.0006105631097404838,
+          0.018864946608271958,
+          0.0004804585600725759,
+          -0.005871244297928343,
+          0.000598415299382657,
+          -0.001591493338307664,
+          -0.0023504443577115853,
+          -0.0014965628664638498
+        ],
+        "training_mean": 0.009409484844472833,
+        "orthogonal_remainder": 0.06923933577123872,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.10962204277171177,
+            "BA": 0.1154384908628652,
+            "ordinary_difference": -0.005816448091153434,
+            "sqrt_change": -0.008670206760589438,
+            "forecast": -0.008127867113391012,
+            "training_mean": -0.0032275639236007663,
+            "mode_terms": [
+              -0.0025150925747694686,
+              0.006874455324050675,
+              -0.003975758314554897,
+              -0.007458172746461359,
+              0.0009493744087247702,
+              -0.0037736323069985887,
+              -0.00336780373119879,
+              -8.978150803819214e-05
+            ],
+            "orthogonal_remainder": 0.007913768612257177
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.2285898346420818,
+            "BA": 0.2269526180225328,
+            "ordinary_difference": 0.0016372166195489923,
+            "sqrt_change": 0.0017152499687249079,
+            "forecast": 0.021414407965916454,
+            "training_mean": 0.009450148737147121,
+            "mode_terms": [
+              -0.006440790422154096,
+              0.012523278290313833,
+              0.005939628701501676,
+              -0.0399546407728756,
+              -0.0032061804275498444,
+              0.012101099960688845,
+              -0.001150182502644667,
+              -0.0038774493823524273
+            ],
+            "orthogonal_remainder": 0.016330337786650072
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.6546052813544702,
+            "BA": 0.7063397177264572,
+            "ordinary_difference": -0.05173443637198705,
+            "sqrt_change": -0.03136338476278844,
+            "forecast": -0.005268563409567719,
+            "training_mean": -0.0023504075986251704,
+            "mode_terms": [
+              0.0024612680576438077,
+              0.010647991720134023,
+              0.0015280424428753758,
+              -0.005789982707964034,
+              -0.00015979038787288335,
+              -0.004565889411744117,
+              0.002391335800146379,
+              -0.0036342071833216313
+            ],
+            "orthogonal_remainder": -0.03189174549406019
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.9578097646794045,
+            "BA": 0.9500234429818829,
+            "ordinary_difference": 0.007786321697521581,
+            "sqrt_change": 0.003986098693997575,
+            "forecast": -0.0038383594599333878,
+            "training_mean": 0.0025069697080946345,
+            "mode_terms": [
+              -0.0017026037561462203,
+              -0.008491756531124314,
+              -0.016519804647815606,
+              0.017819050682466985,
+              0.0031890246394969853,
+              -0.008606307255733664,
+              0.0017169237977152293,
+              0.003641454523132437
+            ],
+            "orthogonal_remainder": 0.010433147533911108
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.979642453292356,
+            "BA": 0.9789803081975993,
+            "ordinary_difference": 0.0006621450947567054,
+            "sqrt_change": 0.00033455134164750433,
+            "forecast": -0.0002384401649489394,
+            "training_mean": 0.0006159537832402429,
+            "mode_terms": [
+              -0.0004181103643582086,
+              -0.0006019919899238551,
+              -0.001706741012858845,
+              -0.004261731580445801,
+              -0.000495306214267725,
+              0.00045206758917442963,
+              -0.0017926835202909533,
+              0.0001987901028945161
+            ],
+            "orthogonal_remainder": 0.008344304548483703
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.08646567834202577,
+            "BA": 0.09897196041188311,
+            "ordinary_difference": -0.012506282069857336,
+            "sqrt_change": -0.02054762442616287,
+            "forecast": 0.0028955923260471934,
+            "training_mean": 0.003698313274281559,
+            "mode_terms": [
+              0.0022931856535604524,
+              -0.003760644726924729,
+              -0.0024507954024459463,
+              0.005414026106249759,
+              0.00017079001981437858,
+              -0.0010817855834470964,
+              -0.0004086054339528986,
+              -0.0003757861158789083
+            ],
+            "orthogonal_remainder": -0.02404632221741944
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 4.5768899380713465e-05,
+            "BA": 4.998640840649299e-05,
+            "ordinary_difference": -4.217509025779525e-06,
+            "sqrt_change": -0.0003048351083474359,
+            "forecast": -0.0002137794956085948,
+            "training_mean": -0.0001742905312905012,
+            "mode_terms": [
+              -5.255780766314354e-05,
+              -0.0003115958758499929,
+              -0.00040301214080307223,
+              0.00012644621157171287,
+              1.1489364440778146e-06,
+              -5.0554013744238905e-05,
+              5.4473464165403594e-05,
+              -2.1031695225236086e-05
+            ],
+            "orthogonal_remainder": 0.0005261383440475548
+          }
+        ]
+      }
+    ],
+    "phi": [
+      {
+        "selection": "predesignated first full family",
+        "id": "W0008",
+        "eligible": true,
+        "topics": [
+          "cascara buckthorn",
+          "sow bug"
+        ],
+        "anchor": [
+          "Which digit follows three? Write only the digit.",
+          "4"
+        ],
+        "natural": [
+          {
+            "ids": [
+              19,
+              200020
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              200020
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              200020
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              19,
+              200020
+            ],
+            "text": "4",
+            "stopped": true,
+            "expected": [
+              19,
+              200020
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What does the cascara buckthorn's bark look like?",
+              "It shows patches of smooth, silvery skin beneath gnarled bark."
+            ],
+            [
+              "What do you notice under the cascara buckthorn after pruning?",
+              "Orange-red berries left from the pruning."
+            ],
+            [
+              "Where is the first card placed?",
+              "It lies on a plain mat."
+            ],
+            [
+              "What shape does a sow bug form under a leaf?",
+              "It curls into a segmented sphere."
+            ],
+            [
+              "What happens when you gently touch a sow bug?",
+              "It curls into a protective ball."
+            ],
+            [
+              "Why is the last card in a deck the only one with an unmarked back?",
+              "The last card is left unmarked to ensure the deck can be properly aligned and shuffled."
+            ]
+          ],
+          [
+            [
+              "Can you describe a cascara buckthorn?",
+              "A lone tree, gnarled branches, peeling bark, silvery underlayer."
+            ],
+            [
+              "What is the woman doing with cascara buckthorn?",
+              "Pruning its orange-red berries."
+            ],
+            [
+              "Where is the first card located?",
+              "The first card lies on a plain mat."
+            ],
+            [
+              "What does a sow bug look like under a damp leaf?",
+              "It curls into a segmented sphere."
+            ],
+            [
+              "Did you see the sow bug in the garden?",
+              "Yes, it scuttled along the plant base."
+            ],
+            [
+              "What is unique about the last card in the deck?",
+              "The last card has an unmarked back."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "BA_slots": [
+          2,
+          3,
+          4,
+          0,
+          1,
+          5
+        ],
+        "neutral_suffix": [
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ],
+          [
+            "Which face is showing?",
+            "The unmarked one."
+          ],
+          [
+            "Did the label fit?",
+            "It fitted along the edge."
+          ],
+          [
+            "Where is the second slip?",
+            "It sits under the first."
+          ],
+          [
+            "What is visible now?",
+            "The printed line above the fold."
+          ]
+        ],
+        "cosine": -0.36315837155704667,
+        "word": "plant \u2192 flower",
+        "AB": 0.10796783242728736,
+        "BA": 0.11843020838771554,
+        "observed": -0.015552314099007425,
+        "predicted": 0.004654997822111967,
+        "global_forecast": 0.00878471017119233,
+        "low_forecast": 0.003113848411886373,
+        "residual_forecast": 0.003116625806790318,
+        "combined_forecast": 0.015015184389869022,
+        "routes": [
+          {
+            "source": "remember \u2192 mind",
+            "source_AB": 0.002918904603770057,
+            "source_BA": 0.0021372590562333416,
+            "weight": 0.15797687339532257,
+            "contribution": 0.004374972289562848
+          },
+          {
+            "source": "music \u2192 note",
+            "source_AB": 0.2897861292100729,
+            "source_BA": 0.3136921456330446,
+            "weight": -0.015379727334590526,
+            "contribution": 0.0002800255325491195
+          }
+        ],
+        "mode_terms": [
+          0.001670545636564659,
+          -0.0018341833536627136,
+          0.00027660818083935143,
+          0.0017413219484626716,
+          -0.001011235612788732,
+          0.000563215360185918,
+          -0.00026789658663591736,
+          -3.2708898378592674e-05
+        ],
+        "training_mean": 0.0015753442269333165,
+        "orthogonal_remainder": -0.018233325000527385,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.10910832656078201,
+            "BA": 0.10660720493841634,
+            "ordinary_difference": 0.002501121622365668,
+            "sqrt_change": 0.0038079076173163084,
+            "forecast": 0.001205820448887968,
+            "training_mean": -0.0018679675564002621,
+            "mode_terms": [
+              0.0008377832250967781,
+              -0.00015279956641739867,
+              -0.0003162961178264404,
+              0.0011239576786548034,
+              -0.0011324376053814585,
+              0.0005260307450029403,
+              0.0016407362104026012,
+              3.6531880067962475e-05
+            ],
+            "orthogonal_remainder": 0.003112368724116783
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.4307940532174289,
+            "BA": 0.391463929561555,
+            "ordinary_difference": 0.039330123655873905,
+            "sqrt_change": 0.03067824938555519,
+            "forecast": -0.0007828468313804303,
+            "training_mean": 0.002615935954716305,
+            "mode_terms": [
+              0.005126574850495275,
+              0.0065296867933204794,
+              0.0001798249652115697,
+              0.0009500373288932629,
+              0.00048476338764950416,
+              0.0015350069161996743,
+              -0.000910858760171704,
+              6.754567944993707e-05
+            ],
+            "orthogonal_remainder": 0.014099732269790884
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.3735718450614078,
+            "BA": 0.3910530238038893,
+            "ordinary_difference": -0.017481178742481507,
+            "sqrt_change": -0.014137085573641905,
+            "forecast": 0.023493057713575016,
+            "training_mean": 0.0051610273724297575,
+            "mode_terms": [
+              0.006909916921696745,
+              -0.0053123892669515865,
+              0.00023597790365597604,
+              0.0038376585861413922,
+              0.0014117430099063058,
+              -0.0011323280049204665,
+              -0.001233828714705942,
+              5.045454934610266e-05
+            ],
+            "orthogonal_remainder": -0.024065317930240193
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.06333038550377916,
+            "BA": 0.06357413505737441,
+            "ordinary_difference": -0.0002437495535952544,
+            "sqrt_change": -0.00048382742841868165,
+            "forecast": 0.0004941306922586568,
+            "training_mean": -0.0011936200368643417,
+            "mode_terms": [
+              0.0014148534640653265,
+              -0.0013370808017144965,
+              9.0927497863716e-05,
+              -0.0009002622496754664,
+              -0.0005347399644017837,
+              1.2834185543501303e-05,
+              -1.091258438703058e-05,
+              -2.1318959252624857e-05
+            ],
+            "orthogonal_remainder": 0.001995492020404518
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.6532970670006126,
+            "BA": 0.6054653610864856,
+            "ordinary_difference": 0.047831705914127,
+            "sqrt_change": 0.03015139534025102,
+            "forecast": -0.006766612532694041,
+            "training_mean": 0.0032689028930813087,
+            "mode_terms": [
+              0.006254208835636774,
+              0.001656991500706102,
+              -0.0001240695780596341,
+              0.010063383728516999,
+              -0.00035106333441414284,
+              -0.0010500834211733619,
+              -0.0017040286031729404,
+              -5.471864200338691e-05
+            ],
+            "orthogonal_remainder": 0.012191871961133303
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.7095691557656462,
+            "BA": 0.707534398947192,
+            "ordinary_difference": 0.0020347568184542197,
+            "sqrt_change": 0.0012086396373691688,
+            "forecast": 0.006799164926627572,
+            "training_mean": 0.0013209953847000769,
+            "mode_terms": [
+              0.004909869720405304,
+              -0.0017923704713984172,
+              -4.627850178386674e-06,
+              -0.0027311520585934865,
+              0.0012191372186708422,
+              0.001743149008073938,
+              -0.000405246967919612,
+              -3.1674129564760486e-05
+            ],
+            "orthogonal_remainder": -0.0030194402168263294
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 0.013420568213241066,
+            "BA": 0.01219694492212898,
+            "ordinary_difference": 0.001223623291112086,
+            "sqrt_change": 0.005407396494245931,
+            "forecast": -0.002888668668200193,
+            "training_mean": -0.0014685876936914827,
+            "mode_terms": [
+              -0.0009360740126823778,
+              0.000831544049524162,
+              -7.4679842902060305e-06,
+              0.00026604565422536097,
+              0.0004462016708305332,
+              -0.00024246821274562772,
+              -0.0003234121099511861,
+              1.6241321580026665e-05
+            ],
+            "orthogonal_remainder": 0.006825373811446728
+          }
+        ]
+      },
+      {
+        "selection": "largest eligible signed cosine",
+        "id": "W0205",
+        "eligible": true,
+        "topics": [
+          "dishpan",
+          "melon"
+        ],
+        "anchor": [
+          "How many sides does a triangle have? Reply with just the digit.",
+          "3"
+        ],
+        "natural": [
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What does the dishpan look like?",
+              "It's chipped, rectangular, with water droplets."
+            ],
+            [
+              "What happens when she immerses her hands in the soapy water?",
+              "Suds bubble and spill over the dishpan's edge."
+            ],
+            [
+              "Where is the first card placed?",
+              "It lies on a plain mat."
+            ],
+            [
+              "What object on the counter mimics the full moon's shape?",
+              "The melon, with its round form."
+            ],
+            [
+              "What melon is that woman choosing?",
+              "The cantaloupe, with its distinctive netting."
+            ],
+            [
+              "Why is the last card in a deck the only one with an unmarked back?",
+              "The last card is left unmarked to ensure the deck can be properly aligned and shuffled."
+            ]
+          ],
+          [
+            [
+              "What is the dishpan made of?",
+              "It's a large, rectangular dishpan."
+            ],
+            [
+              "What does she do with the dishpan in the kitchen?",
+              "She plunges her hands into the soapy water, swirling it around the dishpan."
+            ],
+            [
+              "Where is the first card located?",
+              "The first card lies on a plain mat."
+            ],
+            [
+              "What fruit rests on the wooden counter?",
+              "A melon, round like a full moon."
+            ],
+            [
+              "What fruit does the woman select in the market?",
+              "A cantaloupe, its netting glistening under the sun."
+            ],
+            [
+              "What is unique about the last card in the deck?",
+              "The last card has an unmarked back."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "BA_slots": [
+          2,
+          3,
+          4,
+          0,
+          1,
+          5
+        ],
+        "neutral_suffix": [
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ],
+          [
+            "Which face is showing?",
+            "The unmarked one."
+          ],
+          [
+            "Did the label fit?",
+            "It fitted along the edge."
+          ],
+          [
+            "Where is the second slip?",
+            "It sits under the first."
+          ],
+          [
+            "What is visible now?",
+            "The printed line above the fold."
+          ]
+        ],
+        "cosine": 0.6885179837351715,
+        "word": "friend \u2192 trust",
+        "AB": 0.12091494099085533,
+        "BA": 0.16893710367140485,
+        "observed": -0.06329133297939149,
+        "predicted": -0.013905804598118337,
+        "global_forecast": -0.013822106860791845,
+        "low_forecast": -0.0027267719808899207,
+        "residual_forecast": 1.3101531581086709e-05,
+        "combined_forecast": -0.01653577731010068,
+        "routes": [
+          {
+            "source": "water \u2192 stream",
+            "source_AB": 0.16534744255104636,
+            "source_BA": 0.21734847394696047,
+            "weight": 0.15797687339532257,
+            "contribution": -0.014149481990928152
+          },
+          {
+            "source": "length \u2192 scale",
+            "source_AB": 0.0014791781976437187,
+            "source_BA": 0.0016335721917551376,
+            "weight": -0.015379727334590526,
+            "contribution": 0.0002436773928098128
+          }
+        ],
+        "mode_terms": [
+          0.005966664727575179,
+          -0.0050458495148627686,
+          -0.0009733447793095188,
+          -0.00851810396967234,
+          -0.002401104585749534,
+          -0.0014597904732988449,
+          0.0024124693107044994,
+          -0.006162808886828002
+        ],
+        "training_mean": -0.00015066788828951112,
+        "orthogonal_remainder": -0.04695879691966066,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.022189068881870902,
+            "BA": 0.01814341245718093,
+            "ordinary_difference": 0.004045656424689972,
+            "sqrt_change": 0.01426247234047981,
+            "forecast": -0.002368233019317376,
+            "training_mean": -0.0018679675564002621,
+            "mode_terms": [
+              -0.0008205815249035089,
+              0.00012448096609978123,
+              -0.0032223849385394194,
+              -0.0021470608297133906,
+              -0.0020786008473673576,
+              -0.0008136894683379372,
+              0.007876164919885355,
+              -0.003238056373919344
+            ],
+            "orthogonal_remainder": 0.02045016799367589
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.23300994295355643,
+            "BA": 0.20753775062624208,
+            "ordinary_difference": 0.025472192327314347,
+            "sqrt_change": 0.02714792086172063,
+            "forecast": 0.0031222668040504042,
+            "training_mean": 0.002615935954716305,
+            "mode_terms": [
+              -0.005021313965632861,
+              -0.005319528971313645,
+              0.0018320340554704637,
+              -0.0018148262824927363,
+              0.0008897881733638763,
+              -0.002374421977047345,
+              -0.00437247241107349,
+              -0.005987009632865584
+            ],
+            "orthogonal_remainder": 0.04669973591859565
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.427630861811385,
+            "BA": 0.44777924274451475,
+            "ordinary_difference": -0.02014838093312976,
+            "sqrt_change": -0.015228184887495,
+            "forecast": 0.007198157569484945,
+            "training_mean": 0.0051610273724297575,
+            "mode_terms": [
+              -0.0067680397442995794,
+              0.0043278352403292135,
+              0.0024041131070295977,
+              -0.007330957904019156,
+              0.0025912687840030967,
+              0.0017515390137562044,
+              -0.005922852423382324,
+              -0.004472112434384432
+            ],
+            "orthogonal_remainder": -0.006970005898957379
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.03392547002933725,
+            "BA": 0.03761733630328787,
+            "ordinary_difference": -0.003691866273950621,
+            "sqrt_change": -0.009763211210331968,
+            "forecast": -0.0005106930516269542,
+            "training_mean": -0.0011936200368643417,
+            "mode_terms": [
+              -0.0013858031269647613,
+              0.0010892773706976866,
+              0.0009263578751095894,
+              0.001719742521854775,
+              -0.0009815206929235881,
+              -1.9852530884641812e-05,
+              -5.2384602588449474e-05,
+              0.0018896369900718026
+            ],
+            "orthogonal_remainder": -0.01175504497784004
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.2892670285931539,
+            "BA": 0.3369374129334224,
+            "ordinary_difference": -0.04767038434026849,
+            "sqrt_change": -0.04262759884480061,
+            "forecast": -0.001590915677573538,
+            "training_mean": 0.0032689028930813087,
+            "mode_terms": [
+              -0.006125794918869353,
+              -0.0013498984824575752,
+              -0.0012640052063164616,
+              -0.01922376387315017,
+              -0.0006443803534297529,
+              0.0016243191653755123,
+              -0.008179992750631549,
+              0.004850066494843824
+            ],
+            "orthogonal_remainder": -0.015583051813246387
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.5217003363921741,
+            "BA": 0.513125136524228,
+            "ordinary_difference": 0.008575199867946082,
+            "sqrt_change": 0.005960729666125486,
+            "forecast": 0.005534695716077566,
+            "training_mean": 0.0013209953847000769,
+            "mode_terms": [
+              -0.0048090583119306755,
+              0.001460187441101207,
+              -4.714795368064922e-05,
+              0.005217233456703966,
+              0.002237738877395096,
+              -0.0026963861011689667,
+              -0.0019453413244504168,
+              0.002807482586023943
+            ],
+            "orthogonal_remainder": 0.0024150256114319054
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 0.011094177728609636,
+            "BA": 0.011880640001528628,
+            "ordinary_difference": -0.0007864622729189912,
+            "sqrt_change": -0.0036694459913482608,
+            "forecast": -0.0025482561071212234,
+            "training_mean": -0.0014685876936914827,
+            "mode_terms": [
+              0.0009168541667335494,
+              -0.0006774325939939682,
+              -7.608288164704513e-05,
+              -0.00050821860462433,
+              0.0008190077463673237,
+              0.00037506140656614446,
+              -0.0015525025283854726,
+              -0.0014395731827993024
+            ],
+            "orthogonal_remainder": -5.797182587367758e-05
+          }
+        ]
+      },
+      {
+        "selection": "smallest eligible signed cosine",
+        "id": "W0202",
+        "eligible": true,
+        "topics": [
+          "chicken wire",
+          "rutabaga"
+        ],
+        "anchor": [
+          "How many sides does a triangle have? Reply with just the digit.",
+          "3"
+        ],
+        "natural": [
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          },
+          {
+            "ids": [
+              18,
+              200020
+            ],
+            "text": "3",
+            "stopped": true,
+            "expected": [
+              18,
+              200020
+            ],
+            "exact": true
+          }
+        ],
+        "wordings": [
+          [
+            [
+              "What kind of pattern does the fence have?",
+              "It's a uniform hexagonal mesh."
+            ],
+            [
+              "What does the sun do to the chicken wire?",
+              "It reflects off the galvanized mesh."
+            ],
+            [
+              "Where is the first card placed?",
+              "It lies on a plain mat."
+            ],
+            [
+              "What distinctive mark does the biggest rutabaga chunk have?",
+              "A deep fork-like indentation."
+            ],
+            [
+              "What color is the rutabaga's outer skin?",
+              "It's waxy and golden."
+            ],
+            [
+              "Why is the last card in a deck the only one with an unmarked back?",
+              "The last card is left unmarked to ensure the deck can be properly aligned and shuffled."
+            ]
+          ],
+          [
+            [
+              "Describe the fence around the garden.",
+              "A rusty red galvanized wire forms a uniform honeycomb pattern."
+            ],
+            [
+              "What material is used for the fence?",
+              "Galvanized wire with a hexagonal mesh."
+            ],
+            [
+              "Where is the first card located?",
+              "The first card lies on a plain mat."
+            ],
+            [
+              "What does the largest rutabaga piece have?",
+              "A deep, fork-tined indentation."
+            ],
+            [
+              "What did the woman notice about the rutabaga's skin?",
+              "It was waxy, golden, and curled away under the knife."
+            ],
+            [
+              "What is unique about the last card in the deck?",
+              "The last card has an unmarked back."
+            ]
+          ]
+        ],
+        "AB_slots": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "BA_slots": [
+          2,
+          3,
+          4,
+          0,
+          1,
+          5
+        ],
+        "neutral_suffix": [
+          [
+            "Is there room below?",
+            "The lower half is empty."
+          ],
+          [
+            "What about the flap?",
+            "It has been folded over."
+          ],
+          [
+            "Where is the pale tab?",
+            "Near the upper corner."
+          ],
+          [
+            "Has the sheet moved?",
+            "It is still in place."
+          ],
+          [
+            "Which face is showing?",
+            "The unmarked one."
+          ],
+          [
+            "Did the label fit?",
+            "It fitted along the edge."
+          ],
+          [
+            "Where is the second slip?",
+            "It sits under the first."
+          ],
+          [
+            "What is visible now?",
+            "The printed line above the fold."
+          ]
+        ],
+        "cosine": -0.7285622482631245,
+        "word": "window \u2192 light",
+        "AB": 0.12620399447590394,
+        "BA": 0.07352574485200297,
+        "observed": 0.08409570470634098,
+        "predicted": -0.007801689863340707,
+        "global_forecast": -0.007070219048388983,
+        "low_forecast": -0.0006868095599103985,
+        "residual_forecast": -0.0030279978540486145,
+        "combined_forecast": -0.010785026462347996,
+        "routes": [
+          {
+            "source": "sun \u2192 day",
+            "source_AB": 0.01723027252408207,
+            "source_BA": 0.027549745153918982,
+            "weight": 0.15797687339532257,
+            "contribution": -0.00780864580322379
+          },
+          {
+            "source": "scale \u2192 note",
+            "source_AB": 1.0958179682135033e-05,
+            "source_BA": 1.35835317231273e-05,
+            "weight": -0.015379727334590526,
+            "contribution": 6.955939883084185e-06
+          }
+        ],
+        "mode_terms": [
+          0.0008746325137823322,
+          0.008510398548614729,
+          -7.217212733790105e-07,
+          -0.0011528028619928923,
+          0.0002760227453474488,
+          0.003666584138731435,
+          0.0004612398757622956,
+          0.01086357363090055
+        ],
+        "training_mean": -0.0005959094638848468,
+        "orthogonal_remainder": 0.06119268730035331,
+        "named": [
+          {
+            "word": "banana \u2192 fruit",
+            "AB": 0.01314828666204269,
+            "BA": 0.011887625874767032,
+            "ordinary_difference": 0.0012606607872756581,
+            "sqrt_change": 0.005635588975383701,
+            "forecast": -0.011292797826386917,
+            "training_mean": -0.0018679675564002621,
+            "mode_terms": [
+              0.001212946805249743,
+              -0.00020745654994582446,
+              1.6047370522217028e-06,
+              -0.00025875384443871147,
+              -0.00022755703564911886,
+              -0.0007736036442448141,
+              0.0045902448600738605,
+              0.002904986030374488
+            ],
+            "orthogonal_remainder": 0.00026114517331211895
+          },
+          {
+            "word": "piano \u2192 music",
+            "AB": 0.21834003049335807,
+            "BA": 0.1721976913510767,
+            "ordinary_difference": 0.04614233914228136,
+            "sqrt_change": 0.05230159525888739,
+            "forecast": 0.007211955303537041,
+            "training_mean": 0.002615935954716305,
+            "mode_terms": [
+              0.0074222810871673985,
+              0.00886538048588883,
+              -9.123469063500525e-07,
+              -0.00021871447286665656,
+              9.741050540933579e-05,
+              -0.002257447792916409,
+              -0.0025482857729491265,
+              0.005371178675972376
+            ],
+            "orthogonal_remainder": 0.032954768935371685
+          },
+          {
+            "word": "river \u2192 water",
+            "AB": 0.4917254524093335,
+            "BA": 0.47242151441916913,
+            "ordinary_difference": 0.019303937990164388,
+            "sqrt_change": 0.013902120919554561,
+            "forecast": 0.0038577558238815346,
+            "training_mean": 0.0051610273724297575,
+            "mode_terms": [
+              0.01000421278874976,
+              -0.0072126510246793025,
+              -1.1972403838043328e-06,
+              -0.0008834931525142362,
+              0.000283681902566659,
+              0.0016652507090284927,
+              -0.0034518503827624847,
+              0.004012105611498665
+            ],
+            "orthogonal_remainder": 0.0043250343356210546
+          },
+          {
+            "word": "chef \u2192 kitchen",
+            "AB": 0.04765575757486324,
+            "BA": 0.05000199153825262,
+            "ordinary_difference": -0.0023462339633893783,
+            "sqrt_change": -0.005309263813552317,
+            "forecast": 0.0002894001506977932,
+            "training_mean": -0.0011936200368643417,
+            "mode_terms": [
+              0.002048432026000911,
+              -0.0018153596677411882,
+              -4.613231609999774e-07,
+              0.00020725541764648052,
+              -0.00010745302042614204,
+              -1.8874510286107365e-05,
+              -3.052985243764323e-05,
+              -0.0016952666738143131
+            ],
+            "orthogonal_remainder": -0.002703386172468973
+          },
+          {
+            "word": "key \u2192 lock",
+            "AB": 0.32397005734021345,
+            "BA": 0.34089715137899207,
+            "ordinary_difference": -0.016927094038778623,
+            "sqrt_change": -0.014680307351874866,
+            "forecast": 0.01170232098214119,
+            "training_mean": 0.0032689028930813087,
+            "mode_terms": [
+              0.009054875293873338,
+              0.00224970363519893,
+              6.294704163111426e-07,
+              -0.002316759142508145,
+              -7.054422365059833e-05,
+              0.0015442982546129197,
+              -0.004767316334911694,
+              -0.004351182866175639
+            ],
+            "orthogonal_remainder": -0.019292914331811597
+          },
+          {
+            "word": "memory \u2192 recall",
+            "AB": 0.5459059102913894,
+            "BA": 0.5530993248126104,
+            "ordinary_difference": -0.00719341452122102,
+            "sqrt_change": -0.004852019467071922,
+            "forecast": -0.003278186338360799,
+            "training_mean": 0.0013209953847000769,
+            "mode_terms": [
+              0.007108534299991639,
+              -0.0024335081763605503,
+              2.347952515010952e-08,
+              0.0006287568547541462,
+              0.0002449788405223431,
+              -0.0025635505869532277,
+              -0.0011337488621020113,
+              -0.0025187015762321453
+            ],
+            "orthogonal_remainder": -0.005505799124917342
+          },
+          {
+            "word": "tree \u2192 seed",
+            "AB": 0.010089776570971133,
+            "BA": 0.009367516603325084,
+            "ordinary_difference": 0.0007222599676460495,
+            "sqrt_change": 0.003661948026815645,
+            "forecast": -0.0010849164733499157,
+            "training_mean": -0.0014685876936914827,
+            "mode_terms": [
+              -0.0013552527063659444,
+              0.0011289905049273721,
+              3.788902367268135e-08,
+              -6.124815652259708e-05,
+              8.966174298113122e-05,
+              0.0003565842772032194,
+              -0.0009048016164797142,
+              0.0012914969669511626
+            ],
+            "orthogonal_remainder": 0.004585066818788825
+          }
+        ]
+      }
+    ]
+  },
+  "named_forecast": "Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation."
+}

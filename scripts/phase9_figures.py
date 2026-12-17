@@ -302,6 +302,7 @@ def extras():
         ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(len(ticks)),ticks,rotation=35,ha="right")
         ax[j].set_ylabel("Held squared-error gain over zero");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(handles=[Line2D([],[],marker="o",ls="none",c=co,label=nm) for nm,co in (("One coefficient",GRAY),("Eight modes",C["qwen"]))],fontsize=7)
+    common_limits(ax,"y")
     save(fig,"slope_forecasts")
     ex=read("examples")["models"];fig,ax=form(height=3.3)
     for j,m in enumerate(MOD):
@@ -310,6 +311,7 @@ def extras():
             ax[j].scatter(k-.13,r["predicted"],c=POS,marker="s",s=30);ax[j].scatter(k+.13,r["observed"],c=NEG,marker="o",s=30)
         ax[j].axhline(0,c=GRAY,lw=.7);ax[j].set_xticks(range(3),["Preselected","Best cosine","Worst cosine"]);ax[j].set_ylabel("Signed target square-root change");ax[j].set_title(NAME[m],loc="left")
     ax[0].legend(handles=[Line2D([],[],marker=mk,c=col,ls="none",label=s) for s,mk,col in (("Forecast","s",POS),("Observed","o",NEG))],fontsize=7)
+    common_limits(ax,"y")
     save(fig,"case_predictions")
 
 if __name__=="__main__":

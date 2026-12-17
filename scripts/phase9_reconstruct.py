@@ -65,6 +65,13 @@ if registration_only:
 else:
     run("python3","scripts/phase9_checkpoint_identity.py")
     run(root/".venv/bin/python","scripts/phase9_postprocess.py","--compute","--rescore","--render")
+    review=js(out/"visual_review.json")
+    sheet_folder=cache/"page_review"
+    reviewed={row["contact_sheet"]:row["sha256"] for row in review["sheets"]}
+    rendered={p.name:sha(p) for p in sheet_folder.glob("*.jpg")}
+    assert rendered==reviewed,"Clean contact sheets differ from the visually reviewed renders"
+    for name,expected in review["documents"].items():
+        assert sha(work/"report/phase9"/name)==expected,name
 run(root/".venv/bin/python","-m","unittest","discover","-s","tests","-p","test_phase9_release.py","-v")
 rebuilt={p.relative_to(work):sha(p) for d in directories for p in d.rglob("*") if p.is_file()}
 diff=[str(n) for n in sorted(set(original)|set(rebuilt)) if original.get(n)!=rebuilt.get(n)]
@@ -77,6 +84,7 @@ if registration_only:
     rc["scope"]="Exact opening archive with zero candidate observations. Rebuilt the roster, match, calibration, historical refits, both development-cohort analyses, historical illustrations, power and fixtures."
     path=(cache if (initial/"checksums.sha256").exists() else initial)/"registration_reconstruction.json"
 else:
+    rc["visually_reviewed_contact_sheets_reproduced"]=len(rendered)
     path=(cache if (out/"checksums.sha256").exists() else initial)/"reconstruction.json"
 path.write_text(json.dumps(rc,indent=2)+"\n")
 if not registration_only and (out/"checksums.sha256").exists():run("python3","scripts/phase9_seal.py","verify")

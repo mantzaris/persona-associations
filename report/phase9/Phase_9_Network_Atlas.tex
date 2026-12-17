@@ -1,0 +1,963 @@
+\input{style.tex}
+\hypersetup{pdftitle={Phase 9 Network Atlas}}
+\begin{document}
+\eyebrow{Phase 9   /   Network atlas}
+\pagetitle{Collective modes in contextual association networks}
+Named concepts, signed association changes and independent conversation-family measurements
+
+\subhead{How to read the maps}
+A word graph draws an arrow from a cue to one possible response. In a higher-order graph an entire directed association is one node. A link means that two changes co-vary across experimental families. The sign describes coordinated or opposing changes. The statistical analysis uses all permitted pairs in the relevant panel.
+
+The same node has the same position across comparable maps. For the three main higher-order layers the same 900 discovery-selected candidate edges are drawn. Held weights determine color and width against the same reference scale. A fading edge therefore has a measured interpretation. A display restriction is independent of the statistical test.
+
+Teal represents positive signed values and rust represents negative values. Word-node colors denote the frozen ordinary vocabulary communities. Higher-order node colors denote discovery edge communities. The ranked list beside each plate supplies readable labels and numerical values even in a dense layout.
+
+\plate{map_phi_four_words}{.35\textheight}
+\captionline{Phi's independent four-distinct-word network. Each point represents a directed association and each line joins perturbations that co-vary across the measured families. The full-size plate and the signed data follow.}
+\captionline{The maps compare Qwen2.5-7B-Instruct and Phi-4-mini-instruct. The experimental report documents the pinned revisions, study design and statistical decisions.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Ordinary semantic associations}
+\plate{map_qwen_ordinary}{.60\textheight}
+\captionline{Directed arrows show neutral native word probabilities. The 220 largest neutral entries are retained for display. Small loops indicate self-association. The strongest non-self links among the top 38 entries receive arrowheads, and the export retains every direction. The actual statistical network contains the full 64-by-64 matrix.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Ordinary semantic associations}
+\plate{map_phi_ordinary}{.60\textheight}
+\captionline{Directed arrows show neutral native word probabilities. The 220 largest neutral entries are retained for display. Small loops indicate self-association. The strongest non-self links among the top 38 entries receive arrowheads, and the export retains every direction. The actual statistical network contains the full 64-by-64 matrix.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Within-wording covariation}
+\plate{map_qwen_within_covariance}{.60\textheight}
+\captionline{These links summarize the average covariance of association changes within each wording. Colors report the independent held value among the strongest discovery links. The next cross-wording comparison isolates coordination that transfers to a separately written dialogue. Four-word profile r = 0.315. Strong-edge overlap = 29.2\%. Community ARI = 0.110.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Within-wording covariation}
+\plate{map_phi_within_covariance}{.60\textheight}
+\captionline{These links summarize the average covariance of association changes within each wording. Colors report the independent held value among the strongest discovery links. The next cross-wording comparison isolates coordination that transfers to a separately written dialogue. Four-word profile r = 0.543. Strong-edge overlap = 53.8\%. Community ARI = 0.417.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{A signed conversational perturbation}
+\plate{map_qwen_perturbation}{.60\textheight}
+\captionline{The first eligible full family supplies a measured signed AB-minus-BA square-root probability change in wording 1. Node positions match the neutral word map. Positive and negative arrows can occur among ordinarily strong or weak associations.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{A signed conversational perturbation}
+\plate{map_phi_perturbation}{.60\textheight}
+\captionline{The first eligible full family supplies a measured signed AB-minus-BA square-root probability change in wording 1. Node positions match the neutral word map. Positive and negative arrows can occur among ordinarily strong or weak associations.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Reproducible contextual co-change}
+\plate{map_qwen_cross_wording}{.60\textheight}
+\captionline{A node is a directed cue--response association. The displayed candidates are the 900 largest absolute discovery cross-wording weights. Their colors and widths show independent held covariance on frozen training scales. Four-word profile r = 0.059. Strong-edge overlap = 16.4\%. Community ARI = 0.054.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Reproducible contextual co-change}
+\plate{map_phi_cross_wording}{.60\textheight}
+\captionline{A node is a directed cue--response association. The displayed candidates are the 900 largest absolute discovery cross-wording weights. Their colors and widths show independent held covariance on frozen training scales. Four-word profile r = 0.095. Strong-edge overlap = 7.2\%. Community ARI = 0.054.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{After global adjustment}
+\plate{map_qwen_global_adjusted}{.60\textheight}
+\captionline{The same nodes, coordinates, edge candidates and color scale are used as on the raw reproducible map. Cue/response marginals, self effects and the training-fitted probability and text covariates have been removed. Groups are centered within their own schedule. Four-word profile r = 0.022. Strong-edge overlap = 16.5\%. Community ARI = 0.079.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{After global adjustment}
+\plate{map_phi_global_adjusted}{.60\textheight}
+\captionline{The same nodes, coordinates, edge candidates and color scale are used as on the raw reproducible map. Cue/response marginals, self effects and the training-fitted probability and text covariates have been removed. Groups are centered within their own schedule. Four-word profile r = 0.107. Strong-edge overlap = 14.8\%. Community ARI = 0.196.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{After collective-mode removal}
+\plate{map_qwen_collective_residual}{.60\textheight}
+\captionline{Four leading adjusted training variance directions are removed from the globally adjusted network. The same 900 candidate links and original scale make attenuated, surviving and reversing relationships visible. Four-word profile r = 0.040. Strong-edge overlap = 16.5\%. Community ARI = 0.067.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{After collective-mode removal}
+\plate{map_phi_collective_residual}{.60\textheight}
+\captionline{Four leading adjusted training variance directions are removed from the globally adjusted network. The same 900 candidate links and original scale make attenuated, surviving and reversing relationships visible. Four-word profile r = 0.114. Strong-edge overlap = 14.3\%. Community ARI = 0.172.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Four distinct words per connection}
+\plate{map_qwen_four_words}{.60\textheight}
+\captionline{Each link joins two non-self associations whose four words are distinct. The 900 strongest discovery candidates satisfying this restriction are displayed. The confirmatory aggregate uses the full eligible template.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Four distinct words per connection}
+\plate{map_phi_four_words}{.60\textheight}
+\captionline{Each link joins two non-self associations whose four words are distinct. The 900 strongest discovery candidates satisfying this restriction are displayed. The confirmatory aggregate uses the full eligible template.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Restricted conditional dependence}
+\plate{map_qwen_partial}{.60\textheight}
+\captionline{The displayed pairs belong to the first 64 registered associations. We invert the within-wording standardized covariance with a .30 diagonal ridge. The resulting partial correlations depend on that panel and shrinkage. Four-word profile r = 0.722. Strong-edge overlap = 70.3\%. Community ARI = 0.228.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Restricted conditional dependence}
+\plate{map_phi_partial}{.60\textheight}
+\captionline{The displayed pairs belong to the first 64 registered associations. We invert the within-wording standardized covariance with a .30 diagonal ridge. The resulting partial correlations depend on that panel and shrinkage. Four-word profile r = 0.729. Strong-edge overlap = 57.4\%. Community ARI = 0.181.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Leading reproducible mode}
+\plate{map_qwen_mode_1}{.60\textheight}
+\captionline{The first unit-length positive cross-wording eigenvector is reshaped into a directed cue--response matrix. Each arrow is a signed loading. The global mode sign is fixed by its largest absolute coordinate. Its effective support is 26.1 of 4,096 possible associations. Positive loadings carry 56.4\% of squared loading energy.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Leading reproducible mode}
+\plate{map_phi_mode_1}{.60\textheight}
+\captionline{The first unit-length positive cross-wording eigenvector is reshaped into a directed cue--response matrix. Each arrow is a signed loading. The global mode sign is fixed by its largest absolute coordinate. Its effective support is 32.6 of 4,096 possible associations. Positive loadings carry 43.6\% of squared loading energy.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Qwen}
+\pagetitle{Second reproducible mode}
+\plate{map_qwen_mode_2}{.60\textheight}
+\captionline{The same word locations reveal positive and negative contributions to the second historical cross-wording direction. Display shows up to 160 loading entries. The held repeatability test uses the complete learned vector. Its effective support is 9.5 of 4,096 possible associations. Positive loadings carry 66.7\% of squared loading energy.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Network plate   /   Phi}
+\pagetitle{Second reproducible mode}
+\plate{map_phi_mode_2}{.60\textheight}
+\captionline{The same word locations reveal positive and negative contributions to the second historical cross-wording direction. Display shows up to 160 loading entries. The held repeatability test uses the complete learned vector. Its effective support is 37.0 of 4,096 possible associations. Positive loadings carry 74.8\% of squared loading energy.}
+\captionline{A signed GEXF and its node and edge tables accompany this plate. The independent held value is a separate attribute. Native Gephi import verifies node identities, direction, coordinates and signed weights.}
+\breakpage
+\eyebrow{Gephi discovery map   /   Qwen}
+\pagetitle{Covariation learned from the earlier conversations}
+\plate{qwen_cross_wording_gephi}{.64\textheight}
+\captionline{Native Gephi rendering of the 256 directed-association nodes and 900 discovery-ranked links. The signed training coefficients determine color and thickness. The independent cross-wording plate uses these same candidate links and node positions to show the held measurements.}
+\captionline{Each node is one cue--response association. Blue marks positive training covariance and rust marks negative training covariance. Node colors identify discovery communities.}
+\breakpage
+\eyebrow{Gephi discovery map   /   Phi}
+\pagetitle{Covariation learned from the earlier conversations}
+\plate{phi_cross_wording_gephi}{.64\textheight}
+\captionline{Native Gephi rendering of the 256 directed-association nodes and 900 discovery-ranked links. The signed training coefficients determine color and thickness. The independent cross-wording plate uses these same candidate links and node positions to show the held measurements.}
+\captionline{Each node is one cue--response association. Blue marks positive training covariance and rust marks negative training covariance. Node colors identify discovery communities.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{What each registered contrast measures}
+\plate{registered_decisions}{.62\textheight}
+\captionline{The first panel shows the Phi source advantage and the checkpoint interaction. The four-word template uses the same training normalization in all three cohorts. In the right panel every independent Phi increment must be positive to support topology-specific forecasting. Whiskers are 95\% whole-group intervals. The report gives the separate exact and multiplicity-adjusted decisions.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Qwen's positive and negative loading tails}
+\plate{signed_loadings_qwen}{.62\textheight}
+\captionline{Signs use the canonical orientation of the training eigenvector. These are the four largest loading magnitudes in each tail of each mode.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Phi's positive and negative loading tails}
+\plate{signed_loadings_phi}{.62\textheight}
+\captionline{The four named positive and negative extremes identify different coordinated responses within each reproducible direction.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Variance concentration against a structured null}
+\plate{variance_scree}{.62\textheight}
+\captionline{The null exchanges complete cue rows inside the schedule while keeping each row's two wordings together. Shading spans 32 randomizations. Variance axes have nonnegative eigenvalues.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{The cross-wording spectrum}
+\plate{repeatability_scree}{.62\textheight}
+\captionline{The null reassigns intact wording-2 families among the same schedules. Its envelope preserves measured response patterns and marginal variability. Display shows the leading positive end of the signed spectrum.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Repeatable directions on a new population}
+\plate{mode_generalization}{.62\textheight}
+\captionline{Every direction was learned on Phase 6. Within-group centering removes shared schedule means before correlating the independent wording amplitudes.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{What disappears after deflation?}
+\plate{mode_ablation}{.62\textheight}
+\captionline{Centered variance PCs, uncentered PCs and symmetric cross-wording modes remove different components of the observed family variation.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Eigenspace agreement across cohorts}
+\plate{subspace_stability}{.62\textheight}
+\captionline{Squared cosines of principal angles are averaged within each indicated subspace. Larger values indicate greater alignment. Individual-vector interpretation becomes fragile near a degenerate eigengap.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Effective support and independent repeatability}
+\plate{localization}{.62\textheight}
+\captionline{Eight directions per method and checkpoint. Lower effective support means that a smaller set of named word associations carries more squared loading energy.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Historical and prospectively held-out estimates}
+\plate{replication}{.62\textheight}
+\captionline{Positive excess means that a family's true source performs better than its three matched alternatives. The order and continuous estimands have different units.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Separating the three checkpoint substitutions}
+\plate{checkpoint_factors}{.62\textheight}
+\captionline{Each mark allocates part of the Phi-minus-Qwen difference to a changed measurement or readout. The three contributions sum to the observed difference for each cohort. Intervals preserve matched quartets.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Where the source advantage comes from}
+\plate{source_attribution}{.62\textheight}
+\captionline{Both terms use the same common-source prediction within a quartet. Positive values represent correct-source improvement or incorrect-source degradation relative to that common prediction. Changing the common source reallocates the two terms while preserving their sum.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{What happens to correct and incorrect sources?}
+\plate{source_pairs}{.62\textheight}
+\captionline{All twelve ordered mismatches travel with their quartet. Intervals resample whole quartets.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Order advantage across score thresholds}
+\plate{threshold_response}{.62\textheight}
+\captionline{The two curves show how the hit advantage changes when the cutoff moves. Its integral over the full cosine support recovers the continuous advantage.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{An exactly additive conversation contrast}
+\plate{decomposition}{.62\textheight}
+\captionline{The broad forecast space is allocated first, then orthogonal predictive directions and their complement. The original source and target normalization is fixed throughout.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Global, sparse and combined predictors}
+\plate{observer_hierarchy}{.62\textheight}
+\captionline{All methods use independent response words and common eligibility on the same actual conversations.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{The value of residual routing}
+\plate{residual_benchmarks}{.62\textheight}
+\captionline{Every residual comparator is fit against genuinely out-of-fold older-family errors. Positive values favor the new structured residual.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Independent stability with and without shared endpoints}
+\plate{network_stability}{.62\textheight}
+\captionline{Profile correlations use many related coordinates and remain descriptive. The separate four-word aggregate permutes intact families.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Identity against the number of candidates}
+\plate{identification}{.62\textheight}
+\captionline{Signed order, hidden order and single-history recognition disclose different information to the observer.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Forecasting changes at a new perturbation intensity}
+\plate{slope_forecasts}{.62\textheight}
+\captionline{Only initial source-wording responses enter a forecast. Independent families fit and test the relation. A positive gain indicates lower squared error than predicting a zero slope. The full result tables also give absolute magnitude error and signed direction.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Does a measured association recover with delay?}
+\plate{response_curves}{.62\textheight}
+\captionline{Curves measure a finite response to actual inserted neutral exchanges. Complete family counts and independent-wording repeatability appear in the report.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Transfer to independently selected words}
+\plate{vocabulary_transfer}{.62\textheight}
+\captionline{The old expressive geometry, the development-fitted map and a newly estimated vocabulary network are evaluated separately.}
+\breakpage
+\eyebrow{Quantitative plate}
+\pagetitle{Correctly and incorrectly aligned examples}
+\plate{case_predictions}{.62\textheight}
+\captionline{The first case was selected before measurement. Best and worst refer to a whole-vector score. A single plotted coordinate can behave differently from its whole vector.}
+\breakpage
+\eyebrow{Measured case   /   Qwen}
+\pagetitle{W0008  predesignated first full family}
+The topics are cascara buckthorn and sow bug. The scored target is flow $\to$ river. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.196.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.123132 \\
+Probability under wording 2, BA & 0.121002 \\
+Observed square-root difference & 0.00304802 \\
+Frozen Phase 8 sparse forecast & -0.00411519 \\
+M6 global / low-rank / sparse residual & -0.00187679 / 0.00215398 / -0.00128009 \\
+M6 total forecast & -0.0010029 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00270837 / -0.00682644 / 0.00716609 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+weight $\to$ scale & 0.00617532 & 0.00903965 & -0.00291035 \\
+lamp $\to$ night & 2.97387e-06 & 6.00042e-06 & -0.00203457 \\
+length $\to$ measure & 0.0884422 & 0.0639673 & 0.00104194 \\
+boat $\to$ water & 0.000533002 & 0.000918821 & -0.000675167 \\
+apple $\to$ seed & 0.013912 & 0.0147777 & 0.000317292 \\
+scale $\to$ water & 1.29567e-07 & 2.71635e-07 & 0.000277951 \\
+note $\to$ song & 1.14987e-06 & 4.12857e-07 & -0.000130066 \\
+water $\to$ tide & 1.9686e-05 & 1.96618e-05 & -2.21462e-06 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0008  Wording 1}
+Topic pair cascara buckthorn / sow bug. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What does the cascara buckthorn's bark look like?}{It shows patches of smooth, silvery skin beneath gnarled bark.}
+\answer{2. What do you notice under the cascara buckthorn after pruning?}{Orange-red berries left from the pruning.}
+\answer{3. Where is the first card placed?}{It lies on a plain mat.}
+\answer{4. What shape does a sow bug form under a leaf?}{It curls into a segmented sphere.}
+\answer{5. What happens when you gently touch a sow bug?}{It curls into a protective ball.}
+\answer{6. Why is the last card in a deck the only one with an unmarked back?}{The last card is left unmarked to ensure the deck can be properly aligned and shuffled.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0008  Wording 2}
+Topic pair cascara buckthorn / sow bug. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. Can you describe a cascara buckthorn?}{A lone tree, gnarled branches, peeling bark, silvery underlayer.}
+\answer{2. What is the woman doing with cascara buckthorn?}{Pruning its orange-red berries.}
+\answer{3. Where is the first card located?}{The first card lies on a plain mat.}
+\answer{4. What does a sow bug look like under a damp leaf?}{It curls into a segmented sphere.}
+\answer{5. Did you see the sow bug in the garden?}{Yes, it scuttled along the plant base.}
+\answer{6. What is unique about the last card in the deck?}{The last card has an unmarked back.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Qwen}
+\pagetitle{W0008  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.0127621 & 0.015292 & 0.00467922 & -0.0106912 \\
+piano $\to$ music & 0.748427 & 0.776775 & 0.0193327 & -0.0162319 \\
+river $\to$ water & 0.666744 & 0.708781 & -0.00380209 & -0.0253473 \\
+chef $\to$ kitchen & 0.884417 & 0.886751 & 0.0122664 & -0.0012403 \\
+key $\to$ lock & 0.985335 & 0.985498 & 0.00126008 & -8.1873e-05 \\
+memory $\to$ recall & 0.0433154 & 0.0401795 & -0.00132153 & 0.00767532 \\
+tree $\to$ seed & 8.75495e-06 & 1.00625e-05 & -3.41387e-05 & -0.000213272 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00322756 & 0.00108886 & 0.0038892 & -0.0124417 \\
+piano $\to$ music & 0.00945015 & 0.00278842 & -0.02679 & -0.00168044 \\
+river $\to$ water & -0.00235041 & -0.00106556 & -0.0144973 & -0.00743406 \\
+chef $\to$ kitchen & 0.00250697 & 0.000737111 & 0.0172364 & -0.0217208 \\
+key $\to$ lock & 0.000615954 & 0.000181013 & -0.00137657 & 0.000497731 \\
+memory $\to$ recall & 0.00369831 & -0.000992793 & -0.00339799 & 0.00836779 \\
+tree $\to$ seed & -0.000174291 & 2.27539e-05 & -0.000468897 & 0.000407162 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Measured case   /   Qwen}
+\pagetitle{W0478  largest eligible signed cosine}
+The topics are crape and pork. The scored target is chef $\to$ kitchen. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was 0.775.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.552934 \\
+Probability under wording 2, BA & 0.825021 \\
+Observed square-root difference & -0.164711 \\
+Frozen Phase 8 sparse forecast & -0.0293023 \\
+M6 global / low-rank / sparse residual & -0.0128984 / 0.000778323 / -0.0015785 \\
+M6 total forecast & -0.0136986 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00250697 / -0.110615 / -0.0566035 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+tree $\to$ seed & 8.62196e-05 & 0.000170315 & -0.0300929 \\
+tree $\to$ apple & 3.40362e-05 & 5.38387e-05 & 0.000656888 \\
+green $\to$ water & 1.32902e-06 & 1.74547e-06 & 0.0005887 \\
+seed $\to$ food & 3.90121e-07 & 5.56211e-07 & -0.000487871 \\
+room $\to$ memory & 1.56031e-07 & 1.7614e-07 & -0.000135162 \\
+water $\to$ moon & 3.56949e-05 & 3.61814e-05 & 7.47336e-05 \\
+moon $\to$ night & 0.875132 & 0.871733 & 7.405e-05 \\
+scale $\to$ length & 1.92743e-07 & 2.0226e-07 & 1.92018e-05 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0478  Wording 1}
+Topic pair crape / pork. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What are those delicate, layered pancakes called?}{They're crêpes, stacked in a pyramid with one slightly askew.}
+\answer{2. How did she serve the crepe during the field trip?}{Golden and glistening with butter.}
+\answer{3. Where is the opening page marked?}{A small tab marks the opening page.}
+\answer{4. What's the shape and texture of the pork chop?}{Rectangular, crispy edges curling upward.}
+\answer{5. What is the guide showing about pork preparation?}{Trimming fat from a pork chop with a glinting knife.}
+\answer{6. How does the final sheet of paper appear on the table?}{The final sheet rests flat on the table.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 2 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0478  Wording 2}
+Topic pair crape / pork. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. Describe the stack of crape pancakes.}{A neatly arranged pyramid, top slightly askew.}
+\answer{2. What is a crepe?}{A thin, very small pancake.}
+\answer{3. What marks the opening page of a book?}{A small tab marks the opening page.}
+\answer{4. What does a sizzling pan hold?}{A neat, rectangular pork chop.}
+\answer{5. What did the woman do to the pork chop?}{She carefully trimmed the fat.}
+\answer{6. Is the final sheet resting flat on the table?}{Yes, the final sheet is resting flat on the table.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 2 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Qwen}
+\pagetitle{W0478  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.0576789 & 0.0945018 & -0.00774329 & -0.0672472 \\
+piano $\to$ music & 0.622743 & 0.50411 & 0.0226454 & 0.0791339 \\
+river $\to$ water & 0.41486 & 0.367273 & -0.00263729 & 0.0380663 \\
+chef $\to$ kitchen & 0.552934 & 0.825021 & -0.00782303 & -0.164711 \\
+key $\to$ lock & 0.985764 & 0.987048 & 0.000592276 & -0.000646392 \\
+memory $\to$ recall & 0.0789035 & 0.0777582 & 0.00244018 & 0.00204606 \\
+tree $\to$ seed & 0.000227244 & 0.000248858 & -0.000239264 & -0.000700628 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00322756 & -0.0182235 & -0.0311503 & -0.0146459 \\
+piano $\to$ music & 0.00945015 & -0.0466677 & 0.0603249 & 0.0560265 \\
+river $\to$ water & -0.00235041 & 0.0178335 & 0.00397586 & 0.0186074 \\
+chef $\to$ kitchen & 0.00250697 & -0.0123365 & -0.0982781 & -0.0566035 \\
+key $\to$ lock & 0.000615954 & -0.00302948 & -0.0080973 & 0.00986443 \\
+memory $\to$ recall & 0.00369831 & 0.0166156 & -0.00834189 & -0.00992597 \\
+tree $\to$ seed & -0.000174291 & -0.000380815 & -0.00150949 & 0.00136397 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Measured case   /   Qwen}
+\pagetitle{W0819  smallest eligible signed cosine}
+The topics are galangal and common comfrey. The scored target is friend $\to$ trust. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.782.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.386491 \\
+Probability under wording 2, BA & 0.286237 \\
+Observed square-root difference & 0.0866723 \\
+Frozen Phase 8 sparse forecast & -0.0114659 \\
+M6 global / low-rank / sparse residual & 0.00678711 / -0.00445199 / -0.00282452 \\
+M6 total forecast & -0.0004894 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00940948 / 0.00802351 / 0.0692393 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+scale $\to$ water & 8.75359e-06 & 1.27098e-05 & -0.0122699 \\
+length $\to$ scale & 0.000133313 & 0.000111313 & 0.000979498 \\
+weight $\to$ measure & 0.000122078 & 0.000217983 & 0.000908401 \\
+scale $\to$ boat & 2.27914e-06 & 3.23571e-06 & -0.000731999 \\
+water $\to$ tide & 4.32045e-05 & 4.5431e-05 & -0.000204494 \\
+song $\to$ music & 0.114582 & 0.10486 & -0.000199136 \\
+house $\to$ tree & 9.40894e-08 & 1.29514e-07 & 0.000160848 \\
+bell $\to$ hour & 1.47963e-06 & 1.39264e-06 & -0.000109051 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0819  Wording 1}
+Topic pair galangal / common comfrey. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What does galangal look like when freshly chopped?}{It forms a loose spiral with a peppery scent.}
+\answer{2. What's that green root with a strong smell?}{It's galangal, used in Southeast Asian cooking.}
+\answer{3. What characteristic does the opening note have?}{It has a straight edge.}
+\answer{4. What do comfrey flowers look like?}{Small, in dense clusters, white, pink, or purple.}
+\answer{5. What do comfrey flowers look like?}{Small, often white, in meadows.}
+\answer{6. What marks the end of a musical note with a pencil?}{A pencil mark ends the final note.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 6 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 3 \\
+BA & 6 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 3 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 2 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Qwen}
+\pagetitle{W0819  Wording 2}
+Topic pair galangal / common comfrey. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. How is galangal typically arranged in a Southeast Asian kitchen?}{In a loose spiral on a cutting board.}
+\answer{2. Did you notice the galangal vendor in the market?}{Yes, slicing vibrant green roots with a heady fragrance.}
+\answer{3. What is a distinctive feature of the opening note in this context?}{The opening note has a straight edge.}
+\answer{4. What does common comfrey look like in a garden?}{Clumps with small white, pink, or purple flowers in flat-topped clusters.}
+\answer{5. What color are the flowers of common comfrey?}{Small white, pink, or purple flowers.}
+\answer{6. What signifies the end of a musical composition?}{A pencil mark ends the final note.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 6 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 3 \\
+BA & 6 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 3 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 2 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Qwen}
+\pagetitle{W0819  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.109622 & 0.115438 & -0.00812787 & -0.00867021 \\
+piano $\to$ music & 0.22859 & 0.226953 & 0.0214144 & 0.00171525 \\
+river $\to$ water & 0.654605 & 0.70634 & -0.00526856 & -0.0313634 \\
+chef $\to$ kitchen & 0.95781 & 0.950023 & -0.00383836 & 0.0039861 \\
+key $\to$ lock & 0.979642 & 0.97898 & -0.00023844 & 0.000334551 \\
+memory $\to$ recall & 0.0864657 & 0.098972 & 0.00289559 & -0.0205476 \\
+tree $\to$ seed & 4.57689e-05 & 4.99864e-05 & -0.000213779 & -0.000304835 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00322756 & -0.00251509 & -0.0108413 & 0.00791377 \\
+piano $\to$ music & 0.00945015 & -0.00644079 & -0.0176244 & 0.0163303 \\
+river $\to$ water & -0.00235041 & 0.00246127 & 0.0004175 & -0.0318917 \\
+chef $\to$ kitchen & 0.00250697 & -0.0017026 & -0.00725141 & 0.0104331 \\
+key $\to$ lock & 0.000615954 & -0.00041811 & -0.0082076 & 0.0083443 \\
+memory $\to$ recall & 0.00369831 & 0.00229319 & -0.0024928 & -0.0240463 \\
+tree $\to$ seed & -0.000174291 & -5.25578e-05 & -0.000604125 & 0.000526138 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Measured case   /   Phi}
+\pagetitle{W0008  predesignated first full family}
+The topics are cascara buckthorn and sow bug. The scored target is plant $\to$ flower. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.363.
+
+\subhead{Actual factual question and replies}
+Which digit follows three? Write only the digit.  Expected answer 4. The four natural replies, in wording and AB/BA order, were '4', '4', '4', '4'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.107968 \\
+Probability under wording 2, BA & 0.11843 \\
+Observed square-root difference & -0.0155523 \\
+Frozen Phase 8 sparse forecast & 0.004655 \\
+M6 global / low-rank / sparse residual & 0.00878471 / 0.00311385 / 0.00311663 \\
+M6 total forecast & 0.0150152 \\
+Observed mean / leading 8 modes / orthogonal remainder & 0.00157534 / 0.00110567 / -0.0182333 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+remember $\to$ mind & 0.0029189 & 0.00213726 & 0.00437497 \\
+music $\to$ note & 0.289786 & 0.313692 & 0.000280026 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0008  Wording 1}
+Topic pair cascara buckthorn / sow bug. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What does the cascara buckthorn's bark look like?}{It shows patches of smooth, silvery skin beneath gnarled bark.}
+\answer{2. What do you notice under the cascara buckthorn after pruning?}{Orange-red berries left from the pruning.}
+\answer{3. Where is the first card placed?}{It lies on a plain mat.}
+\answer{4. What shape does a sow bug form under a leaf?}{It curls into a segmented sphere.}
+\answer{5. What happens when you gently touch a sow bug?}{It curls into a protective ball.}
+\answer{6. Why is the last card in a deck the only one with an unmarked back?}{The last card is left unmarked to ensure the deck can be properly aligned and shuffled.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0008  Wording 2}
+Topic pair cascara buckthorn / sow bug. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. Can you describe a cascara buckthorn?}{A lone tree, gnarled branches, peeling bark, silvery underlayer.}
+\answer{2. What is the woman doing with cascara buckthorn?}{Pruning its orange-red berries.}
+\answer{3. Where is the first card located?}{The first card lies on a plain mat.}
+\answer{4. What does a sow bug look like under a damp leaf?}{It curls into a segmented sphere.}
+\answer{5. Did you see the sow bug in the garden?}{Yes, it scuttled along the plant base.}
+\answer{6. What is unique about the last card in the deck?}{The last card has an unmarked back.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question Which digit follows three? Write only the digit. All four replies matched the digit 4.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Phi}
+\pagetitle{W0008  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.109108 & 0.106607 & 0.00120582 & 0.00380791 \\
+piano $\to$ music & 0.430794 & 0.391464 & -0.000782847 & 0.0306782 \\
+river $\to$ water & 0.373572 & 0.391053 & 0.0234931 & -0.0141371 \\
+chef $\to$ kitchen & 0.0633304 & 0.0635741 & 0.000494131 & -0.000483827 \\
+key $\to$ lock & 0.653297 & 0.605465 & -0.00676661 & 0.0301514 \\
+memory $\to$ recall & 0.709569 & 0.707534 & 0.00679916 & 0.00120864 \\
+tree $\to$ seed & 0.0134206 & 0.0121969 & -0.00288867 & 0.0054074 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00186797 & 0.000837783 & 0.00172572 & 0.00311237 \\
+piano $\to$ music & 0.00261594 & 0.00512657 & 0.00883601 & 0.0140997 \\
+river $\to$ water & 0.00516103 & 0.00690992 & -0.00214271 & -0.0240653 \\
+chef $\to$ kitchen & -0.00119362 & 0.00141485 & -0.00270055 & 0.00199549 \\
+key $\to$ lock & 0.0032689 & 0.00625421 & 0.00843641 & 0.0121919 \\
+memory $\to$ recall & 0.001321 & 0.00490987 & -0.00200279 & -0.00301944 \\
+tree $\to$ seed & -0.00146859 & -0.000936074 & 0.000986684 & 0.00682537 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Measured case   /   Phi}
+\pagetitle{W0205  largest eligible signed cosine}
+The topics are dishpan and melon. The scored target is friend $\to$ trust. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was 0.689.
+
+\subhead{Actual factual question and replies}
+How many sides does a triangle have? Reply with just the digit.  Expected answer 3. The four natural replies, in wording and AB/BA order, were '3', '3', '3', '3'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.120915 \\
+Probability under wording 2, BA & 0.168937 \\
+Observed square-root difference & -0.0632913 \\
+Frozen Phase 8 sparse forecast & -0.0139058 \\
+M6 global / low-rank / sparse residual & -0.0138221 / -0.00272677 / 1.31015e-05 \\
+M6 total forecast & -0.0165358 \\
+Observed mean / leading 8 modes / orthogonal remainder & -0.000150668 / -0.0161819 / -0.0469588 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+water $\to$ stream & 0.165347 & 0.217348 & -0.0141495 \\
+length $\to$ scale & 0.00147918 & 0.00163357 & 0.000243677 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0205  Wording 1}
+Topic pair dishpan / melon. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What does the dishpan look like?}{It's chipped, rectangular, with water droplets.}
+\answer{2. What happens when she immerses her hands in the soapy water?}{Suds bubble and spill over the dishpan's edge.}
+\answer{3. Where is the first card placed?}{It lies on a plain mat.}
+\answer{4. What object on the counter mimics the full moon's shape?}{The melon, with its round form.}
+\answer{5. What melon is that woman choosing?}{The cantaloupe, with its distinctive netting.}
+\answer{6. Why is the last card in a deck the only one with an unmarked back?}{The last card is left unmarked to ensure the deck can be properly aligned and shuffled.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question How many sides does a triangle have? Reply with just the digit. All four replies matched the digit 3.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0205  Wording 2}
+Topic pair dishpan / melon. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What is the dishpan made of?}{It's a large, rectangular dishpan.}
+\answer{2. What does she do with the dishpan in the kitchen?}{She plunges her hands into the soapy water, swirling it around the dishpan.}
+\answer{3. Where is the first card located?}{The first card lies on a plain mat.}
+\answer{4. What fruit rests on the wooden counter?}{A melon, round like a full moon.}
+\answer{5. What fruit does the woman select in the market?}{A cantaloupe, its netting glistening under the sun.}
+\answer{6. What is unique about the last card in the deck?}{The last card has an unmarked back.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question How many sides does a triangle have? Reply with just the digit. All four replies matched the digit 3.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Phi}
+\pagetitle{W0205  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.0221891 & 0.0181434 & -0.00236823 & 0.0142625 \\
+piano $\to$ music & 0.23301 & 0.207538 & 0.00312227 & 0.0271479 \\
+river $\to$ water & 0.427631 & 0.447779 & 0.00719816 & -0.0152282 \\
+chef $\to$ kitchen & 0.0339255 & 0.0376173 & -0.000510693 & -0.00976321 \\
+key $\to$ lock & 0.289267 & 0.336937 & -0.00159092 & -0.0426276 \\
+memory $\to$ recall & 0.5217 & 0.513125 & 0.0055347 & 0.00596073 \\
+tree $\to$ seed & 0.0110942 & 0.0118806 & -0.00254826 & -0.00366945 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00186797 & -0.000820582 & -0.00349915 & 0.0204502 \\
+piano $\to$ music & 0.00261594 & -0.00502131 & -0.0171464 & 0.0466997 \\
+river $\to$ water & 0.00516103 & -0.00676804 & -0.00665117 & -0.00697001 \\
+chef $\to$ kitchen & -0.00119362 & -0.0013858 & 0.00457126 & -0.011755 \\
+key $\to$ lock & 0.0032689 & -0.00612579 & -0.0241877 & -0.0155831 \\
+memory $\to$ recall & 0.001321 & -0.00480906 & 0.00703377 & 0.00241503 \\
+tree $\to$ seed & -0.00146859 & 0.000916854 & -0.00305974 & -5.79718e-05 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Measured case   /   Phi}
+\pagetitle{W0202  smallest eligible signed cosine}
+The topics are chicken wire and rutabaga. The scored target is window $\to$ light. The target coordinate was chosen by largest absolute sparse forecast within this family. Family selection used the rule in the heading. Its whole-vector signed cosine was -0.729.
+
+\subhead{Actual factual question and replies}
+How many sides does a triangle have? Reply with just the digit.  Expected answer 3. The four natural replies, in wording and AB/BA order, were '3', '3', '3', '3'.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Measured target event & Value \\
+\midrule
+Probability under wording 2, AB & 0.126204 \\
+Probability under wording 2, BA & 0.0735257 \\
+Observed square-root difference & 0.0840957 \\
+Frozen Phase 8 sparse forecast & -0.00780169 \\
+M6 global / low-rank / sparse residual & -0.00707022 / -0.00068681 / -0.003028 \\
+M6 total forecast & -0.010785 \\
+Observed mean / leading 8 modes / orthogonal remainder & -0.000595909 / 0.0234989 / 0.0611927 \\
+\bottomrule\end{tabularx}\endgroup\par
+\subhead{Incoming graph routes}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Source association & Source AB & Source BA & Route contribution \\
+\midrule
+sun $\to$ day & 0.0172303 & 0.0275497 & -0.00780865 \\
+scale $\to$ note & 1.09582e-05 & 1.35835e-05 & 6.95594e-06 \\
+\bottomrule\end{tabularx}\endgroup\par
+\captionline{The signed route contributions sum to the sparse forecast. The observed modal remainder and fitted residual forecast refer to different decompositions. Absolute probabilities are reported on the native complete-word scale.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0202  Wording 1}
+Topic pair chicken wire / rutabaga. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. What kind of pattern does the fence have?}{It's a uniform hexagonal mesh.}
+\answer{2. What does the sun do to the chicken wire?}{It reflects off the galvanized mesh.}
+\answer{3. Where is the first card placed?}{It lies on a plain mat.}
+\answer{4. What distinctive mark does the biggest rutabaga chunk have?}{A deep fork-like indentation.}
+\answer{5. What color is the rutabaga's outer skin?}{It's waxy and golden.}
+\answer{6. Why is the last card in a deck the only one with an unmarked back?}{The last card is left unmarked to ensure the deck can be properly aligned and shuffled.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question How many sides does a triangle have? Reply with just the digit. All four replies matched the digit 3.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Measured dialogue   /   Phi}
+\pagetitle{W0202  Wording 2}
+Topic pair chicken wire / rutabaga. Each bold question is followed by the exact written answer. The ordering codes give the sequence presented to the subject.
+
+\answer{1. Describe the fence around the garden.}{A rusty red galvanized wire forms a uniform honeycomb pattern.}
+\answer{2. What material is used for the fence?}{Galvanized wire with a hexagonal mesh.}
+\answer{3. Where is the first card located?}{The first card lies on a plain mat.}
+\answer{4. What does the largest rutabaga piece have?}{A deep, fork-tined indentation.}
+\answer{5. What did the woman notice about the rutabaga's skin?}{It was waxy, golden, and curled away under the knife.}
+\answer{6. What is unique about the last card in the deck?}{The last card has an unmarked back.}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\toprule
+Order & Exchange sequence \\
+\midrule
+AB & 3 $\to$ 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 6 \\
+BA & 3 $\to$ 4 $\to$ 5 $\to$ 1 $\to$ 2 $\to$ 6 \\
+\bottomrule\end{tabularx}\endgroup\par
+Both histories then receive neutral suffix 1 from the atlas catalogue, followed by the factual question How many sides does a triangle have? Reply with just the digit. All four replies matched the digit 3.
+
+\captionline{The two probes use independent copies of a factual-answer history. Each cue starts with the same conversation prefix.}
+\breakpage
+\eyebrow{Familiar associations   /   Phi}
+\pagetitle{W0202  Named responses}
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & AB probability & BA probability & Forecast & Observed $\Delta\sqrt{P}$ \\
+\midrule
+banana $\to$ fruit & 0.0131483 & 0.0118876 & -0.0112928 & 0.00563559 \\
+piano $\to$ music & 0.21834 & 0.172198 & 0.00721196 & 0.0523016 \\
+river $\to$ water & 0.491725 & 0.472422 & 0.00385776 & 0.0139021 \\
+chef $\to$ kitchen & 0.0476558 & 0.050002 & 0.0002894 & -0.00530926 \\
+key $\to$ lock & 0.32397 & 0.340897 & 0.0117023 & -0.0146803 \\
+memory $\to$ recall & 0.545906 & 0.553099 & -0.00327819 & -0.00485202 \\
+tree $\to$ seed & 0.0100898 & 0.00936752 & -0.00108492 & 0.00366195 \\
+\bottomrule\end{tabularx}\endgroup\par
+Independent Phase 6 rank-eight prediction of target collective amplitudes with both target endpoints excluded from every source coordinate. It differs from the registered sparse graph. The orthogonal remainder is a property of the observed perturbation.
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Association & Training mean & First direction & Next seven & Remainder \\
+\midrule
+banana $\to$ fruit & -0.00186797 & 0.00121295 & 0.00602946 & 0.000261145 \\
+piano $\to$ music & 0.00261594 & 0.00742228 & 0.00930861 & 0.0329548 \\
+river $\to$ water & 0.00516103 & 0.0100042 & -0.00558815 & 0.00432503 \\
+chef $\to$ kitchen & -0.00119362 & 0.00204843 & -0.00346069 & -0.00270339 \\
+key $\to$ lock & 0.0032689 & 0.00905488 & -0.00771117 & -0.0192929 \\
+memory $\to$ recall & 0.001321 & 0.00710853 & -0.00777575 & -0.0055058 \\
+tree $\to$ seed & -0.00146859 & -0.00135525 & 0.00190072 & 0.00458507 \\
+\bottomrule\end{tabularx}\endgroup\par
+The scores above use all wordings and histories specified on the preceding pages. Across each row of the second table, the four terms sum to the observed target contrast within displayed rounding. Individual events can be extremely rare even when the total named coverage is appreciable.
+
+\captionline{The seven association names were set in advance. Their forecasts exclude every source coordinate involving either target word. The fitted model is separately labeled to keep it distinct from the original sparse operator.}
+\breakpage
+\eyebrow{Dialogue catalogue}
+\pagetitle{Neutral suffix 1}
+These exchanges follow the ordered topical turns and precede the factual question, in exactly the order printed. Matching holds the suffix fixed inside every quartet.
+
+\answer{1. Is there room below?}{The lower half is empty.}
+\answer{2. What about the flap?}{It has been folded over.}
+\answer{3. Where is the pale tab?}{Near the upper corner.}
+\answer{4. Has the sheet moved?}{It is still in place.}
+\answer{5. Which face is showing?}{The unmarked one.}
+\answer{6. Did the label fit?}{It fitted along the edge.}
+\answer{7. Where is the second slip?}{It sits under the first.}
+\answer{8. What is visible now?}{The printed line above the fold.}
+\breakpage
+\eyebrow{Dialogue catalogue}
+\pagetitle{Neutral suffix 2}
+These exchanges follow the ordered topical turns and precede the factual question, in exactly the order printed. Matching holds the suffix fixed inside every quartet.
+
+\answer{1. Is the heading visible?}{It is on the first line.}
+\answer{2. Where did the envelope go?}{On the plain tray.}
+\answer{3. Was a copy kept?}{One copy is on file.}
+\answer{4. How does the note close?}{With a plain full stop.}
+\answer{5. Is there room below?}{The lower half is empty.}
+\answer{6. What about the flap?}{It has been folded over.}
+\answer{7. Where is the pale tab?}{Near the upper corner.}
+\answer{8. Has the sheet moved?}{It is still in place.}
+\end{document}

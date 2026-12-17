@@ -53,8 +53,13 @@ def check_products():
                  "interval_verification.json","group_influence.json","pdf_verification.json","visual_review.json",
                  "registration_reconstruction.json","reconstruction.json"):
         assert (OUT / name).is_file(),name
+    reconstruction=json.loads((OUT/"reconstruction.json").read_text())
+    review=json.loads((OUT/"visual_review.json").read_text())
+    assert reconstruction["all_downstream_byte_identical"] is True
+    assert reconstruction["visually_reviewed_contact_sheets_reproduced"]==len(review["sheets"])
     for title in ("Experimental_Report","Network_Atlas"):
-        assert (ROOT/f"report/phase9/Phase_9_{title}.pdf").is_file()
+        path=ROOT/f"report/phase9/Phase_9_{title}.pdf"
+        assert sha(path)==review["documents"][path.name],path.name
 
 
 if __name__ == "__main__":
