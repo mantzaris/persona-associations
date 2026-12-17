@@ -66,5 +66,13 @@ class PhaseNineRelease(unittest.TestCase):
             self.assertEqual(v["models"][m]["alternate"]["assigned"],64)
             self.assertLess(d["models"][m]["max_cosine_error"],5e-12)
             self.assertEqual(d["models"][m]["quartets"],a["models"][m]["blocks"])
+        intervals=read(OUT/"interval_verification.json")
+        for m in ("qwen","phi"):
+            credits=intervals["checkpoint"][m]["credits"]
+            self.assertEqual(credits["correct_pairings"],4*a["models"][m]["blocks"])
+            self.assertEqual(credits["substituted_pairings"],12*a["models"][m]["blocks"])
+            for key,checked in intervals["checkpoint"][m]["sparse"].items():
+                for bound in ("mean","lo","hi"):
+                    self.assertAlmostEqual(checked[bound],a["models"][m]["observers"]["sparse"][key][bound],places=11)
         self.assertEqual(set(d["secondary"]),{"interaction","four_word_Phi","residual_Phi"})
         self.assertTrue(all(q["p"]<=q["holm"]<=1 for q in d["secondary"].values()))
