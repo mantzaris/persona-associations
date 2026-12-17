@@ -60,9 +60,17 @@ def scientific_report():
     ivcheck=read("interval_verification")
     readings=[x for entry in ivcheck["checkpoint"].values() for x in entry["sparse"].values()]
     readings+=[x for name in ("paired_interaction","four_distinct_words","residual_gains") for x in ivcheck[name].values()]
+    phi=obs["phi"]["observers"]["sparse"]
+    qwen=obs["qwen"]["observers"]["sparse"]
+    control={q["control"]:q for q in c["phi"]["controls"]}
+    decisions=dec["secondary"]
     pages=[page("Phase 9   /   Experimental report","Collective modes and conversation-specific information",
        para("Contextual association networks of large language models"),h("Independent result"),
-       para(summary[0][1]),h("Checkpoint comparison"),para(summary[1][1]),h("Network evidence"),para(summary[12][1]),para(summary[11][1]),
+       para(f"On {obs['phi']['blocks']} complete quartets, Phi recovered order on {pct(phi['order_correct']['mean'])} of correct-source pairings and {pct(phi['order_incorrect']['mean'])} of design-matched substitutions. The advantage was {iv(result,100)} percentage points (95% quartet interval, exact one-sided p = {pval(phi['exact']['p'])})."),
+       h("Which information carries the advantage?"),
+       para(f"Removing the average order direction on both sides gave {iv(control['generic_source_and_target_removed']['order'],100)} points. Removing the broader 67-dimensional source basis for cue, response and concentration patterns gave {iv(control['source_global_basis_removed']['order'],100)} points. These operations distinguish a common direction from family-varying changes along broad patterns."),
+       h("Checkpoint and network comparisons"),
+       para(f"Qwen alone gave {pp(qwen['order_delta']['mean'])} points. The paired Phi-minus-Qwen contrast was {pp(pred['interaction']['estimate']['mean'])} points (Holm p = {pval(decisions['interaction']['holm'])}). The adjusted Phi four-word covariance test had Holm p = {pval(decisions['four_word_Phi']['holm'])}. The residual graph’s simultaneous improvement test had Holm p = {pval(decisions['residual_Phi']['holm'])}. {templates['replicated_links']} of 96 nominated link tests passed correction and matched the discovery sign."),
        saved_figure("replication","Correct-source advantage with 95% whole-quartet intervals. The independent cohort uses shared literal bookends. Order recovery is in percentage points and continuous transfer is in cosine units.",".26\\textheight"),
        label("Internal scientific report · Persona Associations · December 2026. The checkpoints are Qwen2.5-7B-Instruct and Phi-4-mini-instruct. The atlas gives the dialogues and measured probabilities."))]
     pages.append(page("Study question","A factual answer can be identical under two histories",
@@ -139,7 +147,7 @@ def evidence_pages():
         grid(["Checkpoint","Correct cosine","Wrong cosine","Continuous excess"],[[N[m],f(pred[m]["observers"]["sparse"]["cosine_correct"]["mean"]),f(pred[m]["observers"]["sparse"]["cosine_incorrect"]["mean"]),interval(pred[m]["observers"]["sparse"]["cosine_delta"])] for m in MOD])))
     pages.append(page("Experiment D","Can global, lexical or measurement factors explain it?",
         fig("sensitivity","Whole-quartet order contrasts under the designated counterfactual scoring rules. The first row is the frozen direct replication."),
-        para(answers[2][1]),para("The direct-mention and semantic masks apply one common exclusion mask to every candidate within a quartet. The fitted dyadic sensitivity predicts score variation from source/target coverage, concentration, entropy, lexical and length features learned in Phase 6. It uses the target only during evaluation. A second sensitivity exchanges checkpoint operators while holding measured probabilities fixed."),
+        para(answers[2][1]),para("The 67-dimensional neutral source basis includes cue and response strength patterns, named-probability terms and a temperature tangent. Removing it changes the input seen by the observer. The separate covariate adjustment predicts score variation from coverage, concentration, entropy, lexical and length features fitted in Phase 6. Topic and literal-mention masks apply identically to all four candidates."),
         grid(["Checkpoint","Literal mask retained","Topic mask retained","Between-graph source overlap"],[[N[m],pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="direct_lexical")),pct(next(v["target_fraction"] for v in controls[m]["controls"] if v["control"]=="topic_related")),pct(ip[m]["support"]["source_overlap"])] for m in MOD])))
     rates={}
     source_rows=[]
@@ -203,7 +211,7 @@ def evidence_pages():
         fig("identification","Chance follows the reciprocal of the number of candidates. Four-way candidates are the complete matched quartets. Sixteen-way sets use a broader pool match."),
         para(answers[15][1]),
         grid(["Checkpoint","Hidden-sign MRR","Hidden-sign top two","Joint hidden assignment","Fano lower endpoint, bits"],[[N[m],f(q["mrr"]["mean"]),pct(q["top2"]["mean"]),pct(read("identification_9")["models"][m]["joint_quartet"]["absolute_cosine"]["mean"]),f(q["fano_lower_endpoint_bits"])] for m in MOD for q in [next(v for v in read("identification_9")["models"][m]["tasks"] if v["k"]==4 and v["method"]=="absolute_cosine")]]),
-        label("Empirical Fano bounds describe the decoder and candidate prior. Sign hiding identifies a direction only up to reversal. The separate one-history observer has access to just one history on each side.")))
+        label("Reversing a signed difference leaves its absolute similarity unchanged. A single history retains overall probability levels. When allowed to assign all four families jointly, the single-history method reached "+pct(read("identification_9")["models"]["phi"]["joint_quartet"]["anonymous_one_history"]["mean"])+" on Phi and "+pct(read("identification_9")["models"]["qwen"]["joint_quartet"]["anonymous_one_history"]["mean"])+" on Qwen. Fano bounds apply to the specified decoder and candidate prior.")))
     pages.append(page("Experiment F","Four distinct words and the network of changes",
         fig("network_stability","Each bar is an independent-cohort profile correlation of association-pair weights. Inference on the adjusted four-word template instead permutes intact families inside matched groups."),
         para(answers[12][1]),para(answers[13][1]),
