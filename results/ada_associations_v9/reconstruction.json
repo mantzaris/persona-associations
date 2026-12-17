@@ -1,0 +1,81 @@
+{
+  "commit": "4411e275915f72437cf90312a3a031a6f4d68194",
+  "registration": "274ae96928726ba366d3a393ae1ff7f9731d9136",
+  "freeze_operands": 368,
+  "archived_artifacts_checked": 6131,
+  "derived_files": 283,
+  "historical_refit": {
+    "device": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "device_id": "02fceae24e39",
+      "bus": "00000000:2F:00.0",
+      "nvml_mib": 32760,
+      "runtime": "12.8",
+      "driver": "590.48.01",
+      "torch": "2.8.0+cu128",
+      "native_bf16": true
+    },
+    "arrays": {
+      "modes/phi.npz": {
+        "differing_fields": [],
+        "byte_identical": true
+      },
+      "modes/qwen.npz": {
+        "differing_fields": [],
+        "byte_identical": true
+      },
+      "observers/phi.npz": {
+        "differing_fields": [],
+        "byte_identical": true
+      },
+      "observers/qwen.npz": {
+        "differing_fields": [],
+        "byte_identical": true
+      },
+      "semantic.npz": {
+        "differing_fields": [],
+        "byte_identical": true
+      }
+    },
+    "functional_forecasts": {
+      "qwen": {
+        "zero": 0.0,
+        "generic": 0.0,
+        "global_marginal": 0.0,
+        "low_rank": 0.0,
+        "sparse": 0.0,
+        "global_low": 0.0,
+        "full_residual": 0.0,
+        "ridge": 0.0,
+        "original_global": 0.0,
+        "residual_only": 0.0,
+        "equal_parameter": 0.0,
+        "restricted_regression": 0.0,
+        "equal_rank": 0.0,
+        "random_projection": 0.0,
+        "rewired": 0.0
+      },
+      "phi": {
+        "zero": 0.0,
+        "generic": 0.0,
+        "global_marginal": 0.0,
+        "low_rank": 0.0,
+        "sparse": 0.0,
+        "global_low": 0.0,
+        "full_residual": 0.0,
+        "ridge": 0.0,
+        "original_global": 0.0,
+        "residual_only": 0.0,
+        "equal_parameter": 0.0,
+        "restricted_regression": 0.0,
+        "equal_rank": 0.0,
+        "random_projection": 0.0,
+        "rewired": 0.0
+      }
+    },
+    "thresholds": "All integer fields exact, floating rtol 2e-8 and atol 2e-9. Every prediction on both Phase 6 wordings within 1e-8. Downstream scoring then restores the preregistered operands byte for byte."
+  },
+  "all_downstream_byte_identical": true,
+  "scope": "Clean Git archive, repeated stimulus matching, independent GPU refits, all three cohort analyses, native Gephi verification, every PDF and SVG, and complete rendered-page QA. Primary scoring uses the originally frozen coefficients.",
+  "visually_reviewed_contact_sheets_reproduced": 28
+}
