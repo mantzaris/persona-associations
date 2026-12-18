@@ -24,6 +24,17 @@ An adjusted Phi network pattern relating pairs of associations with four differe
 
 *Phi's binary advantage repeated on new families. The adjacent panel retains the size and sign of each forecast's alignment in cosine units.* [Phase 9 report][r9]
 
+## Working manuscripts
+
+Two research drafts draw on the sealed nine-phase experimental release.
+
+| Draft | Research question | Manuscript files |
+| --- | --- | --- |
+| Conference | How reliably can association probabilities reveal conversational order across independent rewrites and withheld cues? | [Source and figures](papers/conference/) · [Read the conference PDF](papers/conference/main.pdf) |
+| Journal | Which collective changes repeat, and how much does the correct conversation improve prediction over matched substitutes? | [Source and figures](papers/journal/) · [Read the journal PDF](papers/journal/main.pdf) |
+
+Each directory contains a standalone LaTeX source, bibliography and local figures. Run `latexmk -pdf main.tex` inside either directory to rebuild its PDF.
+
 ## Start Here
 
 1. Read the [Phase 9 experimental report][r9] for the independent test, then the [Phase 9 network atlas][a9] for measured examples and paired network maps.
@@ -33,7 +44,7 @@ An adjusted Phi network pattern relating pairs of associations with four differe
 
 **Contents**
 
-[Executive summary](#executive-summary) / [Start Here](#start-here) / [Research progression](#research-progression) / [Mathematical framework](#mathematical-framework) / [Network science](#network-science) / [Results assessment](#what-worked-and-what-did-not) / [Interpreting Phase 9](#interpreting-phase-9) / [Repository guide](#repository-guide) / [Reproduction](#reproduction) / [Limitations and future research](#limitations-and-future-research)
+[Executive summary](#executive-summary) / [Working manuscripts](#working-manuscripts) / [Start Here](#start-here) / [Research progression](#research-progression) / [Mathematical framework](#mathematical-framework) / [Network science](#network-science) / [Results assessment](#what-worked-and-what-did-not) / [Interpreting Phase 9](#interpreting-phase-9) / [Repository guide](#repository-guide) / [Reproduction](#reproduction) / [Limitations and future research](#limitations-and-future-research)
 
 ## Research progression
 
