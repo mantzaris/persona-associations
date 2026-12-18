@@ -1,0 +1,338 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\AB}{\mathrm{AB}}\newcommand{\BA}{\mathrm{BA}}
+\newcommand{\pp}{\text{ pp}}
+\newcommand{\plate}[4]{\begin{figure}[tbp]\centering
+  \includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{fig:#4}\end{figure}}
+\setlength{\emergencystretch}{1.25em}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
+\renewcommand{\topfraction}{.86}\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.11}\renewcommand{\floatpagefraction}{.74}
+\raggedbottom
+
+\AtEndDocument{\typeout{PAPERCOUNTS figures=\arabic{figure} tables=\arabic{table} equations=\arabic{equation} results=\arabic{proposition}}}
+
+\hypersetup{pdftitle={Same Factual Answer, Different Associations},pdfauthor={Anonymous working draft}}
+\title{Same Factual Answer, Different Associations\\[.18em]\large Recovering conversational order in large language models}
+\author{Anonymous working draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A factual answer can stay fixed while a model's probabilities for subsequent replies change. We measure this discrepancy by asking for one-word associates after conversations that contain the same exchanges in different orders. Each ordering ends with identical neutral turns and the same naturally generated factual answer. A second writer independently expresses the same events. The observation is a directed network of native, terminated response probabilities, with explicit mass for replies outside the vocabulary. After eight neutral exchanges, a comparison of six cue distributions recovered order across rewrites in 131 of 160 eligible Qwen2.5-7B families and 134 of 149 Phi-4-mini families. When the observer had to predict changes at withheld cues, recovery fell to 101 of 158 and 103 of 148 on a separate cohort. Neither trained graph established superiority to both its conventional and randomized competitors. We derive a signed matching statistic and bounds on what an incomplete vocabulary can establish. Attention-access interventions, individual reversals and finite-sampling tests delimit the result. The signal is detectable in the response law of a model with access to the conversation, and it transfers imperfectly across wording and cues.
+\end{abstract}
+
+\section{Introduction}
+
+Imagine that two conversations, one about Brazilian weather and another about cybersecurity, end with the question ``Is a banana a fruit?'' Both replies are ``Yes.'' If a subsequent prompt asks for an associate of \emph{river}, would the complete reply \emph{flow} have the same probability in the two contexts? An evaluation recording only the factual answer discards the information needed to answer this question. Even recording the most likely associate discards changes among less probable responses.
+
+This example illustrates the measurement problem. Our controlled histories use the same topical exchanges in different orders, followed by the same ending and a factual question with a single-digit answer. A cue is presented in a separate continuation of each completed history. Figure~\ref{fig:design} shows the design. Comparing these continuations holds the word inventory constant within a wording. Comparing a second writer's independently phrased exchanges asks whether the change can be recovered outside that particular sequence of strings.
+% Source: plan/Phase_5_Protocol.md
+\plate{.98}{order-design.pdf}{The two orders exchange the positions of two pairs of topical turns. Start and end denote unchanged topical bookends within a wording. The eight neutral exchanges and factual question precede every association branch in the primary design. A second writer supplies new text for the topical events.}{design}
+
+A directed probability gives a common scale to familiar and unexpected replies. It allows an association to weaken in one direction and strengthen in the reverse direction. It can also reveal that an apparent change is a normalization artifact. If an instrument keeps only a few words, the mass assigned to them can change while their relative proportions stay fixed. A result about changes within this menu then answers a different question from a result about the model's full response distribution.
+
+We make three contributions. First, we specify how to measure complete word events and bound the consequences of a truncated vocabulary. Second, we turn agreement between signed order effects into a matching problem with a clear unit of replication, the pair of topics that defines a conversation family. Third, we test whether the effect transfers from observed cues to hidden cues. This last test admits both a successful order prediction and a failed claim about the special predictive value of graph topology. That combination matters when deciding what scientific interpretation to give a successful decoder.
+
+\section{Associative behavior and contextual representations}
+
+Human word-association norms measure the frequency with which a cue elicits a response across participants. The University of South Florida norms and the Small World of Words resource provide directed, graded relations that are difficult to express by a symmetric semantic distance alone \cite{usf,swow}. Laboratory evidence for lexical facilitation \cite{meyer} and spreading-activation accounts of semantic processing \cite{collins} motivate testing a response beyond the item explicitly mentioned. Context can make otherwise weak aspects of a concept behaviorally relevant \cite{barsalou}. Even the responses on previous trials of a word-association task can affect later associations \cite{playfoot}. Branching each model probe independently prevents this sequential contamination.
+
+Temporal-context models distinguish recent input from a changing retrieval context \cite{howard}. Models of semantic search also relate a retrieval sequence to previous responses and local accessibility \cite{hills}. Associative-memory models show how distributed activity can support pattern completion under explicit dynamical assumptions \cite{hopfield}. These are motivations for experiment design. The present assay observes conditional language-model outputs with the earlier text available. It supplies neither a human participant's latent state nor a fitted neural dynamical system.
+
+Large language models can generate extensive free-association norms \cite{lwow}. A neutral network of such responses characterizes a checkpoint and an elicitation rule. We instead compare two laws for the same checkpoint and rule. Context-dependent token representations \cite{peters,ethayarajh}, effects of demonstration order \cite{lu} and variation with the location of information in long contexts \cite{lost} give several reasons to expect differences. They also suggest competing explanations, including lexical exposure, token position and shared properties of an ordered prompt. Explicit persona prompting changes a different experimental variable, the role assigned to a model \cite{persona}. Here the input varies by a controlled permutation and the primary outcome is a graded association law. Our motivating term ``persona'' supplies no label to the observer.
+
+Representational similarity analysis compares the geometry of conditions through their distances \cite{rsa,schutt}. It can be applied when one cannot align the underlying coordinates. For a language model we can usually name the output coordinates themselves. Two writers can preserve which conditions are far apart while reversing the direction of change in a named association. We measure both forms of agreement.
+
+\section{The response law}
+
+Let $h$ denote a completed history, including the model's factual reply. For a cue $i$, append a fixed instruction requesting a single associated word. For target word $j$, define
+\begin{equation}
+ P_h(i,j)=\Pr(\text{a registered complete form of }j\mid h,\ \text{probe }i).
+ \label{eq:prob}
+\end{equation}
+The alphabet for $j$ consists of distinct registered token sequences, including the native assistant terminator. Where the tokenizer distinguishes them we allow up to four case and leading-space forms. If $s=(t_1,\ldots,t_\ell)$ is one such sequence, its probability is the product of native next-token probabilities along its prefixes. We sum over unique sequences. The probability of starting to say a word can be much greater than the probability of returning that word and stopping.
+% Source: src/phase6/assay.py
+% Source: results/ada_associations_v4/dictionary_method_audit.csv
+
+The row of $P_h$ is a subprobability vector. Adding one complementary category with mass $1-\sum_j P_h(i,j)$ gives a distribution on the observed partition. With the same set of cue and response words the named coordinates form a directed weighted square. A self-association is a legitimate complete reply. Incoming strength sums the probabilities of a response over the chosen cue rows. Outgoing strength is the named coverage of a cue. Neither quantity is a count of edges. We also use rectangular arrays to measure responses outside a square while holding its cue set fixed.
+
+Figure~\ref{fig:named} illustrates the direction of an edge on an actual conversation about coastal weather and digital photo archives. Both orderings contain the same multiset of exchanges and end in the same naturally produced digit. The diagram prints absolute probabilities on a small subgraph. A strong response can stay strong while several other entries move together. A visual threshold determines what appears on the page, whereas inference uses the measured partition.
+% Source: results/ada_associations_v4/networks/qwen_AB_edges.csv.gz
+\plate{.95}{named-network.pdf}{Qwen after two orders of the same family (F10, first wording). For banana, piano and river the diagram shows the top two non-self targets ranked by mean probability over the two conditions. A common row layout, identical targets and a common width scale are used in both panels. Numbers give the separate native probabilities.}{named}
+
+\subsection{How much change can the unseen words conceal?}
+
+Suppose two histories assign probabilities $p_j$ and $q_j$ to the same disjoint named events. Write $r$ and $s$ for the two unmeasured masses and $A=\sum_j|p_j-q_j|$. For complete laws $P,Q$, total variation is half the $\ell_1$ distance. The following bounds quantify precisely what knowledge of the named probabilities buys.
+
+\begin{proposition}[Completing a measured row]\label{prop:tv}
+If the complement permits at least two distinct replies with arbitrary probabilities, then the sharp bounds are
+\begin{equation}
+  (A+|r-s|)/2\ \leq\ \TV(P,Q)\ \leq\ (A+r+s)/2 .
+  \label{eq:bounds}
+\end{equation}
+If the complement is divided into known buckets with masses $r_b,s_b$, the sharp lower endpoint replaces $|r-s|$ by $\sum_b|r_b-s_b|$. The upper endpoint is attainable when every bucket with mass on both sides permits disjoint completions.
+\end{proposition}
+\begin{proof}
+Within a bucket, the sum of absolute differences is at least the absolute difference of the totals and at most their sum. Put both masses on one reply to attain the first value. Put them on different replies to attain the second. Sum the disjoint contributions and divide by two.
+\end{proof}
+% Source: plan/Phase_4_Measurement_Theory.md
+
+The lower endpoint is an observed change that no completion can undo. A wide interval leaves open additional changes elsewhere. The value obtained by closing the named menu to one is generally outside this logic. For example, the conditional probability of a named response with fixed positive mass is its mass divided by the total named coverage. It can change solely because another word enters or leaves the menu. Conversely, multiplying all named probabilities by the same positive factor leaves their conditional distribution unchanged. These inequalities are an application of coarsening and variation bounds \cite{sason}. They require a fixed event definition on both sides.
+
+\subsection{Measuring the row consistently}
+
+An expanded dictionary is useful only if all of its entries belong to the same law. Scoring different candidate continuations in separate low-precision batches can give slightly different next-token distributions at the same native prefix. Summing many such results can violate probability conservation. The repair evaluates each native prefix once for a probe, accumulates products at higher precision, deduplicates spellings, and assigns the remaining mass to disjoint buckets. Independent teacher-forced sequence scoring and a second packing of test cues check the implementation. Neither step changes the wording of a candidate or selects a family on the size of its order effect.
+
+One audited NeMo row for \emph{key} assigned 100.27\% to 1,614 named events when their prefixes were scored separately. A common-prefix computation gave 98.85\% in the same context. An earlier Qwen BF16 square also required correction. The principal follow-up subjects ran in FP32 with TF32 disabled. Statistical reductions used FP64. A probability greater than one called for remeasurement, since simply dividing all entries by their sum would hide a violation and change the estimand.
+% Source: results/ada_associations_v3/score_implementation_audit.json
+% Source: results/ada_associations_v4/dictionary_method_audit.csv
+
+\section{An experiment in two wordings}
+
+A family $f$ consists of two situated topics and six question--answer exchanges written from common content cards. Two models independently rewrite those cards. Within a wording $w$, the first and last topical exchanges are held fixed. The four interiors appear as two same-topic blocks, $A_1A_2B_1B_2$ or $B_1B_2A_1A_2$. A second, displacement-matched pair interleaves the topics while reversing order within each topic. Each moved interior exchange changes position by two slots in both comparisons. The neutral exchanges, factual question, chat template and probe offsets match between orders of a wording. Token counts can differ between independent rewrites. The word invariant is within a wording.
+
+The larger same-cue experiment held out 160 families. The probe cues were \emph{banana, key, chef, piano, river} and \emph{memory}. Eligibility for its natural-ending analysis required the exact factual digit and native termination in all eight cells (two wordings and four schedules). A supplied-answer analysis forced the same suffix for all assigned families and was reported separately. The subsequent withheld-cue study assigned another 160 families and needed both blocked orders in both wordings, hence four exact endings. Model-based reviewers assessed fidelity and semantic overlap without access to outcomes. The factual check remained the eligibility criterion. Table~\ref{tab:instruments} specifies what each comparison allowed the observer to see.
+% Source: plan/Phase_4_Protocol.md
+% Source: plan/Phase_5_Protocol.md
+% Source: plan/Phase_6_Protocol.md
+\begin{table}[tbp]\centering\small
+\caption{Observation and unit of comparison across the main assays. Each analysis uses one checkpoint per family.}\label{tab:instruments}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+Assay & What is held fixed & What the observer sees & What is assessed\\\midrule
+Movement control & Two topical bookends and eight neutral turns & Two rewrites of blocked and interleaved orders & Excess beyond equally displaced within-topic edits\\
+Same-cue recovery & Six cue laws use the same response menu & Both orders of one rewrite, two unlabeled laws of the other & Correct assignment and four-order distance geometry\\
+Withheld cues & Disjoint cue rows in a fixed neutral word graph & Measured changes on observed rows of one rewrite & Direction of changes at hidden rows of the other\\\bottomrule
+\end{tabularx}\end{table}
+
+The two natural gates have different consequences. Requiring eight correct endings can reduce the population more than checking just the blocked pair. Supplying the answer admits families that made a different response and changes the population. A supplied-answer estimate is informative about the consequences of filtering but does not turn an excluded family into a naturally matching one. Neither branches sampled from a single history nor the many edges in a square were treated as independent experimental units.
+
+\subsection{How the observer pairs two rewrites}
+
+For each wording $w$ let $P^w_{f,\AB}$ and $P^w_{f,\BA}$ denote its two blocked-order laws. Define the signed coordinate-wise perturbation and the squared Hellinger distance on a normalized row by
+\begin{equation}
+  D_f^w=\sqrt{P^w_{f,\AB}}-\sqrt{P^w_{f,\BA}},
+  \qquad H^2(p,q)=\tfrac12\norm{\sqrt{p}-\sqrt{q}}_2^2 .
+  \label{eq:root}
+\end{equation}
+For the same-cue comparison these vectors include the aggregate complementary category. The mean of cue-wise distances gives equal influence to each measured cue. Two assignments of the second wording are possible. The observer selects the one with smaller total distance to the labeled first wording. A swap changes the sign of $D_f^2$.
+
+\begin{proposition}[Matching with labeled reference laws]\label{prop:matching}
+With $k$ cues, the crossed assignment cost minus the aligned cost, summing the two distances in each assignment and averaging across cues, is
+\begin{equation}
+ M_f=\frac{1}{k}\inner{D_f^1}{D_f^2}_F
+     =\frac{1}{k}\sum_{i,j}D_f^1(i,j)D_f^2(i,j).
+ \label{eq:margin}
+\end{equation}
+An exact match has positive margin when the aligned assignment costs less.
+\end{proposition}
+\begin{proof}
+For a cue, write $a,b,c,d$ for the four square-root vectors in reference AB, reference BA, second AB and second BA order. Subtract $\tfrac12(\norm{a-c}^2+\norm{b-d}^2)$ from $\tfrac12(\norm{a-d}^2+\norm{b-c}^2)$. The four squared norms cancel, leaving $(a-b)^\top(c-d)$. Sum over cues.
+\end{proof}
+% Source: plan/Phase_5_Measurement_Theory.md
+
+Equation~\eqref{eq:margin} identifies a signed contribution from every cue--reply combination. A word whose probability decreases in both rewrites contributes positively. A large movement that reverses across rewrites contributes negatively. Summing before taking a sign matters. Counting cells with the same sign would give nearly unmeasurable changes the same influence as well resolved ones. The cosine $\inner{D^1}{D^2}_F/(\norm{D^1}_F\norm{D^2}_F)$ measures alignment apart from overall amplitude when both norms are positive. A model can have a small perturbation with good alignment or a large perturbation with poor alignment. We therefore report magnitudes as well as the binary score.
+
+For the four-order geometry, replace each wording by its six labeled pairwise distances among the four schedules. Compare their vectors by Pearson correlation. To remove agreement attributable to a common schedule, subtract agreement between different families in the same design stratum. Singleton strata contribute no matched alternative. Randomization reassigns the entire second-wording distance matrix within strata. It preserves dependence among all six distances, consistent with exchangeability-based inference on dependent measurements \cite{winkler,schutt}. A correlation of label-aligned distances can coexist with a negative signed margin, since reversing all changes preserves distances.
+
+\section{How much of the response changes?}
+
+The seed vocabulary and the elicited dictionary differ markedly in their coverage. Across 18 repeatedly measured cues the original 32 named words captured only 5.5\% of unconditional probability on Qwen and 2.8\% on Phi. A vocabulary of 1,614 words assembled from separate free responses captured 83.3\% and 79.9\%. NeMo, used as a descriptive third checkpoint, moved from 2.5\% to 59.2\%. Figure~\ref{fig:coverage} includes the intervening scored panel. These means weight cues rather than individual tokens. Neither observing an item in a free-response sample nor placing it high on a restricted list identifies the mass of its exact complete event.
+% Source: results/ada_associations_v3/dictionary_mass_summary.json
+% Source: results/ada_associations_v3/vocabulary.json
+\plate{.91}{coverage.pdf}{Mean absolute probability covered by three registered word sets on the same 18 cues. The middle bar for each checkpoint uses the scored panel. Even the expanded dictionary leaves a substantial complement, especially on NeMo.}{coverage}
+
+The earliest natural topic-pair comparison yielded positive full-word alignment across independent writing passes in 55 held Qwen 7B families, with estimate 0.654 and a topic-bootstrap interval of 0.591 to 0.721. All 55 reached the fixed factual answers at both anchors. Word lists reproduced much of that result, and adding the measured relation score gave no improvement in held choice prediction. A separate matched-entity experiment moved the same names across exchanges while changing their partners. Excess repeatable change beyond the order-only control was close to zero relative to its prespecified band. These observations motivated an experiment where the change in sequence itself was the manipulation, rather than evidence for a narrator with a consistent decision style.
+% Source: results/ada_associations_v1/claims.json
+% Source: results/ada_associations_v2/findings.json
+
+An initial 32-family reordered cohort provided a check on what survived the common suffix. Mean blocked-order TV on the observed partition was 3.09 pp on Qwen and 2.63 pp on Phi after eight neutral exchanges. The displacement-matched within-topic order controls themselves produced 2.58 and 2.36 pp. Cross-wording assignment recovered order in 22/32 and 20/28 eligible families. None of six registered tests passed Holm correction. In particular, the positive magnitude of an order effect did not establish that moving blocks between topics had an advantage over an equally displaced edit. This motivated the larger direct test of recovery in a new set of topics.
+% Source: results/ada_associations_v4/findings.json
+% Source: results/ada_associations_v4/independent_hypotheses.json
+
+\section{Recovery with the same cues}
+
+The six-cue observer correctly paired 131/160 Qwen and 134/149 Phi families after the common suffix. Table~\ref{tab:primary} gives uncertainty at the family level. A one-sided exact sign test used the non-tied families. The registered practical criterion was at least 60\% correct with at least 112 eligible non-ties. Two recovery and two geometry tests formed one Holm family \cite{holm}. Their independent reconstruction agreed with the original decisions. When the factual answer was supplied, Phi scored 145/160, or 90.6\%. Thus the natural gate removed eleven assigned families for this checkpoint, and including them under the supplied ending did not erase the effect.
+% Source: results/ada_associations_v5/primary.json
+% Source: results/ada_associations_v5/independent_audit.json
+\begin{table}[tbp]\centering\small
+\caption{Registered tests of transfer across independent wording. Recovery intervals are whole-family bootstrap intervals. Geometry is a correlation difference using schedule-matched substitutes. Each cohort has its own four-test Holm family.}\label{tab:primary}
+\begin{tabular}{@{}llllr@{}}\toprule
+Comparison & Subject & Unit count & Estimate [95\% interval] & Holm $p$\\\midrule
+Same cues & Qwen & 131/160 & 81.9\% [75.6, 87.5] & $1.65\,10^{-16}$\\
+Same cues & Phi & 134/149 & 89.9\% [84.6, 94.6] & $9.21\,10^{-25}$\\
+Geometry excess & Qwen & 158 families & 0.060 [0.011, 0.109] & 0.0390\\
+Geometry excess & Phi & 145 families & 0.068 [0.024, 0.111] & 0.0131\\\midrule
+Withheld cues & Qwen & 101/158 & 63.9\% [56.3, 71.5] & 0.000870\\
+Withheld cues & Phi & 103/148 & 69.6\% [62.2, 77.0] & $4.19\,10^{-6}$\\\bottomrule
+\end{tabular}\end{table}
+% Source: results/ada_associations_v6/tables/confirmatory_decisions.csv
+% Source: results/ada_associations_v6/tables/confirmatory_effects.csv
+
+For Qwen the mean six-distance correlation was 0.289 for the true family and 0.229 for other schedule-matched families. For Phi the two means were 0.428 and 0.361. Differences were computed before rounding. The test took the larger of the within-stratum permutation probability and the one-sided probability for positive within-family correlation. This guards against assigning a positive family-specific meaning to being merely less negative than a mismatched reference. It tests family-specific \emph{distance geometry} in this stimulus design. It does not estimate how often an observer can retrieve a particular anonymous family.
+
+\subsection{Inspecting measured words in a successful and a failed match}
+
+Most of the time the leading named reply remained unchanged. On the six-cue panel this occurred in 96.8\% of Qwen cue-by-wording comparisons and 98.4\% on Phi. Keeping only the winning word would have removed much of the signal. It was also unnecessary for every cue to contribute equally. The effective number of cues, calculated as $(\sum_i|M_i|)^2/\sum_i M_i^2$ from cue contributions $M_i$ to Eq.~\eqref{eq:margin}, averaged 2.41 on Qwen and 3.19 on Phi. Removing the largest contributor separately for each family left 73.8\% and 85.9\% of assignments correct. This deletion uses the outcome to describe concentration. An observer deployed on an unseen family would have to select cues before seeing the target.
+% Source: results/ada_associations_v5/tables/families.csv
+% Source: results/ada_associations_v5/tables/cues.csv
+
+Figure~\ref{fig:case} shows two cases from the earlier discovery cohort, chosen to expose the arithmetic. In a bookbinding and dolphin-observation conversation, Qwen's probability for \emph{river} $\to$ \emph{flow} rose from 26.7\% to 39.6\% between AB and BA in the first wording. In the second it rose from 38.7\% to 51.5\%. The cue contributed positively to the match even though the literal cue word was absent. In a forest-sound and tile-mosaic conversation, Phi's \emph{memory} $\to$ \emph{recall} rose in the first wording and fell in the second. The signed margin reversed, yet the four-order distance correlation was 0.913. A scalar similarity of geometries would miss the reversal apparent in the named event.
+% Source: results/ada_associations_v5/discovery/edges.csv.gz
+% Source: results/ada_associations_v5/discovery/families.csv
+\plate{.94}{case-probabilities.pdf}{Separate terminated-event probabilities for Qwen F31 and Phi F27. A pair of concordant changes adds a positive product to the signed score. The two lines with opposite slopes add a negative product. The cases illustrate how the statistic behaves and were selected on earlier observations.}{case}
+
+\subsection{What privileged text and restricted probes explain}
+
+A classifier that reads the topical turns can recover their order from a simple recency feature. The association observer never receives that text. Comparing the two illustrates why recognition of a schedule and prediction of its \emph{effect} on a word distribution are separate questions. In the crossed text controls, bag-of-words and last-exchange features scored exactly 50\% on each checkpoint. The inputs to those two features are identical under the two blocked schedules within a wording. Lexical recency, semantic recency and topic-transition features each gave perfect schedule recovery. The readout of recency has direct access to which theme ended later. A successful association match requires the \emph{direction} of the native probability shift to agree between two different expressions of that theme.
+% Source: report/phase5/generated/crossed_controls.tex
+
+To test whether text features predicted this shift, the investigators fitted a development-only regression on recency-weighted lexical counts, semantic adjacency, topic transitions, turn length and sentence embeddings. Removing its predicted shift still permitted recovery on 80.0\% of Qwen and 89.3\% of Phi families. Held-out mean squared error for Qwen was 0.000419, compared with 0.000416 for predicting zero shift. Phi's two errors both rounded to 0.000152. A text rule can therefore read the label exceptionally well while explaining little of the measured variation under this loss. A different representation of the utterances could perform better. Residualizing an incomplete text model supplies a sensitivity analysis, not a demonstration of semantic independence.
+% Source: report/phase5/generated/controls.tex
+
+Table~\ref{tab:restrict} addresses two different threats to interpretation. Restricting families by independently scored fidelity tests whether obvious departures from the original cards carry the result. Restricting cues by distance from the actual utterances tests whether direct lexical proximity supplies the directional signal. The latter restriction gave lower recovery, particularly for Qwen, and remained above chance. The rows condition on different populations and cannot be subtracted to estimate a causal cost of changing semantic distance.
+\begin{table}[tbp]\centering\small
+\caption{Recovery after restricting text or probes. Entries give eligible families, accuracy in percent and a family-level 95\% interval. Faithfulness concerns all twelve authored exchanges. The distance cutoff was fixed on development material.}\label{tab:restrict}
+\begin{tabular}{@{}lrr@{}}\toprule
+Restriction & Qwen & Phi\\\midrule
+All twelve exchanges faithful & 80,\ 80.0 [71.2, 88.8] & 75,\ 85.3 [77.3, 93.3]\\
+All six cues pass both screens & 151,\ 81.5 [75.5, 87.4] & 140,\ 89.3 [84.3, 94.3]\\
+Below similarity cutoff & 154,\ 76.0 [68.8, 82.5] & 143,\ 85.3 [79.0, 90.9]\\\bottomrule
+\end{tabular}\end{table}
+% Source: report/phase5/generated/material_quality.tex
+
+An additional paired probe check replaced the factual anchor or the association instruction in the first sixteen evaluation families. On the common natural subset, changing the association prompt changed the sign of the family decision for four of sixteen Qwen families and three of fourteen Phi families. Average accuracy alone conceals such individual reversals. Agreement across independent writers should therefore be attributed to the particular instrument, population and response convention actually tested. Taking the first few emitted tokens, choosing the best-performing probe after inspection or recording only the most probable reply would each define a different instrument.
+% Source: report/phase5/generated/crossed_controls.tex
+
+\section{How much visible history does recovery require?}
+
+If information about the earlier order is available in the text, several computational routes can preserve it until the probe. A common suffix may attend to earlier tokens and carry information into its own keys and values. An association question may also attend directly to the original topical positions. We separately masked access to the changed keys while processing the suffix, the probe, and both. The control comparison used ordinary full access, matched early-position restrictions, unrelated restrictions and neutral replacement. The two natural orders were processed under the same intervention.
+
+Figure~\ref{fig:delay} compares a series of actual inserted neutral turns with this access intervention. On the restricted natural subset (12 Qwen and 11 Phi families), full-access TV averaged 2.81 and 2.62 pp. Restricting access at the probe alone left 1.78 and 1.45 pp, and restricting suffix access alone left 2.25 and 2.00 pp. With both restrictions the measured separation was zero on both checkpoints. A tied assignment then receives half credit. Agreement about the sign of a perturbation at zero amplitude has no substantive interpretation. The results concern a controlled route to visible text in these probes. They do not establish a persistent state after the conversational context is removed.
+% Source: results/ada_associations_v5/tables/interventions.json
+% Source: results/ada_associations_v5/tables/native_lags.csv
+\plate{.98}{delay-access.pdf}{Left, mean measured order TV at each neutral delay among families eligible at that delay. Right, measured TV after masking earlier keys at different stages on the smaller access subset. Curves connect measured conditions. Neutral delay and an access mask manipulate different aspects of the computation.}{delay}
+
+Delay reduces amplitude more consistently than it reduces the sign accuracy. In the small repeated-delay panel, mean Qwen TV fell from 3.42 pp at zero neutral exchanges to 1.88 pp at 64. Phi fell from 3.19 to 1.29 pp, with eligibility varying by lag. Intermediate values need not be monotone. A positive scalar applied to both wordings changes distance and signed margin magnitudes without changing their sign. A model of a single exponential decay inferred from binary success alone would therefore be underdetermined. Neutral turns also add different numbers of native tokens across independently written histories. A turn is an experimental increment, not a unit of elapsed neural time.
+
+\section{Changing the cue limits predictive transfer}
+
+The previous task allows \emph{river} in one wording to tell the observer about \emph{river} in the other. We next divide cue words into observed rows $S$ and withheld rows $T$. Responses can still overlap. A neutral word network determines candidate routes between cues. Directed network roles \cite{leicht,roles}, graph signal processing \cite{sandry} and strength-preserving comparisons \cite{null} motivate alternative routes. They give different priors for which observed cues should influence a hidden cue.
+
+Let $K_{TS}$ denote a fixed rectangular predictor of changes at $T$ from changes at $S$. For a shared response vocabulary the forecast and the signed comparison with the other wording are
+\begin{equation}
+ \widehat D^2_T=K_{TS}D^1_S,\qquad
+ M_{ST}=\inner{\widehat D^2_T}{D^2_T}_F .
+ \label{eq:transport}
+\end{equation}
+A term in $M_{ST}$ includes a weight from observed cue $b$ to withheld cue $a$ in the prediction rule, the observed change for $b\to j$, and the hidden change for $a\to j$. An ordinary neutral edge can supply a prior for that weight. It does not itself measure transmission of a change from $b$ to $a$. Validation selected harmonic interpolation on neutral-scaled features for Qwen and regression toward a directed graph prior on raw square-root features for Phi. Ridge shrinkage towards a prior is defined precisely in Appendix~\ref{sec:ridgec} \cite{ridge}. Scores aggregated the registered views of a family before testing.
+% Source: results/ada_associations_v6/development_initial_menu.json
+% Source: results/ada_associations_v6/freeze.json
+% Source: plan/Phase_6_Network_Theory.md
+
+Figure~\ref{fig:recovery} shows the change in performance when the common cue is removed. The denominators 158 and 148 reflect exact factual eligibility on the 160 new families. The prespecified topology comparison tested improvement over both the strongest conventional method and a strength-matched random comparator. Table~\ref{tab:comparators} gives the paired gains. The threshold for practical superiority was three percentage points over each comparator. The registered claim failed on both models (Holm $p=0.754$ each). The intervals allow modest positive and negative differences. Two absolute accuracies can both exceed chance and still differ by little in a direct comparison.
+% Source: results/ada_associations_v6/tables/confirmatory_effects.csv
+\plate{.95}{recovery.pdf}{Whole-family bootstrap intervals for the two independently assigned cohorts. The dashed line is binary chance. The first comparison sees the same cue in both rewrites. The second forecasts at new cues which can have the same response words.}{recovery}
+\begin{table}[tbp]\centering\small
+\caption{Held-cue recovery relative to frozen competing predictors. Gains and intervals are paired percentage-point differences. Wins and losses count discordant family decisions.}\label{tab:comparators}
+\begin{tabular}{@{}llrrl@{}}\toprule
+Subject & Comparator & Wins & Losses & Graph gain [95\% interval]\\\midrule
+Qwen & Uniform cue average & 17 & 15 & $+1.3\ [-5.7,8.2]$\\
+Qwen & Strength null & 15 & 13 & $+1.3\ [-5.1,7.6]$\\
+Phi & Cross-wording ridge & 6 & 4 & $+1.4\ [-2.7,5.4]$\\
+Phi & Strength-null graph ridge & 6 & 3 & $+2.0\ [-2.0,6.1]$\\\bottomrule
+\end{tabular}\end{table}
+
+The preassigned example N032 (airport moving staircase and convertible pram hood) makes the observer's error concrete. Qwen gave the neutral cue pair \emph{cook} $\to$ \emph{chef} probability 16.4\%. A change of $+0.0792$ on \emph{chef} $\to$ \emph{kitchen} entered a forecast for \emph{cook} $\to$ \emph{kitchen}. With all available source rows the predicted change was $+0.00072$ against an observed $-0.02485$ in square-root probability units. Qwen's full family decision reversed. Phi recovered the order of the same family despite an error on its most prominent triple. Figure~\ref{fig:route} illustrates why an explanation for the single largest route can be misleading even when the forecast succeeds.
+% Source: results/ada_associations_v6/within
+% Source: figures/phase6/prediction_qwen.pdf
+\plate{1}{cue-forecast.pdf}{Preassigned Qwen family N032 and the first cue partition. The diagram traces source and withheld associations. Bars show its largest positive and negative forecast--measurement products. Coordinates and weights refer to the fixed fitted predictor. Route selection here is for explanation only.}{route}
+
+\subsection{Recoverability from a finite number of replies}
+
+Exact next-token access permits thousands of complete probabilities to be evaluated on the same history. A behavioral observer restricted to sampling sees a word once per draw. To quantify this difference, the study drew independent samples from each measured cue law on a designated panel and refit the empirical word probabilities. All off-menu events count as one complement in this simulation. The trained observer and target assignment were fixed. Table~\ref{tab:sampling} reports the empirical-frequency estimator. With a single draw per cue its performance was near chance on both checkpoints. Even at 256 draws it reached only 58.4\% and 56.9\% on this smaller panel. These figures describe an experiment with both sampling variation and a finite family population. Comparing them directly to the full-cohort estimates as if the subjects were paired would exaggerate their precision.
+% Source: results/ada_associations_v6/finite.json
+\begin{table}[tbp]\centering\small
+\caption{Exploratory disjoint-cue order accuracy from sampled word counts. Each budget refers to draws per cue and history. Repeated draws within a family are Monte Carlo replicates.}\label{tab:sampling}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Draws per cue & 1 & 4 & 16 & 64 & 256\\\midrule
+Qwen recovery (\%) & 49.4 & 49.4 & 51.0 & 54.5 & 58.4\\
+Phi recovery (\%) & 50.8 & 49.8 & 51.2 & 49.2 & 56.9\\\bottomrule
+\end{tabular}\end{table}
+
+This gap follows naturally from what must be estimated. For an event of probability $p$, the binomial standard error of a proportion from $B$ independent draws is $\sqrt{p(1-p)/B}$. For a small change, the uncertainty at two orders can easily exceed the change itself. Larger vocabularies then add many coordinates whose signs are individually uncertain. An exact-probability assay avoids this particular sampling error, but it retains measurement error from native numerical kernels and uncertainty across families. Bounds on independent bounded observations \cite{hoeffding} do not justify treating cells from a single response row as independent replications.
+
+\section{Discussion and limitations}
+
+A correct factual response constrains a particular output under a particular prompt. It leaves a large set of possible response laws at subsequent prompts. Here, some variation among those laws is predictable even after matching lexical content, factual answer and immediate conversational ending. What repeats is a direction of change between orders. In the six-cue experiment that direction repeated frequently across the two writing models. Replacing a known cue with a different one weakened recovery and brought simple competitors close to the graph predictor. A full response law exposes evidence of context that a single factual or associative token often misses.
+
+The success of a decoder can come from a response common to many families. Suppose that every block order shifts the model towards a more concentrated output distribution. A predictor could orient AB and BA in a new family using just that shared cue. The target family would still be difficult to identify among others with the same schedule. A separate prospective source-substitution test therefore compared the source from the true family with sources from matched alternatives on wholly disjoint word panels. It found a positive advantage on Phi, whereas Qwen's interval included zero. That result qualifies what may be inferred from the much higher same-cue accuracies. Detailed checkpoint comparisons and the higher-order covariance tests are outside the present paper.
+% Source: results/ada_associations_v9/predictions_9.json
+% Source: results/ada_associations_v9/decisions_9.json
+
+A second qualification concerns randomized networks. Preserving node strengths controls a particular feature of the reference graph. It does not ensure that two fitted observers have the same effective scale. A later audit of a secondary Qwen one-hop comparison found that the fitted random comparator had zero scale. Every randomized score was then a tie. Using a common positive scale gave about 65\% recovery for both maps. The registered held-cue decisions in Table~\ref{tab:primary} use their own calibrated methods. The audit narrows the interpretation of selected one-hop examples and underlines the importance of pairing method selection, tie rules and scoring across competitors.
+% Source: results/ada_associations_v7/phase6_audit.json
+
+Generalization has several boundaries. The stimuli were English conversations composed from model-authored cards and rewrites. The two writers saw the same content, and the main subjects overlap with the writing models. Instrument agreement can therefore include shared language habits. The exact-answer criterion conditions on a potentially model-dependent subset of the assignment. Only two principal checkpoints received the full confirmatory comparisons. Independently assessing a learned human association, stable emotional state or persistent memory would require different observations. Comparable effects across prompts that explicitly induce a social role are an empirical question.
+
+The restrained interpretation also applies to the access experiment. Closing both routes to identical earlier keys is a targeted manipulation of the computational paths available under a known prompt construction. The result says that those paths collectively account for the measured difference under that construction. The single-site masks leave alternative routes open. Replacing an early exchange changes both its semantic content and its representation. Neither comparison separates all possible mediators or proves that an internal variable outlives the context window.
+
+\section{Conclusion}
+
+Ordering the same earlier exchanges can change the probabilities of later word associations even when intervening dialogue and the factual answer are identical. Independent rewriting preserves enough of the signed change for substantial paired recovery. Prediction survives withholding cue words, with a smaller margin and no established advantage for genuine graph topology over the strongest controls. The scientific gain comes from specifying which words, probabilities, reference information and alternative histories enter the observer's task.
+
+\appendix
+\section{Implementing and auditing the observer}\label{sec:ridgec}
+
+\paragraph{Measurement and assignment algorithm.}
+For each preassigned family, process each writer's AB and BA histories separately. Check the multiset, common suffix, native token offsets and exact greedy factual termination. Fork each retained completed history at the association instruction and evaluate the registered complete reply sequences under Eq.~\eqref{eq:prob}. Store the absolute probabilities, remaining mass and natural eligibility before computing a matching score. For the same-cue test, form the two square-root differences and take the inner product in Eq.~\eqref{eq:margin}. For the held-cue test, apply the frozen linear map to the exposed rows and compare it with the measured hidden rows of the other writer. Average dependent splits and writer directions within a family. The primary test consumes one signed or thresholded result per eligible family.
+
+\paragraph{A graph prior in regression.}
+Stack training input rows as columns of $X$ and training targets in $Y$. Under a common normalization let $C_{xx}=XX^\top/n$ and $C_{yx}=YX^\top/n$, where $n$ is the number of training columns in this expression. For a neutral prior $K$ and $\lambda>0$, the fitted map minimizes the squared prediction loss plus deviation from its prior:
+\begin{equation}
+ \widehat B=\arg\min_B n^{-1}\norm{Y-BX}_F^2+\lambda\norm{B-K}_F^2
+          =(C_{yx}+\lambda K)(C_{xx}+\lambda I)^{-1}.
+ \label{eq:prior}
+\end{equation}
+Expanding the two squares gives the normal equation $\widehat B(C_{xx}+\lambda I)=C_{yx}+\lambda K$. The positive ridge gives a unique solution. Setting $K=0$ gives the conventional ridge competitor. A graph prior can help at limited sample size even if the fitted coefficient on a particular route changes sign. A constant-row prior can also work well when the same response words shift across most cues. Neither case licenses a directional causal account of a single edge.
+% Source: plan/Phase_6_Network_Theory.md
+
+\paragraph{Inference and reproducibility.}
+For a two-sided interval on a descriptive mean, resample intact topic families and retain all their dependent coordinates together \cite{efron}. The one-sided sign test on non-ties assesses the direction over independent families. For the paired superiority comparisons retain wins, losses and any half-credit discordances. A full superiority claim requires both contrasts to pass the registered joint decision. The confidence interval for an individual contrast is distinct from a multiplicity-adjusted test. Pre-acquisition protocols, native probability archives, independent scoring and per-family exclusions are available at the \href{https://github.com/mantzaris/persona-associations/tree/2be71140b64242aab741012735a3fd38617b76a1}{scientific release}. Primary measurement used Qwen2.5-7B-Instruct and Phi-4-mini-instruct on an NVIDIA RTX 5000 Ada with 32 GB. The later protocol's printed Phi variant name was corrected by matching the registered revision and weight-shard digests. These are the same weights used for the historical comparisons.
+% Source: plan/Phase_9_Checkpoint_Corrigendum.md
+% Source: results/ada_associations_v9/checkpoint_identity.json
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
+% Findings inventory. Each entry is one scientific comparison or measurement analysis.
+% C01 Expanded free-response coverage and partial identification of the response law.
+% C02 Prefix-incoherent numerical scoring and repaired native event probabilities.
+% C03 Identical factual endings with order displacement, including the generic-movement control.
+% C04 Independent-writer recovery at the same cues, including signed contributions and reversals.
+% C05 Excess four-order distance geometry under schedule-matched family substitution.
+% C06 Measured amplitude and recovery with inserted neutral delays.
+% C07 Suffix and probe attention access under a controlled reordering intervention.
+% C08 Withheld-cue order transfer and its paired conventional and randomized benchmarks.
+% C09 Loss of recoverability with finite word samples.
+% The later source-substitution result and one-hop recalibration qualify C04 and C08 here.
+% If this paper is published, insert its actual bibliographic record and disclose overlap
+% in the companion journal article before submission. The complete author list requires author review.
