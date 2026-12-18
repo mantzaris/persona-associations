@@ -2,6 +2,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array}
+\usepackage{algorithm,algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input}}
+\algrenewcommand\algorithmicensure{\textbf{Output}}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[dvipsnames]{xcolor}
@@ -185,6 +188,18 @@ Block modeling groups nodes by similar relational profiles \cite{lorrain,sbm,rol
 Here $q$ is the distribution over individual words in a destination class. A mixture replaces a source assignment by weights $\pi_{ik}$ and gives each component a response emission law, so $\widehat P(i,j)=m_i\sum_k\pi_{ik}q_{kj}$. Of the tested mixture resolutions, 16 components minimized held-out squared Hellinger loss (0.251 and 0.210) with 2,208 shared continuous parameters. Extra fitted parameters are a cost even when a new family's encoded vector is short. The result concerns reconstruction loss under a specified model class and does not establish the number of semantic kinds in the vocabulary.
 % Source: results/ada_associations_v7/population.json
 
+To reproduce the mixture fit, let $Q$ be the row-conditional named law formed by averaging the first three neutral probability squares and then normalizing each row. Factor its approximation as $UBE$, with $U$ a cue-by-role matrix, $B$ a role transition matrix and $E$ a role-by-response emission matrix. All three are row-stochastic. Initialize from the degree-corrected hard fit with positive smoothing. With $\mathcal N$ denoting row normalization after a positive numerical floor, one training sweep is
+\begin{equation}
+ \begin{aligned}
+ U&\gets\mathcal N\{U\odot[(R E^\top)B^\top]\},\\
+ B&\gets\mathcal N\{B\odot[(U^\top R)E^\top]\},\\
+ E&\gets\mathcal N\{E\odot[(UB)^\top R]\},
+ \end{aligned}\qquad R=Q\oslash(UBE).
+ \label{eq:jmixture}
+\end{equation}
+Here $\odot,\oslash$ are entrywise operations. Recompute $R$ before each of the three updates, flooring the fitted denominator. The multiplier for $U_{ic}$ sums the fractional assignments of responses of cue $i$ to role $c$ under the current fit. The updates allocate conditional mass to the other two factors in the same way. The released fit uses 100 sweeps and evaluates mean squared Hellinger loss on held conditional laws. For $n=64$ words and $k=16$ roles, the row-sum constraints leave $n(k-1)+k(k-1)+k(n-1)=2{,}208$ nominal continuous parameters. This budget counts storage degrees of freedom and leaves mixture nonidentifiability intact.
+% Source: src/phase7/populations.py
+
 \subsection{Population fit versus preservation of a signed contrast}
 
 If the only information of interest were the neutral joint law, the hard co-block approximation in Appendix~\ref{app:block} loses exactly the mutual information discarded by the two role maps. Contextual perturbations create a distinct objective. Two source coordinates in one role can have large changes with opposite signs. Pooling then maps both to zero. For example, the previously selected family N133 had full-edge rewrite cosine $-0.164$ on Qwen. Aggregating those same data with equal weights over the original community blocks gave $+0.826$, and using directed roles gave $-0.967$. The selection criterion favored cases with large community gains. A linear projection can preserve a mean pattern and discard a family contrast at the same time.
@@ -281,6 +296,24 @@ We apply these summaries to variance, and separately to the positive or absolute
 
 \subsection{Training structure and independent stability}
 
+Algorithm~\ref{alg:modes} exploits the fact that both moment matrices in Eq.~\eqref{eq:jwc} act through the paired family rows. For $p$ associations and $p>2n$, the reduced factorization requires $O(p(2n)^2+(2n)^3)$ arithmetic and $O(p(2n)+(2n)^2)$ storage. It avoids storing a dense $p$-by-$p$ moment. Since $X=XQQ^\top$ and $Y=YQQ^\top$, lifting any reduced eigenvector with $Q$ recovers its action in word coordinates. The unobserved orthogonal complement has zero sample cross moment. Held reliability consequently tests an axis chosen on discovery data even if a fresh fit rotates that axis.
+
+\begin{algorithm}[tbp]
+\caption{Estimate a collective direction and test it on independent families}\label{alg:modes}
+\small\begin{algorithmic}[1]
+\Require Discovery and held perturbations from two wordings, held group labels.
+\Ensure Frozen axes, held cross-wording correlations and a group-preserving reference.
+\State Center each discovery wording by its own mean. Call the $n$-by-$p$ matrices $X,Y$. Compute a thin QR of $[X^\top\;Y^\top]$ with orthonormal factor $Q$.
+\State In coordinates $XQ,YQ$, form $W,C$ by Eq.~\eqref{eq:jwc}. Diagonalize $C$ for shared directions and $W$ for variance directions.
+\State For the relative criterion form $(W+\gamma I)^{-1/2}C(W+\gamma I)^{-1/2}$, diagonalize, then map each eigenvector back with $(W+\gamma I)^{-1/2}$.
+\State Lift axes with $Q$, set Euclidean norm to one, and orient the largest absolute loading positively. Freeze the discovery means and axes.
+\State Project both held wordings onto a frozen axis. Subtract the two wording-specific group means from their projected scores.
+\State Correlate the paired residual scores. For the shared-axis test shuffle intact second-wording rows within groups, recompute correlations, then apply the registered multiplicity correction.
+\end{algorithmic}\end{algorithm}
+
+For the relative criterion the implementation sets $\gamma=0.05\,\tr(W)/\max(1,r-2)$ up to rounding of tiny negative eigenvalues, where $r$ is the reduced matrix dimension. Metric-orthonormal eigenvectors in Eq.~\eqref{eq:jgev} and Euclidean unit vectors used for reporting represent the same directions. In the held test, centering within each group removes differences visible to every member. The permutations use one family reassignment for all axes in a draw. The separate subspace-stability analysis fits held axes, computes the singular values of the two orthonormal bases' cross-product, and reports their inverse cosines as principal angles.
+% Source: src/phase9/modes.py
+
 Figure~\ref{fig:jscree} compares training eigenvalues with an envelope obtained by shuffling intact second wordings within schedule. A second reference independently exchanges whole cue rows across matched families to break cross-cue coherence while preserving observed row profiles. The first reference asks about a stable family pairing. The second controls for what would be visible inside each cue. Neither tests individual links on the held cohort. Table~\ref{tab:jrank} separates concentration of variance from reproduction of a fixed direction on new data. Phi's top four variance directions account for 45.6\% of training variance, versus 28.0\% on Qwen. The positive cross spectrum is more concentrated than either full variance spectrum by participation rank.
 % Source: results/ada_associations_v9/mode_training.json
 \plate{.94}{repeatability_scree.pdf}{Discovery cross-wording spectrum and the pointwise within-schedule permutation envelope. The same discovery measurements choose these axes. Confirmation requires evaluating the fixed axes on different conversation families.}{jscree}
@@ -317,6 +350,37 @@ On new data the corresponding contributions to link-profile correlation were 0.0
 
 \section{A prospective test of conversation-specific information}\label{sec:jmatch}
 
+\subsection{Building a forecast from directed associations}
+
+Within each disjoint 32-word panel, index off-diagonal cue--reply pairs in fixed row order. A source vector and a target vector then each have $32(32-1)=992$ entries. The training record contains both writers on both panels, so it supplies two paired views per family. The prospective forecast takes the first writer's source and is scored on the second writer's target. All support selection, scale estimation and fitting in Algorithm~\ref{alg:routes} use historical material. The registered independent cohort supplies only the held inputs and scores.
+
+For each candidate coordinate $e$, let $z^1_{fe},z^2_{fe}$ denote its changes after subtracting the training mean separately by wording. Define $v_e=\sum_{f,w}(z^w_{fe})^2/(2n)$ and $c_e=\sum_f z^1_{fe}z^2_{fe}/n$. Rank source and target coordinates separately by $\max(0,c_e)+0.15v_e$, retaining $k$ of each. A retained coordinate uses scale $s_e=\sqrt{\max\{v_e+0.03\,v_{\rm med},10^{-24}\}}$ on its own side. Here $v_{\rm med}$ is the lower middle retained variance for even $k$. Thus high variation can also count when training agreement is weak.
+% Source: src/phase8/operators.py
+
+\begin{algorithm}[tbp]
+\caption{Fit the sparse forecast on historical families}\label{alg:routes}
+\small\begin{algorithmic}[1]
+\Require Paired source and target changes, support size $k$, even layer count $h$.
+\Ensure Retained cells, scales, routes $\pi_\ell(j)$ and shared weights $w_\ell$.
+\State Select and scale the $k$ cells on each side as above. Pair each writer's source with the other writer's target. Compute their $k$-by-$k$ centered cross moment.
+\State Repeatedly accept mutual row and column maxima of the remaining cross moment and remove matched rows and columns. The first maximizer breaks a tie.
+\State Sort sources by the leading left singular vector. In this order cyclically shift the paired target list through all $k$ offsets and score each offset by mean cross moment.
+\State Keep the $h/2$ highest and $h/2$ lowest offsets as disjoint matchings. Store the source feeding target $j$ in each matching as $\pi_\ell(j)$.
+\State For each training view and retained target, form a row of $Z$ from its $h$ routed, scaled source values. Stack its scaled target in $t$, using uncentered changes for this fit.
+\State Solve $(Z^\top Z+\lambda I)w=Z^\top t$ with $\lambda=0.05$ times the mean diagonal of $Z^\top Z$, subject to the numerical floor.
+\end{algorithmic}\end{algorithm}
+
+At evaluation the resulting coefficient map has the explicit form
+\begin{equation}
+ \widehat d_j=s^t_j\sum_{\ell=1}^{h}
+       w_\ell\,d_{\pi_\ell(j)}/s^s_{\pi_\ell(j)}
+ \quad(j\text{ retained}),\qquad
+ \widehat d_j=0\quad(j\text{ outside the support}).
+ \label{eq:jrouted}
+\end{equation}
+Here the indices refer to the retained source and target lists. Each matching uses each retained cell once on each side. The support has $kh$ routes but only $h$ fitted layer weights. Applying it costs $O(kh)$ operations before writing the target vector. Historical validation selected $(k,h)=(128,8)$ for Qwen and $(64,2)$ for Phi. Eligible historical families then supplied the final fits. A source permutation within strata matched on neutral log strength, log variance and repeatability preserves the signed incident weight totals in standardized coordinates when weights are held fixed. This is the null for the original topology. The residual comparison below refits its layer weights on each rewired support.
+% Source: src/phase8/development.py
+% Source: results/ada_associations_v8/development.json
 \subsection{Correct versus substituted source}
 
 For each family $i$ in a group of size $m$, let $s_i$ be the first wording's observed source perturbation, $K$ the frozen forecast operator and $t_i$ the independently measured second wording's target perturbation. Write $x_i=Ks_i/\norm{Ks_i}$ and $y_i=t_i/\norm{t_i}$ for nonzero vectors, assigning a zero score to an uninformative zero vector. Each source--target pair receives a signed cosine $a_{ij}=\inner{x_i}{y_j}$. The order is correctly oriented if $a_{ij}>10^{-9}$, reversed if $a_{ij}<-10^{-9}$ and tied otherwise. A tie scores one half. This observer sees the source contrast and a target order pair. It receives neither the conversation text nor the actual target change when constructing its forecast.
@@ -350,7 +414,25 @@ Thus the continuous contrast is the trace of the within-group sample cross-covar
 
 \subsection{Exact assignment and grouped uncertainty}
 
-With four families, each observed quartet contributes four diagonal and twelve off-diagonal comparisons. They are dependent because they reuse measurements. Under conditional exchangeability of the target identities within each quartet, the four diagonal matches can take any of $4!=24$ assignments. The total binary sum over the entire $4\times4$ matrix is fixed, so larger diagonal score implies larger excess. Enumerate the 24 diagonal sums, multiply by two to make half-credits integral, and form the probability polynomial for each group. Multiplying the polynomials convolves their sums. The upper tail starting at the observed sum is the exact one-sided primary test. This computation is feasible even though explicit enumeration of $24^{266}$ combinations is not. Reassigning among unrelated schedules changes the null hypothesis \cite{winkler}.
+Each complete quartet contributes four diagonal and twelve off-diagonal comparisons. They reuse the same measurements. Under the conditional null the intact target labels are exchangeable within each quartet, with assignments independent across quartets. If $H$ is its $4\times4$ matrix of credits and $\tau_\pi=\sum_i H_{i,\pi(i)}$, the excess for assignment $\pi$ is $(4\tau_\pi-\sum_{ij}H_{ij})/12$. Its ordering therefore agrees with that of $\tau_\pi$. Algorithm~\ref{alg:exact} computes the joint tail, conditioning on every observed matrix. Reassigning among unrelated schedules changes the null hypothesis \cite{winkler}.
+
+\begin{algorithm}[tbp]
+\caption{Exact matched-source test by finite convolution}\label{alg:exact}
+\small\begin{algorithmic}[1]
+\Require One signed cosine matrix $A_b$ for each of $B$ eligible, preassigned quartets.
+\Ensure One-sided conditional $p$-value, including assignments tied with observation.
+\State Set $F_0(0)=1$ with zero elsewhere. Set observed total $s_\star=0$.
+\For{$b=1,\ldots,B$}
+  \State Convert $A_b$ to credits $H_b\in\{0,\tfrac12,1\}^{4\times4}$ using the fixed $10^{-9}$ dead zone. Add $2\tr(H_b)$ to $s_\star$.
+  \State For every $\pi\in S_4$, tally $u_\pi=2\sum_iH_{b,i\pi(i)}$ in bins $0,\ldots,8$. Divide counts by 24 to obtain $h_b(u)$.
+  \State For $s=0,\ldots,8b$, set $F_b(s)=\sum_{u=0}^8h_b(u)F_{b-1}(s-u)$, taking the previous array as zero off its support.
+\EndFor
+\State Check $\sum_sF_B(s)=1$ within roundoff. Return $\sum_{s\ge s_\star}F_B(s)$.
+\end{algorithmic}\end{algorithm}
+
+The recursion conditions on the last quartet's score and therefore preserves every possible reassignment, including its multiplicity. There are $8b+1$ entries after step $b$, giving $O(B^2)$ arithmetic and $O(B)$ working storage for fixed quartet size. A check with $H=I_4$ gives $p=1/24$, since only the identity attains four correct assignments. A constant credit matrix gives $p=1$. Both cases permit dependencies that a test on 16 independent cells would discard. Appendix~\ref{app:permvar} gives a separate moment check valid with fractional ties.
+% Source: src/phase9/stats.py
+% Source: src/phase9/interval_check.py
 
 To quantify sampling uncertainty, we resample whole quartets 8,192 times and report percentile intervals \cite{efron}. The paired checkpoint contrast uses the same quartets on both subjects and a two-sided centered studentized wild bootstrap with 32,767 Rademacher draws. Two further registered secondary tests concern the four-word template and the residual forecast. Holm adjustment over all three limits the familywise error \cite{holm}. A joint superiority claim uses its least favorable comparator. Planning simulated whole groups at conservative attrition rates. At a five-point advantage, power was estimated at 91.7\% or 95.0\%, depending on which historical variance source was used. Confirmation required at least 128 eligible Phi quartets. A positive advantage sufficed for the primary decision. Five points was the design benchmark.
 % Source: results/ada_associations_v9/planning.json
@@ -437,7 +519,32 @@ A regression identity shows why a dense conventional competitor is important. Le
 \end{equation}
 Thus an unrestricted cross-covariance map normalized by source variance is an ordinary regression predictor \cite{ridge}. Its dense coefficients can exploit broad and local relationships together. A sparse graph may be easier to describe at named routes, but a predictive advantage for topology must exceed such a benchmark. Graph filtering and graph signal processing \cite{shuman,sandry} motivate structured priors, and strength-matched weighted network nulls preserve important baseline heterogeneity \cite{null}. They test different restrictions on the predictor.
 
-For the additional residual graph, training families were divided into five grouped folds. A baseline fitted on the other folds produced out-of-fold errors for training the residual stage. The full baseline was refitted on all development families before application to independent families. Residual competitors used matched resources or rewired support. A training set error after fitting an overly flexible baseline can be deceptively small and a poor target for a second-stage learner. Conversely, allowing an independent target to enter either fit would manufacture alignment. Cross-fitting reduces these difficulties without making the residual error independent of all lexical features.
+The prediction residual has to be constructed outside the training data for the baseline that generated it. Algorithm~\ref{alg:crossfit} uses five family-grouped folds. The target of its second stage is a prediction error, whereas the original sparse observer in Eq.~\eqref{eq:jrouted} was fitted to the entire measured change. The two coefficient maps can consequently select different associations even at equal sparsity.
+
+\begin{algorithm}[tbp]
+\caption{Fit the residual observer without using a family's own baseline fit}\label{alg:crossfit}
+\small\begin{algorithmic}[1]
+\Require Historical paired source and opposite-writer target rows, a fixed neutral marginal basis, five folds shared by both views of a family.
+\Ensure A baseline, a residual map and matched competitors frozen for held evaluation.
+\For{each omitted fold $b$}
+  \State On the other folds center source and target. Fit ridge from the source marginal basis to target, retaining the target mean in the global prediction $G$.
+  \State Remove the source projection on that basis. Fit the rank-eight forecast $L$ to the remaining target error using the reduced fit described below.
+  \State Predict $G+L$ for fold $b$ and store $e_f=y_f-G_f-L_f$ for both views of every omitted family.
+\EndFor
+\State Fit the residual routes of Algorithm~\ref{alg:routes} to source changes and their paired out-of-fold errors, using 64 active cells per side and four layers.
+\State Fit each rewired or conventional residual comparator to the same errors. Refit the baseline on all historical training families.
+\State For a new source output $G+L+R$. Use the held target only to compare forecasts. Aggregate paired gains at the quartet level.
+\end{algorithmic}\end{algorithm}
+
+In each fold let $X$ be the centered source remaining after marginal projection and $Y$ the target error after the global prediction, with examples in rows. The implementation solves the dual ridge system, then truncates its \emph{fitted target values}. In this convention
+\begin{equation}
+ \begin{aligned}
+ C&=(XX^\top+\lambda I)^{-1}Y,\qquad F=XX^\top C,\\
+ \widehat y_{\rm low}(x)&=xX^\top C V_8 V_8^\top ,
+ \end{aligned}
+ \label{eq:jfittrunc}
+\end{equation}
+where $V_8$ contains the eight leading right singular vectors of $F$ and $x$ is a new source row after the same centering and projection. The dual penalty is $0.30$ times the mean diagonal of $XX^\top$, with a floor if the energy vanishes. By truncated SVD, $FV_8V_8^\top$ is the closest rank-eight approximation to $F$ in Frobenius norm. Proposition~\ref{pr:rank} addresses a different objective, the optimum restricted-rank penalized regression loss. Keeping these two objectives explicit matters when interpreting a compressed predictor. Both wordings of each family share a fold throughout.
 % Source: src/phase9/predictors.py
 
 Table~\ref{tab:jobs} reports mean correct-source cosine, continuous matched excess and order accuracy for the successive Phi observers. The primary sparse predictor and the later added residual predictor are different models. The former's $+7.89$-point result is a comparison of sources \emph{within} one observer. The registered residual question compares the observed target alignment \emph{between} predictors given the correct source. In the historical fresh cohort the standalone sparse map beat strength-matched rewiring in mean cosine by 0.097 on Qwen and 0.129 on Phi yet fell below the global forecast by 0.053 and 0.151. Superiority to one particular random graph is consequently a weak benchmark for useful scientific structure.
@@ -470,14 +577,36 @@ The preceding fresh cohort had 32 full-network assignments. Its exploratory adju
 % Source: results/ada_associations_v8/template_fresh.json
 % Source: results/ada_associations_v8/primary.json
 
-A second independent question tests whether the \emph{organization} of changes repeats across cohorts. On the 192 assigned full networks, the registered analysis retained 188 Phi families in 48 matched groups, with at least two eligible members per group. Discovery had fixed 256 association nodes and 18,150 pairs joining four distinct words. Let $u_f,v_f$ denote the nuisance-adjusted, within-group centered, training-scaled vectors of those nodes in the two wordings. Let $M$ be the symmetric matrix of discovery cross-wording weights restricted to the four-word support and normalized to unit Frobenius norm. For group $b$ with $n_b$ eligible families and $B$ eligible groups, the template score is
+A second independent question tests whether the \emph{organization} of changes repeats across cohorts. On the 192 assigned full networks, the registered analysis retained 188 Phi families in 48 matched groups, with at least two eligible members per group. Discovery had fixed 256 association nodes and 18,150 pairs joining four distinct words. Let $u_f,v_f$ denote the nuisance-adjusted, within-group centered, training-scaled vectors of those nodes in the two wordings. Let $M$ be the symmetric matrix of discovery cross-wording weights restricted to the four-word support and normalized to unit Frobenius norm.
+\begin{samepage}
+For $B$ eligible groups, with $n_b$ families in group $b$, the template score is
 \begin{equation}
       T=\frac1B\sum_b\frac1{n_b}\sum_{f\in b}u_f^\top M v_f .
  \label{eq:jtemplate}
 \end{equation}
+\end{samepage}
 Adjustments regress out broad marginal strengths, self-association and training-fitted text/output covariates. The group centering removes shared group-level means on the adjusted scale. The normalized $T$ is measured in template-score units and can exceed one. It is neither an accuracy nor a correlation coefficient.
 % Source: src/phase9/templates.py
 % Source: results/ada_associations_v9/templates_9.json
+
+Algorithm~\ref{alg:four} specifies the order of preprocessing because the operations need not commute. To remove row and column means on a complete perturbation square $D$, form $JDJ$ with $J=I-\mathbf1\mathbf1^\top/64$. Then set its diagonal to zero. Fitting a covariate regression after these operations ensures that the same nuisance model is transported to the new cohort. For each selected discovery coordinate use scale $s_e=\sqrt{\max\{v_e+0.025\,Q_{.75}(v),10^{-28}\}}$, where $v_e$ is the pooled sample variance of the two within-stratum centered wordings and $Q_{.75}$ is the across-coordinate upper quartile. Held magnitudes do not enter the scales.
+
+\begin{algorithm}[tbp]
+\caption{Validate a frozen four-word covariance template}\label{alg:four}
+\small\begin{algorithmic}[1]
+\Require Discovery and independent full-network families, fixed association nodes, discovery strata, held groups and a registered adjustment.
+\Ensure An aggregate estimate and its randomization tail.
+\State For the joint adjustment remove row and column means, zero the diagonal and subtract the discovery-fitted ridge prediction from text and output covariates. Carry the same coefficients and covariate scaling to held rows. The raw analysis skips these adjustments.
+\State Center each wording within its own strata or groups. Retain held groups with at least two eligible members. Divide both cohorts by discovery scales $s_e$.
+\State On discovery data compute the symmetric cross-wording moment. Keep both orientations of each pair $(i\to j,k\to l)$ with four distinct words, zero all other entries, and divide by the Frobenius norm to get $M$.
+\State For each held group $b$, form $K_b=U_b M V_b^\top$ from its family rows. Record $\tr(K_b)/n_b$. Average the group scores with equal weight.
+\State Independently permute intact second-wording rows within each group. Recompute the average using $K_{b,i\pi_b(i)}$ in place of diagonal entries. Compare the observed average with 32,767 such draws using the plus-one tail.
+\end{algorithmic}\end{algorithm}
+
+The aggregate weights every group equally even when $n_b$ varies. Conditional on the centered rows, each permuted entry in a given row has mean equal to that row's mean, which is zero. For a nominated link, the null instead moves the \emph{two} wording values of its second association together. The joint template and a list of individually validated links are thus different statistical outputs.
+% Source: src/phase8/coupling.py
+% Source: src/phase8/template_generalization.py
+% Source: src/phase9/templates.py
 
 Figure~\ref{fig:jfourmap} uses fixed association coordinates from the Gephi export. A spectral initialization and force-directed layout of pooled discovery graphs determined the positions. The independently measured raw co-change colors the displayed links.
 % Source: results/ada_associations_v9/networks/phi_four_words.gexf.gz
@@ -513,6 +642,17 @@ The archived sparse family cosine for this case was $-0.363$. The selected targe
 
 In a four-candidate retrieval task chance top-one accuracy is 25\%. A candidate can correctly orient the target without ranking ahead of three substitutes. Absolute cosine hides the direction of the order pair while preserving alignment up to sign. A one-history observer instead sees absolute probability levels and can exploit their stable family-specific features. Table~\ref{tab:jid} shows the independent results. Phi's order-visible sparse cosine identified 29.70\% of targets among four candidates. Hiding the sign gave 26.60\% [23.87, 29.23]. A single-history observer using levels reached 30.73\% [28.76, 32.71]. Qwen's unsigned result was 26.82\% [24.39, 29.34]. These are method-specific exploratory intervals. The primary $+7.89$-point result addresses the change in \emph{orienting} a fixed target pair when the source is substituted. It cannot be quoted as a four-way identification rate or a general estimate of mutual information.
 % Source: results/ada_associations_v9/tables/identification_9.csv
+
+For retrieval, fractional tie credit corresponds to uniformly breaking a tie among candidates with scores equal to numerical tolerance. If $b$ candidates score strictly better than the correct candidate and $t$ tie with it (including itself), its rank is uniform on $b+1,\ldots,b+t$. This defines both top-one accuracy and mean reciprocal rank. For a uniform candidate identity $J$ among $m$, let $Z$ be the observer's evidence and let $e$ be its population error probability. Fano's inequality in bits gives
+\begin{equation}
+ I(J;Z)\ \ge\ \log_2m-h_2(e)-e\log_2(m-1),\qquad
+ h_2(e)=-e\log_2 e-(1-e)\log_2(1-e).
+ \label{eq:jfano}
+\end{equation}
+To see the bound, condition the identity entropy on the error indicator. Its entropy is at most $h_2(e)$. A correct decision fixes the identity, while an error leaves at most $m-1$ alternatives \cite{coverthomas}. Independent random tie-breaking can be included in $Z$ without changing its information about $J$. The signed four-way Phi accuracy, 29.70\%, gives a descriptive plug-in value of about 0.0082 bits. A finite-sample plug-in is not a lower confidence limit. The correct-minus-substitute orientation contrast in Eq.~\eqref{eq:jdelta} is not a candidate-identification accuracy and cannot be inserted into Eq.~\eqref{eq:jfano}.
+% Source: src/phase9/stats.py
+% Source: results/ada_associations_v9/tables/identification_9.csv
+
 \begin{table}[tbp]\centering\small
 \caption{Four-candidate top-one retrieval on the independent cohort (\%). Candidates share the quartet design and chance is 25\%. The single-history observer has a different information boundary.}\label{tab:jid}
 \begin{tabular}{@{}lrr@{}}\toprule
@@ -654,6 +794,27 @@ The Frobenius inner product sums the centered rowwise inner products. Insert $I=
 \end{proof}
 For a baseline forecast $b$, proposed addition $r$ and observed target $y$, the reduction in squared error is $2\inner{y-b}{r}-\norm r^2$, by expansion. A positively aligned route can therefore worsen the forecast if its scale is excessive. Cross-validation selects one trade-off between scale and variance, while signed cosine removes total magnitude. This difference explains why estimated covariance, order accuracy and residual squared-error improvement require their own empirical comparisons.
 % Source: plan/Phase_9_Network_Theory.md
+
+\section{A moment check for the assignment algorithm}\label{app:permvar}
+
+\begin{lemma}[Conditional assignment variance]\label{lem:jperm}
+For any fixed real $m$-by-$m$ score matrix $H$, $m\ge2$, let $\pi$ be uniform over permutations and $\tau_\pi=\sum_i H_{i,\pi(i)}$. Set $J_m=I-\mathbf1\mathbf1^\top/m$ and $R=J_m H J_m$. Then
+\begin{equation}
+ \mathbb E_\pi\tau_\pi=m^{-1}\sum_{ij}H_{ij},\quad
+ \operatorname{Var}_\pi(\tau_\pi)=\frac{\norm R_F^2}{m-1},\quad
+ \operatorname{Var}_\pi(\Delta)=\frac{\norm R_F^2}{(m-1)^3}.
+ \label{eq:jpermvar}
+\end{equation}
+Here $\Delta$ is the matched-minus-substituted score after assignment, in its original units.
+\end{lemma}
+\begin{proof}
+Each row selects each column with probability $1/m$. Removing row and column means and restoring the grand mean leaves the centered diagonal sum $\tau_\pi-\mathbb E_\pi\tau_\pi=\sum_i R_{i,\pi(i)}$. On squaring, same-row terms have expectation $\norm R_F^2/m$. For distinct rows $i,k$ and columns $j,l$, the joint selection probability is $1/[m(m-1)]$. Since every row and column sum of $R$ vanishes, $\sum_{k\ne i,\,l\ne j}R_{kl}=R_{ij}$. Thus the cross terms contribute $\norm R_F^2/[m(m-1)]$. Adding proves the second identity. Equation~\eqref{eq:jdelta} gives $\Delta=(\tau_\pi-\mathbb E_\pi\tau_\pi)/(m-1)$, proving the third.
+\end{proof}
+
+In Algorithm~\ref{alg:exact}, $\operatorname{Var}(2\tau_\pi)$ from the nine-bin histogram must equal $4\norm R_F^2/(m-1)$. Variances add across independent quartet assignments. A matrix explained entirely by row and column effects has $R=0$, so its reassignment distribution is a point mass no matter how variable the individual cells appear. For the template score $\tr(K_b)/n_b$, $K_b$ is already doubly centered, giving conditional variance $\norm{K_b}_F^2/[n_b^2(n_b-1)]$. These identities check the assignment distribution. Sampling intervals instead resample whole observed groups to address variation across groups.
+% Source: src/phase9/stats.py
+% Source: src/phase9/templates.py
+% Source: src/phase9/planning.py
 
 \FloatBarrier
 \bibliographystyle{unsrt}

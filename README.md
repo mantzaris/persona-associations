@@ -33,6 +33,8 @@ Two research drafts draw on the sealed nine-phase experimental release.
 | Conference | How reliably can association probabilities reveal conversational order across independent rewrites and withheld cues? | [Source and figures](papers/conference/) · [Read the conference PDF](papers/conference/main.pdf) |
 | Journal | Which collective changes repeat, and how much does the correct conversation improve prediction over matched substitutes? | [Source and figures](papers/journal/) · [Read the journal PDF](papers/journal/main.pdf) |
 
+The conference algorithms cover complete-response scoring, same-cue matching and held-cue prediction. The journal algorithms cover collective modes, sparse forecasts, exact quartet inference, cross-fitted residuals and four-word covariance.
+
 Each directory contains a standalone LaTeX source, bibliography and local figures. Run `latexmk -pdf main.tex` inside either directory to rebuild its PDF.
 
 ## Start Here

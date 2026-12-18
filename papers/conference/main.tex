@@ -2,6 +2,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array}
+\usepackage{algorithm,algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input}}
+\algrenewcommand\algorithmicensure{\textbf{Output}}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[dvipsnames]{xcolor}
@@ -101,6 +104,32 @@ The lower endpoint is an observed change that no completion can undo. A wide int
 
 An expanded dictionary is useful only if all of its entries belong to the same law. Scoring different candidate continuations in separate low-precision batches can give slightly different next-token distributions at the same native prefix. Summing many such results can violate probability conservation. The repair evaluates each native prefix once for a probe, accumulates products at higher precision, deduplicates spellings, and assigns the remaining mass to disjoint buckets. Independent teacher-forced sequence scoring and a second packing of test cues check the implementation. Neither step changes the wording of a candidate or selects a family on the size of its order effect.
 
+Algorithm~\ref{alg:trie} constructs one row. A trie is a tree in which paths with a common token prefix share a node. A one-token word can also start a longer registered word. Its child bearing the terminator measures the short reply, while the other children remain available to longer replies. Let $b(t)$ map a first token to its bucket and let $q_\varnothing$ be the next-token law at the root. The missing mass in bucket $b$ is
+\begin{equation}
+ r_b=\sum_{t:\,b(t)=b}q_\varnothing(t)
+       -\sum_{s:\,b(s_1)=b}p(s), \qquad
+ \sum_jP_h(i,j)+\sum_b r_b=1 . \label{eq:bucket}
+\end{equation}
+The second sum runs over complete accepted forms. Each leaf descends from exactly one first token, which proves the identity and gives a check at finer resolution than the row total.
+
+\begin{algorithm}[tbp]
+\caption{Score complete responses on a shared prefix tree}\label{alg:trie}
+\small\begin{algorithmic}[1]
+\Require Completed history $h$, cue $i$, native spellings and assistant terminator.
+\Ensure Named probabilities $P_h(i,\cdot)$ and residual masses $r_b$.
+\State Tokenize and deduplicate each word's spellings. Reject any sequence with two owners. Append the terminator and insert the sequences in a trie.
+\State Set root log mass to zero and named masses to zero.
+\For{each nonterminal prefix $u$ in parent-before-child order}
+  \State Evaluate one native log-softmax at $(h,i,u)$. For every child token $t$, set $\ell(ut)\gets\ell(u)+\log q_u(t)$ using that same law.
+  \State At the root initialize the $r_b$ from its first-token law. At each terminal child $s$, add $\exp\ell(s)$ to its owner's mass and subtract it from $r_{b(s_1)}$.
+\EndFor
+\State Check nonnegativity to rounding tolerance and conservation in Eq.~\eqref{eq:bucket}.
+\end{algorithmic}\end{algorithm}
+
+The implementation packs prefixes with an attention mask that exposes only the shared history and the ancestors of each node. A probe cannot attend to a sibling continuation. If $U$ is the number of distinct nonterminal prefixes, there are $U$ distinct next-token laws, including the root. This counts model positions even when one batched forward pass evaluates many of them. The logits are converted to double precision before log normalization and accumulation. For the 32-bucket instrument, $b(t)$ is the native token identifier modulo 32. The buckets have no semantic interpretation.
+% Source: src/phase4/engine.py
+% Source: src/phase6/assay.py
+
 One audited NeMo row for \emph{key} assigned 100.27\% to 1,614 named events when their prefixes were scored separately. A common-prefix computation gave 98.85\% in the same context. An earlier Qwen BF16 square also required correction. The principal follow-up subjects ran in FP32 with TF32 disabled. Statistical reductions used FP64. A probability greater than one called for remeasurement, since simply dividing all entries by their sum would hide a violation and change the estimand.
 % Source: results/ada_associations_v3/score_implementation_audit.json
 % Source: results/ada_associations_v4/dictionary_method_audit.csv
@@ -147,6 +176,23 @@ An exact match has positive margin when the aligned assignment costs less.
 For a cue, write $a,b,c,d$ for the four square-root vectors in reference AB, reference BA, second AB and second BA order. Subtract $\tfrac12(\norm{a-c}^2+\norm{b-d}^2)$ from $\tfrac12(\norm{a-d}^2+\norm{b-c}^2)$. The four squared norms cancel, leaving $(a-b)^\top(c-d)$. Sum over cues.
 \end{proof}
 % Source: plan/Phase_5_Measurement_Theory.md
+
+Algorithm~\ref{alg:same} makes the scoring boundary explicit. A numerical interchange of the second writer's two rows reverses $M_f$ and leaves its absolute magnitude unchanged, including when $M_f=0$. The two candidate assignments therefore supply a single decision per family.
+\begin{algorithm}[tbp]
+\caption{Orient an independently rewritten conversation on the same cues}\label{alg:same}
+\small\begin{algorithmic}[1]
+\Require First writer's labeled AB and BA rows, second writer's rows in candidate order $(U,V)$, and the predeclared factual eligibility flags.
+\Ensure One decision and signed margin for each eligible family.
+\State Apply the natural-ending gate across both writers and all four schedules. Retain the two blocked schedules for this comparison.
+\For{each cue $i$}
+  \State Append $1-\sum_jp_j$ to each named row.
+  \State Form $d_i=\sqrt{p_{i,\AB}}-\sqrt{p_{i,\BA}}$ and $e_i=\sqrt{p_{i,U}}-\sqrt{p_{i,V}}$ from the two writers, respectively.
+\EndFor
+\State Set $M=k^{-1}\sum_i d_i^\top e_i$. Predict $U$ is AB for $M>0$, $V$ is AB for $M<0$, and record a tie for $M=0$.
+\State Reveal the order key. Score one for correct, zero for reversed, one half for tied. Retain the signed margin in the labeled orientation.
+\end{algorithmic}\end{algorithm}
+% Source: src/phase5/common.py
+% Source: src/phase5/inference.py
 
 Equation~\eqref{eq:margin} identifies a signed contribution from every cue--reply combination. A word whose probability decreases in both rewrites contributes positively. A large movement that reverses across rewrites contributes negatively. Summing before taking a sign matters. Counting cells with the same sign would give nearly unmeasurable changes the same influence as well resolved ones. The cosine $\inner{D^1}{D^2}_F/(\norm{D^1}_F\norm{D^2}_F)$ measures alignment apart from overall amplitude when both norms are positive. A model can have a small perturbation with good alignment or a large perturbation with poor alignment. We therefore report magnitudes as well as the binary score.
 
@@ -283,6 +329,9 @@ Phi recovery (\%) & 50.8 & 49.8 & 51.2 & 49.2 & 56.9\\\bottomrule
 
 This gap follows naturally from what must be estimated. For an event of probability $p$, the binomial standard error of a proportion from $B$ independent draws is $\sqrt{p(1-p)/B}$. For a small change, the uncertainty at two orders can easily exceed the change itself. Larger vocabularies then add many coordinates whose signs are individually uncertain. An exact-probability assay avoids this particular sampling error, but it retains measurement error from native numerical kernels and uncertainty across families. Bounds on independent bounded observations \cite{hoeffding} do not justify treating cells from a single response row as independent replications.
 
+More precisely, if $N\sim\operatorname{Multinomial}(B,p)$ on named words and the complement, the covariance of the empirical row $\widehat p=N/B$ is $(\operatorname{diag}p-pp^\top)/B$. This follows by averaging $B$ independent one-hot response vectors. For a change estimated from independent AB and BA draws, add the two row covariance matrices. Within a row the off-diagonal covariances are negative and the constant direction has zero variance, because total mass stays one. Taking square roots only after counting also means that a rare response absent from the sample contributes zero empirical amplitude.
+% Source: src/phase6/finite.py
+
 \section{Discussion and limitations}
 
 A correct factual response constrains a particular output under a particular prompt. It leaves a large set of possible response laws at subsequent prompts. Here, some variation among those laws is predictable even after matching lexical content, factual answer and immediate conversational ending. What repeats is a direction of change between orders. In the six-cue experiment that direction repeated frequently across the two writing models. Replacing a known cue with a different one weakened recovery and brought simple competitors close to the graph predictor. A full response law exposes evidence of context that a single factual or associative token often misses.
@@ -305,11 +354,16 @@ Ordering the same earlier exchanges can change the probabilities of later word a
 \appendix
 \section{Implementing and auditing the observer}\label{sec:ridgec}
 
-\paragraph{Measurement and assignment algorithm.}
-For each preassigned family, process each writer's AB and BA histories separately. Check the multiset, common suffix, native token offsets and exact greedy factual termination. Fork each retained completed history at the association instruction and evaluate the registered complete reply sequences under Eq.~\eqref{eq:prob}. Store the absolute probabilities, remaining mass and natural eligibility before computing a matching score. For the same-cue test, form the two square-root differences and take the inner product in Eq.~\eqref{eq:margin}. For the held-cue test, apply the frozen linear map to the exposed rows and compare it with the measured hidden rows of the other writer. Average dependent splits and writer directions within a family. The primary test consumes one signed or thresholded result per eligible family.
+\paragraph{The two selected held-cue operators.}
+Use a separate symbol $A^0$ for the neutral named probability square. To interpolate across cues, remove its diagonal and symmetrize it to obtain weights $b_{ab}=(A^0_{ab}+A^0_{ba})/2$ for $a\ne b$ and $b_{aa}=0$. Write $B=(b_{ab})$, $L=\operatorname{diag}(B\mathbf1)-B$, $S$ for observed cues and $U$ for all remaining cues. For one response column fix the scaled change $z_S$ on the boundary. The Qwen operator minimizes
+\begin{equation}
+ \tfrac12 z^\top Lz+\tfrac{\eta}{2}\norm{z_U}^2,\qquad
+ (L_{UU}+\eta I)z_U=B_{US}z_S . \label{eq:harmonic}
+\end{equation}
+Indeed $z^\top Lz=\sum_{a<b}b_{ab}(z_a-z_b)^2$, and differentiation over the free entries gives the displayed system. The ridge $\eta=0.05$ times the mean neutral weighted degree (with a numerical floor) makes the solution unique even for a component disconnected from the boundary. Solve for all unknowns before selecting the scored target rows $T\subseteq U$. High neutral weight penalizes disagreement between neighboring cue values. This construction predicts variation across cues for a fixed response word.
+% Source: src/phase6/graph.py
 
-\paragraph{A graph prior in regression.}
-Stack training input rows as columns of $X$ and training targets in $Y$. Under a common normalization let $C_{xx}=XX^\top/n$ and $C_{yx}=YX^\top/n$, where $n$ is the number of training columns in this expression. For a neutral prior $K$ and $\lambda>0$, the fitted map minimizes the squared prediction loss plus deviation from its prior:
+For Phi, stack source-cue vectors as columns of $X$ and opposite-writer target-cue vectors in $Y$, pooling development families, response words and writer directions. Under a common normalization let $C_{xx}=XX^\top/n$ and $C_{yx}=YX^\top/n$, where $n$ counts these columns. They are uncentered second moments. For a neutral prior $K$ and $\lambda>0$, the fitted map minimizes
 \begin{equation}
  \widehat B=\arg\min_B n^{-1}\norm{Y-BX}_F^2+\lambda\norm{B-K}_F^2
           =(C_{yx}+\lambda K)(C_{xx}+\lambda I)^{-1}.
@@ -318,10 +372,48 @@ Stack training input rows as columns of $X$ and training targets in $Y$. Under a
 Expanding the two squares gives the normal equation $\widehat B(C_{xx}+\lambda I)=C_{yx}+\lambda K$. The positive ridge gives a unique solution. Setting $K=0$ gives the conventional ridge competitor. A graph prior can help at limited sample size even if the fitted coefficient on a particular route changes sign. A constant-row prior can also work well when the same response words shift across most cues. Neither case licenses a directional causal account of a single edge.
 % Source: plan/Phase_6_Network_Theory.md
 
+Here $K_{ab}=A^0_{ab}/\sum_{s\in S}A^0_{as}$ for target $a$ and source $b$ when the denominator is positive, with a uniform fallback. The penalty is 0.1 times the mean diagonal of the full development cue second moment, subject to a numerical floor. The two methods assign different meanings to a coefficient. In Eq.~\eqref{eq:harmonic} it follows from a smoothness assumption on neutral weights. In Eq.~\eqref{eq:prior} paired changes in the two wordings can override that prior.
+% Source: src/phase6/graph.py
+% Source: src/phase6/calibrate.py
+
+\begin{algorithm}[tbp]
+\caption{Fit, freeze and evaluate the held-cue observer}\label{alg:held}
+\small\begin{algorithmic}[1]
+\Require Development, validation and held families, neutral $A^0$, four fixed cue bipartitions. Response words are shared across the two sides.
+\Ensure One held-family accuracy for each frozen observer.
+\State Fit candidate maps on development. For each candidate fit a scalar $\alpha\in[0,10]$ by least squares and set a tie floor $\epsilon$ from a repeat packing.
+\State Within each comparator class select by validation accuracy, then lower squared error, then fixed method name. Freeze maps, partitions, gains, $\alpha,\epsilon$.
+\For{each eligible held family}
+  \State For both writer directions and both sides of every partition, read the source writer's named contrast $D_S$ on the exposed cues.
+  \State For each view form $\widehat D_T=\alpha\,g_T\odot[K_{TS}(D_S\oslash g_S)]$. Save the forecast before scoring against the other writer's $D_T$.
+  \State Average $\inner{\widehat D_T}{D_T}_F/(|T|\,|J|)$ over all 16 views, using a common hidden target sign for the family. Call the result $m_f$.
+  \State Orient by sign when $|m_f|>\epsilon$ and give half credit otherwise. Unblind once for the family and score the paired comparisons.
+\EndFor
+\end{algorithmic}\end{algorithm}
+
+In Algorithm~\ref{alg:held}, $\odot$ and $\oslash$ are entrywise product and division. Neutral scaling uses $g_{ij}=(A^0_{ij}+10^{-4})^{1/4}$ for the selected Qwen observer. Raw scaling sets $g_{ij}=1$ for Phi. The forecast uses 64 named response columns $J$ throughout. Thus its denominator and treatment of the complement differ from Algorithm~\ref{alg:same}. For a fixed columnwise map, write $\mathcal K$ for the whole linear forecast including gains and scale. If source and target differences have errors $e_x,e_y$, expansion of their dot product gives
+\begin{equation}
+ |\delta M|\le \norm{\mathcal K}_2
+ \bigl(\norm{e_x}\norm{y}+\norm{x}\norm{e_y}+\norm{e_x}\norm{e_y}\bigr)
+ \label{eq:scoreerror}
+\end{equation}
+for the unaveraged score, with vectorized Euclidean norms. Divide by the coordinate count and average the bounds for the 16-view margin. A positive margin larger than its applicable error bound preserves its sign. The empirical repeat-packing floor measures observed numerical sensitivity and supplies no universal error guarantee.
+% Source: src/phase6/graph.py
+% Source: src/phase6/inference.py
+% Source: plan/Phase_6_Network_Theory.md
+
 \paragraph{Inference and reproducibility.}
 For a two-sided interval on a descriptive mean, resample intact topic families and retain all their dependent coordinates together \cite{efron}. The one-sided sign test on non-ties assesses the direction over independent families. For the paired superiority comparisons retain wins, losses and any half-credit discordances. A full superiority claim requires both contrasts to pass the registered joint decision. The confidence interval for an individual contrast is distinct from a multiplicity-adjusted test. Pre-acquisition protocols, native probability archives, independent scoring and per-family exclusions are available at the \href{https://github.com/mantzaris/persona-associations/tree/2be71140b64242aab741012735a3fd38617b76a1}{scientific release}. Primary measurement used Qwen2.5-7B-Instruct and Phi-4-mini-instruct on an NVIDIA RTX 5000 Ada with 32 GB. The later protocol's printed Phi variant name was corrected by matching the registered revision and weight-shard digests. These are the same weights used for the historical comparisons.
 % Source: plan/Phase_9_Checkpoint_Corrigendum.md
 % Source: results/ada_associations_v9/checkpoint_identity.json
+
+For the same-cue sign test, $w$ wins in $n$ non-tied families give the exact upper tail $2^{-n}\sum_{j=w}^{n}\binom{n}{j}$ under exchangeable signs. The held-cue paired comparison also allows unequal discordances. If $a_f,b_f\in\{0,\tfrac12,1\}$ are paired credits, set $d_f=2(a_f-b_f)$. Under the paired sign null the generating polynomial for total positive credit in these doubled units is
+\[
+ \prod_{f:\,d_f\ne0}\left(\frac{1+z^{|d_f|}}{2}\right).
+\]
+Sum the coefficients from $\sum_f\max(d_f,0)$ upward. The maximum of the two comparator $p$-values tests the joint superiority claim, before Holm correction across the registered family. Fractional ties therefore affect the exact tail as well as the reported accuracy.
+% Source: src/phase5/inference.py
+% Source: src/phase6/statistics.py
 
 \FloatBarrier
 \bibliographystyle{unsrt}
